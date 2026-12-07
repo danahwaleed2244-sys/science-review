@@ -63,6 +63,7 @@ input.blank{font:inherit;padding:6px 10px;border:1px solid var(--line);border-ra
     <button class="chip" data-ch="5">الفصل ٥</button>
     <button class="chip" data-ch="6">الفصل ٦</button>
   </div>
+  <button class="chip" data-x="1">خارج النطاق (المناعة والفصل ٦)</button>
   <span class="score" id="score"></span>
 </div>
 <div class="tabs" id="tabs">
@@ -341,7 +342,10 @@ const FILL = [
 let unit = "all";
 const CH = {all:[3,4,5,6], "2":[3,4], "3":[5,6]};
 let chapF = null;
-const inUnit = c => chapF !== null ? c === chapF : CH[unit].includes(c);
+let mode = "main";
+const EXTRA_RE = /المناعة|مناعة|الفيروس|مولد|الجسم المضاد|الأجسام المضادة|البسترة|معدية|الحساسية|مسببات|فيروس/;
+const isExtra = (c, txt) => c === 6 || (c === 5 && EXTRA_RE.test(txt));
+const inUnit = (c, txt = "") => (mode === "extra") === isExtra(c, txt) && (chapF !== null ? c === chapF : CH[unit].includes(c));
 const shuffle = a => { a = a.slice(); for (let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; };
 const norm = s => s.replace(/[٠-٩]/g, d => String.fromCharCode(d.charCodeAt(0)-0x0660+48)).replace(/[ً-ٟ]/g,"").replace(/\s+/g,"").replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").toLowerCase();
 
@@ -355,7 +359,7 @@ document.querySelectorAll("#tabs .tab").forEach(b => b.onclick = () => {
 });
 document.querySelectorAll("#unitBar .chip").forEach(b => b.onclick = () => {
   if (!b.dataset.u) return;
-  unit = b.dataset.u; chapF = null;
+  unit = b.dataset.u; chapF = null; mode = "main";
   document.querySelectorAll("#unitBar .chip").forEach(x => x.classList.toggle("on", x===b));
   renderAll();
 });
@@ -363,7 +367,7 @@ document.querySelectorAll("#unitBar .chip").forEach(b => b.onclick = () => {
 // ---- matching ----
 let mState = null;
 function newMatch(){
-  const pool = shuffle(TERMS.filter(t => inUnit(t[0]))).slice(0, 8);
+  const pool = shuffle(TERMS.filter(t => inUnit(t[0], t[1] + t[2]))).slice(0, 8);
   mState = { pairs: pool, leftOrder: shuffle(pool.map((_,i)=>i)), rightOrder: shuffle(pool.map((_,i)=>i)), sel: null, done: new Set() };
   document.getElementById("mDone").textContent = "";
   renderMatch();
@@ -404,7 +408,7 @@ document.getElementById("mNew").onclick = newMatch;
 // ---- true/false ----
 function renderTF(){
   const box = document.getElementById("tfList"); box.innerHTML = "";
-  shuffle(TF.filter(q => inUnit(q[0]))).forEach(([c,s,a]) => {
+  shuffle(TF.filter(q => inUnit(q[0], q[1]))).forEach(([c,s,a]) => {
     const d = document.createElement("div"); d.className = "q";
     d.innerHTML = "<b>" + s + "</b>";
     [["صح",true],["خطأ",false]].forEach(([lbl,val]) => {
@@ -425,7 +429,7 @@ function renderTF(){
 // ---- MCQ ----
 function renderMCQ(){
   const box = document.getElementById("mcqList"); box.innerHTML = "";
-  shuffle(MCQ.filter(q => inUnit(q[0]))).forEach(([c,q,opts,ans]) => {
+  shuffle(MCQ.filter(q => inUnit(q[0], q[1]))).forEach(([c,q,opts,ans]) => {
     const d = document.createElement("div"); d.className = "q";
     d.innerHTML = "<b>" + q + "</b>";
     opts.forEach((o,idx) => {
@@ -446,7 +450,7 @@ function renderMCQ(){
 // ---- fill ----
 function renderFill(){
   const box = document.getElementById("fillList"); box.innerHTML = "";
-  const items = shuffle(FILL.filter(q => inUnit(q[0])));
+  const items = shuffle(FILL.filter(q => inUnit(q[0], q[1])));
   const bank = document.createElement("div"); bank.className = "bank";
   bank.innerHTML = "<b>بنك الكلمات:</b> " + shuffle(items.map(q => q[2][0])).map(w => "<span class='wd'>" + w + "</span>").join(" ");
   box.appendChild(bank);
@@ -476,7 +480,7 @@ function renderFill(){
 
 // ---- flashcards ----
 let deck = [], ci = 0, flipped = false, known = 0, unknownCount = 0;
-function newDeck(){ deck = shuffle(TERMS.filter(t => inUnit(t[0]))); ci = 0; flipped = false; known = 0; unknownCount = 0; showCard(); }
+function newDeck(){ deck = shuffle(TERMS.filter(t => inUnit(t[0], t[1] + t[2]))); ci = 0; flipped = false; known = 0; unknownCount = 0; showCard(); }
 function showCard(){
   const card = document.getElementById("card");
   if (!deck.length) { card.textContent = "لا توجد مصطلحات."; return; }
@@ -508,7 +512,7 @@ const COMPARE = [
 ];
 function renderTables(){
   const box = document.getElementById("tblList"); box.innerHTML = "";
-  COMPARE.filter(x => inUnit(x.c)).forEach(x => {
+  COMPARE.filter(x => inUnit(x.c, x.t)).forEach(x => {
     const d = document.createElement("div"); d.className = "q";
     d.innerHTML = "<b>" + x.t + "</b><div class='tlabel'>الفصل " + x.c + "</div><table class='cmp'><thead><tr>" + x.h.map(s => "<th>" + s + "</th>").join("") + "</tr></thead><tbody>" + x.r.map(row => "<tr>" + row.map((c,i) => i===0 ? "<th>" + c + "</th>" : "<td>" + c + "</td>").join("") + "</tr>").join("") + "</tbody></table>";
     box.appendChild(d);
@@ -516,10 +520,11 @@ function renderTables(){
 }
 function renderAll(){ newMatch(); renderTF(); renderMCQ(); renderFill(); renderTables(); newDeck(); }
 document.querySelectorAll("#unitBar .chip[data-ch]").forEach(b => b.onclick = () => {
-  chapF = +b.dataset.ch;
+  chapF = +b.dataset.ch; mode = chapF === 6 ? "extra" : "main";
   document.querySelectorAll("#unitBar .chip").forEach(x => x.classList.toggle("on", x===b));
   renderAll();
 });
+document.querySelector('[data-x="1"]').onclick = () => { mode = "extra"; unit = "all"; chapF = null; document.querySelectorAll("#unitBar .chip").forEach(x => x.classList.toggle("on", x.dataset.x === "1")); renderAll(); };
 renderAll(); updScore();
 </script>
 </body>
