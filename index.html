@@ -44,6 +44,8 @@ input.blank{font:inherit;padding:6px 10px;border:1px solid var(--line);border-ra
 .cmp tbody th{background:var(--bg)}
 .tlabel{color:var(--muted);font-size:.85rem}
 .grp{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:4px 6px;border:1px solid var(--line);border-radius:14px}
+.bank{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:12px;line-height:2.2}
+.wd{display:inline-block;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:2px 10px;margin:2px}
 </style>
 </head>
 <body>
@@ -444,7 +446,11 @@ function renderMCQ(){
 // ---- fill ----
 function renderFill(){
   const box = document.getElementById("fillList"); box.innerHTML = "";
-  shuffle(FILL.filter(q => inUnit(q[0]))).forEach(([c,txt,ans]) => {
+  const items = shuffle(FILL.filter(q => inUnit(q[0])));
+  const bank = document.createElement("div"); bank.className = "bank";
+  bank.innerHTML = "<b>بنك الكلمات:</b> " + shuffle(items.map(q => q[2][0])).map(w => "<span class='wd'>" + w + "</span>").join(" ");
+  box.appendChild(bank);
+  items.forEach(([c,txt,ans]) => {
     const parts = txt.split("___");
     const d = document.createElement("div"); d.className = "q";
     const inp = document.createElement("input"); inp.className = "blank";
