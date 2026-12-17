@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>English 2nd Intermediate · Unit 7: What Happened?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+ --bg:light-dark(#f4fbfa,#111917);--card:light-dark(#ffffff,#241e18);--ink:light-dark(#2e2318,#efe5da);--mut:light-dark(#6f5c4a,#b8a693);
+ --line:light-dark(#d3e9e6,#283a37);--acc:light-dark(#0f766e,#7ee0d4);--acc2:light-dark(#9a3412,#f6ad84);--soft:light-dark(#ddf4f1,#122a27);--soft2:light-dark(#f9e6dc,#2f1c14);
+ --ok:light-dark(#2f7a4a,#6fd197);--okbg:light-dark(#e6f4eb,#1d3326);--no:light-dark(#b23b33,#ff8b80);--nobg:light-dark(#fbeceb,#3a1f1d)}
+*{box-sizing:border-box}
+body{margin:0;font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:17px;line-height:1.75}
+header{background:linear-gradient(135deg,#0f766e,#9a3412);color:#fff;padding:22px 16px 18px}
+header .in,main{max-width:860px;margin:0 auto}
+header h1{margin:0;font-size:24px}
+header p{margin:4px 0 0;opacity:.92;font-size:15px}
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:6px;padding:8px 12px;overflow-x:auto;justify-content:center}
+.tabs a{white-space:nowrap;text-decoration:none;color:var(--ink);border:1.5px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:500;font-size:15px}
+.tabs a.on{background:var(--acc);border-color:var(--acc);color:#fff}
+main{padding:14px 12px 60px}
+.view{display:none}.view.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:12px 0}
+h2{margin:0 0 6px;font-size:21px;color:var(--acc)}
+h3{margin:10px 0 6px;font-size:18px;color:var(--acc2)}
+.big{font-size:15px;color:var(--mut)}
+.pts{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin:8px 0}
+.pt{border:1px solid var(--line);border-inline-start:5px solid var(--acc2);border-radius:12px;padding:10px 12px;background:var(--card)}
+.pt b.k{color:var(--acc)}
+.trap{background:var(--soft);border:1px dashed var(--acc);border-radius:12px;padding:10px 14px}
+.trap li{margin:3px 0}
+.steps{counter-reset:s;list-style:none;padding:0;margin:6px 0;display:flex;flex-wrap:wrap;gap:6px}
+.steps li{counter-increment:s;background:var(--soft2);border-radius:999px;padding:4px 12px 4px 10px;font-size:15px}
+.steps li::before{content:counter(s,arabic-indic) ") ";font-weight:700;color:var(--acc2)}
+table.t{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0}
+table.t th,table.t td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+table.t th{background:var(--soft2)}
+.flips{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px}
+.flip{border:1.5px solid var(--line);border-radius:12px;padding:10px;min-height:86px;cursor:pointer;background:var(--card);display:flex;align-items:center;justify-content:center;text-align:center;font-weight:700;color:var(--acc);user-select:none}
+.flip.open{font-weight:400;color:var(--ink);background:var(--soft2);font-size:15px}
+.q{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0;background:var(--card)}
+.q .qt{font-weight:500}
+.q .n{display:inline-block;min-width:26px;height:26px;border-radius:50%;background:var(--acc);color:#fff;text-align:center;font-size:14px;line-height:26px;margin-inline-end:6px}
+.opts{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.opts button{font:inherit;font-size:15px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:6px 12px;cursor:pointer}
+.opts button:hover{border-color:var(--acc2)}
+.opts button.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok);font-weight:700}
+.opts button.no{background:var(--nobg);border-color:var(--no);color:var(--no);text-decoration:line-through}
+.why{display:none;margin-top:6px;font-size:15px;color:var(--mut);border-top:1px dashed var(--line);padding-top:6px}
+.q.done .why{display:block}
+.blank{display:inline-block;min-width:90px;border-bottom:2px solid var(--acc);text-align:center;color:var(--acc2);font-weight:700}
+.ord{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.ord .it{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:10px;padding:6px 10px;background:var(--bg)}
+.ord .it span{flex:1}
+.ord .it button{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;width:34px;height:30px;cursor:pointer}
+.ord.ok .it{border-color:var(--ok);background:var(--okbg)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.btn{font:inherit;font-size:15px;border:none;border-radius:10px;padding:7px 14px;cursor:pointer;background:var(--acc2);color:#fff}
+.btn.ghost{background:transparent;color:var(--acc2);border:1.5px solid var(--acc2)}
+.score{position:sticky;bottom:10px;margin:16px auto 0;max-width:420px;background:var(--card);border:1.5px solid var(--acc2);border-radius:999px;padding:6px 14px;text-align:center;font-weight:700;box-shadow:0 4px 14px #0002}
+.bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:4px}
+.bar i{display:block;height:100%;background:var(--acc2);width:0;transition:width .3s}
+.home .lesson{display:block;text-decoration:none;color:inherit}
+.home .lesson:hover{border-color:var(--acc)}
+.foot{text-align:center;color:var(--mut);font-size:13px;margin-top:24px}
+.tag{display:inline-block;font-size:13px;background:var(--soft2);color:var(--acc2);border-radius:999px;padding:1px 9px;margin-inline-start:4px}
+</style>
+</head>
+<body>
+<header><div class="in">
+ <h1>English 2nd Intermediate · Unit 7: What Happened?</h1>
+ <p>Super Goal 2 · key points only: words and expressions, grammar, reading and writing. Quick questions after each part.</p>
+</div></header>
+<nav class="tabs" id="tabs">
+ <a href="#home" data-v="home">Start</a>
+ <a href="#l1" data-v="l1">Words &amp; Expressions</a>
+ <a href="#l2" data-v="l2">Grammar</a>
+ <a href="#l3" data-v="l3">Reading &amp; Writing</a>
+ <a href="#test" data-v="test">Unit Quiz</a>
+</nav>
+<main>
+
+<section class="view" id="v-home"><div class="home">
+ <div class="card">
+  <h2>How to study</h2>
+  <ol>
+   <li>Read the rule and the example, then cover it and say it yourself.</li>
+   <li>Flip the cards, then answer the quick questions.</li>
+   <li>If you get one wrong, go back to the rule and try again.</li>
+   <li>Do the Unit Quiz on the last day.</li>
+  </ol>
+ </div>
+ <a class="card lesson" href="#l1"><h2>Words &amp; Expressions</h2><div class="big">An accident, feelings, Real Talk</div><div class="bar"><i id="pb-l1"></i></div></a>
+ <a class="card lesson" href="#l2"><h2>Grammar</h2><div class="big">There was/were · why/because · ago · someone/nothing · so/neither</div><div class="bar"><i id="pb-l2"></i></div></a>
+ <a class="card lesson" href="#l3"><h2>Reading &amp; Writing</h2><div class="big">So You Want to Be COOL · witness reports</div><div class="bar"><i id="pb-l3"></i></div></a>
+ <a class="card lesson" href="#test"><h2>Unit Quiz</h2><div class="big">Mixed questions from the whole unit</div><div class="bar"><i id="pb-test"></i></div></a>
+ <div class="row" style="justify-content:center"><button class="btn ghost" id="reset">Start again (clear answers)</button></div>
+</div></section>
+
+<section class="view" id="v-l1">
+ <div class="card">
+  <h2>The scene of the accident</h2>
+  <div class="pts">
+   <div class="pt"><b class="k">Police report:</b> an SUV crashed into a car at the corner of Lake and Willow around 3:15 P.M. There were no injuries. It was the car driver's fault: he didn't stop at the stop sign because he was talking on his cell phone.</div>
+   <div class="pt"><b class="k">SUV driver:</b> I was sleepy. <b class="k">Car driver:</b> I'm really worried because I don't have any car insurance. <b class="k">Police officer:</b> This is the third accident here this week. Someone needs to put a traffic light at this intersection.</div>
+  </div>
+  <table class="t">
+   <tr><th>Word</th><th>Meaning</th></tr>
+   <tr><td>witness</td><td>someone who saw an event</td></tr>
+   <tr><td>insurance</td><td>payment for costs of an accident</td></tr>
+   <tr><td>intersection</td><td>where two roads cross</td></tr>
+   <tr><td>injury</td><td>hurt from an accident</td></tr>
+  </table>
+  <div class="pts"><div class="pt"><b class="k">Feelings:</b> happy, sad, tired, sleepy, angry, worried, nervous, scared, relieved, surprised. Why are you so happy? → Because I just got my driver's license.</div></div>
+  <h2>Conversation: good news and bad news</h2>
+  <div class="pts"><div class="pt">The good news: the daughter got an A on her history report. The bad news: she broke the washing machine.</div></div>
+  <table class="t">
+   <tr><th>Real Talk</th><th>Meaning</th></tr>
+   <tr><td>It'll only take a minute.</td><td>It's going to be very quick.</td></tr>
+   <tr><td>What's up?</td><td>What's happening?</td></tr>
+   <tr><td>Don't lose your cool.</td><td>Don't get angry.</td></tr>
+   <tr><td>The thing is…</td><td>The problem is…</td></tr>
+  </table>
+ </div>
+ <div class="card"><h3>Flash cards (tap a card)</h3><div class="flips" data-flips="l1"></div></div>
+ <div class="card"><h3>Quick questions</h3><div data-quiz="l1"></div></div>
+</section>
+
+<section class="view" id="v-l2">
+ <div class="card">
+  <h2>There was / There were</h2>
+  <table class="t">
+   <tr><th>Singular</th><th>Plural</th></tr>
+   <tr><td>There was an accident. · There wasn't a traffic light.</td><td>There were three accidents this week. · There weren't many cars in the street.</td></tr>
+  </table>
+  <div class="pts">
+   <div class="pt"><b class="k">Why / Because:</b> Why are you worried? → Because I have a test tomorrow.</div>
+   <div class="pt"><b class="k">ago:</b> They saw Ahmed in his office 10 minutes ago.</div>
+   <div class="pt"><b class="k">someone, no one, nothing, anything:</b> Someone helped the driver. No one was hurt. Nothing was wrong with the car. I didn't hear anything. (anything with not and in questions)</div>
+  </div>
+  <h2>because vs. so</h2>
+  <div class="pts">
+   <div class="pt"><b class="k">because</b> gives a reason (why): Most accidents happen because people don't pay attention.</div>
+   <div class="pt"><b class="k">so</b> gives a result: He didn't see the stop sign, so he caused an accident.</div>
+  </div>
+  <h2>So and Neither (agreement)</h2>
+  <table class="t">
+   <tr><th>Affirmative → So</th><th>Negative → Neither</th></tr>
+   <tr><td>I'm a careful driver. → So am I.</td><td>I'm not tired. → Neither am I.</td></tr>
+   <tr><td>I have some good news. → So do I.</td><td>I never lose my cool. → Neither do I.</td></tr>
+   <tr><td>I just heard a crash. → So did I.</td><td>I didn't watch the news. → Neither did I.</td></tr>
+  </table>
+  <div class="pts"><div class="pt"><b class="k">Pronunciation:</b> the h sound: I'm happy for you. Are you hurt? Is he hungry?</div></div>
+ </div>
+ <div class="card"><h3>Flash cards (tap a card)</h3><div class="flips" data-flips="l2"></div></div>
+ <div class="card"><h3>Quick questions</h3><div data-quiz="l2"></div></div>
+</section>
+
+<section class="view" id="v-l3">
+ <div class="card">
+  <h2>Reading: So You Want to Be COOL</h2>
+  <div class="pts">
+   <div class="pt">Think of your good qualities and list them.</div>
+   <div class="pt">Take care of your appearance. Clothes don't have to be expensive; they just have to look nice.</div>
+   <div class="pt">Compliment people and smile a lot. Don't be shy. People usually like an outgoing person.</div>
+   <div class="pt">Be nice to everyone, but stand up for yourself. Ignore negative things people say. Be confident.</div>
+   <div class="pt">Be yourself. Being cool doesn't mean being silly: study hard and be smart. Being cool is mostly a matter of attitude.</div>
+  </div>
+  <h2>Writing: a witness report</h2>
+  <div class="pts">
+   <div class="pt">Describe events in the order they happened. Answer the five W's (who, what, where, when, why) and how.</div>
+   <div class="pt"><b class="k">Connecting words:</b> and, but, because, so, when. There was ice on the road, so the driver lost control and hit a tree.</div>
+  </div>
+ </div>
+ <div class="card"><h3>Flash cards (tap a card)</h3><div class="flips" data-flips="l3"></div></div>
+ <div class="card"><h3>Quick questions</h3><div data-quiz="l3"></div></div>
+</section>
+
+<section class="view" id="v-test">
+ <div class="card">
+  <h2>Unit Quiz</h2>
+  <div class="big">Answer without looking at the cards. The explanation shows after each answer.</div>
+  <div data-quiz="test"></div>
+ </div>
+</section>
+
+<div class="score" id="score">Done 0 of 0</div>
+<div class="foot">From Super Goal 2 · Second Intermediate · Unit 7</div>
+</main>
+
+<script>
+(function(){
+var AR=function(s){return String(s)};
+var VOC={
+ l1:[['witness','شاهد'],['insurance','تأمين'],['intersection','تقاطع'],['injury','إصابة'],['relieved','مرتاح (زال قلقه)'],['fault','خطأ / ذنب'],['worried','قلقان'],['scared','خايف'],['What\'s up?','وش صاير؟'],['Don\'t lose your cool.','لا تعصب']],
+ l2:[['There was','كان هناك (مفرد)'],['There were','كان هناك (جمع)'],['ago','قبل (مضى)'],['no one','لا أحد'],['anything','أي شيء (نفي/سؤال)'],['because','سبب'],['so','نتيجة'],['So am I.','وأنا كذلك (إثبات)'],['Neither did I.','ولا أنا (نفي)']],
+ l3:[['appearance','المظهر'],['compliment','يمدح'],['outgoing','اجتماعي'],['confident','واثق'],['ignore','يتجاهل'],['attitude','طريقة التفكير'],['the five W\'s','who, what, where, when, why']]
+};
+var Q={
+ l1:[
+  {t:'mcq',q:'A witness is:',o:['someone who saw an event','hurt from an accident','where two roads cross','payment for costs'],a:0,why:'Quick Check.'},
+  {t:'mcq',q:'An intersection is:',o:['where two roads cross','a stop sign','a traffic light','a police report'],a:0,why:'Quick Check.'},
+  {t:'mcq',q:'Whose fault was the accident?',o:['the car driver\'s','the SUV driver\'s','the police officer\'s','the passenger\'s'],a:0,why:'He didn\'t stop at the stop sign.'},
+  {t:'tf',q:'There were injuries in the accident.',a:false,why:'Fortunately, there were no injuries.'},
+  {t:'mcq',q:'Why is the car driver worried?',o:['He doesn\'t have any car insurance.','He was sleepy.','He lost his phone.','He was hurt.'],a:0,why:'From the scene.'},
+  {t:'mcq',q:'How many accidents happened at this corner this week?',o:['three','two','one','ten'],a:0,why:'This is the third accident here this week.'},
+  {t:'mcq',q:'Why was the witness relieved?',o:['Because no one was hurt.','Because she saw the crash.','Because she was sleepy.','Because she got a license.'],a:0,why:'From Pair Work.'},
+  {t:'mcq',q:'"Don\'t lose your cool" means:',o:['Don\'t get angry.','Don\'t be cold.','Don\'t lose your money.','Don\'t be late.'],a:0,why:'Real Talk.'},
+  {t:'mcq',q:'What is the daughter\'s bad news?',o:['She broke the washing machine.','She got an A.','She lost her book.','She had an accident.'],a:0,why:'From the conversation.'},
+  {t:'mcq',q:'"The thing is, ..." means:',o:['The problem is…','The good news is…','What\'s happening?','It\'s quick.'],a:0,why:'Real Talk.'}
+ ],
+ l2:[
+  {t:'fill',q:'There ____ three accidents this week.',bank:['were','was','did'],a:0,why:'Plural → There were.'},
+  {t:'fill',q:'There ____ a traffic light.',bank:['wasn\'t','weren\'t','didn\'t'],a:0,why:'Singular negative.'},
+  {t:'fill',q:'They saw Ahmed in his office 10 minutes ____.',bank:['ago','before','last'],a:0,why:'ago comes after the time.'},
+  {t:'fill',q:'I was there, but I didn\'t see ____.',bank:['anything','nothing','no one'],a:0,why:'didn\'t + anything.'},
+  {t:'fill',q:'Can ____ please help me?!',bank:['someone','nothing','anything'],a:0,why:'someone = a person.'},
+  {t:'fill',q:'The children are bored because there\'s ____ to do here.',bank:['nothing','anything','someone'],a:0,why:'nothing = no thing (affirmative verb).'},
+  {t:'fill',q:'The driver was sleepy, ____ he didn\'t see the stop sign.',bank:['so','because','but'],a:0,why:'so = result.'},
+  {t:'fill',q:'She wasn\'t injured ____ she was wearing a seat belt.',bank:['because','so','and'],a:0,why:'because = reason.'},
+  {t:'mcq',q:'"I\'m a careful driver." "____"',o:['So am I.','Neither am I.','So do I.','Neither do I.'],a:0,why:'Affirmative with be → So am I.'},
+  {t:'mcq',q:'"I didn\'t see anything." "____"',o:['Neither did I.','So did I.','Neither do I.','So am I.'],a:0,why:'Negative past → Neither did I.'},
+  {t:'mcq',q:'"I have some good news." "____"',o:['So do I.','So am I.','Neither do I.','So did I.'],a:0,why:'have → do.'},
+  {t:'mcq',q:'"Why are you worried?" "____"',o:['Because I have a test tomorrow.','So I have a test.','Yes, I am.','Ten minutes ago.'],a:0,why:'Why → Because.'}
+ ],
+ l3:[
+  {t:'tf',q:'To be cool, your clothes have to be expensive.',a:false,why:'They just have to look nice.'},
+  {t:'tf',q:'Being cool means being friendly and sociable.',a:true,why:'From the reading.'},
+  {t:'tf',q:'Being cool means not studying.',a:false,why:'Study hard and be smart.'},
+  {t:'mcq',q:'If someone bothers you, you should:',o:['defend yourself and say what you think','be shy','change who you are','stop talking'],a:0,why:'Stand up for yourself.'},
+  {t:'mcq',q:'Being cool is mostly a matter of:',o:['attitude','money','fashion','luck'],a:0,why:'From the reading.'},
+  {t:'mcq',q:'People usually like ____ person.',o:['an outgoing','a shy','a silly','an angry'],a:0,why:'From the reading.'},
+  {t:'mcq',q:'A witness report answers the five W\'s and:',o:['how','which','whose','how much'],a:0,why:'Writing Corner.'},
+  {t:'fill',q:'There was ice on the road, ____ the driver lost control.',bank:['so','because','when'],a:0,why:'so = result.'}
+ ],
+ test:[
+  {t:'fill',q:'There ____ many people in the street at the time.',bank:['weren\'t','wasn\'t','didn\'t'],a:0,why:'people = plural.'},
+  {t:'fill',q:'Two weeks ago, there ____ another accident in the same place.',bank:['was','were','is'],a:0,why:'Singular past.'},
+  {t:'fill',q:'His car ____ into a newsstand.',bank:['crashed','crash','crashes'],a:0,why:'Past tense.'},
+  {t:'fill',q:'I\'m surprised ____ heard the loud crash.',bank:['no one','anything','nothing'],a:0,why:'no one = no person.'},
+  {t:'fill',q:'Why are you angry? I did ____ wrong.',bank:['nothing','anything','someone'],a:0,why:'did nothing.'},
+  {t:'fill',q:'There were many accidents, ____ they put traffic lights at the intersection.',bank:['so','because','but'],a:0,why:'Result.'},
+  {t:'fill',q:'Ahmed fell off his bike ____ he was riding too fast.',bank:['because','so','and'],a:0,why:'Reason.'},
+  {t:'mcq',q:'"I\'m not nervous about the test." "____"',o:['Neither am I.','So am I.','Neither do I.','So do I.'],a:0,why:'Negative be.'},
+  {t:'mcq',q:'"I always wear a seat belt in the car." "____"',o:['So do I.','So am I.','Neither do I.','So did I.'],a:0,why:'Present simple affirmative.'},
+  {t:'mcq',q:'"I got injured in an accident." "____"',o:['So did I.','So do I.','Neither did I.','So am I.'],a:0,why:'Past affirmative.'},
+  {t:'mcq',q:'insurance is:',o:['payment for costs of an accident','someone who saw an event','hurt from an accident','where two roads cross'],a:0,why:'Quick Check.'},
+  {t:'mcq',q:'"Mom, can I talk to you?" "OK. ____"',o:['What\'s up?','It\'ll only take a minute.','The thing is…','Don\'t lose your cool.'],a:0,why:'What\'s up? = What\'s happening?'},
+  {t:'mcq',q:'Which word has the h sound?',o:['hungry','hour','honest','what'],a:0,why:'Is he hungry?'},
+  {t:'tf',q:'The police officer is surprised by the accident.',a:false,why:'I\'m not surprised. This is the third accident here this week.'},
+  {t:'order',q:'Put the words in order:',items:['Fortunately,','no one','was','hurt','in the accident.'],why:'Fortunately, no one was hurt in the accident.'}
+ ]
+};
+
+var KEY='en8-u7-v1',S={};try{S=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}upd()}
+function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e}
+function shuffle(a,seed){var b=a.slice(),s=seed||7;for(var i=b.length-1;i>0;i--){s=(s*9301+49297)%233280;var j=Math.floor(s/233280*(i+1));var t=b[i];b[i]=b[j];b[j]=t}return b}
+document.querySelectorAll('[data-flips]').forEach(function(box){
+ VOC[box.dataset.flips].forEach(function(v){var f=el('div','flip',v[0]);f.onclick=function(){var o=f.classList.toggle('open');f.innerHTML=o?'<div><b>'+v[0]+'</b><br>'+v[1]+'</div>':v[0]};box.appendChild(f)});
+});
+function mark(q,box,id,good){box.classList.add('done');S[id]=good?1:0;save()}
+document.querySelectorAll('[data-quiz]').forEach(function(box){
+ var set=box.dataset.quiz;
+ Q[set].forEach(function(q,i){
+  var id=set+'-'+i,d=el('div','q');
+  d.appendChild(el('div','qt','<span class="n">'+AR(i+1)+'</span>'+q.q.replace('____','<span class="blank">?</span>')));
+  var why=el('div','why','');
+  if(q.t==='tf'||q.t==='mcq'||q.t==='fill'){
+   var opts=q.t==='tf'?['True','False']:(q.t==='mcq'?q.o:q.bank);
+   var ans=q.t==='tf'?(q.a?0:1):q.a;
+   var order=q.t==='tf'?[0,1]:shuffle(opts.map(function(_,k){return k}),i*13+set.length);
+   var w=el('div','opts');
+   order.forEach(function(k){
+    var b=el('button','',opts[k]);
+    b.onclick=function(){
+     if(d.classList.contains('done'))return;
+     var good=k===ans;
+     b.classList.add(good?'ok':'no');
+     w.children[order.indexOf(ans)].classList.add('ok');
+     if(q.t==='fill')d.querySelector('.blank').textContent=opts[ans];
+     why.innerHTML=(good?'<b style="color:var(--ok)">Correct!</b> ':'<b style="color:var(--no)">Answer: '+opts[ans]+'.</b> ')+q.why;
+     mark(q,d,id,good);
+    };
+    w.appendChild(b);
+   });
+   d.appendChild(w);
+   if(S[id]!=null){d.classList.add('done');w.children[order.indexOf(ans)].classList.add('ok');if(q.t==='fill')d.querySelector('.blank').textContent=opts[ans];why.innerHTML=q.why}
+  }else if(q.t==='order'){
+   var cur=shuffle(q.items.map(function(_,k){return k}),i*31+5);
+   if(cur.join()===q.items.map(function(_,k){return k}).join())cur.reverse();
+   var o=el('div','ord');
+   function draw(){o.innerHTML='';cur.forEach(function(k,p){var it=el('div','it','<span>'+q.items[k]+'</span>');var up=el('button','','▲'),dn=el('button','','▼');up.onclick=function(){if(p>0){var t=cur[p-1];cur[p-1]=cur[p];cur[p]=t;draw()}};dn.onclick=function(){if(p<cur.length-1){var t=cur[p+1];cur[p+1]=cur[p];cur[p]=t;draw()}};it.appendChild(up);it.appendChild(dn);o.appendChild(it)})}
+   draw();d.appendChild(o);
+   var r=el('div','row'),cb=el('button','btn','Check'),sb=el('button','btn ghost','Show order'),res=el('span','','');
+   cb.onclick=function(){var good=cur.every(function(k,p){return k===p});if(good){o.classList.add('ok');why.innerHTML='<b style="color:var(--ok)">Correct!</b> '+q.why;mark(q,d,id,true)}else{var n=cur.filter(function(k,p){return k===p}).length;res.textContent='In place: '+n+' of '+cur.length+'. Try again.'}};
+   sb.onclick=function(){cur=q.items.map(function(_,k){return k});draw();o.classList.add('ok');why.innerHTML=q.why;if(S[id]==null)mark(q,d,id,false)};
+   r.appendChild(cb);r.appendChild(sb);r.appendChild(res);d.appendChild(r);
+   if(S[id]!=null){cur=q.items.map(function(_,k){return k});draw();o.classList.add('ok');d.classList.add('done');why.innerHTML=q.why}
+  }
+  d.appendChild(why);box.appendChild(d);
+ });
+});
+var curV='home';
+function upd(){
+ ['l1','l2','l3','test'].forEach(function(s){var n=Q[s].length,a=0;for(var i=0;i<n;i++)if(S[s+'-'+i]!=null)a++;var b=document.getElementById('pb-'+s);if(b)b.style.width=(a/n*100)+'%'});
+ var sc=document.getElementById('score');
+ if(curV==='home'){var t=0,a=0,r=0;['l1','l2','l3','test'].forEach(function(s){Q[s].forEach(function(_,i){t++;if(S[s+'-'+i]!=null){a++;r+=S[s+'-'+i]}})});sc.textContent='Whole unit: done '+a+' of '+t+' · correct '+r;return}
+ var n=Q[curV].length,a2=0,r2=0;for(var i=0;i<n;i++)if(S[curV+'-'+i]!=null){a2++;r2+=S[curV+'-'+i]}
+ sc.textContent='Done '+a2+' of '+n+' · correct '+r2;
+}
+function route(){var v=(location.hash||'#home').slice(1);if(!document.getElementById('v-'+v))v='home';curV=v;
+ document.querySelectorAll('.view').forEach(function(x){x.classList.toggle('on',x.id==='v-'+v)});
+ document.querySelectorAll('#tabs a').forEach(function(a){a.classList.toggle('on',a.dataset.v===v)});
+ window.scrollTo(0,0);upd()}
+window.addEventListener('hashchange',route);
+var rb=document.getElementById('reset'),armed=false;rb.onclick=function(){if(!armed){armed=true;rb.textContent='Tap again to confirm';setTimeout(function(){armed=false;rb.textContent='Start again (clear answers)'},4000);return}S={};save();location.reload()};
+route();
+})();
+</script>
+</body>
+</html>
