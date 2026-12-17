@@ -67,6 +67,35 @@ table.t th{background:var(--soft2)}
 .foot{text-align:center;color:var(--mut);font-size:13px;margin-top:24px}
 .tag{display:inline-block;font-size:13px;background:var(--soft2);color:var(--acc2);border-radius:999px;padding:1px 9px;margin-inline-start:4px}
 </style>
+<style>
+.tk-g{margin:18px 0 6px;font-size:1.05em;color:var(--acc)}
+.tk{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0}
+.tk-b{display:inline-block;font-size:.78em;padding:2px 10px;border-radius:99px;background:var(--soft);color:var(--acc);font-weight:700;margin-left:6px;vertical-align:middle}
+.tk-b.ct{background:var(--acc);color:#fff}
+.tk-q{margin:8px 0;line-height:1.9}
+.tk-a{display:none;background:var(--soft2);border-radius:10px;padding:10px 12px;margin-top:8px;line-height:1.9}
+.tk-a.on{display:block;animation:tkin .35s ease}
+@keyframes tkin{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.tk-k{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.tk-k .btn{padding:6px 14px;font-size:.9em}
+.tk.ok{border-color:#2e9d5b}.tk.no{border-color:#d2554a}
+.dg{margin:14px 0}
+.dg svg{width:100%;max-width:560px;display:block;margin:6px auto;touch-action:manipulation}
+.dg svg text{font-family:inherit;pointer-events:none}
+.dg [data-p]{cursor:pointer;transition:filter .25s,opacity .25s,transform .25s}
+.dg [data-p]:hover{filter:brightness(1.12)}
+.dg [data-p].sel{filter:drop-shadow(0 0 6px #ffc400) drop-shadow(0 0 2px #ffc400);stroke:#ffc400;stroke-width:3}
+.dg.dim [data-p]:not(.sel){opacity:.45}
+.dg-info{background:var(--soft2);border-radius:12px;padding:10px 14px;min-height:64px;line-height:1.9}
+.dg-info b{color:var(--acc)}
+.dg-row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:8px 0}
+.dg-chips{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:6px 0}
+.dg-chips button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:4px 12px;font:inherit;font-size:.85em;cursor:pointer}
+.dg-chips button.sel{background:var(--acc);color:#fff;border-color:var(--acc)}
+@keyframes flow{to{stroke-dashoffset:-40}}
+.flow{stroke-dasharray:8 12;animation:flow 1.2s linear infinite}
+@media (prefers-reduced-motion:reduce){.flow{animation:none}}
+</style>
 </head>
 <body>
 <header><div class="in">
@@ -78,6 +107,8 @@ table.t th{background:var(--soft2)}
  <a href="#l1" data-v="l1">الدرس ١: جهاز الدوران</a>
  <a href="#l2" data-v="l2">الدرس ٢: المناعة والمرض</a>
  <a href="#test" data-v="test">اختبار الفصل</a>
+ <a href="#think" data-v="think">فكّر وعلّل</a>
+ <a href="#draw" data-v="draw">رسومات تفاعلية</a>
 </nav>
 <main>
 
@@ -96,6 +127,8 @@ table.t th{background:var(--soft2)}
  <a class="card lesson" href="#l1"><h2>الدرس ١: جهاز الدوران</h2><div class="big">وظائف الدم ومكوناته، التخثر، فصائل الدم والعامل الريزيسي، أمراض الدم، القلب والدورات الثلاث، الأوعية، ضغط الدم، الجهاز اللمفي</div><div class="bar"><i id="pb-l1"></i></div></a>
  <a class="card lesson" href="#l2"><h2>الدرس ٢: المناعة والمرض</h2><div class="big">خطا الدفاع، الالتهاب، الخلايا التائية والبائية، أنواع المناعة، التطعيم، مسببات الأمراض، الأمراض المعدية وغير المعدية</div><div class="bar"><i id="pb-l2"></i></div></a>
  <a class="card lesson" href="#test"><h2>اختبار الفصل</h2><div class="big">أسئلة مراجعة الفصل ٥ من الكتاب</div><div class="bar"><i id="pb-test"></i></div></a>
+ <a class="card lesson" href="#think"><h2>فكّر وعلّل</h2><div class="big">التفكير الناقد، علل، اذكر، عدد، وضّح: من أسئلة الكتاب مع إجابات نموذجية</div></a>
+ <a class="card lesson" href="#draw"><h2>رسومات تفاعلية</h2><div class="big">اضغط على أجزاء الرسم وتعرّف عليها، وشغّل الحركة</div></a>
  <div class="row" style="justify-content:center"><button class="btn ghost" id="reset">ابدأ من جديد (مسح الإجابات)</button></div>
 </div></section>
 
@@ -284,6 +317,55 @@ table.t th{background:var(--soft2)}
  </div>
 </section>
 
+<section class="view" id="v-think">
+ <div class="card"><h2>فكّر وعلّل</h2>
+ <div class="big">أسئلة «اختبر نفسك» و«التفكير الناقد» من كتابك، ومعها أسئلة علل واذكر وعدد. حاول تجاوب في دفترك أول، بعدين اضغط «اعرض الإجابة» وقارن.</div>
+ <div id="tk-box"></div></div>
+</section>
+<section class="view" id="v-draw">
+ <div class="card"><h2>رسومات تفاعلية</h2>
+ <div class="big">اضغط على أي جزء في الرسم عشان تعرف اسمه ووظيفته. وفي بعض الرسومات زر يشغّل الحركة خطوة خطوة.</div>
+<h3>القلب والدورتان الرئوية والجسمية</h3>
+<div class="dg" data-dg="heart">
+<svg viewBox="0 0 400 470" role="img" aria-label="رسم مبسط للقلب">
+ <g data-p="lu"><ellipse cx="200" cy="40" rx="150" ry="30" fill="#f4a7b9"/><text x="200" y="46" text-anchor="middle" font-size="16" fill="#5a1020">الرئتان</text></g>
+ <g data-p="pa"><path d="M150 230 L150 120 Q150 85 175 70" fill="none" stroke="#3b6fd8" stroke-width="16"/><text x="118" y="140" font-size="12" fill="currentColor" text-anchor="middle">الشريان</text><text x="118" y="155" font-size="12" fill="currentColor" text-anchor="middle">الرئوي</text></g>
+ <g data-p="pv"><path d="M230 70 Q255 85 255 120 L255 150" fill="none" stroke="#d8353b" stroke-width="16"/><text x="292" y="112" font-size="12" fill="currentColor" text-anchor="middle">الوريد الرئوي</text></g>
+ <g data-p="vc"><path d="M40 450 L40 150 Q40 140 70 150" fill="none" stroke="#3b6fd8" stroke-width="18"/><text x="40" y="128" font-size="12" fill="currentColor" text-anchor="middle">الوريد الأجوف</text></g>
+ <g data-p="ao"><path d="M300 260 L300 175 Q300 150 340 150 L360 150 L360 450" fill="none" stroke="#d8353b" stroke-width="18"/><text x="372" y="140" font-size="12" fill="currentColor" text-anchor="middle">الأبهر</text></g>
+ <g data-p="ra"><rect x="62" y="150" width="125" height="95" rx="26" fill="#6f9cf0"/><text x="124" y="203" text-anchor="middle" font-size="14" fill="#0b1f4a">الأذين الأيمن</text></g>
+ <g data-p="rv"><path d="M62 255 H187 V340 Q187 400 124 425 Q62 400 62 340 Z" fill="#4a7ee6"/><text x="124" y="330" text-anchor="middle" font-size="14" fill="#fff">البطين الأيمن</text></g>
+ <g data-p="la"><rect x="213" y="150" width="125" height="95" rx="26" fill="#f07a7f"/><text x="275" y="203" text-anchor="middle" font-size="14" fill="#4a0b10">الأذين الأيسر</text></g>
+ <g data-p="lv"><path d="M213 255 H338 V340 Q338 400 275 435 Q213 400 213 340 Z" fill="#e2474e"/><text x="275" y="335" text-anchor="middle" font-size="14" fill="#fff">البطين الأيسر</text></g>
+ <g data-p="sp"><rect x="192" y="150" width="16" height="280" rx="6" fill="#b88a5a"/></g>
+ <g data-p="bd"><rect x="60" y="440" width="300" height="26" rx="10" fill="#f2c46b"/><text x="210" y="458" text-anchor="middle" font-size="13" fill="#4a3200">خلايا الجسم (الدورة الجسمية)</text></g>
+ <path class="flow" d="M124 245 L124 262" stroke="#fff" stroke-width="3" fill="none"/>
+ <path class="flow" d="M275 245 L275 262" stroke="#fff" stroke-width="3" fill="none"/>
+</svg>
+<div class="dg-row"><button class="btn dg-play" type="button">شغّل مسار الدم</button><button class="btn ghost dg-clear" type="button">مسح التحديد</button></div>
+<div class="dg-chips"></div>
+<div class="dg-info"></div>
+<p class="big" style="font-size:.85em">الأزرق: دم قليل الأكسجين. الأحمر: دم غني بالأكسجين. رسم مبسط للتوضيح.</p>
+</div>
+<h3>مكوّنات الدم</h3>
+<div class="dg" data-dg="blood">
+<svg viewBox="0 0 400 230" role="img" aria-label="مكونات الدم">
+ <g data-p="pl"><rect x="10" y="10" width="380" height="210" rx="20" fill="#f7dc8a"/><text x="200" y="35" text-anchor="middle" font-size="14" fill="#5a4300">البلازما</text></g>
+ <g data-p="rb">
+  <ellipse cx="80" cy="90" rx="30" ry="20" fill="#d8353b"/><ellipse cx="80" cy="90" rx="12" ry="7" fill="#b02028"/>
+  <ellipse cx="150" cy="150" rx="30" ry="20" fill="#d8353b"/><ellipse cx="150" cy="150" rx="12" ry="7" fill="#b02028"/>
+  <ellipse cx="320" cy="170" rx="30" ry="20" fill="#d8353b"/><ellipse cx="320" cy="170" rx="12" ry="7" fill="#b02028"/>
+  <ellipse cx="250" cy="80" rx="30" ry="20" fill="#d8353b"/><ellipse cx="250" cy="80" rx="12" ry="7" fill="#b02028"/>
+ </g>
+ <g data-p="wb"><circle cx="200" cy="130" r="34" fill="#e9ecf5" stroke="#8a93b8" stroke-width="2"/><path d="M185 120 q15 -12 30 0 q-5 20 -15 22 q-10 -2 -15 -22z" fill="#7d5fb8"/><text x="200" y="185" text-anchor="middle" font-size="12" fill="#3a2f5a">خلية بيضاء</text></g>
+ <g data-p="pt"><polygon points="70,170 80,162 88,172 78,178" fill="#9b6bd6"/><polygon points="300,105 310,98 318,108 306,113" fill="#9b6bd6"/><polygon points="100,195 108,188 116,197 106,201" fill="#9b6bd6"/><text x="300" y="130" font-size="11" text-anchor="middle" fill="#3a2f5a">صفيحة</text></g>
+</svg>
+<div class="dg-chips"></div>
+<div class="dg-info"></div>
+</div>
+
+ </div>
+</section>
 <div class="score" id="score">أنجزت ٠ من ٠</div>
 <div class="foot">من كتاب العلوم · الصف الثاني المتوسط · الفصل الدراسي الأول</div>
 </main>
@@ -419,7 +501,7 @@ function upd(){
  ['l1','l2','test'].forEach(function(s){var n=Q[s].length,a=0;for(var i=0;i<n;i++)if(S[s+'-'+i]!=null)a++;var b=document.getElementById('pb-'+s);if(b)b.style.width=(a/n*100)+'%'});
  var sc=document.getElementById('score');
  if(curV==='home'){var t=0,a=0,r=0;['l1','l2','test'].forEach(function(s){Q[s].forEach(function(_,i){t++;if(S[s+'-'+i]!=null){a++;r+=S[s+'-'+i]}})});sc.textContent='الفصل كله: أنجزت '+AR(a)+' من '+AR(t)+' · صح '+AR(r);return}
- var n=Q[curV].length,a2=0,r2=0;for(var i=0;i<n;i++)if(S[curV+'-'+i]!=null){a2++;r2+=S[curV+'-'+i]}
+ if(!Q[curV]){sc.textContent='';return}var n=Q[curV].length,a2=0,r2=0;for(var i=0;i<n;i++)if(S[curV+'-'+i]!=null){a2++;r2+=S[curV+'-'+i]}
  sc.textContent='أنجزت '+AR(a2)+' من '+AR(n)+' · صح '+AR(r2);
 }
 function route(){var v=(location.hash||'#home').slice(1);if(!document.getElementById('v-'+v))v='home';curV=v;
@@ -429,6 +511,109 @@ function route(){var v=(location.hash||'#home').slice(1);if(!document.getElement
 window.addEventListener('hashchange',route);
 var rb=document.getElementById('reset'),armed=false;rb.onclick=function(){if(!armed){armed=true;rb.textContent='اضغط مرة ثانية للتأكيد';setTimeout(function(){armed=false;rb.textContent='ابدأ من جديد (مسح الإجابات)'},4000);return}S={};save();location.reload()};
 route();
+})();
+</script>
+<script>
+var THINK=[
+{t:'الدرس ١: جهاز الدوران (اختبر نفسك)',q:[
+ {k:'اذكر|عدد',q:'اكتب قائمة بوظائف الدم الأربع الرئيسة.',a:'(١) نقل الأكسجين من الرئتين إلى خلايا الجسم، وثاني أكسيد الكربون من الخلايا إلى الرئتين. (٢) نقل الفضلات من خلايا الجسم إلى الكليتين. (٣) نقل المواد الغذائية ومواد أخرى إلى خلايا الجسم. (٤) خلايا الدم وجزيئاته تمنع الإصابة الجرثومية وتساعد على التئام الجروح.'},
+ {k:'قارن',q:'قارن بين خلايا الدم الحمراء وخلايا الدم البيضاء والصفائح الدموية.',a:'الحمراء: قرصية بلا نواة عند نضجها، فيها الهيموجلوبين وتنقل الأكسجين وبعض ثاني أكسيد الكربون، وتعيش نحو ١٢٠ يومًا. البيضاء: تهاجم البكتيريا والفيروسات والأجسام الغريبة وتمتص الخلايا الميتة، وتعيش أيامًا إلى عدة أشهر. الصفائح: أجزاء خلوية غير منتظمة الشكل تساعد على تخثر الدم، وتعيش ٥ إلى ٩ أيام.'},
+ {k:'صف',q:'صف كيف يؤثر كل من الأنيميا (فقر الدم) واللوكيميا (سرطان الدم) في الدم.',a:'الأنيميا تصيب خلايا الدم الحمراء فلا تنقل كميات كافية من الأكسجين. اللوكيميا: خلايا دم بيضاء غير مكتملة تُنتج بكميات كبيرة ولا تهاجم الأجسام الغريبة، وتملأ نخاع العظم فتعيق إنتاج الخلايا الحمراء والبيضاء والصفائح.'},
+ {k:'قارن',q:'قارن بين الشرايين والأوردة والشعيرات الدموية.',a:'الشرايين تحمل الدم بعيدًا عن القلب، وجدرانها سميكة مرنة. الأوردة تعيد الدم إلى القلب، وفيها صمامات تضمن حركته باتجاه القلب. الشعيرات أوعية دقيقة تربط الشرايين بالأوردة، وعبرها تتبادل الخلايا المواد مع الدم.'},
+ {k:'حدد',q:'ما الأوعية التي تنقل الدم الغني بالأكسجين خلال الدورة الرئوية وخلال الدورة الجسمية؟',a:'في الدورة الرئوية: الوريد الرئوي (من الرئتين إلى الأذين الأيسر). في الدورة الجسمية: الأبهر والشرايين المتفرعة منه إلى أعضاء الجسم.'},
+ {k:'وضّح',q:'وضّح كيف ينتقل الدم خلال القلب.',a:'الدم القليل الأكسجين يدخل الأذين الأيمن ثم البطين الأيمن، الذي يدفعه إلى الرئتين. يعود غنيًا بالأكسجين إلى الأذين الأيسر ثم البطين الأيسر، الذي يدفعه عبر الأبهر إلى الجسم. الصمامات تجعل الدم يسير من الأذين إلى البطين في اتجاه واحد.'},
+ {k:'علل',q:'لماذا يجب فحص فصائل الدم والعامل الريزيسي قبل عمليات نقل الدم؟',a:'لأن نقل دم غير مناسب يجعل خلايا الدم الحمراء تتجمع وتكوّن جلطات تسد الأوعية الدموية، وقد يسبب الوفاة.'},
+ {k:'التفكير الناقد',q:'ما الفضلات التي تتراكم في الدم والخلايا إذا أصبح القلب غير قادر على ضخ الدم بفاعلية؟',a:'تتراكم الفضلات مثل ثاني أكسيد الكربون وفضلات الخلايا الأخرى، لأن الدم لا يصل بكفاية إلى الرئتين والكليتين ليتخلص منها.'},
+ {k:'التفكير الناقد',q:'إذا لم تستطع خلايا الدم الحمراء نقل الأكسجين إلى خلايا جسمك، فكيف يكون حال أنسجته؟',a:'لا تحصل الخلايا على الأكسجين اللازم لإطلاق الطاقة، فتضعف الأنسجة ويقل نشاطها، وقد تموت خلاياها.'},
+ {k:'اذكر',q:'إذا أراد شخص فصيلة دمه AB أن يتبرع بالدم، فلمن يمكنه التبرع؟',a:'لفصيلة AB فقط (AB هي المستقبل العام).'}
+]},
+{t:'الدرس ٢: المناعة والمرض (اختبر نفسك)',q:[
+ {k:'صف',q:'صف كيف تسبب البكتيريا الممرضة مرض الجسم.',a:'تنمو البكتيريا وتتضاعف في الجسم لأن حرارته وغذاءه يناسبانها، فتقلل معدل نمو الخلايا والأنسجة ووظائفها، وبعضها ينتج مواد سامة.'},
+ {k:'عدد',q:'عدّد خطوط الدفاع الطبيعية في الجسم.',a:'خط الدفاع الأول (غير متخصص): الجلد، والجهاز التنفسي (الأهداب والمخاط والعطس والسعال)، والجهاز الهضمي (اللعاب والإنزيمات وحمض الهيدروكلوريك والمخاط)، والجهاز الدوراني (خلايا الدم البيضاء والالتهاب). خط الدفاع الثاني (متخصص): جهاز المناعة.'},
+ {k:'علل',q:'فسّر كيف يعمل الطعم على حماية الإنسان؟',a:'لأن الطعم فيه مولدات ضد لمرض معين، فينتج الجسم أجسامًا مضادة وخلايا ذاكرة، فإذا هاجمه المسبب نفسه لاحقًا قضى عليه بسرعة.'},
+ {k:'اذكر',q:'اذكر مثالًا على مرض معدٍ ينتج عن كل من: الفيروسات، البكتيريا، الأوليات، الفطريات.',a:'الفيروسات: الأنفلونزا أو الرشح. البكتيريا: السل أو التيتانوس. الأوليات: الملاريا. الفطريات: مرض قدم الرياضي.'},
+ {k:'قارن',q:'كيف يؤثر HIV في جهاز المناعة مقارنة بالفيروسات الأخرى؟',a:'يختلف عن بقية الفيروسات لأنه يهاجم الخلايا التائية المساعدة نفسها ويتضاعف داخلها حتى تنفجر، فلا تُستثار أعداد كافية من الخلايا البائية لإنتاج الأجسام المضادة، فيضعف جهاز المناعة.'},
+ {k:'علل',q:'لماذا يُصنَّف السكري في الأمراض غير المعدية؟',a:'لأنه لا ينتقل من شخص لآخر، فهو ناتج عن خلل في مستويات الأنسولين الذي يفرزه البنكرياس وليس عن مسبب مرض.'},
+ {k:'وضّح',q:'وضّح كيف تسهم النظافة في عدم انتشار المرض.',a:'غسل اليدين باستمرار ينظفها من المسببات التي تنتقل بالتلامس (مثل مقبض الباب والهاتف)، فتقل العدوى.'},
+ {k:'صف',q:'صف كيف يستجيب الجسم للمواد المثيرة للتحسس.',a:'يتفاعل جهاز المناعة بشدة ضد هذه المواد الغريبة، ومعظم الحساسية خفيفة، أما الحادة فقد تسبب صدمة كبيرة أو الموت.'},
+ {k:'التفكير الناقد',q:'العديد من الأمراض لها أعراض تشبه الحصبة، فلماذا لا يحميك تطعيم الحصبة من الإصابة بهذه الأمراض؟',a:'لأن الأجسام المضادة متخصصة؛ كل منها يرتبط بمولد ضد محدد، فأجسام الحصبة المضادة لا تعمل ضد مسببات الأمراض الأخرى.'}
+]},
+{t:'مراجعة الفصل ٥: التفكير الناقد',q:[
+ {k:'التفكير الناقد|قارن',q:'قارن بين عمر خلايا الدم الحمراء وخلايا الدم البيضاء والصفائح الدموية.',a:'الحمراء نحو ١٢٠ يومًا، البيضاء من أيام إلى عدة أشهر، الصفائح من ٥ إلى ٩ أيام.'},
+ {k:'التفكير الناقد|رتّب',q:'تتبّع مراحل تجلط الدم منذ حدوث جرح إلى تكوّن القشرة.',a:'ينزف الجرح، فتلتصق الصفائح بمكانه وتفرز مواد كيميائية تحفّز عوامل التخثر، فتتكون شبكة من خيوط الفايبرين تحتجز خلايا الدم والبلازما، فتتكون الخثرة، ثم تتصلب وتصبح قشرة، وتنقسم خلايا الجلد تحتها.'},
+ {k:'التفكير الناقد|قارن',q:'قارن بين وظيفة كل من الشريان والوريد والشعيرات الدموية.',a:'الشريان يحمل الدم بعيدًا عن القلب، والوريد يعيده إلى القلب، والشعيرات تربط بينهما ويتم عبرها تبادل المواد مع الخلايا.'},
+ {k:'التفكير الناقد|حلّل',q:'فيم تختلف الأجسام المضادة ومولدات الضد والمضادات الحيوية؟',a:'مولد الضد: جزيء غريب لا ينتمي للجسم (على سطح المسبب). الجسم المضاد: بروتين ينتجه الجسم ليرتبط بمولد ضد محدد. المضاد الحيوي: دواء من بكتيريا أو فطريات (مثل الستربتومايسين) يعالج بعض الإصابات البكتيرية.'},
+ {k:'التفكير الناقد|علل',q:'فسّر نقص الإصابة بشلل الأطفال بعد عام ١٩٦٠ تقريبًا كما في المخطط.',a:'لأن لقاح شلل الأطفال أُعطي عن طريق الفم، فاكتسب الأطفال مناعة، فقلت الإصابات بشكل كبير.'}
+]}
+];
+var DIAG={
+heart:{hint:'اضغط أي حجرة أو وعاء دموي، أو شغّل الدورة الرئوية والجسمية.',ms:1600,
+ parts:{
+  vc:['الوريد الأجوف','يعيد الدم القليل الأكسجين من الجسم إلى الأذين الأيمن.'],
+  ra:['الأذين الأيمن','حجرة علوية يدخلها الدم القليل الأكسجين القادم من الجسم.'],
+  rv:['البطين الأيمن','حجرة سفلية تدفع الدم إلى الرئتين عبر الشريان الرئوي. بينه وبين الأذين صمام أحادي الاتجاه.'],
+  pa:['الشريان الرئوي','ينقل الدم القليل الأكسجين من البطين الأيمن إلى الرئتين.'],
+  lu:['الرئتان','فيهما يخرج ثاني أكسيد الكربون من الدم ويدخل الأكسجين بالانتشار.'],
+  pv:['الوريد الرئوي','يعيد الدم الغني بالأكسجين من الرئتين إلى الأذين الأيسر.'],
+  la:['الأذين الأيسر','حجرة علوية يدخلها الدم الغني بالأكسجين القادم من الرئتين.'],
+  lv:['البطين الأيسر','أقوى الحجرات؛ يدفع الدم الغني بالأكسجين عبر الأبهر إلى الجسم كله.'],
+  ao:['الأبهر','أكبر شريان في الجسم؛ يحمل الدم الغني بالأكسجين من البطين الأيسر إلى أعضاء الجسم.'],
+  bd:['خلايا الجسم','الدورة الجسمية: يصلها الأكسجين والغذاء، وتأخذ منها الدم ثاني أكسيد الكربون والفضلات.'],
+  sp:['الجدار الفاصل','يفصل الجهة اليمنى عن اليسرى فيمنع اختلاط الدم الغني بالأكسجين بالدم القليل الأكسجين.']
+ },
+ path:['vc','ra','rv','pa','lu','pv','la','lv','ao','bd','vc']},
+blood:{hint:'اضغط مكوّنًا من مكونات الدم.',
+ parts:{
+  pl:['البلازما (٥٥٪)','الجزء السائل من الدم، معظمه ماء، يذوب فيه الأكسجين والمواد الغذائية والأملاح والفضلات.'],
+  rb:['خلايا الدم الحمراء','قرصية بلا نواة عند نضجها، فيها الهيموجلوبين الذي يحمل الأكسجين. تعيش نحو ١٢٠ يومًا.'],
+  wb:['خلايا الدم البيضاء','تهاجم البكتيريا والفيروسات والأجسام الغريبة. تعيش أيامًا إلى عدة أشهر.'],
+  pt:['الصفائح الدموية','أجزاء خلوية غير منتظمة الشكل تساعد على تخثر الدم. تعيش ٥ إلى ٩ أيام.']
+ }}
+};
+
+(function(){
+var KK='tk-'+location.pathname;var M={};try{M=JSON.parse(localStorage.getItem(KK)||'{}')}catch(e){}
+function sv(){try{localStorage.setItem(KK,JSON.stringify(M))}catch(e){}}
+var box=document.getElementById('tk-box');
+THINK.forEach(function(g,gi){
+ var h=document.createElement('h3');h.className='tk-g';h.textContent=g.t;box.appendChild(h);
+ g.q.forEach(function(it,i){
+  var id=gi+'-'+i,c=document.createElement('div');c.className='tk';
+  var hd=document.createElement('div');
+  it.k.split('|').forEach(function(k){var b=document.createElement('span');b.className='tk-b'+(k==='التفكير الناقد'?' ct':'');b.textContent=k;hd.appendChild(b)});
+  var q=document.createElement('div');q.className='tk-q';q.textContent=it.q;
+  var a=document.createElement('div');a.className='tk-a';a.innerHTML='<b>الإجابة:</b> '+it.a;
+  var row=document.createElement('div');row.className='tk-k';
+  var sb=document.createElement('button');sb.className='btn ghost';sb.textContent='اعرض الإجابة';
+  var y=document.createElement('button');y.className='btn ghost';y.textContent='عرفتها ✓';y.hidden=true;
+  var n=document.createElement('button');n.className='btn ghost';n.textContent='أحتاج أراجعها';n.hidden=true;
+  sb.onclick=function(){var on=a.classList.toggle('on');sb.textContent=on?'أخفِ الإجابة':'اعرض الإجابة';y.hidden=n.hidden=!on};
+  function mark(v){M[id]=v;sv();c.classList.toggle('ok',v===1);c.classList.toggle('no',v===0)}
+  y.onclick=function(){mark(1)};n.onclick=function(){mark(0)};
+  if(M[id]!=null){c.classList.toggle('ok',M[id]===1);c.classList.toggle('no',M[id]===0)}
+  row.appendChild(sb);row.appendChild(y);row.appendChild(n);
+  c.appendChild(hd);c.appendChild(q);c.appendChild(row);c.appendChild(a);box.appendChild(c);
+ });
+});
+document.querySelectorAll('.dg').forEach(function(w){
+ var info=DIAG[w.getAttribute('data-dg')],out=w.querySelector('.dg-info'),timer=null;
+ var chips=w.querySelector('.dg-chips');
+ function sel(p){
+  w.querySelectorAll('[data-p]').forEach(function(e){e.classList.toggle('sel',e.getAttribute('data-p')===p)});
+  if(chips)chips.querySelectorAll('button').forEach(function(b){b.classList.toggle('sel',b.getAttribute('data-c')===p)});
+  w.classList.toggle('dim',!!p);
+  var d=info.parts[p];out.innerHTML=d?'<b>'+d[0]+'</b>: '+d[1]:info.hint;
+  if(info.on)info.on(p,w);
+ }
+ if(chips)Object.keys(info.parts).forEach(function(p){var b=document.createElement('button');b.type='button';b.setAttribute('data-c',p);b.textContent=info.parts[p][0];b.onclick=function(){stop();sel(p)};chips.appendChild(b)});
+ w.querySelectorAll('[data-p]').forEach(function(e){e.addEventListener('click',function(){stop();sel(e.getAttribute('data-p'))})});
+ function stop(){if(timer){clearTimeout(timer);timer=null}}
+ var pb=w.querySelector('.dg-play');
+ if(pb&&info.path)pb.onclick=function(){stop();var i=0;(function step(){if(i>=info.path.length){timer=null;return}sel(info.path[i]);i++;timer=setTimeout(step,info.ms||1700)})()};
+ var rb=w.querySelector('.dg-clear');if(rb)rb.onclick=function(){stop();sel(null)};
+ out.innerHTML=info.hint;
+ if(info.init)info.init(w);
+});
 })();
 </script>
 </body>
