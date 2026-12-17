@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -66,37 +66,78 @@ table.t th{background:var(--soft2)}
 .home .lesson:hover{border-color:var(--acc)}
 .foot{text-align:center;color:var(--mut);font-size:13px;margin-top:24px}
 .tag{display:inline-block;font-size:13px;background:var(--soft2);color:var(--acc2);border-radius:999px;padding:1px 9px;margin-inline-start:4px}
+
+[dir=ltr]{text-align:left}
+.lbl{display:inline-block;font-size:13px;background:var(--soft2);color:var(--acc2);border-radius:999px;padding:1px 10px;margin-bottom:4px;direction:rtl}
+.arx{border:2px solid var(--acc);background:linear-gradient(180deg,var(--soft),var(--card) 70%)}
+.arx h2::before{content:"🗣️ ";}
+.arx p{margin:6px 0}.arx ul{margin:6px 0;padding-inline-start:22px}.arx li{margin:3px 0}
+.arx .e,.e{direction:ltr;unicode-bidi:isolate;font-weight:700;color:var(--acc)}
+.say{border:none;background:var(--soft2);color:var(--acc2);border-radius:50%;width:30px;height:30px;min-width:30px;font-size:14px;line-height:30px;padding:0;cursor:pointer;vertical-align:middle;margin-inline-start:6px}
+.say.on{background:var(--acc2);color:#fff}
+.gr{border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:10px 0;background:var(--card)}
+.gr h3{margin-top:0}
+.fx{direction:ltr;display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin:6px 0;font-weight:700}
+.fx span{background:var(--soft);border:1px solid var(--acc);color:var(--acc);border-radius:8px;padding:2px 10px}
+.fx i{font-style:normal;color:var(--acc2)}
+.exs{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.ex{border:1px dashed var(--line);border-radius:10px;padding:6px 10px}
+.ex .ln{direction:ltr;display:flex;flex-wrap:wrap;gap:5px;align-items:center;min-height:34px}
+.ex .w{display:inline-block;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:2px 8px;opacity:0;transform:translateY(-16px) scale(.8)}
+.ex.go .w{animation:drop .45s forwards}
+.ex .w.k{background:var(--acc2);border-color:var(--acc2);color:#fff;font-weight:700}
+.ex .tr{color:var(--mut);font-size:15px}
+@keyframes drop{to{opacity:1;transform:none}}
+.rd .s{display:block;padding:6px 8px;border-radius:10px;cursor:pointer;border:1px solid transparent;direction:ltr;text-align:left}
+.rd .s:hover{border-color:var(--line)}
+.rd .s.open{background:var(--soft2);border-color:var(--acc2)}
+.rd .s .tr{display:none;direction:rtl;text-align:right;color:var(--ink);font-size:15px;margin-top:3px}
+.rd .s.open .tr{display:block}
+.sum{background:var(--soft);border-radius:12px;padding:8px 12px;margin:6px 0}
+.match{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.match .col{display:flex;flex-direction:column;gap:6px}
+.match button{font:inherit;font-size:15px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:8px 6px;cursor:pointer;min-height:44px}
+.match .en button{direction:ltr}
+.match button.sel{border-color:var(--acc);background:var(--soft);font-weight:700}
+.match button.ok{border-color:var(--ok);background:var(--okbg);color:var(--ok);opacity:.6}
+.match button.bad{border-color:var(--no);animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.qi{font-size:14px;color:var(--acc2);font-weight:700;margin-bottom:2px}
+.q .qt{direction:ltr;text-align:left}
+.q .opts{direction:ltr}
+.why{direction:rtl;text-align:right}
 </style>
 </head>
 <body>
 <header><div class="in">
- <h1>English 2nd Intermediate · Unit 8: What's Wrong?</h1>
- <p>Super Goal 2 · key points only: words and expressions, grammar, reading and writing. Quick questions after each part.</p>
+ <h1>الإنجليزي · ثاني متوسط · الوحدة ٨<br><span dir="ltr">What's Wrong?</span></h1>
+ <p>كل شيء مشروح بالعربي · اضغط 🔊 لتسمع نطق أي كلمة أو جملة · ترجمة القراءة جملة جملة · الأسئلة تصحّح لك بالعربي</p>
 </div></header>
 <nav class="tabs" id="tabs">
- <a href="#home" data-v="home">Start</a>
- <a href="#l1" data-v="l1">Words &amp; Expressions</a>
- <a href="#l2" data-v="l2">Grammar</a>
- <a href="#l3" data-v="l3">Reading &amp; Writing</a>
- <a href="#test" data-v="test">Unit Quiz</a>
+ <a href="#home" data-v="home">البداية</a>
+ <a href="#l1" data-v="l1">الكلمات والعبارات</a>
+ <a href="#l2" data-v="l2">القواعد</a>
+ <a href="#l3" data-v="l3">القراءة والكتابة</a>
+ <a href="#test" data-v="test">اختبار الوحدة</a>
 </nav>
 <main>
 
 <section class="view" id="v-home"><div class="home">
  <div class="card">
-  <h2>How to study</h2>
+  <h2>كيف تذاكر الوحدة</h2>
   <ol>
-   <li>Read the rule and the example, then cover it and say it yourself.</li>
-   <li>Flip the cards, then answer the quick questions.</li>
-   <li>If you get one wrong, go back to the rule and try again.</li>
-   <li>Do the Unit Quiz on the last day.</li>
+   <li>اقرأ <b>الشرح بالعربي</b> في أول كل جزء، وبعدها أمثلة الكتاب.</li>
+   <li>اضغط <b>🔊</b> لتسمع نطق أي كلمة أو جملة، وردّدها بصوتك.</li>
+   <li>اقلب البطاقات، ثم العب <b>«وصّل الكلمة بمعناها»</b>.</li>
+   <li>حلّ الأسئلة السريعة. إذا أخطأت اقرأ التصحيح وارجع للشرح.</li>
+   <li>اختبار الوحدة في آخر يوم.</li>
   </ol>
  </div>
- <a class="card lesson" href="#l1"><h2>Words &amp; Expressions</h2><div class="big">Illnesses, symptoms, body parts, Real Talk</div><div class="bar"><i id="pb-l1"></i></div></a>
- <a class="card lesson" href="#l2"><h2>Grammar</h2><div class="big">should / shouldn't · when clauses · pronouns and possessives</div><div class="bar"><i id="pb-l2"></i></div></a>
- <a class="card lesson" href="#l3"><h2>Reading &amp; Writing</h2><div class="big">Colds and the flu · heat exhaustion advice</div><div class="bar"><i id="pb-l3"></i></div></a>
- <a class="card lesson" href="#test"><h2>Unit Quiz</h2><div class="big">Mixed questions from the whole unit</div><div class="bar"><i id="pb-test"></i></div></a>
- <div class="row" style="justify-content:center"><button class="btn ghost" id="reset">Start again (clear answers)</button></div>
+ <a class="card lesson" href="#l1"><h2>الكلمات والعبارات <span class="tag" dir="ltr">Words &amp; Expressions</span></h2><div class="big">Illnesses, symptoms, body parts, Real Talk</div><div class="bar"><i id="pb-l1"></i></div></a>
+ <a class="card lesson" href="#l2"><h2>القواعد <span class="tag" dir="ltr">Grammar</span></h2><div class="big">should / shouldn't · when clauses · pronouns and possessives</div><div class="bar"><i id="pb-l2"></i></div></a>
+ <a class="card lesson" href="#l3"><h2>القراءة والكتابة <span class="tag" dir="ltr">Reading &amp; Writing</span></h2><div class="big">Colds and the flu · heat exhaustion advice</div><div class="bar"><i id="pb-l3"></i></div></a>
+ <a class="card lesson" href="#test"><h2>اختبار الوحدة <span class="tag" dir="ltr">Unit Quiz</span></h2><div class="big">أسئلة منوّعة من الوحدة كاملة</div><div class="bar"><i id="pb-test"></i></div></a>
+ <div class="row" style="justify-content:center"><button class="btn ghost" id="reset">ابدأ من جديد (امسح الإجابات)</button></div>
 </div></section>
 
 <section class="view" id="v-l1">
@@ -127,8 +168,8 @@ table.t th{background:var(--soft2)}
    <tr><td>Nothing much.</td><td>Not a great amount.</td></tr>
   </table>
  </div>
- <div class="card"><h3>Flash cards (tap a card)</h3><div class="flips" data-flips="l1"></div></div>
- <div class="card"><h3>Quick questions</h3><div data-quiz="l1"></div></div>
+ <div class="card"><h3>بطاقات الكلمات (اضغط البطاقة لترى المعنى، و🔊 لتسمع)</h3><div class="flips" data-flips="l1"></div></div>
+ <div class="card"><h3>أسئلة سريعة</h3><div data-quiz="l1"></div></div>
 </section>
 
 <section class="view" id="v-l2">
@@ -165,8 +206,8 @@ table.t th{background:var(--soft2)}
    <div class="pt"><b class="k">Pronunciation:</b> s blends: sneeze, stomach, swallow, sleepy.</div>
   </div>
  </div>
- <div class="card"><h3>Flash cards (tap a card)</h3><div class="flips" data-flips="l2"></div></div>
- <div class="card"><h3>Quick questions</h3><div data-quiz="l2"></div></div>
+ <div class="card"><h3>بطاقات الكلمات (اضغط البطاقة لترى المعنى، و🔊 لتسمع)</h3><div class="flips" data-flips="l2"></div></div>
+ <div class="card"><h3>أسئلة سريعة</h3><div data-quiz="l2"></div></div>
 </section>
 
 <section class="view" id="v-l3">
@@ -185,25 +226,25 @@ table.t th{background:var(--soft2)}
    <div class="pt"><b class="k">Writing Corner:</b> bullet points for lists (ingredients, symptoms); numbers for steps in order; no punctuation after short phrases.</div>
   </div>
  </div>
- <div class="card"><h3>Flash cards (tap a card)</h3><div class="flips" data-flips="l3"></div></div>
- <div class="card"><h3>Quick questions</h3><div data-quiz="l3"></div></div>
+ <div class="card"><h3>بطاقات الكلمات (اضغط البطاقة لترى المعنى، و🔊 لتسمع)</h3><div class="flips" data-flips="l3"></div></div>
+ <div class="card"><h3>أسئلة سريعة</h3><div data-quiz="l3"></div></div>
 </section>
 
 <section class="view" id="v-test">
  <div class="card">
-  <h2>Unit Quiz</h2>
-  <div class="big">Answer without looking at the cards. The explanation shows after each answer.</div>
+  <h2>اختبار الوحدة</h2>
+  <div class="big">حلّ بدون ما تشوف البطاقات. بعد كل إجابة يظهر لك التصحيح بالعربي.</div>
   <div data-quiz="test"></div>
  </div>
 </section>
 
-<div class="score" id="score">Done 0 of 0</div>
-<div class="foot">From Super Goal 2 · Second Intermediate · Unit 8</div>
+<div class="score" id="score">حللت ٠ من ٠</div>
+<div class="foot">من كتاب <span dir="ltr">Super Goal 2</span> · ثاني متوسط · الوحدة ٨</div>
 </main>
 
 <script>
 (function(){
-var AR=function(s){return String(s)};
+var AR=function(s){return String(s).replace(/\d/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]})};
 var VOC={
  l1:[['symptoms','أعراض'],['fever','حمى'],['runny nose','سيلان الأنف'],['sore throat','التهاب الحلق'],['stomachache','ألم في البطن'],['toothache','ألم في الأسنان'],['earache','ألم في الأذن'],['sneezing','عطاس'],['prescription','وصفة طبية'],['I just did.','توّني سويتها']],
  l2:[['should','ينبغي (نصيحة)'],['shouldn\'t','لا ينبغي'],['when','عندما'],['me / him / her','ضمائر المفعول'],['my / his / her','صفات الملكية'],['mine / yours / hers','ضمائر الملكية'],['us','نا (مفعول)'],['theirs','لهم'],['its','له (لغير العاقل)']],
@@ -265,22 +306,143 @@ var Q={
  ]
 };
 
+var ARX={
+l1:`<h2>الشرح بالعربي: الأمراض والأعراض</h2>
+<p>نتعلّم أسماء الأمراض وأعراضها (symptoms)، وكيف نقول للدكتور وش فينا.</p>
+<ul>
+<li><span class="e">cold</span> زكام: عطاس ودموع في العين.</li>
+<li><span class="e">cough</span> كحة: ألم في الصدر وكحة طويلة.</li>
+<li><span class="e">flu</span> إنفلونزا: حمى (fever) وسيلان في الأنف (runny nose).</li>
+<li><span class="e">headache</span> صداع · <span class="e">stomachache</span> ألم بطن (إسهال وترجيع) · <span class="e">sore throat</span> التهاب حلق · <span class="e">earache</span> ألم أذن · <span class="e">toothache</span> ألم أسنان.</li>
+</ul>
+<p><b>أجزاء الجسم:</b> eye عين · ear أذن · throat حلق · shoulder كتف · back ظهر · head رأس · nose أنف · mouth فم · teeth أسنان · neck رقبة · stomach بطن · arm ذراع · hand يد · knee ركبة · leg رجل · foot قدم.</p>
+<p><b>عند الدكتور:</b> <span class="e">What's the matter?</span> / <span class="e">What's wrong?</span> وش فيك؟ ← <span class="e">I have a stomachache.</span> ← <span class="e">You should take some medicine.</span> المفروض تاخذ دواء.</p>
+<p>حرارة الجسم الطبيعية <b>37.0°C</b>.</p>
+<p><b>الحوار:</b> بَد عنده ألم بطن لأنه أكل كثير في بوفيه مفتوح. الدكتور عطاه وصفة طبية (prescription) وقال ياكل بس شاي وتوست ورز وأشياء زي كذا. وعمر كان يبي يعزمه على العشاء!</p>
+<p><b>Real Talk:</b> <span class="e">I just did.</span> توّني سويتها · <span class="e">and things like that</span> وأشياء زي كذا · <span class="e">Nothing much.</span> مو كثير / ولا شيء يذكر.</p>`,
+l2:`<h2>الشرح بالعربي: القواعد</h2>
+<p><b>١) should و shouldn't للنصيحة:</b> should = المفروض / ينبغي، shouldn't = المفروض ما. بعدها الفعل بأصله بدون s ولا to: <span class="e">He should go</span> (مو goes).</p>
+<p><b>٢) when (عندما):</b> نستخدمها نربط موقفين: <span class="e">What do you do when you have a cold?</span> وإذا السؤال بالماضي نجاوب بالماضي: <span class="e">What did you do when you had the flu? → I stayed in bed.</span></p>
+<p><b>٣) الضمائر والملكية:</b></p>
+<ul><li><b>ضمير الفاعل</b> قبل الفعل: <span class="e">He likes football.</span></li>
+<li><b>ضمير المفعول</b> بعد الفعل أو حرف الجر: <span class="e">He likes it.</span> · <span class="e">next to me</span></li>
+<li><b>صفة الملكية</b> قبل الاسم: <span class="e">His favorite sport…</span></li>
+<li><b>ضمير الملكية</b> مكان الاسم، ما يجي بعده اسم: <span class="e">It's not his. It's mine.</span></li></ul>
+<p>احفظ الجدول اللي تحت من الكتاب: I-me-my-mine · you-you-your-yours · he-him-his-his · she-her-her-hers · it-it-its-its · we-us-our-ours · they-them-their-theirs.</p>
+<p><b>٤) النطق:</b> s مع حرف بعدها مباشرة: sneeze, stomach, swallow, sleepy.</p>`,
+GR:[
+ {t:'should و shouldn\'t',r:'للنصيحة، والفعل بعدها بأصله.',f:'Subject + should / shouldn\'t + verb',ex:[['You *should* study more.','المفروض تذاكر أكثر.'],['You *shouldn\'t* eat so much.','المفروض ما تاكل كثير.'],['Ahmed *should* go to the dentist.','المفروض أحمد يروح لطبيب الأسنان.'],['What *should* I do about it?','وش المفروض أسوي؟']]},
+ {t:'جمل when',r:'when تربط الموقف بالفعل، والزمن يكون نفسه.',f:'What do you do when …?  ·  What did you do when …?',ex:[['What do you do *when* you have a cold?','وش تسوي لما يجيك زكام؟'],['I usually take some aspirin.','عادة آخذ أسبرين.'],['What did you do *when* you had the flu?','وش سويت لما جتك الإنفلونزا؟'],['I *stayed* in bed.','جلست في السرير.']]},
+ {t:'ضمير الفاعل وضمير المفعول',r:'الفاعل قبل الفعل، والمفعول بعده.',f:'He + verb  ·  verb + him / it / us / them',ex:[['*He* likes football.','هو يحب الكورة.'],['He likes *it*.','يحبها.'],['The doctor gave *him* a prescription.','الدكتور عطاه وصفة.'],['Mr. Parker told *us* to put on our jackets.','الأستاذ قال لنا نلبس الجاكيتات.']]},
+ {t:'صفة الملكية وضمير الملكية',r:'الصفة قبل الاسم، والضمير مكان الاسم.',f:'my / his / their + noun  ·  mine / his / theirs (بدون اسم)',ex:[['*His* favorite sport is football.','رياضته المفضلة الكورة.'],['It\'s not *his*. It\'s *mine*.','مو حقه، حقي.'],['They didn\'t wear *their* jackets.','ما لبسوا جاكيتاتهم.']]}
+],
+l3:`<h2>الشرح بالعربي: القراءة والكتابة</h2>
+<p><b>القراءة: الزكام والإنفلونزا.</b></p>
+<ul><li><b>المتشابه:</b> نفس الأعراض تقريبًا (أنف مسدود، دموع، حلق ملتهب، كحة، عطاس، رجفة)، وينتقلون بنفس الطريقة، والاثنين سببهم <b>فيروسات</b>.</li>
+<li><b>كيف تنتقل العدوى:</b> بالعطاس والكحة في الهواء، وبلمس أشياء عليها فيروس مثل مقبض الباب والتلفون والكيبورد.</li>
+<li><b>الزكام:</b> يستمر ٥ إلى ٧ أيام. فيه أكثر من ٨٠ فيروس يتغير باستمرار، فما يمكن نسوي له لقاح. الدواء يعطي راحة مؤقتة لكن ما يعالجه.</li>
+<li><b>الإنفلونزا:</b> نفس الأعراض + حمى عالية وآلام شديدة في العضلات. ممكن تسبب التهاب رئوي (pneumonia). في وباء ١٩١٩ مات ٢٠ مليون، وأثّر على الصغار أكثر من الكبار. اليوم فيه لقاحات لبعض فيروساتها.</li></ul>
+<p><b>الإجهاد الحراري (heat exhaustion):</b> الأعراض: دوخة، ضعف، عرق كثير، ألم عضلات، غثيان. النصيحة: اطلع من الشمس، خذ دش بارد، اشرب ماء شوي شوي، ارتاح ورجولك مرفوعة، وروح للدكتور إذا استمرت الأعراض.</p>
+<p><b>الكتابة:</b> نستخدم <b>نقاط</b> للقوائم (مكونات، أعراض)، و<b>أرقام</b> للخطوات اللي لها ترتيب، وما نحط علامات ترقيم بعد العبارات القصيرة.</p>`,
+RD:{t:'The Common Cold and the Flu',sum:'الزكام والإنفلونزا أعراضهم متشابهة وينتقلون بالهواء ولمس الأشياء، وسببهم فيروسات. الزكام ما له لقاح ولا علاج، والإنفلونزا أخطر وممكن تسبب التهاب رئوي، ولها لقاحات لبعض فيروساتها.',s:[
+ ['When your nose is blocked, your eyes are watery, your throat is sore, you are coughing and sneezing constantly, and you are shivering, then you have influenza, or the flu.','لما يكون أنفك مسدود، وعيونك تدمع، وحلقك ملتهب، وتكح وتعطس باستمرار، وترجف، فعندك إنفلونزا.'],
+ ['Or is it just a common cold?','أو هو مجرد زكام عادي؟'],
+ ['The symptoms of both a cold and the flu are very similar, and very often the two illnesses are confused.','أعراض الزكام والإنفلونزا متشابهة جدًا، وكثير يخلطون بين المرضين.'],
+ ['People get both illnesses in more or less the same way.','الناس يصابون بالمرضين تقريبًا بنفس الطريقة.'],
+ ['A person sneezing or coughing transmits the infection through the air.','الشخص اللي يعطس أو يكح ينقل العدوى عن طريق الهواء.'],
+ ['Sometimes people with the virus wipe their noses or eyes with their fingers, and then touch objects around them, such as a doorknob, a telephone, a keyboard, or any other everyday object.','أحيانًا المصاب يمسح أنفه أو عيونه بأصابعه، وبعدين يلمس أشياء حوله مثل مقبض الباب أو التلفون أو الكيبورد.'],
+ ['Other people come into contact with these items with viruses on them, and pick up the viruses that way.','وغيره يلمسون هذي الأشياء اللي عليها فيروسات، وتنتقل لهم بهذي الطريقة.'],
+ ['Colds usually last for five to seven days and are caused by viruses.','الزكام عادة يستمر من ٥ إلى ٧ أيام، وسببه فيروسات.'],
+ ['The body’s own defense mechanisms need to fight the viruses.','جهاز المناعة في الجسم لازم يحارب الفيروسات.'],
+ ['Unfortunately, there are more than 80 different constantly mutating rhinoviruses.','للأسف فيه أكثر من ٨٠ نوع من فيروسات الزكام تتغير باستمرار.'],
+ ['So vaccination against colds is impossible.','عشان كذا ما يمكن نسوي لقاح ضد الزكام.'],
+ ['Medicines provide temporary relief from symptoms, but they cannot cure the cold.','الأدوية تخفف الأعراض مؤقتًا، لكنها ما تعالج الزكام.'],
+ ['The flu has the same symptoms as the traditional cold.','الإنفلونزا لها نفس أعراض الزكام العادي.'],
+ ['Additional symptoms are a high fever and severe muscle aches and pains.','وزيادة عليها حمى عالية وآلام شديدة في العضلات.'],
+ ['The effects of the flu can also be far more serious.','وآثار الإنفلونزا ممكن تكون أخطر بكثير.'],
+ ['It can cause pneumonia and kill its victims.','ممكن تسبب التهاب رئوي وتقتل المصابين.'],
+ ['In the past, the flu killed more people than any other viral disease.','في الماضي الإنفلونزا قتلت ناس أكثر من أي مرض فيروسي ثاني.'],
+ ['For example, 20 million people of all ages died in the 1919 flu epidemic.','مثلًا مات ٢٠ مليون شخص من كل الأعمار في وباء الإنفلونزا سنة ١٩١٩.'],
+ ['It actually affected younger people more than old because their bodies didn’t have defenses against the virus.','وأثّر على الصغار أكثر من الكبار، لأن أجسامهم ما كان فيها مناعة ضد الفيروس.'],
+ ['Nowadays, there are vaccines for the flu that protect from some viruses.','اليوم فيه لقاحات للإنفلونزا تحمي من بعض الفيروسات.'],
+ ['Unfortunately, new viruses appear all the time.','للأسف تظهر فيروسات جديدة طول الوقت.']
+]},
+WA:{
+ l1:['أعراض الإنفلونزا: حمى وسيلان أنف.','ألم البطن أعراضه إسهال وترجيع.','صحيح: حلق ماريا ملتهب (sore).','خطأ: المريض عنده حرارة عالية (high temperature).','صحيح: الدكتور قال لا تطلع وارتاح في السرير.','الحرارة الطبيعية 37.0°C.','What\'s the matter? يعني وش فيك؟ فنجاوب بالمرض.','بَد أكل كثير في بوفيه مفتوح.','I just did = توّني سويتها.','عمر كان يبي يعزم بَد على العشاء.'],
+ l2:['نصيحة بإنك تسوي شيء: should.','نصيحة بإنك ما تسوي شيء: shouldn\'t.','ألم الأسنان: يروح لطبيب الأسنان.','التهاب الحلق: يشربون سوائل دافية.','يخاف من الإبر: ياخذ حبوب بدالها.','السؤال بالماضي (did) فالجواب بالماضي: stayed.','بعد الفعل نحط ضمير مفعول، والكورة غير عاقل: it.','ضمير ملكية مكان الاسم: mine (حقي).','بعد حرف الجر next to نحط ضمير مفعول: me.','قبل الاسم sport نحط صفة ملكية: His.','we ← us (مفعول).','they ← theirs (ضمير ملكية).'],
+ l3:['الزكام يستمر ٥ إلى ٧ أيام.','لأن فيه أكثر من ٨٠ فيروس يتغير باستمرار.','الإنفلونزا تزيد: حمى عالية وآلام عضلات شديدة.','خطأ: الدواء يخفف بس، ما يعالج الزكام.','صحيح: مات ٢٠ مليون في وباء ١٩١٩.','أثّر على الصغار أكثر لأن ما عندهم مناعة ضده.','نشرب الماء شوي شوي وبكميات صغيرة.','الخطوات المرتبة نكتبها بأرقام.'],
+ test:['ألم الأذن: pain in the ear.','الزكام: عطاس ودموع.','نصيحة: should.','ألم البطن: shouldn\'t ياكل شيء الحين.','الصداع: ياخذ أسبرين.','بعد حرف الجر with نحط ضمير مفعول: you.','بعد told نحط ضمير مفعول: us.','بعد gave نحط ضمير مفعول: him.','قبل الاسم jackets نحط صفة ملكية: their.','تنتقل بالهواء والأشياء اللي نلمسها.','الإنفلونزا ممكن تسبب التهاب رئوي (pneumonia).','إذا استمرت الأعراض: روح للدكتور.','Nothing much = مو كثير، ما أكلت شيء يذكر.','sneeze تبدأ بـ s وبعدها حرف ساكن n.','الترتيب: What should I do about it? (وش المفروض أسوي؟)']
+}
+};
+
+var CAN='speechSynthesis' in window,VO=null;
+function pickV(){if(!CAN)return;var vs=speechSynthesis.getVoices();VO=vs.filter(function(v){return v.lang==='en-US'})[0]||vs.filter(function(v){return /^en/.test(v.lang)})[0]||null}
+if(CAN){pickV();speechSynthesis.onvoiceschanged=pickV}
+function say(t,b){if(!CAN)return;speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(String(t).replace(/____/g,'blank').replace(/[→↗↘·]/g,', '));u.lang='en-US';u.rate=.85;if(VO)u.voice=VO;if(b){b.classList.add('on');u.onend=u.onerror=function(){b.classList.remove('on')}}speechSynthesis.speak(u)}
+function sb(t){var b=document.createElement('button');b.className='say';b.type='button';b.textContent='🔊';b.title='اسمع النطق';b.setAttribute('aria-label','اسمع النطق');b.onclick=function(e){e.stopPropagation();say(t,b)};if(!CAN)b.hidden=true;return b}
+var HASAR=/[\u0600-\u06FF]/;
+
 var KEY='en8-u8-v1',S={};try{S=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}upd()}
 function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e}
 function shuffle(a,seed){var b=a.slice(),s=seed||7;for(var i=b.length-1;i>0;i--){s=(s*9301+49297)%233280;var j=Math.floor(s/233280*(i+1));var t=b[i];b[i]=b[j];b[j]=t}return b}
+if(typeof ARX!=='undefined'){
+ document.querySelectorAll('#v-l1>.card,#v-l2>.card,#v-l3>.card').forEach(function(c){if(!c.querySelector('[data-quiz],[data-flips]')){c.setAttribute('dir','ltr');c.insertBefore(el('div','lbl','📘 من الكتاب · اضغط 🔊 لتسمع'),c.firstChild)}});
+ document.querySelectorAll('[dir=ltr] td').forEach(function(td){var t=td.textContent.trim();if(t&&/[A-Za-z]/.test(t)&&!HASAR.test(t))td.appendChild(sb(t))});
+ document.querySelectorAll('[dir=ltr] .pt').forEach(function(p){var t=p.textContent.replace(/^[^:]*:/,'').trim();if(t&&!HASAR.test(t))p.appendChild(sb(t))});
+ ['l1','l2','l3'].forEach(function(k){
+  var v=document.getElementById('v-'+k);if(!v||!ARX[k])return;
+  var c=el('div','card arx',ARX[k]);
+  c.querySelectorAll('.e').forEach(function(x){x.parentNode.insertBefore(sb(x.textContent),x.nextSibling)});
+  v.insertBefore(c,v.firstChild);var at=c;
+  if(k==='l2'&&ARX.GR){var g=el('div','card');g.appendChild(el('h2','','القواعد خطوة بخطوة'));g.appendChild(el('div','big','كل قاعدة: الشرح، ثم القانون، ثم أمثلة من الكتاب تتركّب كلمة كلمة. اضغط ▶ لتعيد المثال وتسمعه.'));
+   ARX.GR.forEach(function(r){var b=el('div','gr');b.appendChild(el('h3','',r.t));if(r.r)b.appendChild(el('div','',r.r));
+    if(r.f){var fx=el('div','fx');r.f.split(' + ').forEach(function(p,j){if(j)fx.appendChild(el('i','','+'));fx.appendChild(el('span','',p))});b.appendChild(fx)}
+    var xs=el('div','exs');(r.ex||[]).forEach(function(x){var e=el('div','ex'),ln=el('div','ln'),plain=x[0].replace(/\*/g,'');
+     x[0].split(' ').forEach(function(w,j){var s=el('span','w'+(w.indexOf('*')>=0?' k':''),w.replace(/\*/g,''));s.style.animationDelay=(j*0.16)+'s';ln.appendChild(s)});
+     var pb=el('button','say','▶');pb.type='button';pb.title='شغّل المثال';pb.onclick=function(){e.classList.remove('go');void e.offsetWidth;e.classList.add('go');say(plain,pb)};ln.appendChild(pb);
+     e.appendChild(ln);e.appendChild(el('div','tr',x[1]));xs.appendChild(e)});
+    b.appendChild(xs);g.appendChild(b)});
+   at.parentNode.insertBefore(g,at.nextSibling);at=g}
+  if(k==='l3'&&ARX.RD){var R=ARX.RD,rc=el('div','card rd');rc.appendChild(el('h2','','القراءة: <span dir="ltr">'+R.t+'</span>'));
+   rc.appendChild(el('div','sum','<b>الفكرة باختصار:</b> '+R.sum));
+   var hint=el('div','row');hint.appendChild(el('span','big','اضغط على أي جملة تظهر لك ترجمتها بالعربي.'));
+   var all=R.s.map(function(x){return x[0]}).join(' ');var pa=el('button','btn ghost','🔊 اسمع القطعة كاملة');pa.onclick=function(){say(all,pa)};if(!CAN)pa.hidden=true;hint.appendChild(pa);rc.appendChild(hint);
+   R.s.forEach(function(x){var s=el('span','s',x[0]);s.appendChild(sb(x[0]));s.appendChild(el('span','tr',x[1]));s.onclick=function(){s.classList.toggle('open')};rc.appendChild(s)});
+   at.parentNode.insertBefore(rc,at.nextSibling);at=rc}
+ });
+ document.querySelectorAll('[data-flips]').forEach(function(box){
+  var pairs=VOC[box.dataset.flips].filter(function(v){return HASAR.test(v[1])});if(pairs.length<3)return;
+  var card=box.closest('.card'),m=el('div','card');m.appendChild(el('h3','','لعبة: وصّل الكلمة بمعناها'));m.appendChild(el('div','big','اضغط على الكلمة الإنجليزية ثم على معناها بالعربي.'));
+  var area=el('div'),msg=el('div','row');m.appendChild(area);m.appendChild(msg);
+  function rnd(a){var b=a.slice();for(var i=b.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=b[i];b[i]=b[j];b[j]=t}return b}
+  function round(){area.innerHTML='';msg.innerHTML='';var set=rnd(pairs).slice(0,5),left=set.length,sel=null;
+   var g=el('div','match'),ca=el('div','col'),ce=el('div','col en');
+   function pick(b){if(b.classList.contains('ok'))return;if(sel&&sel.parentNode===b.parentNode){sel.classList.remove('sel');sel=null}
+    if(!sel){sel=b;b.classList.add('sel');if(b.dataset.en)say(b.dataset.en);return}
+    var a=sel;sel=null;a.classList.remove('sel');
+    if(a.dataset.i===b.dataset.i){a.classList.add('ok');b.classList.add('ok');if(--left===0){msg.innerHTML='';msg.appendChild(el('b','','ممتاز! وصّلتها كلها ✓'));var nb=el('button','btn','جولة جديدة');nb.onclick=round;msg.appendChild(nb)}}
+    else{[a,b].forEach(function(x){x.classList.remove('bad');void x.offsetWidth;x.classList.add('bad')})}}
+   rnd(set).forEach(function(v){var b=el('button','',v[1].replace(/:.*$/,'').trim()||v[1]);b.dataset.i=pairs.indexOf(v);b.onclick=function(){pick(b)};ca.appendChild(b)});
+   rnd(set).forEach(function(v){var b=el('button','',v[0]);b.dataset.i=pairs.indexOf(v);b.dataset.en=v[0];b.onclick=function(){pick(b)};ce.appendChild(b)});
+   g.appendChild(ce);g.appendChild(ca);area.appendChild(g)}
+  round();card.parentNode.insertBefore(m,card.nextSibling)});
+ var exs=document.querySelectorAll('.ex');
+ if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('go');io.unobserve(e.target)}})},{threshold:.4});exs.forEach(function(e){io.observe(e)})}else exs.forEach(function(e){e.classList.add('go')});
+}
 document.querySelectorAll('[data-flips]').forEach(function(box){
- VOC[box.dataset.flips].forEach(function(v){var f=el('div','flip',v[0]);f.onclick=function(){var o=f.classList.toggle('open');f.innerHTML=o?'<div><b>'+v[0]+'</b><br>'+v[1]+'</div>':v[0]};box.appendChild(f)});
+ VOC[box.dataset.flips].forEach(function(v){var f=el('div','flip');function dr(o){f.innerHTML=o?'<div><b dir="ltr">'+v[0]+'</b><br>'+v[1]+'</div>':'<span dir="ltr">'+v[0]+'</span>';f.appendChild(sb(v[0]))}dr(false);f.onclick=function(){dr(f.classList.toggle('open'))};box.appendChild(f)});
 });
 function mark(q,box,id,good){box.classList.add('done');S[id]=good?1:0;save()}
 document.querySelectorAll('[data-quiz]').forEach(function(box){
  var set=box.dataset.quiz;
  Q[set].forEach(function(q,i){
   var id=set+'-'+i,d=el('div','q');
-  d.appendChild(el('div','qt','<span class="n">'+AR(i+1)+'</span>'+q.q.replace('____','<span class="blank">?</span>')));
+  var INS={mcq:'اختر الإجابة الصحيحة',fill:'اختر الكلمة التي تكمل الفراغ',tf:'هل الجملة صحيحة أم خاطئة؟',order:'رتّب الكلمات لتكوّن جملة صحيحة'};var wa=(typeof ARX!=='undefined'&&ARX.WA&&ARX.WA[set]&&ARX.WA[set][i])||q.why;
+  d.appendChild(el('div','qi','<span class="n">'+AR(i+1)+'</span>'+INS[q.t]));var qt=el('div','qt',q.q.replace('____','<span class="blank">?</span>'));qt.appendChild(sb(q.q));d.appendChild(qt);
   var why=el('div','why','');
   if(q.t==='tf'||q.t==='mcq'||q.t==='fill'){
-   var opts=q.t==='tf'?['True','False']:(q.t==='mcq'?q.o:q.bank);
+   var opts=q.t==='tf'?['صح ✓ True','خطأ ✗ False']:(q.t==='mcq'?q.o:q.bank);
    var ans=q.t==='tf'?(q.a?0:1):q.a;
    var order=q.t==='tf'?[0,1]:shuffle(opts.map(function(_,k){return k}),i*13+set.length);
    var w=el('div','opts');
@@ -292,24 +454,24 @@ document.querySelectorAll('[data-quiz]').forEach(function(box){
      b.classList.add(good?'ok':'no');
      w.children[order.indexOf(ans)].classList.add('ok');
      if(q.t==='fill')d.querySelector('.blank').textContent=opts[ans];
-     why.innerHTML=(good?'<b style="color:var(--ok)">Correct!</b> ':'<b style="color:var(--no)">Answer: '+opts[ans]+'.</b> ')+q.why;
+     why.innerHTML=(good?'<b style="color:var(--ok)">أحسنت! ✓</b> ':'<b style="color:var(--no)">الإجابة الصحيحة: <span dir="ltr">'+opts[ans]+'</span></b><br>')+wa;
      mark(q,d,id,good);
     };
     w.appendChild(b);
    });
    d.appendChild(w);
-   if(S[id]!=null){d.classList.add('done');w.children[order.indexOf(ans)].classList.add('ok');if(q.t==='fill')d.querySelector('.blank').textContent=opts[ans];why.innerHTML=q.why}
+   if(S[id]!=null){d.classList.add('done');w.children[order.indexOf(ans)].classList.add('ok');if(q.t==='fill')d.querySelector('.blank').textContent=opts[ans];why.innerHTML=wa}
   }else if(q.t==='order'){
    var cur=shuffle(q.items.map(function(_,k){return k}),i*31+5);
    if(cur.join()===q.items.map(function(_,k){return k}).join())cur.reverse();
    var o=el('div','ord');
    function draw(){o.innerHTML='';cur.forEach(function(k,p){var it=el('div','it','<span>'+q.items[k]+'</span>');var up=el('button','','▲'),dn=el('button','','▼');up.onclick=function(){if(p>0){var t=cur[p-1];cur[p-1]=cur[p];cur[p]=t;draw()}};dn.onclick=function(){if(p<cur.length-1){var t=cur[p+1];cur[p+1]=cur[p];cur[p]=t;draw()}};it.appendChild(up);it.appendChild(dn);o.appendChild(it)})}
    draw();d.appendChild(o);
-   var r=el('div','row'),cb=el('button','btn','Check'),sb=el('button','btn ghost','Show order'),res=el('span','','');
-   cb.onclick=function(){var good=cur.every(function(k,p){return k===p});if(good){o.classList.add('ok');why.innerHTML='<b style="color:var(--ok)">Correct!</b> '+q.why;mark(q,d,id,true)}else{var n=cur.filter(function(k,p){return k===p}).length;res.textContent='In place: '+n+' of '+cur.length+'. Try again.'}};
-   sb.onclick=function(){cur=q.items.map(function(_,k){return k});draw();o.classList.add('ok');why.innerHTML=q.why;if(S[id]==null)mark(q,d,id,false)};
-   r.appendChild(cb);r.appendChild(sb);r.appendChild(res);d.appendChild(r);
-   if(S[id]!=null){cur=q.items.map(function(_,k){return k});draw();o.classList.add('ok');d.classList.add('done');why.innerHTML=q.why}
+   var r=el('div','row'),cb=el('button','btn','تحقق'),sb2=el('button','btn ghost','اعرض الترتيب الصحيح'),res=el('span','','');
+   cb.onclick=function(){var good=cur.every(function(k,p){return k===p});if(good){o.classList.add('ok');why.innerHTML='<b style="color:var(--ok)">أحسنت! ✓</b> '+wa;mark(q,d,id,true)}else{var n=cur.filter(function(k,p){return k===p}).length;res.textContent='في مكانها الصحيح: '+AR(n)+' من '+AR(cur.length)+'. حاول مرة ثانية.'}};
+   sb2.onclick=function(){cur=q.items.map(function(_,k){return k});draw();o.classList.add('ok');why.innerHTML=wa;if(S[id]==null)mark(q,d,id,false)};
+   r.appendChild(cb);r.appendChild(sb2);r.appendChild(res);d.appendChild(r);
+   if(S[id]!=null){cur=q.items.map(function(_,k){return k});draw();o.classList.add('ok');d.classList.add('done');why.innerHTML=wa}
   }
   d.appendChild(why);box.appendChild(d);
  });
@@ -318,16 +480,16 @@ var curV='home';
 function upd(){
  ['l1','l2','l3','test'].forEach(function(s){var n=Q[s].length,a=0;for(var i=0;i<n;i++)if(S[s+'-'+i]!=null)a++;var b=document.getElementById('pb-'+s);if(b)b.style.width=(a/n*100)+'%'});
  var sc=document.getElementById('score');
- if(curV==='home'){var t=0,a=0,r=0;['l1','l2','l3','test'].forEach(function(s){Q[s].forEach(function(_,i){t++;if(S[s+'-'+i]!=null){a++;r+=S[s+'-'+i]}})});sc.textContent='Whole unit: done '+a+' of '+t+' · correct '+r;return}
+ if(curV==='home'){var t=0,a=0,r=0;['l1','l2','l3','test'].forEach(function(s){Q[s].forEach(function(_,i){t++;if(S[s+'-'+i]!=null){a++;r+=S[s+'-'+i]}})});sc.textContent='الوحدة كاملة: حللت '+AR(a)+' من '+AR(t)+' · الصحيح '+AR(r);return}
  var n=Q[curV].length,a2=0,r2=0;for(var i=0;i<n;i++)if(S[curV+'-'+i]!=null){a2++;r2+=S[curV+'-'+i]}
- sc.textContent='Done '+a2+' of '+n+' · correct '+r2;
+ sc.textContent='حللت '+AR(a2)+' من '+AR(n)+' · الصحيح '+AR(r2);
 }
 function route(){var v=(location.hash||'#home').slice(1);if(!document.getElementById('v-'+v))v='home';curV=v;
  document.querySelectorAll('.view').forEach(function(x){x.classList.toggle('on',x.id==='v-'+v)});
  document.querySelectorAll('#tabs a').forEach(function(a){a.classList.toggle('on',a.dataset.v===v)});
  window.scrollTo(0,0);upd()}
 window.addEventListener('hashchange',route);
-var rb=document.getElementById('reset'),armed=false;rb.onclick=function(){if(!armed){armed=true;rb.textContent='Tap again to confirm';setTimeout(function(){armed=false;rb.textContent='Start again (clear answers)'},4000);return}S={};save();location.reload()};
+var rb=document.getElementById('reset'),armed=false;rb.onclick=function(){if(!armed){armed=true;rb.textContent='اضغط مرة ثانية للتأكيد';setTimeout(function(){armed=false;rb.textContent='ابدأ من جديد (امسح الإجابات)'},4000);return}S={};save();location.reload()};
 route();
 })();
 </script>

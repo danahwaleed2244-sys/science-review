@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -66,37 +66,78 @@ table.t th{background:var(--soft2)}
 .home .lesson:hover{border-color:var(--acc)}
 .foot{text-align:center;color:var(--mut);font-size:13px;margin-top:24px}
 .tag{display:inline-block;font-size:13px;background:var(--soft2);color:var(--acc2);border-radius:999px;padding:1px 9px;margin-inline-start:4px}
+
+[dir=ltr]{text-align:left}
+.lbl{display:inline-block;font-size:13px;background:var(--soft2);color:var(--acc2);border-radius:999px;padding:1px 10px;margin-bottom:4px;direction:rtl}
+.arx{border:2px solid var(--acc);background:linear-gradient(180deg,var(--soft),var(--card) 70%)}
+.arx h2::before{content:"🗣️ ";}
+.arx p{margin:6px 0}.arx ul{margin:6px 0;padding-inline-start:22px}.arx li{margin:3px 0}
+.arx .e,.e{direction:ltr;unicode-bidi:isolate;font-weight:700;color:var(--acc)}
+.say{border:none;background:var(--soft2);color:var(--acc2);border-radius:50%;width:30px;height:30px;min-width:30px;font-size:14px;line-height:30px;padding:0;cursor:pointer;vertical-align:middle;margin-inline-start:6px}
+.say.on{background:var(--acc2);color:#fff}
+.gr{border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:10px 0;background:var(--card)}
+.gr h3{margin-top:0}
+.fx{direction:ltr;display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin:6px 0;font-weight:700}
+.fx span{background:var(--soft);border:1px solid var(--acc);color:var(--acc);border-radius:8px;padding:2px 10px}
+.fx i{font-style:normal;color:var(--acc2)}
+.exs{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.ex{border:1px dashed var(--line);border-radius:10px;padding:6px 10px}
+.ex .ln{direction:ltr;display:flex;flex-wrap:wrap;gap:5px;align-items:center;min-height:34px}
+.ex .w{display:inline-block;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:2px 8px;opacity:0;transform:translateY(-16px) scale(.8)}
+.ex.go .w{animation:drop .45s forwards}
+.ex .w.k{background:var(--acc2);border-color:var(--acc2);color:#fff;font-weight:700}
+.ex .tr{color:var(--mut);font-size:15px}
+@keyframes drop{to{opacity:1;transform:none}}
+.rd .s{display:block;padding:6px 8px;border-radius:10px;cursor:pointer;border:1px solid transparent;direction:ltr;text-align:left}
+.rd .s:hover{border-color:var(--line)}
+.rd .s.open{background:var(--soft2);border-color:var(--acc2)}
+.rd .s .tr{display:none;direction:rtl;text-align:right;color:var(--ink);font-size:15px;margin-top:3px}
+.rd .s.open .tr{display:block}
+.sum{background:var(--soft);border-radius:12px;padding:8px 12px;margin:6px 0}
+.match{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.match .col{display:flex;flex-direction:column;gap:6px}
+.match button{font:inherit;font-size:15px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:8px 6px;cursor:pointer;min-height:44px}
+.match .en button{direction:ltr}
+.match button.sel{border-color:var(--acc);background:var(--soft);font-weight:700}
+.match button.ok{border-color:var(--ok);background:var(--okbg);color:var(--ok);opacity:.6}
+.match button.bad{border-color:var(--no);animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.qi{font-size:14px;color:var(--acc2);font-weight:700;margin-bottom:2px}
+.q .qt{direction:ltr;text-align:left}
+.q .opts{direction:ltr}
+.why{direction:rtl;text-align:right}
 </style>
 </head>
 <body>
 <header><div class="in">
- <h1>English 2nd Intermediate · Unit 6: What Was It Like?</h1>
- <p>Super Goal 2 · key points only: words and expressions, grammar, reading and writing. Quick questions after each part.</p>
+ <h1>الإنجليزي · ثاني متوسط · الوحدة ٦<br><span dir="ltr">What Was It Like?</span></h1>
+ <p>كل شيء مشروح بالعربي · اضغط 🔊 لتسمع نطق أي كلمة أو جملة · ترجمة القراءة جملة جملة · الأسئلة تصحّح لك بالعربي</p>
 </div></header>
 <nav class="tabs" id="tabs">
- <a href="#home" data-v="home">Start</a>
- <a href="#l1" data-v="l1">Words &amp; Expressions</a>
- <a href="#l2" data-v="l2">Grammar</a>
- <a href="#l3" data-v="l3">Reading &amp; Writing</a>
- <a href="#test" data-v="test">Unit Quiz</a>
+ <a href="#home" data-v="home">البداية</a>
+ <a href="#l1" data-v="l1">الكلمات والعبارات</a>
+ <a href="#l2" data-v="l2">القواعد</a>
+ <a href="#l3" data-v="l3">القراءة والكتابة</a>
+ <a href="#test" data-v="test">اختبار الوحدة</a>
 </nav>
 <main>
 
 <section class="view" id="v-home"><div class="home">
  <div class="card">
-  <h2>How to study</h2>
+  <h2>كيف تذاكر الوحدة</h2>
   <ol>
-   <li>Read the rule and the example, then cover it and say it yourself.</li>
-   <li>Flip the cards, then answer the quick questions.</li>
-   <li>If you get one wrong, go back to the rule and try again.</li>
-   <li>Do the Unit Quiz on the last day.</li>
+   <li>اقرأ <b>الشرح بالعربي</b> في أول كل جزء، وبعدها أمثلة الكتاب.</li>
+   <li>اضغط <b>🔊</b> لتسمع نطق أي كلمة أو جملة، وردّدها بصوتك.</li>
+   <li>اقلب البطاقات، ثم العب <b>«وصّل الكلمة بمعناها»</b>.</li>
+   <li>حلّ الأسئلة السريعة. إذا أخطأت اقرأ التصحيح وارجع للشرح.</li>
+   <li>اختبار الوحدة في آخر يوم.</li>
   </ol>
  </div>
- <a class="card lesson" href="#l1"><h2>Words &amp; Expressions</h2><div class="big">Museums, events, Real Talk</div><div class="bar"><i id="pb-l1"></i></div></a>
- <a class="card lesson" href="#l2"><h2>Grammar</h2><div class="big">Past of be · past simple · -ed sounds · intensifiers</div><div class="bar"><i id="pb-l2"></i></div></a>
- <a class="card lesson" href="#l3"><h2>Reading &amp; Writing</h2><div class="big">Arabic calligraphy · writing a narrative</div><div class="bar"><i id="pb-l3"></i></div></a>
- <a class="card lesson" href="#test"><h2>Unit Quiz</h2><div class="big">Mixed questions from the whole unit</div><div class="bar"><i id="pb-test"></i></div></a>
- <div class="row" style="justify-content:center"><button class="btn ghost" id="reset">Start again (clear answers)</button></div>
+ <a class="card lesson" href="#l1"><h2>الكلمات والعبارات <span class="tag" dir="ltr">Words &amp; Expressions</span></h2><div class="big">Museums, events, Real Talk</div><div class="bar"><i id="pb-l1"></i></div></a>
+ <a class="card lesson" href="#l2"><h2>القواعد <span class="tag" dir="ltr">Grammar</span></h2><div class="big">Past of be · past simple · -ed sounds · intensifiers</div><div class="bar"><i id="pb-l2"></i></div></a>
+ <a class="card lesson" href="#l3"><h2>القراءة والكتابة <span class="tag" dir="ltr">Reading &amp; Writing</span></h2><div class="big">Arabic calligraphy · writing a narrative</div><div class="bar"><i id="pb-l3"></i></div></a>
+ <a class="card lesson" href="#test"><h2>اختبار الوحدة <span class="tag" dir="ltr">Unit Quiz</span></h2><div class="big">أسئلة منوّعة من الوحدة كاملة</div><div class="bar"><i id="pb-test"></i></div></a>
+ <div class="row" style="justify-content:center"><button class="btn ghost" id="reset">ابدأ من جديد (امسح الإجابات)</button></div>
 </div></section>
 
 <section class="view" id="v-l1">
@@ -121,8 +162,8 @@ table.t th{background:var(--soft2)}
    <tr><td>out of this world</td><td>very good</td></tr>
   </table>
  </div>
- <div class="card"><h3>Flash cards (tap a card)</h3><div class="flips" data-flips="l1"></div></div>
- <div class="card"><h3>Quick questions</h3><div data-quiz="l1"></div></div>
+ <div class="card"><h3>بطاقات الكلمات (اضغط البطاقة لترى المعنى، و🔊 لتسمع)</h3><div class="flips" data-flips="l1"></div></div>
+ <div class="card"><h3>أسئلة سريعة</h3><div data-quiz="l1"></div></div>
 </section>
 
 <section class="view" id="v-l2">
@@ -162,8 +203,8 @@ table.t th{background:var(--soft2)}
    <div class="pt"><b class="k">Strong adjectives</b> (enormous, huge, brilliant, excellent, fantastic, amazing, awesome, tiny, certain, awful, terrible, delicious): no very. Use absolutely, completely, totally, really, pretty, quite. The cake is absolutely delicious.</div>
   </div>
  </div>
- <div class="card"><h3>Flash cards (tap a card)</h3><div class="flips" data-flips="l2"></div></div>
- <div class="card"><h3>Quick questions</h3><div data-quiz="l2"></div></div>
+ <div class="card"><h3>بطاقات الكلمات (اضغط البطاقة لترى المعنى، و🔊 لتسمع)</h3><div class="flips" data-flips="l2"></div></div>
+ <div class="card"><h3>أسئلة سريعة</h3><div data-quiz="l2"></div></div>
 </section>
 
 <section class="view" id="v-l3">
@@ -182,25 +223,25 @@ table.t th{background:var(--soft2)}
    <div class="pt">! shows strong feelings. Quotation marks “ ” go around a person's exact words.</div>
   </div>
  </div>
- <div class="card"><h3>Flash cards (tap a card)</h3><div class="flips" data-flips="l3"></div></div>
- <div class="card"><h3>Quick questions</h3><div data-quiz="l3"></div></div>
+ <div class="card"><h3>بطاقات الكلمات (اضغط البطاقة لترى المعنى، و🔊 لتسمع)</h3><div class="flips" data-flips="l3"></div></div>
+ <div class="card"><h3>أسئلة سريعة</h3><div data-quiz="l3"></div></div>
 </section>
 
 <section class="view" id="v-test">
  <div class="card">
-  <h2>Unit Quiz</h2>
-  <div class="big">Answer without looking at the cards. The explanation shows after each answer.</div>
+  <h2>اختبار الوحدة</h2>
+  <div class="big">حلّ بدون ما تشوف البطاقات. بعد كل إجابة يظهر لك التصحيح بالعربي.</div>
   <div data-quiz="test"></div>
  </div>
 </section>
 
-<div class="score" id="score">Done 0 of 0</div>
-<div class="foot">From Super Goal 2 · Second Intermediate · Unit 6</div>
+<div class="score" id="score">حللت ٠ من ٠</div>
+<div class="foot">من كتاب <span dir="ltr">Super Goal 2</span> · ثاني متوسط · الوحدة ٦</div>
 </main>
 
 <script>
 (function(){
-var AR=function(s){return String(s)};
+var AR=function(s){return String(s).replace(/\d/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]})};
 var VOC={
  l1:[['exhibit','معرض / معروضات'],['admission','رسوم الدخول'],['planetarium','قبة فلكية'],['robotics','الروبوتات'],['aeronautics','علم الطيران'],['What was it like?','كيف كان؟'],['That\'s too bad.','للأسف (تعاطف)'],['You did?','صدق؟ (تعجب)'],['out of this world','رائع جدًا'],['voice mail','بريد صوتي']],
  l2:[['was / were','ماضي be'],['didn\'t + base verb','نفي الماضي'],['go → went','ذهب'],['buy → bought','اشترى'],['see → saw','رأى'],['win → won','فاز'],['/ɪd/','visited, needed'],['absolutely delicious','لذيذ جدًا'],['quite an interesting exhibit','quite قبل a/an']],
@@ -262,22 +303,137 @@ var Q={
  ]
 };
 
+var ARX={
+l1:`<h2>الشرح بالعربي: المتاحف وكيف كانت التجربة</h2>
+<p>في هذا الجزء نتكلم عن أشياء صارت في الماضي ونقول كيف كانت.</p>
+<ul>
+<li><span class="e">museum</span> متحف · <span class="e">exhibit</span> معرض (داخل المتحف) · <span class="e">guide</span> مرشد.</li>
+<li><span class="e">Museum of Natural History</span> متحف التاريخ الطبيعي: فيه ديناصور ضخم (Tyrannosaurus Rex).</li>
+<li><span class="e">Islamic Heritage Museum</span> متحف التراث الإسلامي: فيه معرض الخط العربي.</li>
+<li><span class="e">Museum of Contemporary Art</span> متحف الفن المعاصر: معرض الرسام الإسباني ميرو.</li>
+<li><span class="e">Museum of Science and Technology</span> متحف العلوم والتقنية: النقل والطيران والروبوتات والقبة السماوية.</li>
+</ul>
+<p><b>أسئلة الماضي:</b> <span class="e">What did you do on the weekend?</span> وش سويت في الإجازة؟ ← <span class="e">I went to the Science Museum.</span> · <span class="e">What was it like?</span> كيف كان؟ ← <span class="e">It was amazing!</span> كان مذهلًا!</p>
+<p><b>الحوار:</b> وليد كان في البيت يذاكر وجواله مقفل، فما وصلته رسائل ماجد. ماجد كان عنده دعوات لافتتاح مطعم بيتزا إيطالي اسمه فيزوفيوس، شكله من الداخل مثل البركان، وفيه أكثر من ٢٥ نوع بيتزا.</p>
+<p><b>Real Talk:</b> <span class="e">That's too bad.</span> يا خسارة (نتأسف) · <span class="e">You did?</span> صدق؟ (تعجب) · <span class="e">out of this world</span> خرافي، رائع جدًا.</p>`,
+l2:`<h2>الشرح بالعربي: الماضي البسيط والمبالغة في الصفات</h2>
+<p><b>١) ماضي فعل be:</b> <b>was</b> مع I/he/she/it، و<b>were</b> مع we/you/they. النفي wasn't / weren't، والسؤال نقدّمها: <span class="e">Was the game exciting?</span></p>
+<p><b>٢) الماضي البسيط للأفعال:</b></p>
+<ul><li>الأفعال <b>المنتظمة</b> نضيف لها <b>ed</b>: stay ← stayed.</li>
+<li>الأفعال <b>الشاذة</b> لها شكل خاص لازم نحفظه: go ← went · eat ← ate · buy ← bought · win ← won · see ← saw.</li>
+<li>النفي والسؤال بـ <b>did</b>، والفعل يرجع لأصله: <span class="e">They didn't go.</span> · <span class="e">Did you like the museum?</span> ← <span class="e">Yes, I did.</span></li></ul>
+<p><b>٣) نطق ed:</b> /t/ مثل liked, watched · /d/ مثل played · /ɪd/ (نسمعها مقطعًا زائدًا) بعد t أو d مثل visited, needed.</p>
+<p><b>٤) كلمات التقوية:</b> very, really, pretty, extremely قبل الصفة: <span class="e">really interesting</span>. ومع الاسم المفرد quite تجي قبل a: <span class="e">quite an interesting exhibit</span>.<br>الصفات القوية (amazing, delicious, enormous ضخم, tiny صغير جدًا, awful فظيع) ما نقول معها very، نقول <span class="e">absolutely</span> أو <span class="e">totally</span>: <span class="e">absolutely delicious</span>.</p>`,
+GR:[
+ {t:'was و were',r:'was للمفرد و I، و were للجمع و you.',f:'I / he / she / it + was  ·  we / you / they + were',ex:[['It *was* very interesting.','كان ممتعًا جدًا.'],['The lines *were* very long.','الطوابير كانت طويلة جدًا.'],['Where *were* you on Thursday night?','أين كنت ليلة الخميس؟'],['*Was* the game exciting? Yes, it *was*.','هل كانت المباراة مثيرة؟ نعم.']]},
+ {t:'الماضي البسيط: مثبت',r:'منتظم: نضيف ed. شاذ: له شكل خاص.',f:'Subject + verb-ed / irregular past',ex:[['I *stayed* home.','بقيت في البيت.'],['They *went* to the beach.','ذهبوا للشاطئ.'],['They *won* by one goal!','فازوا بهدف واحد!']]},
+ {t:'الماضي البسيط: نفي وسؤال',r:'نستخدم did، والفعل بعدها يرجع لأصله.',f:'didn\'t + verb  ·  Did + Subject + verb?',ex:[['He *didn\'t* *have* any food.','ما كان عنده أكل.'],['*Did* you *like* the museum?','هل أعجبك المتحف؟'],['No, I *didn\'t*.','لا.'],['What *did* you *do* yesterday?','ماذا فعلت أمس؟']]},
+ {t:'التقوية مع الصفات',r:'very مع العادية، absolutely مع القوية.',f:'very / really + adjective  ·  absolutely + strong adjective',ex:[['It\'s a *really* interesting exhibit.','معرض ممتع فعلًا.'],['It\'s *quite* an interesting exhibit.','معرض ممتع إلى حد كبير.'],['The cake is *absolutely* delicious.','الكيك لذيذ جدًا جدًا.']]}
+],
+l3:`<h2>الشرح بالعربي: القراءة والكتابة</h2>
+<p><b>القراءة</b> عن <b>فن الخط العربي</b>: كلمة calligraphy معناها «الكتابة الجميلة». جماله الحقيقي إنه يُكتب به كلام الله في القرآن. فيه ستة خطوط رئيسية:</p>
+<ul><li><b>الكوفي (Kufic):</b> من أقدمها، حروفه مستقيمة وهندسية، سهل ينحفر على الخشب والحجر، كُتبت به أول نسخ المصحف.</li>
+<li><b>الثلث (Thuluth):</b> طويل وأنيق، لعناوين السور، وهو خط علم السعودية.</li>
+<li><b>النسخ والرقعة:</b> للطباعة والكتابة باليد، أسهل في القراءة.</li>
+<li><b>الفارسي أو التعليق:</b> معناه «المعلّق»، للأدب.</li>
+<li><b>الديواني:</b> مزخرف جدًا، نشوفه في بطاقات التهنئة.</li></ul>
+<p><b>الكتابة: قصة (narrative).</b> نرتّب الأحداث حسب وقتها، ونستخدم: <span class="e">when</span> عندما · <span class="e">while</span> بينما · <span class="e">before</span> قبل · <span class="e">after</span> بعد. وإذا بدأت الجملة بها نحط فاصلة بعد الجزء الأول.</p>`,
+RD:{t:'Art of the Pen: Arabic Calligraphy',sum:'الخط العربي «كتابة جميلة» بدأ لكتابة القرآن الكريم بخط واضح يقرؤه كل المسلمين، وله اليوم ستة خطوط رئيسية لكل واحد استخدامه.',s:[
+ ['The word calligraphy means “beautiful writing.”','كلمة calligraphy معناها «الكتابة الجميلة».'],
+ ['Arabic calligraphy has beautiful lines and shapes.','الخط العربي فيه خطوط وأشكال جميلة.'],
+ ['But the true beauty of calligraphy is that it is used to write the holy words of the Qur’an.','لكن جماله الحقيقي إنه يُكتب به كلام القرآن الكريم.'],
+ ['That is how and why the art of Arabic calligraphy started.','وهكذا ولهذا السبب بدأ فن الخط العربي.'],
+ ['The first Arabic system of writing (script) was very simple.','أول نظام كتابة عربي كان بسيطًا جدًا.'],
+ ['Then, with the spread of Islam, there was a need for a more expressive form of writing to communicate Allah’s words in the Holy Qur’an.','ثم مع انتشار الإسلام صارت الحاجة لكتابة أكثر تعبيرًا لنقل كلام الله في القرآن الكريم.'],
+ ['It was important to have a clear script that all the people of Islam could easily read and understand.','كان مهمًا يكون فيه خط واضح يقرؤه ويفهمه كل المسلمين بسهولة.'],
+ ['Today, there are six main styles of Arabic calligraphy.','اليوم فيه ستة خطوط عربية رئيسية.'],
+ ['One of the oldest styles is Kufic script.','من أقدمها الخط الكوفي.'],
+ ['It has straight, geometric letters that make it easy to cut into wood or stone.','حروفه مستقيمة وهندسية، وهذا يخليه سهل ينحفر على الخشب أو الحجر.'],
+ ['This is the script calligraphers used to write the first copies of the Holy Qur’an.','وهو الخط اللي كتب به الخطاطون أول نسخ المصحف.'],
+ ['The other main styles are cursive and have connecting letters.','الخطوط الباقية متصلة وحروفها مربوطة ببعض.'],
+ ['Thuluth is a long and elegant script that is often used to write the headings of surahs, Holy Qur’anic chapters.','الثلث خط طويل وأنيق، يُكتب به غالبًا عناوين السور.'],
+ ['It is also the script of the Saudi Arabian flag.','وهو كمان خط علم المملكة العربية السعودية.'],
+ ['Naskh and Ruq’ah are popular scripts that are common in printing and handwriting.','النسخ والرقعة خطان مشهوران في الطباعة والكتابة باليد.'],
+ ['They are generally smaller and easier to read and write.','وهما عادة أصغر وأسهل في القراءة والكتابة.'],
+ ['Farsi or Ta’liq, which means “hanging,” is an old script that is sometimes used in literature.','الفارسي أو التعليق، ومعناه «المعلّق»، خط قديم يُستخدم أحيانًا في الأدب.'],
+ ['Diwani is a very decorative style that is often seen on greeting cards.','الديواني خط مزخرف جدًا نشوفه كثير في بطاقات التهنئة.']
+]},
+WA:{
+ l1:['الديناصورات في متحف التاريخ الطبيعي.','الخط العربي في متحف التراث الإسلامي.','ميرو رسام إسباني (Spanish).','What was it like? (كيف كان؟) جوابها وصف: كان مذهلًا!','خطأ: وليد كان في البيت يذاكر.','ما وصلته الرسائل لأن جواله كان مقفل.','المطعم من الداخل مثل البركان.','out of this world = رائع جدًا.','You did? = صدق؟ نقولها للتعجب.','صحيح: فيه أكثر من ٢٥ نوع بيتزا.'],
+ l2:['مع you نستخدم were: أين كنت ليلة الخميس؟','It مفرد فنستخدم was.','lines (الطوابير) جمع فنستخدم were.','السؤال عن فعل في الماضي بـ did: ماذا فعلت أمس؟','go فعل شاذ ماضيه went.','النفي: didn\'t + الفعل بأصله have.','Did you...? جوابها بـ did: No, I didn\'t.','eat فعل شاذ ماضيه ate.','visited تنطق /ɪd/ لأن الفعل ينتهي بـ t.','missed تنطق /t/.','delicious صفة قوية فنستخدم absolutely وما نقول very.','مع الاسم المفرد quite تجي قبل a/an.'],
+ l3:['calligraphy = الكتابة الجميلة.','الكوفي حروفه مستقيمة وهندسية.','خط علم السعودية هو الثلث.','الديواني نشوفه في بطاقات التهنئة.','صحيح: النسخ والرقعة للطباعة والكتابة باليد.','خطأ: فيه ستة خطوط رئيسية، مو أربعة.','التعليق معناه «المعلّق» (hanging).','Before (قبل): قبل السباق مشيت أنا وأبوي جنب الإسطبلات.'],
+ test:['the football game مفرد فنستخدم was.','السؤال عن فعل في الماضي (play) بـ Did.','win فعل شاذ ماضيه won: فازوا بهدف.','happen منتظم: happened.','see فعل شاذ ماضيه saw.','Were...? جوابها they were.','the guide مفرد فنستخدم was: كيف كان المرشد؟','spend فعل شاذ ماضيه spent.','friendly صفة عادية فنستخدم extremely.','tiny = صغير جدًا.','enormous = ضخم جدًا.','الخط الكوفي كُتبت به أول نسخ المصحف.','الخط الواضح مهم عشان كل المسلمين يقرؤونه ويفهمونه بسهولة.','That\'s too bad = يا خسارة، نقولها لما نتأسف.','الترتيب: What were the exhibits like? (كيف كانت المعارض؟)']
+}
+};
+
+var CAN='speechSynthesis' in window,VO=null;
+function pickV(){if(!CAN)return;var vs=speechSynthesis.getVoices();VO=vs.filter(function(v){return v.lang==='en-US'})[0]||vs.filter(function(v){return /^en/.test(v.lang)})[0]||null}
+if(CAN){pickV();speechSynthesis.onvoiceschanged=pickV}
+function say(t,b){if(!CAN)return;speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(String(t).replace(/____/g,'blank').replace(/[→↗↘·]/g,', '));u.lang='en-US';u.rate=.85;if(VO)u.voice=VO;if(b){b.classList.add('on');u.onend=u.onerror=function(){b.classList.remove('on')}}speechSynthesis.speak(u)}
+function sb(t){var b=document.createElement('button');b.className='say';b.type='button';b.textContent='🔊';b.title='اسمع النطق';b.setAttribute('aria-label','اسمع النطق');b.onclick=function(e){e.stopPropagation();say(t,b)};if(!CAN)b.hidden=true;return b}
+var HASAR=/[\u0600-\u06FF]/;
+
 var KEY='en8-u6-v1',S={};try{S=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}upd()}
 function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e}
 function shuffle(a,seed){var b=a.slice(),s=seed||7;for(var i=b.length-1;i>0;i--){s=(s*9301+49297)%233280;var j=Math.floor(s/233280*(i+1));var t=b[i];b[i]=b[j];b[j]=t}return b}
+if(typeof ARX!=='undefined'){
+ document.querySelectorAll('#v-l1>.card,#v-l2>.card,#v-l3>.card').forEach(function(c){if(!c.querySelector('[data-quiz],[data-flips]')){c.setAttribute('dir','ltr');c.insertBefore(el('div','lbl','📘 من الكتاب · اضغط 🔊 لتسمع'),c.firstChild)}});
+ document.querySelectorAll('[dir=ltr] td').forEach(function(td){var t=td.textContent.trim();if(t&&/[A-Za-z]/.test(t)&&!HASAR.test(t))td.appendChild(sb(t))});
+ document.querySelectorAll('[dir=ltr] .pt').forEach(function(p){var t=p.textContent.replace(/^[^:]*:/,'').trim();if(t&&!HASAR.test(t))p.appendChild(sb(t))});
+ ['l1','l2','l3'].forEach(function(k){
+  var v=document.getElementById('v-'+k);if(!v||!ARX[k])return;
+  var c=el('div','card arx',ARX[k]);
+  c.querySelectorAll('.e').forEach(function(x){x.parentNode.insertBefore(sb(x.textContent),x.nextSibling)});
+  v.insertBefore(c,v.firstChild);var at=c;
+  if(k==='l2'&&ARX.GR){var g=el('div','card');g.appendChild(el('h2','','القواعد خطوة بخطوة'));g.appendChild(el('div','big','كل قاعدة: الشرح، ثم القانون، ثم أمثلة من الكتاب تتركّب كلمة كلمة. اضغط ▶ لتعيد المثال وتسمعه.'));
+   ARX.GR.forEach(function(r){var b=el('div','gr');b.appendChild(el('h3','',r.t));if(r.r)b.appendChild(el('div','',r.r));
+    if(r.f){var fx=el('div','fx');r.f.split(' + ').forEach(function(p,j){if(j)fx.appendChild(el('i','','+'));fx.appendChild(el('span','',p))});b.appendChild(fx)}
+    var xs=el('div','exs');(r.ex||[]).forEach(function(x){var e=el('div','ex'),ln=el('div','ln'),plain=x[0].replace(/\*/g,'');
+     x[0].split(' ').forEach(function(w,j){var s=el('span','w'+(w.indexOf('*')>=0?' k':''),w.replace(/\*/g,''));s.style.animationDelay=(j*0.16)+'s';ln.appendChild(s)});
+     var pb=el('button','say','▶');pb.type='button';pb.title='شغّل المثال';pb.onclick=function(){e.classList.remove('go');void e.offsetWidth;e.classList.add('go');say(plain,pb)};ln.appendChild(pb);
+     e.appendChild(ln);e.appendChild(el('div','tr',x[1]));xs.appendChild(e)});
+    b.appendChild(xs);g.appendChild(b)});
+   at.parentNode.insertBefore(g,at.nextSibling);at=g}
+  if(k==='l3'&&ARX.RD){var R=ARX.RD,rc=el('div','card rd');rc.appendChild(el('h2','','القراءة: <span dir="ltr">'+R.t+'</span>'));
+   rc.appendChild(el('div','sum','<b>الفكرة باختصار:</b> '+R.sum));
+   var hint=el('div','row');hint.appendChild(el('span','big','اضغط على أي جملة تظهر لك ترجمتها بالعربي.'));
+   var all=R.s.map(function(x){return x[0]}).join(' ');var pa=el('button','btn ghost','🔊 اسمع القطعة كاملة');pa.onclick=function(){say(all,pa)};if(!CAN)pa.hidden=true;hint.appendChild(pa);rc.appendChild(hint);
+   R.s.forEach(function(x){var s=el('span','s',x[0]);s.appendChild(sb(x[0]));s.appendChild(el('span','tr',x[1]));s.onclick=function(){s.classList.toggle('open')};rc.appendChild(s)});
+   at.parentNode.insertBefore(rc,at.nextSibling);at=rc}
+ });
+ document.querySelectorAll('[data-flips]').forEach(function(box){
+  var pairs=VOC[box.dataset.flips].filter(function(v){return HASAR.test(v[1])});if(pairs.length<3)return;
+  var card=box.closest('.card'),m=el('div','card');m.appendChild(el('h3','','لعبة: وصّل الكلمة بمعناها'));m.appendChild(el('div','big','اضغط على الكلمة الإنجليزية ثم على معناها بالعربي.'));
+  var area=el('div'),msg=el('div','row');m.appendChild(area);m.appendChild(msg);
+  function rnd(a){var b=a.slice();for(var i=b.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=b[i];b[i]=b[j];b[j]=t}return b}
+  function round(){area.innerHTML='';msg.innerHTML='';var set=rnd(pairs).slice(0,5),left=set.length,sel=null;
+   var g=el('div','match'),ca=el('div','col'),ce=el('div','col en');
+   function pick(b){if(b.classList.contains('ok'))return;if(sel&&sel.parentNode===b.parentNode){sel.classList.remove('sel');sel=null}
+    if(!sel){sel=b;b.classList.add('sel');if(b.dataset.en)say(b.dataset.en);return}
+    var a=sel;sel=null;a.classList.remove('sel');
+    if(a.dataset.i===b.dataset.i){a.classList.add('ok');b.classList.add('ok');if(--left===0){msg.innerHTML='';msg.appendChild(el('b','','ممتاز! وصّلتها كلها ✓'));var nb=el('button','btn','جولة جديدة');nb.onclick=round;msg.appendChild(nb)}}
+    else{[a,b].forEach(function(x){x.classList.remove('bad');void x.offsetWidth;x.classList.add('bad')})}}
+   rnd(set).forEach(function(v){var b=el('button','',v[1].replace(/:.*$/,'').trim()||v[1]);b.dataset.i=pairs.indexOf(v);b.onclick=function(){pick(b)};ca.appendChild(b)});
+   rnd(set).forEach(function(v){var b=el('button','',v[0]);b.dataset.i=pairs.indexOf(v);b.dataset.en=v[0];b.onclick=function(){pick(b)};ce.appendChild(b)});
+   g.appendChild(ce);g.appendChild(ca);area.appendChild(g)}
+  round();card.parentNode.insertBefore(m,card.nextSibling)});
+ var exs=document.querySelectorAll('.ex');
+ if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('go');io.unobserve(e.target)}})},{threshold:.4});exs.forEach(function(e){io.observe(e)})}else exs.forEach(function(e){e.classList.add('go')});
+}
 document.querySelectorAll('[data-flips]').forEach(function(box){
- VOC[box.dataset.flips].forEach(function(v){var f=el('div','flip',v[0]);f.onclick=function(){var o=f.classList.toggle('open');f.innerHTML=o?'<div><b>'+v[0]+'</b><br>'+v[1]+'</div>':v[0]};box.appendChild(f)});
+ VOC[box.dataset.flips].forEach(function(v){var f=el('div','flip');function dr(o){f.innerHTML=o?'<div><b dir="ltr">'+v[0]+'</b><br>'+v[1]+'</div>':'<span dir="ltr">'+v[0]+'</span>';f.appendChild(sb(v[0]))}dr(false);f.onclick=function(){dr(f.classList.toggle('open'))};box.appendChild(f)});
 });
 function mark(q,box,id,good){box.classList.add('done');S[id]=good?1:0;save()}
 document.querySelectorAll('[data-quiz]').forEach(function(box){
  var set=box.dataset.quiz;
  Q[set].forEach(function(q,i){
   var id=set+'-'+i,d=el('div','q');
-  d.appendChild(el('div','qt','<span class="n">'+AR(i+1)+'</span>'+q.q.replace('____','<span class="blank">?</span>')));
+  var INS={mcq:'اختر الإجابة الصحيحة',fill:'اختر الكلمة التي تكمل الفراغ',tf:'هل الجملة صحيحة أم خاطئة؟',order:'رتّب الكلمات لتكوّن جملة صحيحة'};var wa=(typeof ARX!=='undefined'&&ARX.WA&&ARX.WA[set]&&ARX.WA[set][i])||q.why;
+  d.appendChild(el('div','qi','<span class="n">'+AR(i+1)+'</span>'+INS[q.t]));var qt=el('div','qt',q.q.replace('____','<span class="blank">?</span>'));qt.appendChild(sb(q.q));d.appendChild(qt);
   var why=el('div','why','');
   if(q.t==='tf'||q.t==='mcq'||q.t==='fill'){
-   var opts=q.t==='tf'?['True','False']:(q.t==='mcq'?q.o:q.bank);
+   var opts=q.t==='tf'?['صح ✓ True','خطأ ✗ False']:(q.t==='mcq'?q.o:q.bank);
    var ans=q.t==='tf'?(q.a?0:1):q.a;
    var order=q.t==='tf'?[0,1]:shuffle(opts.map(function(_,k){return k}),i*13+set.length);
    var w=el('div','opts');
@@ -289,24 +445,24 @@ document.querySelectorAll('[data-quiz]').forEach(function(box){
      b.classList.add(good?'ok':'no');
      w.children[order.indexOf(ans)].classList.add('ok');
      if(q.t==='fill')d.querySelector('.blank').textContent=opts[ans];
-     why.innerHTML=(good?'<b style="color:var(--ok)">Correct!</b> ':'<b style="color:var(--no)">Answer: '+opts[ans]+'.</b> ')+q.why;
+     why.innerHTML=(good?'<b style="color:var(--ok)">أحسنت! ✓</b> ':'<b style="color:var(--no)">الإجابة الصحيحة: <span dir="ltr">'+opts[ans]+'</span></b><br>')+wa;
      mark(q,d,id,good);
     };
     w.appendChild(b);
    });
    d.appendChild(w);
-   if(S[id]!=null){d.classList.add('done');w.children[order.indexOf(ans)].classList.add('ok');if(q.t==='fill')d.querySelector('.blank').textContent=opts[ans];why.innerHTML=q.why}
+   if(S[id]!=null){d.classList.add('done');w.children[order.indexOf(ans)].classList.add('ok');if(q.t==='fill')d.querySelector('.blank').textContent=opts[ans];why.innerHTML=wa}
   }else if(q.t==='order'){
    var cur=shuffle(q.items.map(function(_,k){return k}),i*31+5);
    if(cur.join()===q.items.map(function(_,k){return k}).join())cur.reverse();
    var o=el('div','ord');
    function draw(){o.innerHTML='';cur.forEach(function(k,p){var it=el('div','it','<span>'+q.items[k]+'</span>');var up=el('button','','▲'),dn=el('button','','▼');up.onclick=function(){if(p>0){var t=cur[p-1];cur[p-1]=cur[p];cur[p]=t;draw()}};dn.onclick=function(){if(p<cur.length-1){var t=cur[p+1];cur[p+1]=cur[p];cur[p]=t;draw()}};it.appendChild(up);it.appendChild(dn);o.appendChild(it)})}
    draw();d.appendChild(o);
-   var r=el('div','row'),cb=el('button','btn','Check'),sb=el('button','btn ghost','Show order'),res=el('span','','');
-   cb.onclick=function(){var good=cur.every(function(k,p){return k===p});if(good){o.classList.add('ok');why.innerHTML='<b style="color:var(--ok)">Correct!</b> '+q.why;mark(q,d,id,true)}else{var n=cur.filter(function(k,p){return k===p}).length;res.textContent='In place: '+n+' of '+cur.length+'. Try again.'}};
-   sb.onclick=function(){cur=q.items.map(function(_,k){return k});draw();o.classList.add('ok');why.innerHTML=q.why;if(S[id]==null)mark(q,d,id,false)};
-   r.appendChild(cb);r.appendChild(sb);r.appendChild(res);d.appendChild(r);
-   if(S[id]!=null){cur=q.items.map(function(_,k){return k});draw();o.classList.add('ok');d.classList.add('done');why.innerHTML=q.why}
+   var r=el('div','row'),cb=el('button','btn','تحقق'),sb2=el('button','btn ghost','اعرض الترتيب الصحيح'),res=el('span','','');
+   cb.onclick=function(){var good=cur.every(function(k,p){return k===p});if(good){o.classList.add('ok');why.innerHTML='<b style="color:var(--ok)">أحسنت! ✓</b> '+wa;mark(q,d,id,true)}else{var n=cur.filter(function(k,p){return k===p}).length;res.textContent='في مكانها الصحيح: '+AR(n)+' من '+AR(cur.length)+'. حاول مرة ثانية.'}};
+   sb2.onclick=function(){cur=q.items.map(function(_,k){return k});draw();o.classList.add('ok');why.innerHTML=wa;if(S[id]==null)mark(q,d,id,false)};
+   r.appendChild(cb);r.appendChild(sb2);r.appendChild(res);d.appendChild(r);
+   if(S[id]!=null){cur=q.items.map(function(_,k){return k});draw();o.classList.add('ok');d.classList.add('done');why.innerHTML=wa}
   }
   d.appendChild(why);box.appendChild(d);
  });
@@ -315,16 +471,16 @@ var curV='home';
 function upd(){
  ['l1','l2','l3','test'].forEach(function(s){var n=Q[s].length,a=0;for(var i=0;i<n;i++)if(S[s+'-'+i]!=null)a++;var b=document.getElementById('pb-'+s);if(b)b.style.width=(a/n*100)+'%'});
  var sc=document.getElementById('score');
- if(curV==='home'){var t=0,a=0,r=0;['l1','l2','l3','test'].forEach(function(s){Q[s].forEach(function(_,i){t++;if(S[s+'-'+i]!=null){a++;r+=S[s+'-'+i]}})});sc.textContent='Whole unit: done '+a+' of '+t+' · correct '+r;return}
+ if(curV==='home'){var t=0,a=0,r=0;['l1','l2','l3','test'].forEach(function(s){Q[s].forEach(function(_,i){t++;if(S[s+'-'+i]!=null){a++;r+=S[s+'-'+i]}})});sc.textContent='الوحدة كاملة: حللت '+AR(a)+' من '+AR(t)+' · الصحيح '+AR(r);return}
  var n=Q[curV].length,a2=0,r2=0;for(var i=0;i<n;i++)if(S[curV+'-'+i]!=null){a2++;r2+=S[curV+'-'+i]}
- sc.textContent='Done '+a2+' of '+n+' · correct '+r2;
+ sc.textContent='حللت '+AR(a2)+' من '+AR(n)+' · الصحيح '+AR(r2);
 }
 function route(){var v=(location.hash||'#home').slice(1);if(!document.getElementById('v-'+v))v='home';curV=v;
  document.querySelectorAll('.view').forEach(function(x){x.classList.toggle('on',x.id==='v-'+v)});
  document.querySelectorAll('#tabs a').forEach(function(a){a.classList.toggle('on',a.dataset.v===v)});
  window.scrollTo(0,0);upd()}
 window.addEventListener('hashchange',route);
-var rb=document.getElementById('reset'),armed=false;rb.onclick=function(){if(!armed){armed=true;rb.textContent='Tap again to confirm';setTimeout(function(){armed=false;rb.textContent='Start again (clear answers)'},4000);return}S={};save();location.reload()};
+var rb=document.getElementById('reset'),armed=false;rb.onclick=function(){if(!armed){armed=true;rb.textContent='اضغط مرة ثانية للتأكيد';setTimeout(function(){armed=false;rb.textContent='ابدأ من جديد (امسح الإجابات)'},4000);return}S={};save();location.reload()};
 route();
 })();
 </script>
