@@ -67,6 +67,35 @@ table.t th{background:var(--soft2)}
 .foot{text-align:center;color:var(--mut);font-size:13px;margin-top:24px}
 .tag{display:inline-block;font-size:13px;background:var(--soft2);color:var(--acc2);border-radius:999px;padding:1px 9px;margin-inline-start:4px}
 </style>
+<style>
+.tk-g{margin:18px 0 6px;font-size:1.05em;color:var(--acc)}
+.tk{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0}
+.tk-b{display:inline-block;font-size:.78em;padding:2px 10px;border-radius:99px;background:var(--soft);color:var(--acc);font-weight:700;margin-left:6px;vertical-align:middle}
+.tk-b.ct{background:var(--acc);color:#fff}
+.tk-q{margin:8px 0;line-height:1.9}
+.tk-a{display:none;background:var(--soft2);border-radius:10px;padding:10px 12px;margin-top:8px;line-height:1.9}
+.tk-a.on{display:block;animation:tkin .35s ease}
+@keyframes tkin{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.tk-k{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.tk-k .btn{padding:6px 14px;font-size:.9em}
+.tk.ok{border-color:#2e9d5b}.tk.no{border-color:#d2554a}
+.dg{margin:14px 0}
+.dg svg{width:100%;max-width:560px;display:block;margin:6px auto;touch-action:manipulation}
+.dg svg text{font-family:inherit;pointer-events:none}
+.dg [data-p]{cursor:pointer;transition:filter .25s,opacity .25s,transform .25s}
+.dg [data-p]:hover{filter:brightness(1.12)}
+.dg [data-p].sel{filter:drop-shadow(0 0 6px #ffc400) drop-shadow(0 0 2px #ffc400);stroke:#ffc400;stroke-width:3}
+.dg.dim [data-p]:not(.sel){opacity:.45}
+.dg-info{background:var(--soft2);border-radius:12px;padding:10px 14px;min-height:64px;line-height:1.9}
+.dg-info b{color:var(--acc)}
+.dg-row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:8px 0}
+.dg-chips{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:6px 0}
+.dg-chips button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:4px 12px;font:inherit;font-size:.85em;cursor:pointer}
+.dg-chips button.sel{background:var(--acc);color:#fff;border-color:var(--acc)}
+@keyframes flow{to{stroke-dashoffset:-40}}
+.flow{stroke-dasharray:8 12;animation:flow 1.2s linear infinite}
+@media (prefers-reduced-motion:reduce){.flow{animation:none}}
+</style>
 </head>
 <body>
 <header><div class="in">
@@ -79,6 +108,8 @@ table.t th{background:var(--soft2)}
  <a href="#l2" data-v="l2">الدرس ٢: تحولات الطاقة</a>
  <a href="#test" data-v="test">اختبار الفصل</a>
  <a href="#unit" data-v="unit">اختبار الوحدة</a>
+ <a href="#think" data-v="think">فكّر وعلّل</a>
+ <a href="#draw" data-v="draw">رسومات تفاعلية</a>
 </nav>
 <main>
 
@@ -98,6 +129,8 @@ table.t th{background:var(--soft2)}
  <a class="card lesson" href="#l2"><h2>الدرس ٢: تحولات الطاقة</h2><div class="big">قانون حفظ الطاقة، تحولات في السيارة والعضلات والمذياع، انتقال الحرارة، المولد والتوربين، محطات الطاقة</div><div class="bar"><i id="pb-l2"></i></div></a>
  <a class="card lesson" href="#test"><h2>اختبار الفصل</h2><div class="big">أسئلة مراجعة الفصل ٤ من الكتاب</div><div class="bar"><i id="pb-test"></i></div></a>
  <a class="card lesson" href="#unit"><h2>اختبار الوحدة</h2><div class="big">الاختبار المقنن للوحدة الثانية (الفصلان ٣ و٤) من الكتاب</div><div class="bar"><i id="pb-unit"></i></div></a>
+ <a class="card lesson" href="#think"><h2>فكّر وعلّل</h2><div class="big">التفكير الناقد، علل، اذكر، عدد، وضّح: من أسئلة الكتاب مع إجابات نموذجية</div></a>
+ <a class="card lesson" href="#draw"><h2>رسومات تفاعلية</h2><div class="big">اضغط على أجزاء الرسم وتعرّف عليها، وشغّل الحركة</div></a>
  <div class="row" style="justify-content:center"><button class="btn ghost" id="reset">ابدأ من جديد (مسح الإجابات)</button></div>
 </div></section>
 
@@ -215,6 +248,50 @@ table.t th{background:var(--soft2)}
  </div>
 </section>
 
+<section class="view" id="v-think">
+ <div class="card"><h2>فكّر وعلّل</h2>
+ <div class="big">أسئلة «اختبر نفسك» و«التفكير الناقد» من كتابك، ومعها أسئلة علل واذكر وعدد. حاول تجاوب في دفترك أول، بعدين اضغط «اعرض الإجابة» وقارن.</div>
+ <div id="tk-box"></div></div>
+</section>
+<section class="view" id="v-draw">
+ <div class="card"><h2>رسومات تفاعلية</h2>
+ <div class="big">اضغط على أي جزء في الرسم عشان تعرف اسمه ووظيفته. وفي بعض الرسومات زر يشغّل الحركة خطوة خطوة.</div>
+<h3>الأرجوحة: طاقة الوضع والطاقة الحركية</h3>
+<div class="dg" data-dg="sw">
+<svg viewBox="0 0 400 300" role="img" aria-label="أرجوحة وشريطا الطاقة">
+ <rect x="150" y="22" width="100" height="10" rx="4" fill="#8a6b4a"/>
+ <path d="M90 200 Q200 260 310 200" fill="none" stroke="#c9b48f" stroke-width="2" stroke-dasharray="5 5"/>
+ <g id="sw-arm" style="transition:transform 1s ease-in-out;transform-origin:200px 30px"><line x1="200" y1="30" x2="200" y2="220" stroke="#6b4f33" stroke-width="4"/><rect x="178" y="218" width="44" height="12" rx="4" fill="#d97706"/><circle cx="200" cy="205" r="12" fill="#f59e0b"/></g>
+ <g data-p="C"><circle cx="85" cy="185" r="15" fill="#ffffff" stroke="#d97706" stroke-width="3"/><text x="85" y="191" text-anchor="middle" font-size="13" fill="#7a3d00">ج</text></g>
+ <g data-p="M"><circle cx="265" cy="225" r="13" fill="#ffffff" stroke="#d97706" stroke-width="3"/><text x="265" y="230" text-anchor="middle" font-size="12" fill="#7a3d00">م</text></g>
+ <g data-p="B"><circle cx="200" cy="250" r="15" fill="#ffffff" stroke="#d97706" stroke-width="3"/><text x="200" y="256" text-anchor="middle" font-size="13" fill="#7a3d00">ب</text></g>
+ <g data-p="A"><circle cx="315" cy="185" r="15" fill="#ffffff" stroke="#d97706" stroke-width="3"/><text x="315" y="191" text-anchor="middle" font-size="13" fill="#7a3d00">أ</text></g>
+ <rect x="20" y="170" width="22" height="120" fill="none" stroke="#bbb"/><rect id="sw-pe" x="20" y="170" width="22" height="120" fill="#7c3aed" style="transition:transform 1s ease-in-out;transform-origin:31px 290px"/>
+ <rect x="48" y="170" width="22" height="120" fill="none" stroke="#bbb"/><rect id="sw-ke" x="48" y="170" width="22" height="120" fill="#16a34a" style="transition:transform 1s ease-in-out;transform-origin:59px 290px;transform:scaleY(0)"/>
+ <text x="31" y="160" text-anchor="middle" font-size="11" fill="#7c3aed">وضع</text><text x="59" y="160" text-anchor="middle" font-size="11" fill="#16a34a">حركية</text>
+</svg>
+<div class="dg-row"><button class="btn dg-play" type="button">شغّل الأرجوحة</button><button class="btn ghost dg-clear" type="button">مسح التحديد</button></div>
+<div class="dg-chips"></div>
+<div class="dg-info"></div>
+</div>
+<h3>من الوقود إلى الكهرباء</h3>
+<div class="dg" data-dg="pw">
+<svg viewBox="0 0 420 170" role="img" aria-label="سلسلة تحولات الطاقة في محطة الكهرباء">
+ <defs><marker id="ah4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#888"/></marker></defs>
+ <path d="M342 70 L322 70 M262 70 L242 70 M182 70 L162 70 M102 70 L82 70" stroke="#888" stroke-width="3" marker-end="url(#ah4)"/>
+ <g data-p="fu"><rect x="345" y="40" width="65" height="60" rx="10" fill="#57534e"/><text x="377" y="75" text-anchor="middle" font-size="12" fill="#fff">الوقود</text><text x="377" y="125" text-anchor="middle" font-size="11" fill="currentColor">كيميائية</text></g>
+ <g data-p="bo"><rect x="265" y="40" width="55" height="60" rx="10" fill="#ef4444"/><text x="292" y="75" text-anchor="middle" font-size="12" fill="#fff">المرجل</text><text x="292" y="125" text-anchor="middle" font-size="11" fill="currentColor">حرارية</text></g>
+ <g data-p="tu"><circle cx="212" cy="70" r="28" fill="#0ea5e9"/><path d="M212 44 L212 96 M186 70 L238 70 M194 52 L230 88 M230 52 L194 88" stroke="#fff" stroke-width="3"/><text x="212" y="125" text-anchor="middle" font-size="11" fill="currentColor">التوربين: حركية</text></g>
+ <g data-p="ge"><rect x="105" y="40" width="55" height="60" rx="10" fill="#facc15"/><text x="132" y="75" text-anchor="middle" font-size="12" fill="#4a3a00">المولد</text><text x="132" y="125" text-anchor="middle" font-size="11" fill="currentColor">كهربائية</text></g>
+ <g data-p="ho"><path d="M15 70 L45 42 L75 70 L75 100 L15 100Z" fill="#22c55e"/><text x="45" y="90" text-anchor="middle" font-size="11" fill="#fff">المنازل</text></g>
+</svg>
+<div class="dg-row"><button class="btn dg-play" type="button">شغّل السلسلة</button><button class="btn ghost dg-clear" type="button">مسح التحديد</button></div>
+<div class="dg-chips"></div>
+<div class="dg-info"></div>
+</div>
+
+ </div>
+</section>
 <div class="score" id="score">أنجزت ٠ من ٠</div>
 <div class="foot">من كتاب العلوم · الصف الثاني المتوسط · الفصل الدراسي الأول</div>
 </main>
@@ -356,7 +433,7 @@ function upd(){
  ['l1','l2','test','unit'].forEach(function(s){var n=Q[s].length,a=0;for(var i=0;i<n;i++)if(S[s+'-'+i]!=null)a++;var b=document.getElementById('pb-'+s);if(b)b.style.width=(a/n*100)+'%'});
  var sc=document.getElementById('score');
  if(curV==='home'){var t=0,a=0,r=0;['l1','l2','test','unit'].forEach(function(s){Q[s].forEach(function(_,i){t++;if(S[s+'-'+i]!=null){a++;r+=S[s+'-'+i]}})});sc.textContent='الفصل كله: أنجزت '+AR(a)+' من '+AR(t)+' · صح '+AR(r);return}
- var n=Q[curV].length,a2=0,r2=0;for(var i=0;i<n;i++)if(S[curV+'-'+i]!=null){a2++;r2+=S[curV+'-'+i]}
+ if(!Q[curV]){sc.textContent='';return}var n=Q[curV].length,a2=0,r2=0;for(var i=0;i<n;i++)if(S[curV+'-'+i]!=null){a2++;r2+=S[curV+'-'+i]}
  sc.textContent='أنجزت '+AR(a2)+' من '+AR(n)+' · صح '+AR(r2);
 }
 function route(){var v=(location.hash||'#home').slice(1);if(!document.getElementById('v-'+v))v='home';curV=v;
@@ -366,6 +443,100 @@ function route(){var v=(location.hash||'#home').slice(1);if(!document.getElement
 window.addEventListener('hashchange',route);
 var rb=document.getElementById('reset'),armed=false;rb.onclick=function(){if(!armed){armed=true;rb.textContent='اضغط مرة ثانية للتأكيد';setTimeout(function(){armed=false;rb.textContent='ابدأ من جديد (مسح الإجابات)'},4000);return}S={};save();location.reload()};
 route();
+})();
+</script>
+<script>
+var THINK=[
+{t:'الدرس ١: ما الطاقة؟ (اختبر نفسك)',q:[
+ {k:'علل',q:'فسّر لماذا يسبب تصادم سيارتين مسرعتين أضرارًا أكثر من تصادم سيارتين بطيئتين؟',a:'لأن الطاقة الحركية تزداد بزيادة السرعة، فالسيارتان المسرعتان تملكان طاقة حركية أكبر تنتقل عند التصادم وتحدث تغييرًا (ضررًا) أكبر.'},
+ {k:'صف',q:'صف تحولات الطاقة عند حرق قطعة من الخشب.',a:'تتحول الطاقة الكيميائية المخزنة في الخشب إلى طاقة حرارية وطاقة ضوئية (إشعاعية).'},
+ {k:'حدد',q:'حدد شكل الطاقة الذي يتحول إلى طاقة حرارية في جسمك.',a:'الطاقة الكيميائية المخزنة في الطعام، تتحول بالتفاعلات الكيميائية في الجسم.'},
+ {k:'وضّح',q:'وضّح كيف يمكن لزهريتين موضوعتين إحداهما إلى جانب الأخرى على رف أن يكون لإحداهما طاقة وضع أكبر من الأخرى؟',a:'لهما الارتفاع نفسه، لكن طاقة الوضع تزداد بزيادة الكتلة، فالزهرية ذات الكتلة الأكبر طاقة وضعها أكبر.'},
+ {k:'التفكير الناقد',q:'كرة قدم وكرة تنس لهما الطاقة الحركية نفسها. أيهما تتحرك بسرعة أكبر؟ وإذا تحركتا بالسرعة نفسها فأيهما طاقتها الحركية أكبر؟',a:'كرة التنس أسرع لأن كتلتها أقل. وإذا تحركتا بالسرعة نفسها فكرة القدم طاقتها الحركية أكبر لأن كتلتها أكبر.'}
+]},
+{t:'الدرس ٢: تحولات الطاقة (اختبر نفسك)',q:[
+ {k:'صف',q:'صف تغير طاقتي الحركة والوضع لكرة سلة عند رميها نحو السلة.',a:'في أثناء صعودها تتحول طاقتها الحركية إلى طاقة وضع فتقل سرعتها، وفي أعلى نقطة تكون طاقة الوضع أكبر ما يمكن، ثم في أثناء نزولها تتحول طاقة الوضع إلى طاقة حركية. الطاقة الكلية لا تتغير.'},
+ {k:'وضّح',q:'هل يكتسب جسمك أو يفقد طاقة حرارية إذا كانت درجة حرارته ٣٧°س ودرجة حرارة الهواء حولك ٢٥°س؟',a:'يفقد طاقة حرارية، لأن الطاقة الحرارية تنتقل من الجسم الأعلى حرارة إلى الأقل حرارة فقط.'},
+ {k:'صف',q:'صف عملية يتم فيها تحول الطاقة الكيميائية إلى طاقة حرارية.',a:'الاحتراق، مثل حرق الوقود أو الخشب، أو هضم الطعام في جسمك.'},
+ {k:'التفكير الناقد',q:'مصباح ضوئي يحول ٪١٠ من الطاقة الكهربائية إلى طاقة إشعاعية. كوّن فرضية حول الشكل الآخر للطاقة الناتجة.',a:'الطاقة الباقية (٪٩٠) تتحول إلى طاقة حرارية، لذلك يسخن المصباح.'}
+]},
+{t:'مراجعة الفصل ٤: التفكير الناقد',q:[
+ {k:'التفكير الناقد|وضّح',q:'وضّح كيف تبين حركة الأرجوحة التحولات بين طاقة الوضع والطاقة الحركية.',a:'في أعلى نقطة تكون طاقة الوضع أكبر ما يمكن والحركية أقل ما يمكن. عند نزولها تتحول طاقة الوضع إلى حركية، فتكون الحركية أكبر ما يمكن في أدنى نقطة، ثم تتحول إلى طاقة وضع عند صعودها للجهة الأخرى.'},
+ {k:'التفكير الناقد|وضّح',q:'وضّح ما يحدث للطاقة الحركية للوح تزلج يتحرك على سطح مستوٍ وتتباطأ سرعته حتى يتوقف.',a:'تتحول طاقته الحركية بسبب الاحتكاك إلى طاقة حرارية (وبعضها صوت)، ولا تفنى.'},
+ {k:'التفكير الناقد|اذكر',q:'اذكر تحولات الطاقة خلال تحميص الخبز في المحمصة الكهربائية.',a:'تتحول الطاقة الكهربائية إلى طاقة حرارية وطاقة إشعاعية (ضوء) في أسلاك المحمصة، والحرارة تحمّص الخبز.'},
+ {k:'التفكير الناقد|قارن',q:'وضّح الاختلاف بين قانون حفظ الطاقة وبين المحافظة على الطاقة وترشيدها.',a:'قانون حفظ الطاقة: الطاقة لا تستحدث ولا تفنى إلا بقدرة الله تعالى، وإنما تتحول من شكل إلى آخر. أما المحافظة على الطاقة وترشيدها فهي تقليل استهلاكنا لمصادر الطاقة مثل الوقود والكهرباء حتى لا تنفد.'},
+ {k:'التفكير الناقد',q:'ما تحولات الطاقة عند تمليس قطعة خشب بورق الصنفرة حتى تصبح ساخنة؟',a:'الطاقة الكيميائية في عضلاتك ← طاقة حركية لورق الصنفرة ← طاقة حرارية بسبب الاحتكاك.'},
+ {k:'رتّب',q:'رتّب تحولات الطاقة في محطة توليد تعمل بالنفط أو الغاز الطبيعي.',a:'الكيميائية في الوقود ← الحرارية في الماء ← الحركية في البخار ← الحركية في التوربين ← الكهربائية من المولد.'}
+]}
+];
+var SW={A:{ang:-38,pe:100,ke:0},B:{ang:0,pe:0,ke:100},C:{ang:38,pe:100,ke:0},M:{ang:-19,pe:50,ke:50}};
+function swSet(w,s){var g=w.querySelector('#sw-arm');if(!g)return;g.style.transform='rotate('+s.ang+'deg)';
+ w.querySelector('#sw-pe').style.transform='scaleY('+(s.pe/100)+')';w.querySelector('#sw-ke').style.transform='scaleY('+(s.ke/100)+')'}
+var DIAG={
+sw:{hint:'اضغط موضعًا للأرجوحة وراقب شريطي الطاقة، أو شغّل الحركة.',ms:1300,
+ parts:{
+  A:['أعلى نقطة (يمين)','الأرجوحة ساكنة لحظيًا: طاقة الوضع أكبر ما يمكن، والطاقة الحركية صفر تقريبًا.'],
+  M:['في منتصف النزول','جزء من طاقة الوضع تحول إلى طاقة حركية؛ السرعة تزداد.'],
+  B:['أدنى نقطة','طاقة الوضع أقل ما يمكن، والطاقة الحركية أكبر ما يمكن (أسرع ما تكون).'],
+  C:['أعلى نقطة (يسار)','تحولت الطاقة الحركية إلى طاقة وضع مرة أخرى. الطاقة الكلية لا تتغير (بإهمال الاحتكاك ومقاومة الهواء).']
+ },
+ path:['A','M','B','C','B','M','A'],
+ on:function(p,w){if(SW[p])swSet(w,SW[p])},
+ init:function(w){swSet(w,SW.A)}},
+pw:{hint:'اضغط مرحلة من مراحل توليد الكهرباء، أو شغّل السلسلة.',ms:1500,
+ parts:{
+  fu:['الوقود (نفط أو غاز طبيعي أو فحم)','طاقة كيميائية مخزنة. حرقه يحولها إلى طاقة حرارية.'],
+  bo:['المرجل','الطاقة الحرارية تغلي الماء فيتحول إلى بخار.'],
+  tu:['التوربين','البخار السريع يدير شفرات التوربين: طاقة حركية.'],
+  ge:['المولد الكهربائي','يحول الطاقة الحركية إلى طاقة كهربائية بدوران ملف داخل مجال مغناطيسي.'],
+  ho:['المنازل','تصلها الطاقة الكهربائية فتتحول إلى ضوء وحرارة وحركة.']
+ },
+ path:['fu','bo','tu','ge','ho']}
+};
+
+(function(){
+var KK='tk-'+location.pathname;var M={};try{M=JSON.parse(localStorage.getItem(KK)||'{}')}catch(e){}
+function sv(){try{localStorage.setItem(KK,JSON.stringify(M))}catch(e){}}
+var box=document.getElementById('tk-box');
+THINK.forEach(function(g,gi){
+ var h=document.createElement('h3');h.className='tk-g';h.textContent=g.t;box.appendChild(h);
+ g.q.forEach(function(it,i){
+  var id=gi+'-'+i,c=document.createElement('div');c.className='tk';
+  var hd=document.createElement('div');
+  it.k.split('|').forEach(function(k){var b=document.createElement('span');b.className='tk-b'+(k==='التفكير الناقد'?' ct':'');b.textContent=k;hd.appendChild(b)});
+  var q=document.createElement('div');q.className='tk-q';q.textContent=it.q;
+  var a=document.createElement('div');a.className='tk-a';a.innerHTML='<b>الإجابة:</b> '+it.a;
+  var row=document.createElement('div');row.className='tk-k';
+  var sb=document.createElement('button');sb.className='btn ghost';sb.textContent='اعرض الإجابة';
+  var y=document.createElement('button');y.className='btn ghost';y.textContent='عرفتها ✓';y.hidden=true;
+  var n=document.createElement('button');n.className='btn ghost';n.textContent='أحتاج أراجعها';n.hidden=true;
+  sb.onclick=function(){var on=a.classList.toggle('on');sb.textContent=on?'أخفِ الإجابة':'اعرض الإجابة';y.hidden=n.hidden=!on};
+  function mark(v){M[id]=v;sv();c.classList.toggle('ok',v===1);c.classList.toggle('no',v===0)}
+  y.onclick=function(){mark(1)};n.onclick=function(){mark(0)};
+  if(M[id]!=null){c.classList.toggle('ok',M[id]===1);c.classList.toggle('no',M[id]===0)}
+  row.appendChild(sb);row.appendChild(y);row.appendChild(n);
+  c.appendChild(hd);c.appendChild(q);c.appendChild(row);c.appendChild(a);box.appendChild(c);
+ });
+});
+document.querySelectorAll('.dg').forEach(function(w){
+ var info=DIAG[w.getAttribute('data-dg')],out=w.querySelector('.dg-info'),timer=null;
+ var chips=w.querySelector('.dg-chips');
+ function sel(p){
+  w.querySelectorAll('[data-p]').forEach(function(e){e.classList.toggle('sel',e.getAttribute('data-p')===p)});
+  if(chips)chips.querySelectorAll('button').forEach(function(b){b.classList.toggle('sel',b.getAttribute('data-c')===p)});
+  w.classList.toggle('dim',!!p);
+  var d=info.parts[p];out.innerHTML=d?'<b>'+d[0]+'</b>: '+d[1]:info.hint;
+  if(info.on)info.on(p,w);
+ }
+ if(chips)Object.keys(info.parts).forEach(function(p){var b=document.createElement('button');b.type='button';b.setAttribute('data-c',p);b.textContent=info.parts[p][0];b.onclick=function(){stop();sel(p)};chips.appendChild(b)});
+ w.querySelectorAll('[data-p]').forEach(function(e){e.addEventListener('click',function(){stop();sel(e.getAttribute('data-p'))})});
+ function stop(){if(timer){clearTimeout(timer);timer=null}}
+ var pb=w.querySelector('.dg-play');
+ if(pb&&info.path)pb.onclick=function(){stop();var i=0;(function step(){if(i>=info.path.length){timer=null;return}sel(info.path[i]);i++;timer=setTimeout(step,info.ms||1700)})()};
+ var rb=w.querySelector('.dg-clear');if(rb)rb.onclick=function(){stop();sel(null)};
+ out.innerHTML=info.hint;
+ if(info.init)info.init(w);
+});
 })();
 </script>
 </body>

@@ -67,6 +67,35 @@ table.t th{background:var(--soft2)}
 .foot{text-align:center;color:var(--mut);font-size:13px;margin-top:24px}
 .tag{display:inline-block;font-size:13px;background:var(--soft2);color:var(--acc2);border-radius:999px;padding:1px 9px;margin-inline-start:4px}
 </style>
+<style>
+.tk-g{margin:18px 0 6px;font-size:1.05em;color:var(--acc)}
+.tk{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0}
+.tk-b{display:inline-block;font-size:.78em;padding:2px 10px;border-radius:99px;background:var(--soft);color:var(--acc);font-weight:700;margin-left:6px;vertical-align:middle}
+.tk-b.ct{background:var(--acc);color:#fff}
+.tk-q{margin:8px 0;line-height:1.9}
+.tk-a{display:none;background:var(--soft2);border-radius:10px;padding:10px 12px;margin-top:8px;line-height:1.9}
+.tk-a.on{display:block;animation:tkin .35s ease}
+@keyframes tkin{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.tk-k{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.tk-k .btn{padding:6px 14px;font-size:.9em}
+.tk.ok{border-color:#2e9d5b}.tk.no{border-color:#d2554a}
+.dg{margin:14px 0}
+.dg svg{width:100%;max-width:560px;display:block;margin:6px auto;touch-action:manipulation}
+.dg svg text{font-family:inherit;pointer-events:none}
+.dg [data-p]{cursor:pointer;transition:filter .25s,opacity .25s,transform .25s}
+.dg [data-p]:hover{filter:brightness(1.12)}
+.dg [data-p].sel{filter:drop-shadow(0 0 6px #ffc400) drop-shadow(0 0 2px #ffc400);stroke:#ffc400;stroke-width:3}
+.dg.dim [data-p]:not(.sel){opacity:.45}
+.dg-info{background:var(--soft2);border-radius:12px;padding:10px 14px;min-height:64px;line-height:1.9}
+.dg-info b{color:var(--acc)}
+.dg-row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:8px 0}
+.dg-chips{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:6px 0}
+.dg-chips button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:4px 12px;font:inherit;font-size:.85em;cursor:pointer}
+.dg-chips button.sel{background:var(--acc);color:#fff;border-color:var(--acc)}
+@keyframes flow{to{stroke-dashoffset:-40}}
+.flow{stroke-dasharray:8 12;animation:flow 1.2s linear infinite}
+@media (prefers-reduced-motion:reduce){.flow{animation:none}}
+</style>
 </head>
 <body>
 <header><div class="in">
@@ -78,6 +107,8 @@ table.t th{background:var(--soft2)}
  <a href="#l1" data-v="l1">الدرس ١: أسلوب العلم</a>
  <a href="#l2" data-v="l2">الدرس ٢: حل المشكلات بطريقة علمية</a>
  <a href="#test" data-v="test">اختبار الفصل</a>
+ <a href="#think" data-v="think">فكّر وعلّل</a>
+ <a href="#draw" data-v="draw">رسومات تفاعلية</a>
 </nav>
 <main>
 
@@ -96,6 +127,8 @@ table.t th{background:var(--soft2)}
  <a class="card lesson" href="#l1"><h2>الدرس ١: أسلوب العلم</h2><div class="big">العلم، التقنية، علم الآثار، الجيولوجيا، مراحل التنقيب، ابن الهيثم</div><div class="bar"><i id="pb-l1"></i></div></a>
  <a class="card lesson" href="#l2"><h2>الدرس ٢: حل المشكلات بطريقة علمية</h2><div class="big">خطوات الطريقة العلمية، الفرضية، المتغيرات والثوابت والضابط، تجربة النبات</div><div class="bar"><i id="pb-l2"></i></div></a>
  <a class="card lesson" href="#test"><h2>اختبار الفصل</h2><div class="big">أسئلة مراجعة الفصل ١ من الكتاب</div><div class="bar"><i id="pb-test"></i></div></a>
+ <a class="card lesson" href="#think"><h2>فكّر وعلّل</h2><div class="big">التفكير الناقد، علل، اذكر، عدد، وضّح: من أسئلة الكتاب مع إجابات نموذجية</div></a>
+ <a class="card lesson" href="#draw"><h2>رسومات تفاعلية</h2><div class="big">اضغط على أجزاء الرسم وتعرّف عليها، وشغّل الحركة</div></a>
  <div class="row" style="justify-content:center"><button class="btn ghost" id="reset">ابدأ من جديد (مسح الإجابات)</button></div>
 </div></section>
 
@@ -200,6 +233,48 @@ table.t th{background:var(--soft2)}
  </div>
 </section>
 
+<section class="view" id="v-think">
+ <div class="card"><h2>فكّر وعلّل</h2>
+ <div class="big">أسئلة «اختبر نفسك» و«التفكير الناقد» من كتابك، ومعها أسئلة علل واذكر وعدد. حاول تجاوب في دفترك أول، بعدين اضغط «اعرض الإجابة» وقارن.</div>
+ <div id="tk-box"></div></div>
+</section>
+<section class="view" id="v-draw">
+ <div class="card"><h2>رسومات تفاعلية</h2>
+ <div class="big">اضغط على أي جزء في الرسم عشان تعرف اسمه ووظيفته. وفي بعض الرسومات زر يشغّل الحركة خطوة خطوة.</div>
+<h3>خطوات الطريقة العلمية</h3>
+<div class="dg" data-dg="sm">
+<svg viewBox="0 0 400 330" role="img" aria-label="خطوات الطريقة العلمية">
+ <g font-size="13">
+ <g data-p="s1"><rect x="210" y="10" width="170" height="50" rx="14" fill="#e0e7ff"/><text x="295" y="40" text-anchor="middle" fill="#1e3a8a">١ تحديد المشكلة</text></g>
+ <g data-p="s2"><rect x="20" y="10" width="170" height="50" rx="14" fill="#dbeafe"/><text x="105" y="40" text-anchor="middle" fill="#1e3a8a">٢ الملاحظة</text></g>
+ <g data-p="s3"><rect x="210" y="90" width="170" height="50" rx="14" fill="#fef3c7"/><text x="295" y="120" text-anchor="middle" fill="#78350f">٣ وضع فرضية</text></g>
+ <g data-p="s4"><rect x="20" y="90" width="170" height="50" rx="14" fill="#fde68a"/><text x="105" y="120" text-anchor="middle" fill="#78350f">٤ اختبار الفرضية</text></g>
+ <g data-p="s5"><rect x="210" y="170" width="170" height="50" rx="14" fill="#dcfce7"/><text x="295" y="200" text-anchor="middle" fill="#14532d">٥ جمع البيانات</text></g>
+ <g data-p="s6"><rect x="20" y="170" width="170" height="50" rx="14" fill="#bbf7d0"/><text x="105" y="200" text-anchor="middle" fill="#14532d">٦ تحليل البيانات</text></g>
+ <g data-p="s7"><rect x="210" y="250" width="170" height="50" rx="14" fill="#fce7f3"/><text x="295" y="280" text-anchor="middle" fill="#831843">٧ استخلاص النتائج</text></g>
+ <g data-p="s8"><rect x="20" y="250" width="170" height="50" rx="14" fill="#fbcfe8"/><text x="105" y="280" text-anchor="middle" fill="#831843">٨ التواصل في النتائج</text></g>
+ </g>
+</svg>
+<div class="dg-row"><button class="btn dg-play" type="button">شغّل الخطوات</button><button class="btn ghost dg-clear" type="button">مسح التحديد</button></div>
+<div class="dg-chips"></div>
+<div class="dg-info"></div>
+</div>
+<h3>تجربة النبات: المتغيرات والثوابت</h3>
+<div class="dg" data-dg="pl">
+<svg viewBox="0 0 400 260" role="img" aria-label="تجربة ري النبات">
+ <g data-p="a"><path d="M300 120 q-6 -20 -22 -24 M300 120 q8 -14 24 -16" stroke="#a3a35a" stroke-width="4" fill="none"/><line x1="300" y1="150" x2="300" y2="120" stroke="#8a8a40" stroke-width="4"/><path d="M275 150 h50 l-8 45 h-34z" fill="#c2703d"/><text x="300" y="215" text-anchor="middle" font-size="13" fill="currentColor">أ: مرة واحدة</text></g>
+ <g data-p="b"><line x1="200" y1="150" x2="200" y2="85" stroke="#6b8f2a" stroke-width="4"/><path d="M200 100 q-14 4 -20 18 M200 95 q14 2 20 16" stroke="#9cae4a" stroke-width="5" fill="none"/><path d="M175 150 h50 l-8 45 h-34z" fill="#c2703d"/><text x="200" y="215" text-anchor="middle" font-size="13" fill="currentColor">ب: يوميًا</text></g>
+ <g data-p="c"><line x1="100" y1="150" x2="100" y2="55" stroke="#2f7d32" stroke-width="4"/><ellipse cx="85" cy="75" rx="15" ry="7" fill="#3fa34d"/><ellipse cx="115" cy="90" rx="15" ry="7" fill="#3fa34d"/><ellipse cx="86" cy="110" rx="15" ry="7" fill="#3fa34d"/><ellipse cx="114" cy="62" rx="13" ry="6" fill="#3fa34d"/><path d="M75 150 h50 l-8 45 h-34z" fill="#c2703d"/><text x="100" y="215" text-anchor="middle" font-size="13" fill="currentColor">ج: أسبوعيًا</text></g>
+ <g data-p="iv"><rect x="20" y="228" width="110" height="28" rx="8" fill="#e0e7ff"/><text x="75" y="247" text-anchor="middle" font-size="12" fill="#1e3a8a">المتغير المستقل</text></g>
+ <g data-p="dv"><rect x="145" y="228" width="110" height="28" rx="8" fill="#dcfce7"/><text x="200" y="247" text-anchor="middle" font-size="12" fill="#14532d">المتغير التابع</text></g>
+ <g data-p="cs"><rect x="270" y="228" width="110" height="28" rx="8" fill="#fef3c7"/><text x="325" y="247" text-anchor="middle" font-size="12" fill="#78350f">الثوابت</text></g>
+</svg>
+<div class="dg-chips"></div>
+<div class="dg-info"></div>
+</div>
+
+ </div>
+</section>
 <div class="score" id="score">أنجزت ٠ من ٠</div>
 <div class="foot">من كتاب العلوم · الصف الثاني المتوسط · الفصل الدراسي الأول</div>
 </main>
@@ -319,7 +394,7 @@ function upd(){
  ['l1','l2','test'].forEach(function(s){var n=Q[s].length,a=0;for(var i=0;i<n;i++)if(S[s+'-'+i]!=null)a++;var b=document.getElementById('pb-'+s);if(b)b.style.width=(a/n*100)+'%'});
  var sc=document.getElementById('score');
  if(curV==='home'){var t=0,a=0,r=0;['l1','l2','test'].forEach(function(s){Q[s].forEach(function(_,i){t++;if(S[s+'-'+i]!=null){a++;r+=S[s+'-'+i]}})});sc.textContent='الفصل كله: أنجزت '+AR(a)+' من '+AR(t)+' · صح '+AR(r);return}
- var n=Q[curV].length,a2=0,r2=0;for(var i=0;i<n;i++)if(S[curV+'-'+i]!=null){a2++;r2+=S[curV+'-'+i]}
+ if(!Q[curV]){sc.textContent='';return}var n=Q[curV].length,a2=0,r2=0;for(var i=0;i<n;i++)if(S[curV+'-'+i]!=null){a2++;r2+=S[curV+'-'+i]}
  sc.textContent='أنجزت '+AR(a2)+' من '+AR(n)+' · صح '+AR(r2);
 }
 function route(){var v=(location.hash||'#home').slice(1);if(!document.getElementById('v-'+v))v='home';curV=v;
@@ -329,6 +404,99 @@ function route(){var v=(location.hash||'#home').slice(1);if(!document.getElement
 window.addEventListener('hashchange',route);
 var rb=document.getElementById('reset'),armed=false;rb.onclick=function(){if(!armed){armed=true;rb.textContent='اضغط مرة ثانية للتأكيد';setTimeout(function(){armed=false;rb.textContent='ابدأ من جديد (مسح الإجابات)'},4000);return}S={};save();location.reload()};
 route();
+})();
+</script>
+<script>
+var THINK=[
+{t:'الدرس ١: أسلوب العلم (اختبر نفسك)',q:[
+ {k:'وضّح',q:'وضّح المقصود بعلم الآثار.',a:'العلم الذي يدرس الأدوات وما خلّفته الحضارات القديمة، ليتعرف حياة الناس الذين عاشوا قديمًا.'},
+ {k:'صف',q:'صف الأشكال الشائعة من التقنية العلمية الحديثة المستخدمة في اكتشاف الآثار.',a:'الحاسوب، وآلات التصوير، والرادار الذي يكشف ما في باطن الأرض قبل الحفر.'},
+ {k:'علل',q:'فسّر لماذا يقوم العلماء بعمل مسح بالرادار لباطن الأرض في المواقع الأثرية قبل مباشرة الحفريات؟',a:'لكشف ما في باطن الأرض وتحديد أماكن الآثار قبل الحفر، فيحفرون في المكان الصحيح ولا يتلفون القطع الأثرية.'},
+ {k:'اذكر',q:'اذكر أمثلة على آثار لحضارات قديمة يدرسها علماء الآثار.',a:'القطع الأثرية مثل الأدوات والأسلحة، ومن المواقع موقع الربذة في منطقة المدينة المنورة، وتعود آثاره إلى نحو مليون ومئتي ألف سنة.'},
+ {k:'التفكير الناقد|علل',q:'لماذا تُرسم خرائط المواقع الأثرية القديمة قبل نقل الآثار منها؟',a:'لتسجيل مكان كل قطعة بدقة قبل نقلها؛ لأن موقع القطعة وعلاقتها بما حولها يساعد العلماء على معرفة كيف عاش الناس هناك، وهذه المعلومة تضيع إذا نُقلت القطعة دون توثيق.'},
+ {k:'قارن',q:'قارن بين العلم والتقنية موضحًا كيف يؤدي التقدم في أحدهما إلى تقدم الآخر.',a:'العلم أسلوب دقيق لفهم العالم من حولنا، والتقنية استعمال المعرفة العلمية للحصول على منتجات وأدوات جديدة. المعرفة العلمية تنتج أدوات جديدة، والأدوات الجديدة (مثل الرادار) تساعد العلماء على اكتشافات علمية جديدة.'}
+]},
+{t:'الدرس ٢: حل المشكلات بطريقة علمية (اختبر نفسك)',q:[
+ {k:'اذكر|عدد',q:'ما الخطوات المتبعة في أي طريقة علمية؟',a:'تحديد المشكلة، الملاحظة، وضع فرضية، اختبار الفرضية (التخطيط للتجربة وتنفيذها)، جمع البيانات، تحليل البيانات، استخلاص النتائج، التواصل في النتائج. ترتيبها قد يختلف، لكن تحديد المشكلة هو الخطوة الأولى دائمًا.'},
+ {k:'وضّح',q:'وضّح كيف تختلف الملاحظات عن الاستنتاجات.',a:'الملاحظة: معلومات نحصل عليها بالحواس وندونها. الاستنتاج: تفسير أو نتيجة مبنية على الملاحظات أو التجربة.'},
+ {k:'قارن',q:'قارن بين العامل الثابت والعامل المتغير في التجربة.',a:'العامل الثابت: يبقى كما هو في كل مجموعات التجربة. العامل المتغير: يتغير؛ فالمستقل يغيّره الباحث، والتابع هو الناتج الذي نقيسه.'},
+ {k:'علل',q:'قوّم: ما أهمية تكرار إجراء التجربة العلمية؟',a:'تكرار التجربة يقلل احتمال الخطأ، ويؤكد أن النتائج صحيحة.'},
+ {k:'التفكير الناقد',q:'قال إسحق نيوتن: «لقد رأيت أبعد من غيري لأنني أقف على أكتاف العمالقة من العلماء الذين سبقوني». ما الذي كان يعنيه؟',a:'أنه بنى اكتشافاته على معارف العلماء الذين سبقوه ونتائجهم، فالعلم يتراكم، ولهذا يتواصل العلماء وينشرون نتائجهم ليبني عليها غيرهم.'}
+]},
+{t:'مراجعة الفصل ١: التفكير الناقد',q:[
+ {k:'التفكير الناقد|استنتج',q:'عثر عالم آثار على قطع أثرية مختلفة موزعة في عدة طبقات. ما الذي يمكن أن يستنتجه عمن كانوا يعيشون قديمًا في هذا المكان؟',a:'أن أناسًا عاشوا في المكان عبر فترات زمنية مختلفة؛ فكل طبقة تمثل فترة، والطبقات السفلى أقدم غالبًا، ومن القطع يستنتج أدواتهم وطريقة حياتهم في كل فترة.'},
+ {k:'التفكير الناقد|علل',q:'فسّر لماذا تُعد العبارة غير صحيحة: «ينحصر عمل العلماء داخل المختبرات».',a:'لأن العلماء يعملون أيضًا خارج المختبرات، مثل علماء الآثار في المواقع الأثرية والجيولوجيين في دراسة الصخور والأرض.'},
+ {k:'التفكير الناقد|وضّح',q:'هل تُحل كل المشكلات العلمية باتباع الخطوات نفسها؟',a:'لا؛ ترتيب الخطوات قد يختلف من مشكلة إلى أخرى، وقد لا تُستعمل كلها، لكن تحديد المشكلة هو الخطوة الأولى دائمًا.'},
+ {k:'التفكير الناقد|علل',q:'قوّم: ما أهمية التدوين الدقيق في أثناء الاستقصاء العلمي؟',a:'يحفظ البيانات صحيحة لتحليلها واستخلاص نتائج سليمة، ويمكّن العلماء الآخرين من إعادة التجربة والتحقق منها والبناء عليها.'}
+]}
+];
+var DIAG={
+sm:{hint:'اضغط أي خطوة لتعرفها، أو شغّل الخطوات بالترتيب.',ms:1500,
+ parts:{
+  s1:['تحديد المشكلة','الخطوة الأولى دائمًا: ما السؤال الذي نريد الإجابة عنه؟'],
+  s2:['الملاحظة','الحصول على المعلومات بالحواس وتدوينها.'],
+  s3:['وضع فرضية','تخمين علمي عن كيفية ارتباط المتغيرات، وهو عبارة يمكن اختبارها.'],
+  s4:['اختبار الفرضية','التخطيط للتجربة ثم تنفيذها، مع تحديد المتغيرات والثوابت والمجموعة الضابطة.'],
+  s5:['جمع البيانات','بيانات كمية (طول، درجة حرارة) ووصفية (أسرع من، أكثر بياضًا).'],
+  s6:['تحليل البيانات','تنظيمها في جداول ورسوم لنرى ماذا تعني.'],
+  s7:['استخلاص النتائج','النتيجة المستخلصة من التجربة: هل تدعم الفرضية؟ وتكرار التجربة يقلل الخطأ.'],
+  s8:['التواصل في النتائج','نشرها للآخرين (مثل المجلات العلمية) ليعيدوا التجربة ويبنوا عليها.']
+ },
+ path:['s1','s2','s3','s4','s5','s6','s7','s8']},
+pl:{hint:'اضغط أصيصًا أو بطاقة لتعرف المتغيرات في تجربة النبات.',
+ parts:{
+  a:['النبات (أ): ري مرة واحدة عند البدء','ذبل بشدة، وطوله ٥٫١ سم.'],
+  b:['النبات (ب): ري يومي','ذبلت معظم أوراقه، وطوله ١٢٫٤ سم.'],
+  c:['النبات (ج): ري أسبوعي','نما جيدًا، وطوله ١٥٫٥ سم. الاستنتاج: الري مرة كل أسبوع هو الأنسب لهذا النبات.'],
+  iv:['المتغير المستقل','العامل الذي يغيّره الباحث: عدد مرات الري.'],
+  dv:['المتغير التابع','الناتج الذي نقيسه: طول النبات ونموه.'],
+  cs:['الثوابت','عوامل تبقى كما هي في كل الأصص، مثل نوع النبات والتربة والضوء.']
+ }}
+};
+
+(function(){
+var KK='tk-'+location.pathname;var M={};try{M=JSON.parse(localStorage.getItem(KK)||'{}')}catch(e){}
+function sv(){try{localStorage.setItem(KK,JSON.stringify(M))}catch(e){}}
+var box=document.getElementById('tk-box');
+THINK.forEach(function(g,gi){
+ var h=document.createElement('h3');h.className='tk-g';h.textContent=g.t;box.appendChild(h);
+ g.q.forEach(function(it,i){
+  var id=gi+'-'+i,c=document.createElement('div');c.className='tk';
+  var hd=document.createElement('div');
+  it.k.split('|').forEach(function(k){var b=document.createElement('span');b.className='tk-b'+(k==='التفكير الناقد'?' ct':'');b.textContent=k;hd.appendChild(b)});
+  var q=document.createElement('div');q.className='tk-q';q.textContent=it.q;
+  var a=document.createElement('div');a.className='tk-a';a.innerHTML='<b>الإجابة:</b> '+it.a;
+  var row=document.createElement('div');row.className='tk-k';
+  var sb=document.createElement('button');sb.className='btn ghost';sb.textContent='اعرض الإجابة';
+  var y=document.createElement('button');y.className='btn ghost';y.textContent='عرفتها ✓';y.hidden=true;
+  var n=document.createElement('button');n.className='btn ghost';n.textContent='أحتاج أراجعها';n.hidden=true;
+  sb.onclick=function(){var on=a.classList.toggle('on');sb.textContent=on?'أخفِ الإجابة':'اعرض الإجابة';y.hidden=n.hidden=!on};
+  function mark(v){M[id]=v;sv();c.classList.toggle('ok',v===1);c.classList.toggle('no',v===0)}
+  y.onclick=function(){mark(1)};n.onclick=function(){mark(0)};
+  if(M[id]!=null){c.classList.toggle('ok',M[id]===1);c.classList.toggle('no',M[id]===0)}
+  row.appendChild(sb);row.appendChild(y);row.appendChild(n);
+  c.appendChild(hd);c.appendChild(q);c.appendChild(row);c.appendChild(a);box.appendChild(c);
+ });
+});
+document.querySelectorAll('.dg').forEach(function(w){
+ var info=DIAG[w.getAttribute('data-dg')],out=w.querySelector('.dg-info'),timer=null;
+ var chips=w.querySelector('.dg-chips');
+ function sel(p){
+  w.querySelectorAll('[data-p]').forEach(function(e){e.classList.toggle('sel',e.getAttribute('data-p')===p)});
+  if(chips)chips.querySelectorAll('button').forEach(function(b){b.classList.toggle('sel',b.getAttribute('data-c')===p)});
+  w.classList.toggle('dim',!!p);
+  var d=info.parts[p];out.innerHTML=d?'<b>'+d[0]+'</b>: '+d[1]:info.hint;
+  if(info.on)info.on(p,w);
+ }
+ if(chips)Object.keys(info.parts).forEach(function(p){var b=document.createElement('button');b.type='button';b.setAttribute('data-c',p);b.textContent=info.parts[p][0];b.onclick=function(){stop();sel(p)};chips.appendChild(b)});
+ w.querySelectorAll('[data-p]').forEach(function(e){e.addEventListener('click',function(){stop();sel(e.getAttribute('data-p'))})});
+ function stop(){if(timer){clearTimeout(timer);timer=null}}
+ var pb=w.querySelector('.dg-play');
+ if(pb&&info.path)pb.onclick=function(){stop();var i=0;(function step(){if(i>=info.path.length){timer=null;return}sel(info.path[i]);i++;timer=setTimeout(step,info.ms||1700)})()};
+ var rb=w.querySelector('.dg-clear');if(rb)rb.onclick=function(){stop();sel(null)};
+ out.innerHTML=info.hint;
+ if(info.init)info.init(w);
+});
 })();
 </script>
 </body>

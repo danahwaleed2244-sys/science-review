@@ -67,6 +67,35 @@ table.t th{background:var(--soft2)}
 .foot{text-align:center;color:var(--mut);font-size:13px;margin-top:24px}
 .tag{display:inline-block;font-size:13px;background:var(--soft2);color:var(--acc2);border-radius:999px;padding:1px 9px;margin-inline-start:4px}
 </style>
+<style>
+.tk-g{margin:18px 0 6px;font-size:1.05em;color:var(--acc)}
+.tk{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0}
+.tk-b{display:inline-block;font-size:.78em;padding:2px 10px;border-radius:99px;background:var(--soft);color:var(--acc);font-weight:700;margin-left:6px;vertical-align:middle}
+.tk-b.ct{background:var(--acc);color:#fff}
+.tk-q{margin:8px 0;line-height:1.9}
+.tk-a{display:none;background:var(--soft2);border-radius:10px;padding:10px 12px;margin-top:8px;line-height:1.9}
+.tk-a.on{display:block;animation:tkin .35s ease}
+@keyframes tkin{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.tk-k{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.tk-k .btn{padding:6px 14px;font-size:.9em}
+.tk.ok{border-color:#2e9d5b}.tk.no{border-color:#d2554a}
+.dg{margin:14px 0}
+.dg svg{width:100%;max-width:560px;display:block;margin:6px auto;touch-action:manipulation}
+.dg svg text{font-family:inherit;pointer-events:none}
+.dg [data-p]{cursor:pointer;transition:filter .25s,opacity .25s,transform .25s}
+.dg [data-p]:hover{filter:brightness(1.12)}
+.dg [data-p].sel{filter:drop-shadow(0 0 6px #ffc400) drop-shadow(0 0 2px #ffc400);stroke:#ffc400;stroke-width:3}
+.dg.dim [data-p]:not(.sel){opacity:.45}
+.dg-info{background:var(--soft2);border-radius:12px;padding:10px 14px;min-height:64px;line-height:1.9}
+.dg-info b{color:var(--acc)}
+.dg-row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:8px 0}
+.dg-chips{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:6px 0}
+.dg-chips button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:4px 12px;font:inherit;font-size:.85em;cursor:pointer}
+.dg-chips button.sel{background:var(--acc);color:#fff;border-color:var(--acc)}
+@keyframes flow{to{stroke-dashoffset:-40}}
+.flow{stroke-dasharray:8 12;animation:flow 1.2s linear infinite}
+@media (prefers-reduced-motion:reduce){.flow{animation:none}}
+</style>
 </head>
 <body>
 <header><div class="in">
@@ -78,6 +107,8 @@ table.t th{background:var(--soft2)}
  <a href="#l1" data-v="l1">الدرس ١: المحاليل والذائبية</a>
  <a href="#l2" data-v="l2">الدرس ٢: الأحماض والقواعد</a>
  <a href="#test" data-v="test">اختبار الفصل</a>
+ <a href="#think" data-v="think">فكّر وعلّل</a>
+ <a href="#draw" data-v="draw">رسومات تفاعلية</a>
 </nav>
 <main>
 
@@ -96,6 +127,8 @@ table.t th{background:var(--soft2)}
  <a class="card lesson" href="#l1"><h2>الدرس ١: المحاليل والذائبية</h2><div class="big">المادة النقية والمخلوط، المذاب والمذيب، أنواع المحاليل، الماء مذيب عام، الذائبية، المشبع، معدل الذوبان، التركيز</div><div class="bar"><i id="pb-l1"></i></div></a>
  <a class="card lesson" href="#l2"><h2>الدرس ٢: المحاليل الحمضية والقاعدية</h2><div class="big">الأحماض والقواعد وخصائصها واستخداماتها، الرقم الهيدروجيني pH، القوة، الكواشف، التعادل</div><div class="bar"><i id="pb-l2"></i></div></a>
  <a class="card lesson" href="#test"><h2>اختبار الفصل</h2><div class="big">أسئلة مراجعة الفصل ٢ من الكتاب</div><div class="bar"><i id="pb-test"></i></div></a>
+ <a class="card lesson" href="#think"><h2>فكّر وعلّل</h2><div class="big">التفكير الناقد، علل، اذكر، عدد، وضّح: من أسئلة الكتاب مع إجابات نموذجية</div></a>
+ <a class="card lesson" href="#draw"><h2>رسومات تفاعلية</h2><div class="big">اضغط على أجزاء الرسم وتعرّف عليها، وشغّل الحركة</div></a>
  <div class="row" style="justify-content:center"><button class="btn ghost" id="reset">ابدأ من جديد (مسح الإجابات)</button></div>
 </div></section>
 
@@ -235,6 +268,43 @@ table.t th{background:var(--soft2)}
  </div>
 </section>
 
+<section class="view" id="v-think">
+ <div class="card"><h2>فكّر وعلّل</h2>
+ <div class="big">أسئلة «اختبر نفسك» و«التفكير الناقد» من كتابك، ومعها أسئلة علل واذكر وعدد. حاول تجاوب في دفترك أول، بعدين اضغط «اعرض الإجابة» وقارن.</div>
+ <div id="tk-box"></div></div>
+</section>
+<section class="view" id="v-draw">
+ <div class="card"><h2>رسومات تفاعلية</h2>
+ <div class="big">اضغط على أي جزء في الرسم عشان تعرف اسمه ووظيفته. وفي بعض الرسومات زر يشغّل الحركة خطوة خطوة.</div>
+<h3>مقياس الرقم الهيدروجيني pH</h3>
+<div class="dg" data-dg="ph">
+<svg viewBox="0 0 420 170" role="img" aria-label="مقياس الرقم الهيدروجيني">
+ <g data-p="sa"><rect x="10" y="40" width="90" height="50" fill="#dc2626"/><text x="55" y="70" text-anchor="middle" font-size="12" fill="#fff">حمض قوي</text></g>
+ <g data-p="wa"><rect x="100" y="40" width="95" height="50" fill="#fb923c"/><text x="147" y="70" text-anchor="middle" font-size="12" fill="#4a1d00">حمض ضعيف</text></g>
+ <g data-p="ne"><rect x="195" y="40" width="30" height="50" fill="#22c55e"/><text x="210" y="70" text-anchor="middle" font-size="12" fill="#fff">٧</text></g>
+ <g data-p="wb"><rect x="225" y="40" width="95" height="50" fill="#3b82f6"/><text x="272" y="70" text-anchor="middle" font-size="12" fill="#fff">قاعدة ضعيفة</text></g>
+ <g data-p="sb"><rect x="320" y="40" width="90" height="50" fill="#6d28d9"/><text x="365" y="70" text-anchor="middle" font-size="12" fill="#fff">قاعدة قوية</text></g>
+ <text x="12" y="30" font-size="12" fill="currentColor">صفر</text><text x="395" y="30" font-size="12" fill="currentColor">١٤</text>
+ <g data-p="x10"><rect x="110" y="115" width="200" height="34" rx="10" fill="#fef3c7"/><text x="210" y="137" text-anchor="middle" font-size="12" fill="#78350f">كل درجة = ١٠ أضعاف</text></g>
+</svg>
+<div class="dg-chips"></div>
+<div class="dg-info"></div>
+<p class="big" style="font-size:.85em">في المقياس كما في الكتاب: الحمضي على جهة الصفر والقاعدي على جهة ١٤.</p>
+</div>
+<h3>لماذا الماء مذيب عام؟</h3>
+<div class="dg" data-dg="wt">
+<svg viewBox="0 0 400 200" role="img" aria-label="جزيء الماء القطبي وذوبان الملح">
+ <g data-p="o"><circle cx="110" cy="100" r="36" fill="#ef4444"/><text x="110" y="106" text-anchor="middle" font-size="16" fill="#fff">O</text><text x="110" y="50" text-anchor="middle" font-size="14" fill="currentColor">−</text></g>
+ <g data-p="h"><circle cx="70" cy="140" r="22" fill="#e5e7eb" stroke="#9ca3af"/><text x="70" y="146" text-anchor="middle" font-size="14" fill="#111">H</text><circle cx="150" cy="140" r="22" fill="#e5e7eb" stroke="#9ca3af"/><text x="150" y="146" text-anchor="middle" font-size="14" fill="#111">H</text><text x="110" y="190" text-anchor="middle" font-size="14" fill="currentColor">+</text></g>
+ <g data-p="na"><circle cx="270" cy="70" r="22" fill="#a855f7"/><text x="270" y="76" text-anchor="middle" font-size="13" fill="#fff">Na⁺</text></g>
+ <g data-p="cl"><circle cx="330" cy="130" r="28" fill="#22c55e"/><text x="330" y="136" text-anchor="middle" font-size="13" fill="#fff">Cl⁻</text></g>
+</svg>
+<div class="dg-chips"></div>
+<div class="dg-info"></div>
+</div>
+
+ </div>
+</section>
 <div class="score" id="score">أنجزت ٠ من ٠</div>
 <div class="foot">من كتاب العلوم · الصف الثاني المتوسط · الفصل الدراسي الأول</div>
 </main>
@@ -369,7 +439,7 @@ function upd(){
  ['l1','l2','test'].forEach(function(s){var n=Q[s].length,a=0;for(var i=0;i<n;i++)if(S[s+'-'+i]!=null)a++;var b=document.getElementById('pb-'+s);if(b)b.style.width=(a/n*100)+'%'});
  var sc=document.getElementById('score');
  if(curV==='home'){var t=0,a=0,r=0;['l1','l2','test'].forEach(function(s){Q[s].forEach(function(_,i){t++;if(S[s+'-'+i]!=null){a++;r+=S[s+'-'+i]}})});sc.textContent='الفصل كله: أنجزت '+AR(a)+' من '+AR(t)+' · صح '+AR(r);return}
- var n=Q[curV].length,a2=0,r2=0;for(var i=0;i<n;i++)if(S[curV+'-'+i]!=null){a2++;r2+=S[curV+'-'+i]}
+ if(!Q[curV]){sc.textContent='';return}var n=Q[curV].length,a2=0,r2=0;for(var i=0;i<n;i++)if(S[curV+'-'+i]!=null){a2++;r2+=S[curV+'-'+i]}
  sc.textContent='أنجزت '+AR(a2)+' من '+AR(n)+' · صح '+AR(r2);
 }
 function route(){var v=(location.hash||'#home').slice(1);if(!document.getElementById('v-'+v))v='home';curV=v;
@@ -379,6 +449,97 @@ function route(){var v=(location.hash||'#home').slice(1);if(!document.getElement
 window.addEventListener('hashchange',route);
 var rb=document.getElementById('reset'),armed=false;rb.onclick=function(){if(!armed){armed=true;rb.textContent='اضغط مرة ثانية للتأكيد';setTimeout(function(){armed=false;rb.textContent='ابدأ من جديد (مسح الإجابات)'},4000);return}S={};save();location.reload()};
 route();
+})();
+</script>
+<script>
+var THINK=[
+{t:'الدرس ١: المحاليل والذائبية (اختبر نفسك)',q:[
+ {k:'قارن',q:'قارن بين المادة النقية والمخلوط، وأعطِ مثالين على كل منهما.',a:'المادة النقية تركيبها ثابت، مثل الماء النقي والذهب. المخلوط مواد غير مترابطة بنسب غير محددة وتنفصل بعمليات فيزيائية، مثل الماء المالح وسلطة الخضار.'},
+ {k:'صف',q:'صف كيف تختلف المخاليط المتجانسة عن غير المتجانسة.',a:'المتجانس (المحلول): مواده مخلوطة بانتظام ولا يمكن تمييزها، مثل الماء المالح. غير المتجانس: مواده غير موزعة بانتظام وتختلف من موضع لآخر ويسهل فصلها، مثل الزيت فوق الماء.'},
+ {k:'وضّح',q:'وضّح كيف يتكون المحلول.',a:'يتكون عندما يذوب المذاب في المذيب، فتنتشر جسيمات المذاب بين جسيمات المذيب بانتظام لتكوّن مخلوطًا متجانسًا.'},
+ {k:'حدد',q:'حدد اسم المحلول الفلزي من نوع صلب-صلب.',a:'السبيكة، مثل النحاس الأصفر (نحاس وخارصين) والفولاذ (حديد وكربون).'},
+ {k:'علل',q:'حدد خاصية الماء التي تجعله مذيبًا عامًا.',a:'أن جزيئاته قطبية: طرف سالب عند الأكسجين وطرف موجب عند الهيدروجين، فيجذب جسيمات مواد كثيرة ويذيبها.'},
+ {k:'صف',q:'صف طريقتين لزيادة سرعة ذوبان المادة.',a:'التحريك، وتسخين المذيب، وتجزئة المذاب إلى قطع صغيرة (زيادة مساحة السطح).'},
+ {k:'استنتج|علل',q:'لماذا يُضاف كلوريد الصوديوم إلى الماء عند صنع مثلجات منزلية؟',a:'لأن الملح المذاب يخفض درجة تجمد الماء، فيصبح مخلوط الثلج والملح أبرد من صفر°س فيتجمد خليط المثلجات.'},
+ {k:'التفكير الناقد|علل',q:'السوائل المستخدمة في محلات غسل الملابس تزيل الشحوم والدهنيات التي لا يزيلها الماء. لماذا؟',a:'لأن الشحوم والدهون غير قطبية، والمذيب يذيب المواد المشابهة له؛ فهذه السوائل غير قطبية مثلها فتذيبها، أما الماء فقطبي.'},
+ {k:'التفكير الناقد|علل',q:'لماذا تُصنع حلقة فتح علب المشروبات الغازية من سبيكة ألومنيوم تختلف عن سبيكة العلبة نفسها؟',a:'لأن خصائص السبيكة تتغير بتغير مكوناتها؛ فالحلقة تحتاج إلى سبيكة أقوى وأقسى تتحمل الضغط عند الفتح دون أن تنكسر.'},
+ {k:'علل',q:'عليك أن تنقل المواد الغذائية إلى البيت بسرعة أكبر إذا كانت درجة حرارة الجو ٢٥°س مقارنة بـ ٢°س. فسّر.',a:'لأن ارتفاع درجة الحرارة يسرّع التفاعلات الكيميائية التي تفسد الطعام، ولهذا نحفظه في الثلاجة لإبطاء هذه التفاعلات.'}
+]},
+{t:'الدرس ٢: المحاليل الحمضية والقاعدية (اختبر نفسك)',q:[
+ {k:'حدد|اذكر',q:'حدد الأيونات التي تنتجها الأحماض والقواعد في الماء، واذكر خاصيتين لكل منهما.',a:'الأحماض تنتج أيونات الهيدرونيوم H₃O⁺: طعمها لاذع، وبعضها يتفاعل مع الفلزات وينتج غاز الهيدروجين. القواعد تنتج أيونات الهيدروكسيد OH⁻: طعمها مر وملمسها زلق كالصابون. وكلاهما كاوٍ وموصل للكهرباء.'},
+ {k:'اذكر',q:'اذكر أسماء ثلاثة أحماض وثلاث قواعد واستخداماتها.',a:'الأحماض: الكبريتيك (الأسمدة والبطاريات)، الهيدروكلوريك (تنظيف سطوح الأدوات الفلزية)، الإيثانويك (الخل). القواعد: هيدروكسيد الصوديوم (صناعة الصابون)، الأمونيا (تنظيف النوافذ والأرضيات)، هيدروكسيد الكالسيوم (خطوط الملاعب ومعالجة حموضة التربة).'},
+ {k:'وضّح',q:'وضّح ارتباط تركيز أيونات الهيدرونيوم والهيدروكسيد بالرقم الهيدروجيني.',a:'كلما زاد تركيز H₃O⁺ قلّ الرقم الهيدروجيني (أقل من ٧ حمضي). وكلما زاد تركيز OH⁻ زاد الرقم الهيدروجيني (أكثر من ٧ قاعدي). وعند تساويهما يكون المحلول متعادلًا (٧).'},
+ {k:'التفكير الناقد',q:'كيف يمكن لشركة تستخدم حمضًا قويًا أن تعالج انسكابه على أرضية المصنع؟',a:'بإضافة قاعدة إليه لتعادله، فيتفاعل الحمض مع القاعدة وينتج ملحًا وماءً، ثم تُنظف الأرضية.'},
+ {k:'علل',q:'لماذا يتغير الرقم الهيدروجيني للمحلول عند التعادل؟',a:'لأن أيونات H₃O⁺ تتفاعل مع أيونات OH⁻ وتكوّن الماء، فيقل تركيزها ويقترب الرقم الهيدروجيني من ٧.'}
+]},
+{t:'مراجعة الفصل ٢: التفكير الناقد',q:[
+ {k:'التفكير الناقد|وضّح',q:'وضّح ظروف تكوّن البلورات والرواسب في المحاليل.',a:'البلورات تتكون عملية فيزيائية عند تبخر المذيب أو تبريد محلول مشبع، فيخرج المذاب على شكل بلورات. الرواسب تتكون عملية كيميائية عند تفاعل محلولين مخلوطين ينتج مادة صلبة غير ذائبة.'},
+ {k:'التفكير الناقد|وضّح',q:'كيف تحصل على محلول مخفف من حمض قوي؟',a:'بإضافة كمية قليلة من الحمض القوي إلى كمية كبيرة من الماء، فيقل تركيزه ويبقى قويًا (القوة سهولة التأين، والتركيز كمية المذاب).'},
+ {k:'التفكير الناقد|استنتج',q:'يُضاف مانع التجمد إلى ماء مبرد السيارة فيمنع تجمده ويمنع غليانه أيضًا. كيف يقوم بذلك؟',a:'المذاب يغير خصائص المذيب: يخفض درجة تجمد الماء ويرفع درجة غليانه.'}
+]}
+];
+var DIAG={
+ph:{hint:'اضغط جزءًا من مقياس الرقم الهيدروجيني.',
+ parts:{
+  sa:['حمض قوي (قريب من صفر)','فيه أيونات H₃O⁺ أكثر بكثير من OH⁻. مثل حمض الهيدروكلوريك.'],
+  wa:['حمض ضعيف (أقل من ٧)','مثل الخل (حمض الإيثانويك) والبرتقال والليمون (حمض الستريك).'],
+  ne:['متعادل (٧)','أعداد أيونات H₃O⁺ وOH⁻ متساوية، مثل الماء النقي.'],
+  wb:['قاعدة ضعيفة (أكثر من ٧)','مثل الأمونيا والدم (محلول قاعدي) والصابون.'],
+  sb:['قاعدة قوية (قريب من ١٤)','فيها أيونات OH⁻ أكثر بكثير، مثل هيدروكسيد الصوديوم.'],
+  x10:['كل درجة = ١٠ أضعاف','المقياس ليس خطيًا: بين pH ١ وpH ٣ الفرق ٢، فالحموضة أكبر ١٠٠ مرة.']
+ }},
+wt:{hint:'اضغط جزءًا من جزيء الماء.',
+ parts:{
+  o:['ذرة الأكسجين (طرف سالب)','تجذب الإلكترونات أكثر، فيصير طرفها سالبًا جزئيًا.'],
+  h:['ذرتا الهيدروجين (طرف موجب)','يصير طرفهما موجبًا جزئيًا. لذلك الماء جزيء قطبي.'],
+  na:['أيون الصوديوم الموجب','ينجذب إلى طرف الأكسجين السالب في جزيئات الماء.'],
+  cl:['أيون الكلوريد السالب','ينجذب إلى طرف الهيدروجين الموجب، وهكذا يذوب ملح الطعام في الماء.']
+ }}
+};
+
+(function(){
+var KK='tk-'+location.pathname;var M={};try{M=JSON.parse(localStorage.getItem(KK)||'{}')}catch(e){}
+function sv(){try{localStorage.setItem(KK,JSON.stringify(M))}catch(e){}}
+var box=document.getElementById('tk-box');
+THINK.forEach(function(g,gi){
+ var h=document.createElement('h3');h.className='tk-g';h.textContent=g.t;box.appendChild(h);
+ g.q.forEach(function(it,i){
+  var id=gi+'-'+i,c=document.createElement('div');c.className='tk';
+  var hd=document.createElement('div');
+  it.k.split('|').forEach(function(k){var b=document.createElement('span');b.className='tk-b'+(k==='التفكير الناقد'?' ct':'');b.textContent=k;hd.appendChild(b)});
+  var q=document.createElement('div');q.className='tk-q';q.textContent=it.q;
+  var a=document.createElement('div');a.className='tk-a';a.innerHTML='<b>الإجابة:</b> '+it.a;
+  var row=document.createElement('div');row.className='tk-k';
+  var sb=document.createElement('button');sb.className='btn ghost';sb.textContent='اعرض الإجابة';
+  var y=document.createElement('button');y.className='btn ghost';y.textContent='عرفتها ✓';y.hidden=true;
+  var n=document.createElement('button');n.className='btn ghost';n.textContent='أحتاج أراجعها';n.hidden=true;
+  sb.onclick=function(){var on=a.classList.toggle('on');sb.textContent=on?'أخفِ الإجابة':'اعرض الإجابة';y.hidden=n.hidden=!on};
+  function mark(v){M[id]=v;sv();c.classList.toggle('ok',v===1);c.classList.toggle('no',v===0)}
+  y.onclick=function(){mark(1)};n.onclick=function(){mark(0)};
+  if(M[id]!=null){c.classList.toggle('ok',M[id]===1);c.classList.toggle('no',M[id]===0)}
+  row.appendChild(sb);row.appendChild(y);row.appendChild(n);
+  c.appendChild(hd);c.appendChild(q);c.appendChild(row);c.appendChild(a);box.appendChild(c);
+ });
+});
+document.querySelectorAll('.dg').forEach(function(w){
+ var info=DIAG[w.getAttribute('data-dg')],out=w.querySelector('.dg-info'),timer=null;
+ var chips=w.querySelector('.dg-chips');
+ function sel(p){
+  w.querySelectorAll('[data-p]').forEach(function(e){e.classList.toggle('sel',e.getAttribute('data-p')===p)});
+  if(chips)chips.querySelectorAll('button').forEach(function(b){b.classList.toggle('sel',b.getAttribute('data-c')===p)});
+  w.classList.toggle('dim',!!p);
+  var d=info.parts[p];out.innerHTML=d?'<b>'+d[0]+'</b>: '+d[1]:info.hint;
+  if(info.on)info.on(p,w);
+ }
+ if(chips)Object.keys(info.parts).forEach(function(p){var b=document.createElement('button');b.type='button';b.setAttribute('data-c',p);b.textContent=info.parts[p][0];b.onclick=function(){stop();sel(p)};chips.appendChild(b)});
+ w.querySelectorAll('[data-p]').forEach(function(e){e.addEventListener('click',function(){stop();sel(e.getAttribute('data-p'))})});
+ function stop(){if(timer){clearTimeout(timer);timer=null}}
+ var pb=w.querySelector('.dg-play');
+ if(pb&&info.path)pb.onclick=function(){stop();var i=0;(function step(){if(i>=info.path.length){timer=null;return}sel(info.path[i]);i++;timer=setTimeout(step,info.ms||1700)})()};
+ var rb=w.querySelector('.dg-clear');if(rb)rb.onclick=function(){stop();sel(null)};
+ out.innerHTML=info.hint;
+ if(info.init)info.init(w);
+});
 })();
 </script>
 </body>
