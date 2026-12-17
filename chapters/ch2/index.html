@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>علوم ثاني متوسط · الفصل ٢: المخاليط والمحاليل · الأهم فقط</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+ --bg:light-dark(#f3f6fb,#141820);--card:light-dark(#ffffff,#1d2330);--ink:light-dark(#1e2633,#e4e9f2);--mut:light-dark(#5d6b80,#a3afc2);
+ --line:light-dark(#d9e1ee,#323b4d);--acc:light-dark(#2b5ea7,#7fa9ea);--acc2:light-dark(#7a3f9e,#c49be0);--soft:light-dark(#e8eff9,#1f2a3d);--soft2:light-dark(#f3ebf8,#2c2238);
+ --ok:light-dark(#2f7a4a,#6fd197);--okbg:light-dark(#e6f4eb,#1d3326);--no:light-dark(#b23b33,#ff8b80);--nobg:light-dark(#fbeceb,#3a1f1d)}
+*{box-sizing:border-box}
+body{margin:0;font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:17px;line-height:1.75}
+header{background:linear-gradient(135deg,#2b5ea7,#5a3a8a);color:#fff;padding:22px 16px 18px}
+header .in,main{max-width:860px;margin:0 auto}
+header h1{margin:0;font-size:24px}
+header p{margin:4px 0 0;opacity:.92;font-size:15px}
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:6px;padding:8px 12px;overflow-x:auto;justify-content:center}
+.tabs a{white-space:nowrap;text-decoration:none;color:var(--ink);border:1.5px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:500;font-size:15px}
+.tabs a.on{background:var(--acc);border-color:var(--acc);color:#fff}
+main{padding:14px 12px 60px}
+.view{display:none}.view.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:12px 0}
+h2{margin:0 0 6px;font-size:21px;color:var(--acc)}
+h3{margin:10px 0 6px;font-size:18px;color:var(--acc2)}
+.big{font-size:15px;color:var(--mut)}
+.pts{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin:8px 0}
+.pt{border:1px solid var(--line);border-inline-start:5px solid var(--acc2);border-radius:12px;padding:10px 12px;background:var(--card)}
+.pt b.k{color:var(--acc)}
+.trap{background:var(--soft);border:1px dashed var(--acc);border-radius:12px;padding:10px 14px}
+.trap li{margin:3px 0}
+.steps{counter-reset:s;list-style:none;padding:0;margin:6px 0;display:flex;flex-wrap:wrap;gap:6px}
+.steps li{counter-increment:s;background:var(--soft2);border-radius:999px;padding:4px 12px 4px 10px;font-size:15px}
+.steps li::before{content:counter(s,arabic-indic) ") ";font-weight:700;color:var(--acc2)}
+table.t{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0}
+table.t th,table.t td{border:1px solid var(--line);padding:6px 8px;text-align:right;vertical-align:top}
+table.t th{background:var(--soft2)}
+.flips{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px}
+.flip{border:1.5px solid var(--line);border-radius:12px;padding:10px;min-height:86px;cursor:pointer;background:var(--card);display:flex;align-items:center;justify-content:center;text-align:center;font-weight:700;color:var(--acc);user-select:none}
+.flip.open{font-weight:400;color:var(--ink);background:var(--soft2);font-size:15px}
+.q{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0;background:var(--card)}
+.q .qt{font-weight:500}
+.q .n{display:inline-block;min-width:26px;height:26px;border-radius:50%;background:var(--acc);color:#fff;text-align:center;font-size:14px;line-height:26px;margin-inline-end:6px}
+.opts{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.opts button{font:inherit;font-size:15px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:6px 12px;cursor:pointer}
+.opts button:hover{border-color:var(--acc2)}
+.opts button.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok);font-weight:700}
+.opts button.no{background:var(--nobg);border-color:var(--no);color:var(--no);text-decoration:line-through}
+.why{display:none;margin-top:6px;font-size:15px;color:var(--mut);border-top:1px dashed var(--line);padding-top:6px}
+.q.done .why{display:block}
+.blank{display:inline-block;min-width:90px;border-bottom:2px solid var(--acc);text-align:center;color:var(--acc2);font-weight:700}
+.ord{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.ord .it{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:10px;padding:6px 10px;background:var(--bg)}
+.ord .it span{flex:1}
+.ord .it button{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;width:34px;height:30px;cursor:pointer}
+.ord.ok .it{border-color:var(--ok);background:var(--okbg)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.btn{font:inherit;font-size:15px;border:none;border-radius:10px;padding:7px 14px;cursor:pointer;background:var(--acc2);color:#fff}
+.btn.ghost{background:transparent;color:var(--acc2);border:1.5px solid var(--acc2)}
+.score{position:sticky;bottom:10px;margin:16px auto 0;max-width:420px;background:var(--card);border:1.5px solid var(--acc2);border-radius:999px;padding:6px 14px;text-align:center;font-weight:700;box-shadow:0 4px 14px #0002}
+.bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:4px}
+.bar i{display:block;height:100%;background:var(--acc2);width:0;transition:width .3s}
+.home .lesson{display:block;text-decoration:none;color:inherit}
+.home .lesson:hover{border-color:var(--acc)}
+.foot{text-align:center;color:var(--mut);font-size:13px;margin-top:24px}
+.tag{display:inline-block;font-size:13px;background:var(--soft2);color:var(--acc2);border-radius:999px;padding:1px 9px;margin-inline-start:4px}
+</style>
+</head>
+<body>
+<header><div class="in">
+ <h1>علوم ثاني متوسط · الفصل ٢: المخاليط والمحاليل</h1>
+ <p>الأهم فقط من الدرسين، ومعه أسئلة سريعة تغطي التفاصيل اللي ممكن تجي في الاختبار المركزي.</p>
+</div></header>
+<nav class="tabs" id="tabs">
+ <a href="#home" data-v="home">البداية</a>
+ <a href="#l1" data-v="l1">الدرس ١: المحاليل والذائبية</a>
+ <a href="#l2" data-v="l2">الدرس ٢: الأحماض والقواعد</a>
+ <a href="#test" data-v="test">اختبار الفصل</a>
+</nav>
+<main>
+
+<!-- البداية -->
+<section class="view" id="v-home"><div class="home">
+ <div class="card">
+  <h2>كيف تذاكر هذا الفصل؟</h2>
+  <ol>
+   <li>اقرأ بطاقات «الأهم» في الدرس الأول، ثم اقلب بطاقات المفردات وسمّعها.</li>
+   <li>حل «تحقق سريع» بدون ما ترجع للبطاقات. اللي تغلط فيه، ارجع له.</li>
+   <li>نفس الشيء في الدرس الثاني.</li>
+   <li>آخر شيء «اختبار الفصل»، وهو أسئلة مراجعة الفصل من الكتاب.</li>
+  </ol>
+  <p class="big">الوقت المتوقع: ٤٥ إلى ٦٠ دقيقة للفصل كله.</p>
+ </div>
+ <a class="card lesson" href="#l1"><h2>الدرس ١: المحاليل والذائبية</h2><div class="big">المادة النقية والمخلوط، المذاب والمذيب، أنواع المحاليل، الماء مذيب عام، الذائبية، المشبع، معدل الذوبان، التركيز</div><div class="bar"><i id="pb-l1"></i></div></a>
+ <a class="card lesson" href="#l2"><h2>الدرس ٢: المحاليل الحمضية والقاعدية</h2><div class="big">الأحماض والقواعد وخصائصها واستخداماتها، الرقم الهيدروجيني pH، القوة، الكواشف، التعادل</div><div class="bar"><i id="pb-l2"></i></div></a>
+ <a class="card lesson" href="#test"><h2>اختبار الفصل</h2><div class="big">أسئلة مراجعة الفصل ٢ من الكتاب</div><div class="bar"><i id="pb-test"></i></div></a>
+ <div class="row" style="justify-content:center"><button class="btn ghost" id="reset">ابدأ من جديد (مسح الإجابات)</button></div>
+</div></section>
+
+<!-- الدرس ١ -->
+<section class="view" id="v-l1">
+ <div class="card">
+  <h2>الدرس ١: المحاليل والذائبية</h2>
+  <div class="big">الفكرة الرئيسة: المحاليل مخاليط متجانسة، صلبة أو سائلة أو غازية.</div>
+  <h3>المادة النقية والمخلوط</h3>
+  <div class="pts">
+   <div class="pt"><b class="k">المادة النقية:</b> لها تركيب كيميائي <b>محدد وثابت</b>، ولا يمكن تجزئتها إلى مواد أبسط بالعمليات الفيزيائية (الغلي، الطحن، الترشيح). تكون <b>عنصرًا</b> (نوع واحد من الذرات) أو <b>مركبًا</b> (عنصران أو أكثر بنسبة ثابتة، مثل الماء: ذرتا هيدروجين وذرة أكسجين).</div>
+   <div class="pt"><b class="k">المخلوط:</b> مواد <b>غير مترابطة</b> بنسب <b>غير محددة</b>، وتنفصل بعمليات فيزيائية: الماء المالح بالغلي، برادة الحديد من الرمل بالمغناطيس، لب الليمون بالمصفاة.</div>
+   <div class="pt"><b class="k">مخلوط غير متجانس:</b> مواده غير موزعة بانتظام، وتختلف من موضع لآخر، ويسهل فصلها (سلطة الخضار، الزيت فوق الماء).</div>
+   <div class="pt"><b class="k">مخلوط متجانس = المحلول:</b> مواده مخلوطة بانتظام على المستوى الجزيئي دون أن ترتبط، ويصعب فصلها (الشامبو، السكر في الماء).</div>
+  </div>
+  <h3>تكوّن المحلول</h3>
+  <div class="pts">
+   <div class="pt"><b class="k">المذاب:</b> المادة التي تذوب. <b class="k">المذيب:</b> المادة التي تُذيب، ونسبتها أكبر. في محلول السكر: الماء مذيب والسكر مذاب.</div>
+   <div class="pt"><b class="k">التبلور:</b> عملية <b>فيزيائية</b>؛ يتبلور المذاب في صورة صلبة عند <b>تبريد</b> المحلول أو <b>تبخر</b> جزء من المذيب.</div>
+   <div class="pt"><b class="k">الترسيب:</b> عملية <b>كيميائية</b>؛ تفاعل بين محاليل مخلوطة ينتج مادة صلبة اسمها <b>الراسب</b> (مثل رواسب المغسلة: أملاح ماء الصنبور مع الصابون).</div>
+  </div>
+  <h3>أنواع المحاليل (حالة المحلول = حالة المذيب)</h3>
+  <table class="t">
+   <tr><th>المحلول</th><th>المذيب</th><th>المذاب</th><th>حالته</th></tr>
+   <tr><td>الهواء الجوي</td><td>النيتروجين (٪٧٨ تقريبًا)</td><td>الأكسجين، ثاني أكسيد الكربون، الأرجون</td><td>غاز</td></tr>
+   <tr><td>ماء المحيط</td><td>الماء</td><td>الملح، الأكسجين، ثاني أكسيد الكربون</td><td>سائل</td></tr>
+   <tr><td>المشروبات الغازية</td><td>الماء</td><td>ثاني أكسيد الكربون</td><td>سائل</td></tr>
+   <tr><td>الخل</td><td>الماء (٪٩٥)</td><td>حمض الأسيتيك (٪٥)</td><td>سائل</td></tr>
+   <tr><td>النحاس الأصفر</td><td>النحاس</td><td>الخارصين</td><td>صلب</td></tr>
+  </table>
+  <div class="pt" style="margin-top:8px"><b class="k">السبيكة:</b> محلول صلب من فلزين أو أكثر، وقد تحتوي غير فلز: <b>الفولاذ</b> = حديد + كربون (الكربون يجعله أقوى وأكثر مرونة).</div>
+  <h3>الماء مذيب عام</h3>
+  <div class="pts">
+   <div class="pt"><b class="k">لماذا؟</b> لأن جزيئاته <b>قطبية</b>: طرف سالب عند الأكسجين، وطرف موجب عند الهيدروجين. المحاليل التي مذيبها الماء اسمها <b>المحاليل المائية</b>.</div>
+   <div class="pt"><b class="k">الكهروسالبية:</b> مقدرة الذرة على جذب الإلكترونات في الرابطة. الفرق بينها يحدد نوع الرابطة: صفر = تساهمية غير قطبية (H₂: ٢٫٢ − ٢٫٢ = صفر)، من ٠٫٤ إلى ١٫٧ = تساهمية قطبية (الماء: ٣٫٤٤ − ٢٫٢ = ١٫٢٤)، أكثر من ١٫٧ = أيونية غالبًا.</div>
+   <div class="pt"><b class="k">المركب الأيوني (ملح الطعام):</b> الصوديوم يفقد إلكترونًا فيصير أيونًا موجبًا، والكلور يكتسبه فيصير أيونًا سالبًا. في الماء: <b>الأكسجين</b> (سالب) ينجذب لأيون الصوديوم، و<b>الهيدروجين</b> (موجب) ينجذب لأيون الكلوريد، فتنفصل الأيونات.</div>
+   <div class="pt"><b class="k">المركب الجزيئي (السكر):</b> قطبي، يذوب <b>دون أن يتأين أو تتفكك جزيئاته</b>، وتنشأ بينه وبين الماء <b>روابط هيدروجينية</b>.</div>
+   <div class="pt"><b class="k">المثل يذيب المثل:</b> المذيب القطبي يذيب القطبي (والأيوني)، وغير القطبي يذيب غير القطبي. لذلك الزيت (غير قطبي) لا يختلط بالماء (قطبي).</div>
+  </div>
+  <h3>الذائبية والإشباع</h3>
+  <div class="pts">
+   <div class="pt"><b class="k">الذائبية:</b> كمية المادة التي يمكن إذابتها في <b>١٠٠ جرام من المذيب</b> عند درجة حرارة معينة. عالية: كرومات البوتاسيوم (٦٣ جرامًا عند ٢٥ °س). قليلة جدًا (غير قابلة للذوبان): كبريتات الباريوم (٠٫٠٠٠٢٥ جرام).</div>
+   <div class="pt"><b class="k">صلب في سائل:</b> الحرارة تزيد ذائبية كثير من المواد مثل السكر، لكن <b>لا تزيد</b> ذائبية كلوريد الصوديوم وكربونات الكالسيوم.</div>
+   <div class="pt"><b class="k">غاز في سائل:</b> العكس؛ <b>زيادة الحرارة تقلل</b> ذائبية الغاز (العلبة الساخنة تفور أكثر)، و<b>زيادة الضغط تزيدها</b> (فتح العلبة يقلل الضغط فيخرج الغاز).</div>
+   <div class="pt"><b class="k">المحلول المشبع:</b> فيه أكبر ما يمكن إذابته في الظروف المتاحة (كربونات الكالسيوم: ٠٫٠٠١٤ جرام فقط في ١٠٠ جرام ماء عند ٢٥ °س). <b>غير المشبع:</b> أقل من ذلك (٥٠ جرام سكر، والإشباع ٢٠٤ جرامات). <b>فوق المشبع:</b> عند التبريد ببطء يبقى مذاب زائد على حد الإشباع.</div>
+  </div>
+  <h3>معدل الذوبان والتركيز</h3>
+  <div class="pts">
+   <div class="pt"><b class="k">تسريع الذوبان:</b> التحريك، التسخين، سحق المذاب (يزيد مساحة السطح). المسحوق يذوب أسرع من المكعب.</div>
+   <div class="pt"><b class="k">الحرارة والتغير الكيميائي:</b> الحرارة تزيد حركة الجزيئات وتصادماتها فتسرّع التغير الكيميائي، والتبريد يبطئه، لذلك الثلاجة تحفظ الطعام.</div>
+   <div class="pt"><b class="k">التركيز:</b> نسبة كمية المذاب إلى كمية المذيب في حجم معين من المحلول. المركّز فيه مذاب أكثر من المخفّف في نفس كمية المذيب. شراب فيه ٪٣٠ عصير يعني ٪٧٠ ماء ومواد أخرى.</div>
+   <div class="pt"><b class="k">مسألة الجلوكوز:</b> ٪٢٠ يعني ٢٠ جرامًا لكل ١٠٠ مل، فلـ ١٠٠٠ مل نحتاج ٢٠٠ جرام.</div>
+  </div>
+  <h3>انتبه لا تخلط</h3>
+  <ul class="trap">
+   <li><b>الذائبية</b> = كم يذوب. <b>معدل الذوبان</b> = بأي سرعة يذوب. التحريك يسرّع الذوبان ولا يزيد الذائبية.</li>
+   <li>التبلور <b>فيزيائي</b>، والترسيب <b>كيميائي</b>.</li>
+   <li>الحرارة تزيد ذائبية السكر، لكنها <b>تقلل</b> ذائبية الغازات.</li>
+   <li>المخلوط المتجانس هو نفسه <b>المحلول</b>.</li>
+   <li>الأيوني يتفكك إلى أيونات في الماء، والسكر لا يتفكك.</li>
+  </ul>
+ </div>
+ <div class="card">
+  <h3>المفردات (اضغط البطاقة)</h3>
+  <div class="flips" data-flips="l1"></div>
+ </div>
+ <div class="card">
+  <h3>تحقق سريع</h3>
+  <div data-quiz="l1"></div>
+ </div>
+</section>
+
+<!-- الدرس ٢ -->
+<section class="view" id="v-l2">
+ <div class="card">
+  <h2>الدرس ٢: المحاليل الحمضية والمحاليل القاعدية</h2>
+  <div class="big">الفكرة الرئيسة: الأحماض تنتج أيونات الهيدرونيوم H₃O⁺ في الماء، والقواعد تنتج أيونات الهيدروكسيد OH⁻.</div>
+  <h3>الحمض مقابل القاعدة</h3>
+  <table class="t">
+   <tr><th></th><th>الأحماض</th><th>القواعد</th></tr>
+   <tr><th>التعريف</th><td>تطلق أيونات H⁺ في الماء، فيتحد H⁺ مع جزيء ماء ويكوّن أيون <b>الهيدرونيوم H₃O⁺</b> (موجب)</td><td>تستقبل أيونات H⁺ وتكوّن أيونات <b>الهيدروكسيد OH⁻</b> عند ذوبانها في الماء</td></tr>
+   <tr><th>الطعم والملمس</th><td>طعم لاذع</td><td>طعم مر، وملمس زلق كالصابون</td></tr>
+   <tr><th>مشترك</th><td colspan="2">كلاهما <b>كاوٍ</b> ويسبب الحروق، وكلاهما <b>موصل للكهرباء</b> لأنه يحتوي أيونات</td></tr>
+   <tr><th>مع الفلزات</th><td>بعضها يتفاعل بشدة وينتج غاز الهيدروجين</td><td>أقل نشاطًا من الأحماض</td></tr>
+   <tr><th>pH</th><td>أقل من ٧</td><td>أكثر من ٧</td></tr>
+  </table>
+  <h3>الاستخدامات</h3>
+  <div class="pts">
+   <div class="pt"><b class="k">الأحماض:</b> الخل = حمض الإيثانويك (الخليك أو الأسيتيك). البرتقال والليمون = حمض الستريك. فيتامين C = حمض الأسكوربيك. لسعة النمل = حمض الفورميك. <b>الكبريتيك</b>: الأسمدة والفولاذ والطلاء والبلاستيك والبطاريات. <b>الهيدروكلوريك</b>: تنظيف سطوح الأدوات الفلزية. <b>النيتريك</b>: الأسمدة والبلاستيك والأصباغ.</div>
+   <div class="pt"><b class="k">القواعد:</b> الصابون والمنظفات (OH⁻ يتفاعل مع الدهون ويزيل الأوساخ)، الأمونيا لتنظيف النوافذ والأرضيات، منظفات الأفران، الطباشير، و<b>الدم محلول قاعدي</b>. <b>هيدروكسيد الكالسيوم</b>: خطوط الملاعب ومعالجة حموضة التربة. <b>هيدروكسيد الصوديوم</b>: الصابون وتنظيف الأفران وتسليك المجاري.</div>
+   <div class="pt"><b class="k">الكهوف:</b> ثاني أكسيد الكربون يذوب في الماء فيكوّن <b>حمض الكربونيك</b> الذي يذيب كربونات الكالسيوم (الحجر الجيري). عند تبخر الماء من القطرات يخرج الغاز، فتقل الحموضة ويترسب الحجر الجيري مكوّنًا <b>الهوابط والصواعد</b>.</div>
+   <div class="pt"><b class="k">المطر الحمضي:</b> من احتراق الوقود الأحفوري؛ مركبات تكوّن أحماضًا مع بخار الماء، تدمر الغابات وتآكل الصخور وتضر صحة الإنسان.</div>
+  </div>
+  <h3>الرقم الهيدروجيني pH</h3>
+  <div class="pts">
+   <div class="pt"><b class="k">المقياس من صفر إلى ١٤:</b> أقل من ٧ حمضي (الأقرب للصفر أشد حموضة، مثل الهيدروكلوريك)، <b>٧ متعادل</b> (الماء النقي)، أكثر من ٧ قاعدي (١٤ أشد قاعدية، مثل هيدروكسيد الصوديوم).</div>
+   <div class="pt"><b class="k">الأيونات:</b> الحمضي فيه H₃O⁺ أكثر من OH⁻، والقاعدي العكس، والمتعادل فيه أعداد متساوية.</div>
+   <div class="pt"><b class="k">ليس خطيًا:</b> كل درجة = <b>١٠ أضعاف</b>. فرق الحموضة = ١٠<sup>ن</sup>، حيث ن الفرق بين قيم pH. بين pH ١ وpH ٣: الفرق ٢، فالحموضة ١٠٠ مرة.</div>
+   <div class="pt"><b class="k">قوة الحمض أو القاعدة:</b> تحددها <b>سهولة انفصاله إلى أيونات</b>، وليس عدد ذرات الهيدروجين. لذلك النيتريك HNO₃ أقوى من الكربونيك H₂CO₃. وبنفس التركيز يطلق الحمض القوي أيونات أكثر فيكون pH أقل.</div>
+  </div>
+  <table class="t">
+   <tr><th></th><th>حمض</th><th>قاعدة</th></tr>
+   <tr><th>قوي</th><td>الهيدروكلوريك HCl، الكبريتيك H₂SO₄، النيتريك HNO₃</td><td>هيدروكسيد الصوديوم NaOH، هيدروكسيد البوتاسيوم KOH</td></tr>
+   <tr><th>ضعيف</th><td>الإيثانويك (الخل)، الكربونيك H₂CO₃، الأسكوربيك</td><td>الأمونيا NH₃، هيدروكسيد الألومنيوم، هيدروكسيد الحديد III</td></tr>
+  </table>
+  <h3>الكواشف والتعادل</h3>
+  <div class="pts">
+   <div class="pt"><b class="k">الكواشف:</b> مركبات تعطي ألوانًا مختلفة بحسب pH. ورقة تباع الشمس <b>الزرقاء</b> تصير <b>حمراء</b> في الحمض، و<b>الحمراء</b> تصير <b>زرقاء</b> في القاعدة. عصير الملفوف البنفسجي كاشف طبيعي.</div>
+   <div class="pt"><b class="k">التعادل:</b> تفاعل حمض مع قاعدة ينتج <b>ملحًا وماءً</b>: <span dir="ltr" style="unicode-bidi:isolate">H₃O⁺ + OH⁻ ⟶ 2H₂O</span>. يلغي كل منهما خواص الآخر.</div>
+   <div class="pt"><b class="k">مضاد الحموضة:</b> زيادة حمض الهيدروكلوريك في المعدة تسبب الحرقة، والأقراص من <b>هيدروكسيد الماغنسيوم Mg(OH)₂</b> تعادل الحمض الزائد.</div>
+  </div>
+  <h3>انتبه لا تخلط</h3>
+  <ul class="trap">
+   <li><b>القوي</b> غير <b>المركّز</b>: القوة = سهولة التأين، والتركيز = كمية المذاب.</li>
+   <li>عدد ذرات الهيدروجين <b>لا</b> يحدد قوة الحمض.</li>
+   <li>كلما <b>قل</b> pH زادت الحموضة.</li>
+   <li>الحمض يكوّن <b>H₃O⁺</b>، والقاعدة تكوّن <b>OH⁻</b>.</li>
+   <li>الدم <b>قاعدي</b>، والعصارة الصفراء في الكتاب <b>حمضية</b>.</li>
+  </ul>
+ </div>
+ <div class="card">
+  <h3>المفردات (اضغط البطاقة)</h3>
+  <div class="flips" data-flips="l2"></div>
+ </div>
+ <div class="card">
+  <h3>تحقق سريع</h3>
+  <div data-quiz="l2"></div>
+ </div>
+</section>
+
+<!-- اختبار الفصل -->
+<section class="view" id="v-test">
+ <div class="card">
+  <h2>اختبار الفصل ٢ <span class="tag">من مراجعة الفصل في الكتاب</span></h2>
+  <div class="big">حل بدون ما ترجع للدروس. بعد كل إجابة يظهر التوضيح.</div>
+  <div data-quiz="test"></div>
+ </div>
+</section>
+
+<div class="score" id="score">أنجزت ٠ من ٠</div>
+<div class="foot">من كتاب العلوم · الصف الثاني المتوسط · الفصل الدراسي الأول</div>
+</main>
+
+<script>
+(function(){
+var AR=function(s){return String(s).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]})};
+var VOC={
+ l1:[['المادة النقية','مادة لها تركيب كيميائي محدد وثابت، ولا تُجزّأ بالعمليات الفيزيائية.'],['المخلوط غير المتجانس','مواده غير موزعة بانتظام، وتختلف من موضع لآخر، ويسهل فصلها.'],['المحلول (المخلوط المتجانس)','مادتان أو أكثر خُلطتا بانتظام على المستوى الجزيئي دون أن ترتبطا.'],['المذاب','المادة التي تذوب في المحلول.'],['المذيب','المادة التي تُذيب المذاب، ونسبتها أكبر.'],['الراسب','مادة صلبة تنتج عن تفاعل كيميائي بين مواد محلولين مخلوطين.'],['المحلول المائي','محلول مذيبه الماء.'],['الكهروسالبية','مقدرة الذرة في الجزيء على جذب الإلكترونات في الروابط الكيميائية.'],['الذائبية','كمية المادة التي يمكن إذابتها في ١٠٠ جرام من المذيب عند درجة حرارة معينة.'],['المحلول المشبع','يحتوي على أكبر ما يمكن إذابته من المذاب في الظروف المتاحة.'],['التركيز','نسبة كمية المذاب إلى كمية المذيب في حجم معين من المحلول.']],
+ l2:[['الحمض','مادة تطلق أيونات الهيدروجين الموجبة H⁺ في الماء.'],['أيون الهيدرونيوم','أيون موجب H₃O⁺ يتكون من اتحاد أيون الهيدروجين مع جزيء ماء.'],['القاعدة','مادة تستقبل أيونات H⁺ وتكوّن أيونات الهيدروكسيد OH⁻ عند ذوبانها في الماء.'],['الرقم الهيدروجيني pH','مقياس لحمضية المحلول أو قاعديته، قيمه من صفر إلى ١٤.'],['الكاشف','مركب يعطي ألوانًا مختلفة بحسب قيمة pH للمحلول.'],['التعادل','تفاعل حمض مع قاعدة ينتج عنه ملح وماء.']]
+};
+var Q={
+ l1:[
+  {t:'fill',q:'المادة التي لها تركيب كيميائي محدد وثابت، ولا تُجزّأ بالعمليات الفيزيائية هي ____.',bank:['المادة النقية','المخلوط','المحلول'],a:0,why:'المادة النقية: عنصر أو مركب.'},
+  {t:'tf',q:'عصير البرتقال غير المصفّى مادة نقية.',a:false,why:'العصير مخلوط، والماء النقي هو المادة النقية.'},
+  {t:'mcq',q:'تُفصل برادة الحديد عن الرمل باستخدام:',o:['المغناطيس','الغلي','المصفاة','التبريد'],a:0,why:'المغناطيس. والغلي يفصل الملح عن الماء، والمصفاة تفصل لب الليمون.'},
+  {t:'fill',q:'الاسم الآخر للمخلوط المتجانس هو ____.',bank:['المحلول','الراسب','المذيب'],a:0,why:'المخلوط المتجانس يسمى أيضًا المحلول.'},
+  {t:'mcq',q:'أي مما يلي مخلوط غير متجانس؟',o:['سلطة الخضار','الشامبو','السكر المذاب في الماء','الخل'],a:0,why:'مكونات السلطة غير موزعة بانتظام. الباقي محاليل.'},
+  {t:'mcq',q:'المادة الصلبة التي تنتج عن تفاعل كيميائي بين محاليل مخلوطة تسمى:',o:['الراسب','المذيب','السبيكة','المذاب'],a:0,why:'العملية تسمى الترسيب، والمادة الصلبة تسمى الراسب.'},
+  {t:'tf',q:'التبلور عملية كيميائية.',a:false,why:'التبلور عملية فيزيائية تحدث عند تبريد المحلول أو تبخر جزء من المذيب. الترسيب هو الكيميائي.'},
+  {t:'mcq',q:'المذيب في الهواء الجوي هو:',o:['النيتروجين','الأكسجين','ثاني أكسيد الكربون','الأرجون'],a:0,why:'النيتروجين يشكّل ٪٧٨ تقريبًا من الهواء الجاف.'},
+  {t:'mcq',q:'النحاس الأصفر محلول:',o:['صلب من النحاس والخارصين','سائل من النحاس والماء','غازي','صلب من الحديد والكربون'],a:0,why:'النحاس مذيب والخارصين مذاب. أما الحديد والكربون فهما الفولاذ.'},
+  {t:'mcq',q:'يوصف الماء بأنه مذيب عام لأن:',o:['جزيئاته قطبية','جزيئاته غير قطبية','لونه شفاف','كثافته عالية'],a:0,why:'لجزيء الماء طرف سالب (الأكسجين) وطرف موجب (الهيدروجين).'},
+  {t:'mcq',q:'الفرق في الكهروسالبية بين الأكسجين (٣٫٤٤) والهيدروجين (٢٫٢) يساوي ١٫٢٤، فالرابطة بينهما:',o:['تساهمية قطبية','تساهمية غير قطبية','أيونية','فلزية'],a:0,why:'الفرق بين ٠٫٤ و١٫٧ يعني رابطة تساهمية قطبية.'},
+  {t:'mcq',q:'عند ذوبان ملح الطعام في الماء، ينجذب أيون الصوديوم الموجب إلى:',o:['ذرة الأكسجين في جزيء الماء','ذرتي الهيدروجين في جزيء الماء','أيون الكلوريد','جزيء السكر'],a:0,why:'الأكسجين هو الطرف السالب جزئيًا، والهيدروجين الموجب ينجذب لأيون الكلوريد السالب.'},
+  {t:'tf',q:'يذوب السكر في الماء بعد أن تتفكك جزيئاته إلى أيونات.',a:false,why:'السكر مركب جزيئي قطبي يذوب دون أن يتأين، وتنشأ بينه وبين الماء روابط هيدروجينية.'},
+  {t:'mcq',q:'لا يختلط الزيت بالماء لأن:',o:['الماء قطبي والزيت غير قطبي','كليهما قطبي','الزيت أيوني','كليهما غير قطبي'],a:0,why:'المثل يذيب المثل.'},
+  {t:'mcq',q:'الذائبية هي كمية المادة التي يمكن إذابتها في:',o:['١٠٠ جرام من المذيب عند درجة حرارة معينة','لتر من الماء','١ كجم من المذيب','أي كمية من المذيب'],a:0,why:'هذا تعريف الذائبية في الكتاب.'},
+  {t:'fill',q:'كبريتات الباريوم مثال على مادة ____ للذوبان في الماء.',bank:['غير قابلة','عالية القابلية','سريعة'],a:0,why:'ذائبيتها ٠٫٠٠٠٢٥ جرام فقط في ١٠٠ جرام ماء، وهي قليلة جدًا.'},
+  {t:'mcq',q:'أي مادة لا تزداد ذائبيتها بزيادة درجة حرارة الماء؟',o:['كلوريد الصوديوم','السكر','كرومات البوتاسيوم','لا يوجد'],a:0,why:'كلوريد الصوديوم وكربونات الكالسيوم لا تزداد ذائبيتهما بالحرارة، أما السكر فتزداد.'},
+  {t:'tf',q:'زيادة درجة الحرارة تزيد ذائبية الغازات في السوائل.',a:false,why:'العكس: الحرارة تقلل ذائبية الغاز، لذلك تفور العلبة الساخنة أكثر.'},
+  {t:'mcq',q:'عند فتح علبة مشروب غازي تخرج الفقاعات لأن:',o:['الضغط يقل فتقل ذائبية الغاز','الضغط يزيد فتزيد ذائبية الغاز','الماء يتبخر','السكر يترسب'],a:0,why:'زيادة الضغط تزيد ذائبية الغاز، وفتح العلبة يقلل الضغط.'},
+  {t:'mcq',q:'أُذيب ٥٠ جرامًا من السكر في ١٠٠ جرام ماء عند ٢٥ °س، والإشباع عند ٢٠٤ جرامات. المحلول:',o:['غير مشبع','مشبع','فوق مشبع','مخلوط غير متجانس'],a:0,why:'٥٠ أقل من ٢٠٤، فيمكن إذابة المزيد.'},
+  {t:'tf',q:'تحريك المحلول يزيد ذائبية المذاب.',a:false,why:'التحريك يزيد سرعة الذوبان فقط. الذائبية تدل على الكمية لا على السرعة.'},
+  {t:'mcq',q:'أي مما يلي لا يسرّع ذوبان المذاب؟',o:['تبريد المحلول','التحريك','التسخين','سحق المذاب'],a:0,why:'التحريك والتسخين والسحق كلها تسرّع الذوبان.'},
+  {t:'mcq',q:'كم جرامًا من الجلوكوز تلزم لتحضير ١٠٠٠ مل من محلول تركيزه ٪٢٠؟',o:['٢٠٠','٢٠','٢٠٠٠','١٠٠'],a:0,why:'٪٢٠ = ٢٠ جرامًا لكل ١٠٠ مل، و١٠٠٠ مل = ١٠ × ١٠٠ مل، فالكتلة = ٢٠ × ١٠ = ٢٠٠ جرام.'}
+ ],
+ l2:[
+  {t:'fill',q:'يتحد أيون الهيدروجين H⁺ مع جزيء ماء فيتكوّن أيون ____.',bank:['الهيدرونيوم','الهيدروكسيد','الكلوريد'],a:0,why:'أيون الهيدرونيوم H₃O⁺ وشحنته موجبة.'},
+  {t:'mcq',q:'تكوّن القواعد عند ذوبانها في الماء أيونات:',o:['الهيدروكسيد OH⁻','الهيدرونيوم H₃O⁺','الصوديوم Na⁺','الكلوريد Cl⁻'],a:0,why:'القواعد تستقبل H⁺ وتكوّن OH⁻.'},
+  {t:'mcq',q:'أي خاصية للقواعد وليست للأحماض؟',o:['ملمس زلق وطعم مر','موصلة للكهرباء','كاوية','تحتوي على أيونات'],a:0,why:'الأحماض طعمها لاذع. أما التوصيل والكاوية فمشتركة بينهما.'},
+  {t:'tf',q:'المحاليل الحمضية والقاعدية موصلة للكهرباء.',a:true,why:'لأنها تحتوي على أيونات، ولهذا تُستخدم الأحماض في البطاريات.'},
+  {t:'mcq',q:'الحمض الذي يُستخدم في تنظيف الشوائب عن سطوح الأدوات الفلزية:',o:['الهيدروكلوريك','الستريك','الفورميك','الأسكوربيك'],a:0,why:'الستريك في الحمضيات، والفورميك في لسعة النمل، والأسكوربيك هو فيتامين C.'},
+  {t:'mcq',q:'يحقن النمل ضحيته عند لسعها بحمض:',o:['الفورميك','الستريك','الكبريتيك','النيتريك'],a:0,why:'حمض الفورميك يسمى أيضًا حمض النمل.'},
+  {t:'mcq',q:'يُستخدم لتحديد خطوط الملاعب ومعالجة حموضة التربة:',o:['هيدروكسيد الكالسيوم','هيدروكسيد الصوديوم','الأمونيا','حمض الكبريتيك'],a:0,why:'هيدروكسيد الصوديوم للصابون وتسليك المجاري، والأمونيا لتنظيف النوافذ.'},
+  {t:'mcq',q:'الحمض الذي يذيب الحجر الجيري ويكوّن الكهوف:',o:['الكربونيك','الهيدروكلوريك','النيتريك','الخليك'],a:0,why:'يتكون حمض الكربونيك عند ذوبان ثاني أكسيد الكربون في الماء.'},
+  {t:'mcq',q:'المحلول الذي قيمة pH له ٧ يكون:',o:['متعادلًا','حمضيًا','قاعديًا','حمضًا قويًا'],a:0,why:'مثل الماء النقي.'},
+  {t:'mcq',q:'أي المحاليل التالية أشد حموضة؟',o:['قيمة pH له ١','قيمة pH له ٤','قيمة pH له ٧','قيمة pH له ١٢'],a:0,why:'كلما اقترب pH من الصفر زادت الحموضة.'},
+  {t:'mcq',q:'كم مرة تزيد حمضية محلول قيمة pH له ٢ على محلول قيمة pH له ٦؟',o:['١٠٠٠٠ مرة','٤ مرات','٤٠ مرة','١٠٠٠ مرة'],a:0,why:'الفرق = ٦ − ٢ = ٤، إذن ١٠<sup>٤</sup> = ١٠٠٠٠ مرة.'},
+  {t:'mcq',q:'كم مرة تزيد قاعدية محلول قيمة pH له ١٣ على محلول قيمة pH له ١٠؟',o:['١٠٠٠ مرة','٣ مرات','٣٠ مرة','١٠٠ مرة'],a:0,why:'الفرق = ١٣ − ١٠ = ٣، إذن ١٠<sup>٣</sup> = ١٠٠٠ مرة.'},
+  {t:'tf',q:'حمض الكربونيك H₂CO₃ أقوى من حمض النيتريك HNO₃ لأن فيه ذرات هيدروجين أكثر.',a:false,why:'قوة الحمض تحددها سهولة إطلاقه أيونات الهيدروجين، فالنيتريك أقوى.'},
+  {t:'mcq',q:'أي مما يلي قاعدة ضعيفة؟',o:['الأمونيا NH₃','هيدروكسيد الصوديوم NaOH','هيدروكسيد البوتاسيوم KOH','حمض الإيثانويك'],a:0,why:'هيدروكسيد الصوديوم والبوتاسيوم قاعدتان قويتان، والإيثانويك حمض.'},
+  {t:'mcq',q:'المحلول القاعدي يحتوي على:',o:['أيونات هيدروكسيد أكثر من أيونات الهيدرونيوم','أيونات هيدرونيوم أكثر من أيونات الهيدروكسيد','أعداد متساوية من النوعين','لا يحتوي أيونات'],a:0,why:'الحمضي فيه الهيدرونيوم أكثر، والمتعادل فيه أعداد متساوية.'},
+  {t:'mcq',q:'ورقة تباع الشمس الزرقاء إذا وُضعت في محلول حمضي:',o:['تصير حمراء','تبقى زرقاء','تصير خضراء','تذوب'],a:0,why:'والحمراء تصير زرقاء في المحلول القاعدي.'},
+  {t:'fill',q:'التعادل تفاعل حمض مع قاعدة ينتج عنه ملح و____.',bank:['ماء','غاز','حمض'],a:0,why:'يتفاعل H₃O⁺ مع OH⁻ فينتج جزيئان من الماء.'},
+  {t:'mcq',q:'تُصنع أقراص مضاد الحموضة عادة من:',o:['هيدروكسيد الماغنسيوم','حمض الهيدروكلوريك','ملح الطعام','حمض الخل'],a:0,why:'هيدروكسيد الماغنسيوم Mg(OH)₂ يعادل حمض الهيدروكلوريك الزائد في المعدة.'}
+ ],
+ test:[
+  {t:'fill',q:'(١) قيمة ____ للقاعدة أكثر من ٧.',bank:['الرقم الهيدروجيني','التركيز','الذائبية','المذاب','التعادل','المادة النقية'],a:0,why:'الرقم الهيدروجيني pH.'},
+  {t:'fill',q:'(٢) كمية المذاب في محلول تمثل ____.',bank:['الرقم الهيدروجيني','التركيز','الذائبية','المذاب','التعادل','المادة النقية'],a:1,why:'التركيز.'},
+  {t:'fill',q:'(٣) كمية المذاب التي تذوب في ١٠٠ جرام من المذيب تمثل ____.',bank:['الرقم الهيدروجيني','التركيز','الذائبية','المذاب','التعادل','المادة النقية'],a:2,why:'الذائبية.'},
+  {t:'fill',q:'(٤) ____ مادة تذوب لتكوين محلول.',bank:['الرقم الهيدروجيني','التركيز','الذائبية','المذاب','التعادل','المادة النقية'],a:3,why:'المذاب.'},
+  {t:'fill',q:'(٥) التفاعل بين حمض وقاعدة يسمى ____.',bank:['الرقم الهيدروجيني','التركيز','الذائبية','المذاب','التعادل','المادة النقية'],a:4,why:'التعادل.'},
+  {t:'fill',q:'(٦) ____ لها تركيب ثابت.',bank:['الرقم الهيدروجيني','التركيز','الذائبية','المذاب','التعادل','المادة النقية'],a:5,why:'المادة النقية.'},
+  {t:'mcq',q:'(٧) أي مما يلي محلول؟',o:['الماء النقي','كعكة الزبيب','النحاس','الخل'],a:3,why:'الخل محلول من الماء وحمض الأسيتيك.'},
+  {t:'mcq',q:'(٨) أي نوع من المركبات التالية لا يذوب في الماء؟',o:['القطبية','الأيونية','غير القطبية','المشحونة'],a:2,why:'المثل يذيب المثل، والماء قطبي.'},
+  {t:'mcq',q:'(٩) ما نوع جزيء الماء؟',o:['قطبي','أيوني','غير قطبي','راسب'],a:0,why:'جزيء الماء قطبي.'},
+  {t:'mcq',q:'(١٠) ماذا يمثل الماء عند إذابة مركبات الكلور في ماء المسبح؟',o:['السبيكة','المذيب','المحلول','المذاب'],a:1,why:'الماء هو المذيب، ومركبات الكلور هي المذاب.'},
+  {t:'mcq',q:'(١١) أي مما يلي يمكن التقليل منه للحد من ذوبان المادة الصلبة في السائل؟',o:['حجم الجزيئات','الضغط','درجة الحرارة','حجم العبوة'],a:2,why:'خفض درجة الحرارة يبطئ الذوبان.'},
+  {t:'mcq',q:'(١٢) أي الأحماض التالية يستخدم في العمليات الصناعية لتنظيف الفلزات؟',o:['الهيدروكلوريك','الكربونيك','الكبريتيك','النيتريك'],a:0,why:'حمض الهيدروكلوريك.'},
+  {t:'mcq',q:'(١٣) أُضيف ١٠٠ جرام من هيدروكسيد الصوديوم الصلب NaOH إلى ١٠٠٠ مل ماء. ماذا تمثل المادة الصلبة؟',o:['محلول','مذاب','مذيب','مخلوط'],a:1,why:'المادة التي تذوب هي المذاب، والماء هو المذيب.'},
+  {t:'mcq',q:'(١٤) أي التراكيز المتساوية الآتية ينتج أيونات هيدرونيوم أكثر في محلول مائي؟',o:['القاعدة القوية','القاعدة الضعيفة','الحمض القوي','الحمض الضعيف'],a:2,why:'الحمض القوي يطلق أيونات هيدروجين أكثر.'},
+  {t:'mcq',q:'(١٥) العصارة الصفراء سائل حمضي تركيز أيونات الهيدرونيوم فيه عالٍ. ما الرقم الهيدروجيني المتوقع له؟',o:['صفر','٧','أقل من ٧','أكبر من ٧'],a:2,why:'المحاليل الحمضية قيمة pH لها أقل من ٧.'},
+  {t:'mcq',q:'(١٦) ما الذي يحدث لحمض معدتك عندما تبتلع حبة مضاد للحموضة؟',o:['يصبح أكثر حمضية','يصبح أكثر قاعدية','يُخفَّف','يتعادل'],a:3,why:'مضاد الحموضة قاعدة تعادل الحمض الزائد.'},
+  {t:'mcq',q:'(١٧) متى تتكوّن البلورات في المحلول؟',o:['عند تبريده أو تبخر جزء من المذيب','عند تحريكه','عند إضافة مذيب','عند سحق المذاب'],a:0,why:'التبلور عملية فيزيائية. أما الراسب فينتج عن تفاعل كيميائي بين محلولين.'},
+  {t:'mcq',q:'(١٨) كيف تحصل على محلول مخفّف من حمض قوي؟',o:['بإضافة مذيب (ماء) أكثر','بإضافة حمض أكثر','بتبخير جزء من الماء','بتبريده'],a:0,why:'تقل نسبة المذاب إلى المذيب فيصبح المحلول أقل تركيزًا.'},
+  {t:'mcq',q:'(٢٤) يفور الشراب الغازي الدافئ أكثر من البارد عند فتح علبته لأن:',o:['ذائبية ثاني أكسيد الكربون تقل بزيادة الحرارة','ذائبية الغاز تزيد بزيادة الحرارة','الضغط داخل العلبة الباردة أقل','السكر يتبخر من الشراب الدافئ'],a:0,why:'ذائبية الغازات في السوائل تقل بزيادة درجة الحرارة.'},
+  {t:'mcq',q:'(٢٧) عملت شرابًا في وعاء سعته ١٠٠٠ مل، ونسبة العصير فيه ٪١٨. ما حجم العصير؟',o:['١٨٠ مل','١٨ مل','٨٢٠ مل','١٨٠٠ مل'],a:0,why:'١٠٠٠ × ٪١٨ = ١٨٠ مل.'}
+ ]
+};
+var KEY='sci2-ch2-v1',S={};try{S=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}upd()}
+function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e}
+function shuffle(a,seed){var b=a.slice(),s=seed||7;for(var i=b.length-1;i>0;i--){s=(s*9301+49297)%233280;var j=Math.floor(s/233280*(i+1));var t=b[i];b[i]=b[j];b[j]=t}return b}
+document.querySelectorAll('[data-flips]').forEach(function(box){
+ VOC[box.dataset.flips].forEach(function(v){var f=el('div','flip',v[0]);f.onclick=function(){var o=f.classList.toggle('open');f.innerHTML=o?'<div><b>'+v[0]+'</b><br>'+v[1]+'</div>':v[0]};box.appendChild(f)});
+});
+function mark(q,box,id,good){box.classList.add('done');S[id]=good?1:0;save()}
+document.querySelectorAll('[data-quiz]').forEach(function(box){
+ var set=box.dataset.quiz;
+ Q[set].forEach(function(q,i){
+  var id=set+'-'+i,d=el('div','q');
+  d.appendChild(el('div','qt','<span class="n">'+AR(i+1)+'</span>'+q.q.replace('____','<span class="blank">؟</span>')));
+  var why=el('div','why','');
+  if(q.t==='tf'||q.t==='mcq'||q.t==='fill'){
+   var opts=q.t==='tf'?['صح','خطأ']:(q.t==='mcq'?q.o:q.bank);
+   var ans=q.t==='tf'?(q.a?0:1):q.a;
+   var order=q.t==='tf'?[0,1]:shuffle(opts.map(function(_,k){return k}),i*13+set.length);
+   var w=el('div','opts');
+   order.forEach(function(k){
+    var b=el('button','',opts[k]);
+    b.onclick=function(){
+     if(d.classList.contains('done'))return;
+     var good=k===ans;
+     b.classList.add(good?'ok':'no');
+     w.children[order.indexOf(ans)].classList.add('ok');
+     if(q.t==='fill')d.querySelector('.blank').textContent=opts[ans];
+     why.innerHTML=(good?'<b style="color:var(--ok)">صح!</b> ':'<b style="color:var(--no)">الإجابة الصحيحة: '+opts[ans]+'.</b> ')+q.why;
+     mark(q,d,id,good);
+    };
+    w.appendChild(b);
+   });
+   d.appendChild(w);
+   if(S[id]!=null){d.classList.add('done');w.children[order.indexOf(ans)].classList.add('ok');if(q.t==='fill')d.querySelector('.blank').textContent=opts[ans];why.innerHTML=q.why}
+  }else if(q.t==='order'){
+   var cur=shuffle(q.items.map(function(_,k){return k}),i*31+5);
+   if(cur.join()===q.items.map(function(_,k){return k}).join())cur.reverse();
+   var o=el('div','ord');
+   function draw(){o.innerHTML='';cur.forEach(function(k,p){var it=el('div','it','<span>'+q.items[k]+'</span>');var up=el('button','','▲'),dn=el('button','','▼');up.onclick=function(){if(p>0){var t=cur[p-1];cur[p-1]=cur[p];cur[p]=t;draw()}};dn.onclick=function(){if(p<cur.length-1){var t=cur[p+1];cur[p+1]=cur[p];cur[p]=t;draw()}};it.appendChild(up);it.appendChild(dn);o.appendChild(it)})}
+   draw();d.appendChild(o);
+   var r=el('div','row'),cb=el('button','btn','تحقّق'),sb=el('button','btn ghost','اعرض الترتيب'),res=el('span','','');
+   cb.onclick=function(){var good=cur.every(function(k,p){return k===p});if(good){o.classList.add('ok');why.innerHTML='<b style="color:var(--ok)">صح!</b> '+q.why;mark(q,d,id,true)}else{var n=cur.filter(function(k,p){return k===p}).length;res.textContent='في مكانه الصحيح: '+AR(n)+' من '+AR(cur.length)+'. حاول مرة ثانية.'}};
+   sb.onclick=function(){cur=q.items.map(function(_,k){return k});draw();o.classList.add('ok');why.innerHTML=q.why;if(S[id]==null)mark(q,d,id,false)};
+   r.appendChild(cb);r.appendChild(sb);r.appendChild(res);d.appendChild(r);
+   if(S[id]!=null){cur=q.items.map(function(_,k){return k});draw();o.classList.add('ok');d.classList.add('done');why.innerHTML=q.why}
+  }
+  d.appendChild(why);box.appendChild(d);
+ });
+});
+var curV='home';
+function upd(){
+ ['l1','l2','test'].forEach(function(s){var n=Q[s].length,a=0;for(var i=0;i<n;i++)if(S[s+'-'+i]!=null)a++;var b=document.getElementById('pb-'+s);if(b)b.style.width=(a/n*100)+'%'});
+ var sc=document.getElementById('score');
+ if(curV==='home'){var t=0,a=0,r=0;['l1','l2','test'].forEach(function(s){Q[s].forEach(function(_,i){t++;if(S[s+'-'+i]!=null){a++;r+=S[s+'-'+i]}})});sc.textContent='الفصل كله: أنجزت '+AR(a)+' من '+AR(t)+' · صح '+AR(r);return}
+ var n=Q[curV].length,a2=0,r2=0;for(var i=0;i<n;i++)if(S[curV+'-'+i]!=null){a2++;r2+=S[curV+'-'+i]}
+ sc.textContent='أنجزت '+AR(a2)+' من '+AR(n)+' · صح '+AR(r2);
+}
+function route(){var v=(location.hash||'#home').slice(1);if(!document.getElementById('v-'+v))v='home';curV=v;
+ document.querySelectorAll('.view').forEach(function(x){x.classList.toggle('on',x.id==='v-'+v)});
+ document.querySelectorAll('#tabs a').forEach(function(a){a.classList.toggle('on',a.dataset.v===v)});
+ window.scrollTo(0,0);upd()}
+window.addEventListener('hashchange',route);
+var rb=document.getElementById('reset'),armed=false;rb.onclick=function(){if(!armed){armed=true;rb.textContent='اضغط مرة ثانية للتأكيد';setTimeout(function(){armed=false;rb.textContent='ابدأ من جديد (مسح الإجابات)'},4000);return}S={};save();location.reload()};
+route();
+})();
+</script>
+</body>
+</html>

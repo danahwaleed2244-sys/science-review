@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>علوم ثاني متوسط · الفصل ٣: حالات المادة · الأهم فقط</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+ --bg:light-dark(#f4f7f2,#141a16);--card:light-dark(#ffffff,#1c241e);--ink:light-dark(#1f2a22,#e3ebe4);--mut:light-dark(#5b6b5f,#a5b4a8);
+ --line:light-dark(#d8e3d9,#324036);--acc:light-dark(#2d6a45,#86d0a2);--acc2:light-dark(#a8611c,#f0b070);--soft:light-dark(#e7f1e9,#1e2c22);--soft2:light-dark(#f8efe4,#33281c);
+ --ok:light-dark(#2f7a4a,#6fd197);--okbg:light-dark(#e6f4eb,#1d3326);--no:light-dark(#b23b33,#ff8b80);--nobg:light-dark(#fbeceb,#3a1f1d)}
+*{box-sizing:border-box}
+body{margin:0;font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:17px;line-height:1.75}
+header{background:linear-gradient(135deg,#2d6a45,#a8611c);color:#fff;padding:22px 16px 18px}
+header .in,main{max-width:860px;margin:0 auto}
+header h1{margin:0;font-size:24px}
+header p{margin:4px 0 0;opacity:.92;font-size:15px}
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:6px;padding:8px 12px;overflow-x:auto;justify-content:center}
+.tabs a{white-space:nowrap;text-decoration:none;color:var(--ink);border:1.5px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:500;font-size:15px}
+.tabs a.on{background:var(--acc);border-color:var(--acc);color:#fff}
+main{padding:14px 12px 60px}
+.view{display:none}.view.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:12px 0}
+h2{margin:0 0 6px;font-size:21px;color:var(--acc)}
+h3{margin:10px 0 6px;font-size:18px;color:var(--acc2)}
+.big{font-size:15px;color:var(--mut)}
+.pts{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin:8px 0}
+.pt{border:1px solid var(--line);border-inline-start:5px solid var(--acc2);border-radius:12px;padding:10px 12px;background:var(--card)}
+.pt b.k{color:var(--acc)}
+.trap{background:var(--soft);border:1px dashed var(--acc);border-radius:12px;padding:10px 14px}
+.trap li{margin:3px 0}
+.steps{counter-reset:s;list-style:none;padding:0;margin:6px 0;display:flex;flex-wrap:wrap;gap:6px}
+.steps li{counter-increment:s;background:var(--soft2);border-radius:999px;padding:4px 12px 4px 10px;font-size:15px}
+.steps li::before{content:counter(s,arabic-indic) ") ";font-weight:700;color:var(--acc2)}
+table.t{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0}
+table.t th,table.t td{border:1px solid var(--line);padding:6px 8px;text-align:right;vertical-align:top}
+table.t th{background:var(--soft2)}
+.flips{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px}
+.flip{border:1.5px solid var(--line);border-radius:12px;padding:10px;min-height:86px;cursor:pointer;background:var(--card);display:flex;align-items:center;justify-content:center;text-align:center;font-weight:700;color:var(--acc);user-select:none}
+.flip.open{font-weight:400;color:var(--ink);background:var(--soft2);font-size:15px}
+.q{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0;background:var(--card)}
+.q .qt{font-weight:500}
+.q .n{display:inline-block;min-width:26px;height:26px;border-radius:50%;background:var(--acc);color:#fff;text-align:center;font-size:14px;line-height:26px;margin-inline-end:6px}
+.opts{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.opts button{font:inherit;font-size:15px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:6px 12px;cursor:pointer}
+.opts button:hover{border-color:var(--acc2)}
+.opts button.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok);font-weight:700}
+.opts button.no{background:var(--nobg);border-color:var(--no);color:var(--no);text-decoration:line-through}
+.why{display:none;margin-top:6px;font-size:15px;color:var(--mut);border-top:1px dashed var(--line);padding-top:6px}
+.q.done .why{display:block}
+.blank{display:inline-block;min-width:90px;border-bottom:2px solid var(--acc);text-align:center;color:var(--acc2);font-weight:700}
+.ord{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.ord .it{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:10px;padding:6px 10px;background:var(--bg)}
+.ord .it span{flex:1}
+.ord .it button{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;width:34px;height:30px;cursor:pointer}
+.ord.ok .it{border-color:var(--ok);background:var(--okbg)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.btn{font:inherit;font-size:15px;border:none;border-radius:10px;padding:7px 14px;cursor:pointer;background:var(--acc2);color:#fff}
+.btn.ghost{background:transparent;color:var(--acc2);border:1.5px solid var(--acc2)}
+.score{position:sticky;bottom:10px;margin:16px auto 0;max-width:420px;background:var(--card);border:1.5px solid var(--acc2);border-radius:999px;padding:6px 14px;text-align:center;font-weight:700;box-shadow:0 4px 14px #0002}
+.bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:4px}
+.bar i{display:block;height:100%;background:var(--acc2);width:0;transition:width .3s}
+.home .lesson{display:block;text-decoration:none;color:inherit}
+.home .lesson:hover{border-color:var(--acc)}
+.foot{text-align:center;color:var(--mut);font-size:13px;margin-top:24px}
+.tag{display:inline-block;font-size:13px;background:var(--soft2);color:var(--acc2);border-radius:999px;padding:1px 9px;margin-inline-start:4px}
+</style>
+</head>
+<body>
+<header><div class="in">
+ <h1>علوم ثاني متوسط · الفصل ٣: حالات المادة</h1>
+ <p>الأهم فقط من الدروس الثلاثة، ومعه أسئلة سريعة تغطي التفاصيل اللي ممكن تجي في الاختبار المركزي.</p>
+</div></header>
+<nav class="tabs" id="tabs">
+ <a href="#home" data-v="home">البداية</a>
+ <a href="#l1" data-v="l1">الدرس ١: المادة</a>
+ <a href="#l2" data-v="l2">الدرس ٢: الحرارة وتحولات المادة</a>
+ <a href="#l3" data-v="l3">الدرس ٣: سلوك الموائع</a>
+ <a href="#test" data-v="test">اختبار الفصل</a>
+</nav>
+<main>
+
+<!-- البداية -->
+<section class="view" id="v-home"><div class="home">
+ <div class="card">
+  <h2>كيف تذاكر هذا الفصل؟</h2>
+  <ol>
+   <li>اقرأ بطاقات «الأهم» في الدرس الأول، ثم اقلب بطاقات المفردات وسمّعها.</li>
+   <li>حل «تحقق سريع» بدون ما ترجع للبطاقات. اللي تغلط فيه، ارجع له.</li>
+   <li>نفس الشيء في الدرس الثاني والثالث. الدرس الثالث فيه حسابات، فحلها بالورقة والقلم.</li>
+   <li>آخر شيء «اختبار الفصل»، وهو أسئلة مراجعة الفصل من الكتاب.</li>
+  </ol>
+  <p class="big">الوقت المتوقع: ٦٠ دقيقة للفصل كله.</p>
+ </div>
+ <a class="card lesson" href="#l1"><h2>الدرس ١: المادة</h2><div class="big">حالات المادة، الصلب البلوري وغير البلوري، السائل واللزوجة والتوتر السطحي، الغاز والبخار</div><div class="bar"><i id="pb-l1"></i></div></a>
+ <a class="card lesson" href="#l2"><h2>الدرس ٢: الحرارة وتحولات المادة</h2><div class="big">الطاقة الحرارية، درجة الحرارة، الحرارة، الانصهار، التجمد، التبخر والغليان، التكثف، التسامي</div><div class="bar"><i id="pb-l2"></i></div></a>
+ <a class="card lesson" href="#l3"><h2>الدرس ٣: سلوك الموائع</h2><div class="big">الضغط، الضغط الجوي، ضغط الغاز، قوة الطفو، مبدأ أرخميدس، الكثافة، مبدأ باسكال، المكابس</div><div class="bar"><i id="pb-l3"></i></div></a>
+ <a class="card lesson" href="#test"><h2>اختبار الفصل</h2><div class="big">أسئلة مراجعة الفصل ٣ من الكتاب</div><div class="bar"><i id="pb-test"></i></div></a>
+ <div class="row" style="justify-content:center"><button class="btn ghost" id="reset">ابدأ من جديد (مسح الإجابات)</button></div>
+</div></section>
+
+<!-- الدرس ١ -->
+<section class="view" id="v-l1">
+ <div class="card">
+  <h2>الدرس ١: المادة</h2>
+  <div class="big">الفكرة الرئيسة: المادة كل ما له كتلة ويشغل حيزًا، وتوجد في حالات مختلفة.</div>
+  <h3>ما المادة؟</h3>
+  <div class="pts">
+   <div class="pt"><b class="k">المادة:</b> كل شيء يشغل حيزًا وله كتلة، ولا يشترط أن تكون مرئية. <b>الهواء مادة</b>.</div>
+   <div class="pt"><b class="k">جسيمات المادة:</b> كل المواد تتكون من جسيمات صغيرة (ذرات أو جزيئات أو أيونات)، كل جسيم يجذب الآخر، والجسيمات <b>تتحرك باستمرار</b>.</div>
+   <div class="pt"><b class="k">الحالات الأربع:</b> الصلبة، السائلة، الغازية، والبلازما. البلازما تحدث عند درجات حرارة عالية جدًا، مثل النجوم والصواعق وأضواء النيون.</div>
+  </div>
+  <h3>مقارنة الحالات الثلاث</h3>
+  <table class="t">
+   <tr><th>الحالة</th><th>الشكل</th><th>الحجم</th><th>حركة الجسيمات</th></tr>
+   <tr><td>الصلبة</td><td>ثابت</td><td>ثابت</td><td>متراصة، <b>تهتز في أماكنها</b> فقط</td></tr>
+   <tr><td>السائلة</td><td>متغير (شكل الإناء)</td><td>ثابت</td><td>تتحرك بحرية أكبر، تنزلق فوق بعضها</td></tr>
+   <tr><td>الغازية</td><td>متغير</td><td>متغير</td><td>متباعدة وسريعة في كل الاتجاهات، تملأ الإناء كله</td></tr>
+  </table>
+  <h3>الصلب</h3>
+  <div class="pts">
+   <div class="pt"><b class="k">الصلب البلوري:</b> جسيماته مرتبة في نمط ثلاثي الأبعاد يتكرر (بلورة). أمثلة: ملح الطعام (كلوريد الصوديوم) بلوراته مكعبة، الماس، <b>السكر</b>.</div>
+   <div class="pt"><b class="k">الصلب غير البلوري:</b> جسيماته كبيرة الحجم، ترتيبها عشوائي بلا نمط متكرر. أمثلة: المطاط، البلاستيك، الزجاج.</div>
+  </div>
+  <h3>السائل</h3>
+  <div class="pts">
+   <div class="pt"><b class="k">حجم ثابت:</b> ٥٠ مل عصير في إبريق، ولما تصبها في كأس تبقى ٥٠ مل، يتغير الشكل فقط.</div>
+   <div class="pt"><b class="k">اللزوجة:</b> مقاومة السائل للجريان. العسل لزوجته كبيرة. كلما زادت اللزوجة قلّت سرعة الجريان. سببها قوى التماسك بين الجسيمات، و<b>تزداد إذا انخفضت درجة الحرارة</b>.</div>
+   <div class="pt"><b class="k">التوتر السطحي:</b> قوى غير متوازنة على جسيمات السطح، تنجذب إلى أسفل وإلى الجوانب فقط، فيصير السطح مشدودًا كغشاء رقيق. لذلك <b>تطفو الإبرة</b> ويمشي العنكبوت على الماء، والقطرات الصغيرة كروية.</div>
+  </div>
+  <h3>الغاز</h3>
+  <div class="pts">
+   <div class="pt"><b class="k">الغاز:</b> لا شكل ثابت ولا حجم ثابت، يمكن ضغطه وتمديده، وينتشر ليملأ الإناء. مثل الهيليوم في البالونات والوسائد الهوائية.</div>
+   <div class="pt"><b class="k">البخار:</b> مادة في الحالة الغازية، لكنها تكون سائلة أو صلبة في درجة حرارة الغرفة، مثل بخار الماء.</div>
+  </div>
+  <h3>انتبه لا تخلط</h3>
+  <ul class="trap">
+   <li>السائل <b>حجمه ثابت</b> وشكله متغير. الغاز شكله وحجمه متغيران.</li>
+   <li>جسيمات الصلب <b>تتحرك</b> أيضًا، لكنها تهتز في مكانها فقط.</li>
+   <li>الزجاج والبلاستيك <b>غير بلوري</b>، والملح والسكر بلوري.</li>
+   <li>البرودة تزيد اللزوجة. العسل البارد أبطأ.</li>
+   <li>غاز ملأ وعاء ٥٠ مل كله وهو ٢٥ مل فقط في البداية؟ هذا غاز، لأنه ينتشر ليملأ الإناء.</li>
+  </ul>
+ </div>
+ <div class="card">
+  <h3>المفردات (اضغط البطاقة)</h3>
+  <div class="flips" data-flips="l1"></div>
+ </div>
+ <div class="card">
+  <h3>تحقق سريع</h3>
+  <div data-quiz="l1"></div>
+ </div>
+</section>
+
+<!-- الدرس ٢ -->
+<section class="view" id="v-l2">
+ <div class="card">
+  <h2>الدرس ٢: الحرارة وتحولات المادة</h2>
+  <div class="big">الفكرة الرئيسة: تتحول المادة من حالة إلى أخرى عندما تكتسب طاقة حرارية أو تفقدها.</div>
+  <h3>ثلاث كلمات لازم تفرق بينها</h3>
+  <div class="pts">
+   <div class="pt"><b class="k">الطاقة:</b> المقدرة على إنجاز شغل أو إحداث تغيير. كلما زادت سرعة الجسيمات زادت طاقتها الحركية وتباعدت.</div>
+   <div class="pt"><b class="k">الطاقة الحرارية:</b> <b>مجموع</b> طاقة الوضع والطاقة الحركية لكل جسيمات الجسم. تعتمد على كمية المادة. من عينتين متشابهتين، الأسخن طاقتها الحرارية أكبر.</div>
+   <div class="pt"><b class="k">درجة الحرارة:</b> <b>متوسط</b> الطاقة الحركية لجسيمات الجسم. مثال المتوسط: (٢ + ٤ + ٨ + ١٠) ÷ ٤ = ٦. الشاي المثلج متوسط طاقة جسيماته أقل من الشاي الساخن.</div>
+   <div class="pt"><b class="k">الحرارة:</b> <b>انتقال</b> الطاقة الحرارية من الجسم الأسخن إلى الأبرد عند تلامسهما.</div>
+  </div>
+  <h3>تحولات المادة</h3>
+  <table class="t">
+   <tr><th>التحول</th><th>من ← إلى</th><th>الطاقة</th></tr>
+   <tr><td>الانصهار</td><td>صلب ← سائل</td><td>يكتسب</td></tr>
+   <tr><td>التبخر</td><td>سائل ← غاز</td><td>يكتسب</td></tr>
+   <tr><td>التسامي</td><td>صلب ← غاز مباشرة</td><td>يكتسب</td></tr>
+   <tr><td>التجمد</td><td>سائل ← صلب</td><td>يفقد</td></tr>
+   <tr><td>التكثف</td><td>غاز ← سائل</td><td>يفقد</td></tr>
+  </table>
+  <div class="pts">
+   <div class="pt"><b class="k">الانصهار:</b> درجة الانصهار هي الحرارة التي يتحول عندها الصلب إلى سائل. الجليد ينصهر عند صفر°س. أثناء الانصهار <b>تثبت درجة الحرارة</b> مع أن الطاقة مستمرة، لأن الطاقة تُستعمل لتغيير الحالة.</div>
+   <div class="pt"><b class="k">غير البلوري:</b> المطاط والزجاج لا تنصهر بنفس الطريقة، ليس لها تركيب بلوري يتحطم، بل تصبح أكثر ليونة عند تسخينها (صانع الزجاجيات).</div>
+   <div class="pt"><b class="k">التجمد:</b> السائل يفقد طاقة، تتباطأ الجسيمات وتزيد قوى التماسك. <b>درجة التجمد = درجة الانصهار</b> (الماء صفر°س). تبقى درجة الحرارة ثابتة أثناء التجمد لأن الجسيمات تطلق طاقة للوسط المحيط.</div>
+   <div class="pt"><b class="k">البرتقال في شمال المملكة:</b> تجمد الماء في الخلايا وتمدده يتلفها، فيرش المزارعون الماء قبل وصول الحرارة إلى الصفر، والماء عند تجمده يطلق طاقة تحمي الثمار.</div>
+   <div class="pt"><b class="k">التبخر نوعان:</b> <b>الغليان</b> يحدث في السائل كله وتصعد فقاعات، ودرجة الحرارة ثابتة (درجة الغليان، الماء ١٠٠°س). و<b>التبخر من السطح</b> يحدث في درجات أقل من الغليان، تفلت الجزيئات الأسرع من السطح.</div>
+   <div class="pt"><b class="k">العرق يبرّد الجسم:</b> الجزيئات الأسرع تتبخر وتغادر، والأبطأ تبقى فتقل درجة الحرارة. ونفس الشيء للكحول الطبي على اليد.</div>
+   <div class="pt"><b class="k">التكثف:</b> عكس التبخر. قطرات على كأس ماء بارد في يوم دافئ تأتي من بخار الماء في الهواء. الغاز يطلق طاقة ودرجة الحرارة ثابتة. ومنه الغيوم والمطر.</div>
+   <div class="pt"><b class="k">التسامي:</b> صلب ← غاز دون المرور بالسائل، مثل <b>الجليد الجاف</b> (ثاني أكسيد الكربون الصلب). يمتص طاقة من بخار الماء فيتكثف البخار ضبابًا.</div>
+  </div>
+  <h3>رسم تسخين الماء</h3>
+  <div class="big">الخط يرتفع، ثم <b>يثبت عند صفر°س</b> (انصهار)، ثم يرتفع، ثم <b>يثبت عند ١٠٠°س</b> (غليان). الجزء المستوي يعني تغير حالة وليس تغير درجة حرارة.</div>
+  <h3>انتبه لا تخلط</h3>
+  <ul class="trap">
+   <li>الطاقة الحرارية <b>مجموع</b>، ودرجة الحرارة <b>متوسط</b>، والحرارة <b>انتقال</b>.</li>
+   <li>التبخر من السطح يحصل في أي درجة، والغليان فقط عند درجة الغليان.</li>
+   <li>التجمد والتكثف <b>يطلقان</b> طاقة، والانصهار والتبخر والتسامي <b>تمتص</b> طاقة.</li>
+   <li>بخار الماء يسبب حروقًا أخطر من الماء المغلي، لأنه يطلق طاقة إضافية عندما يتكثف على الجلد.</li>
+  </ul>
+ </div>
+ <div class="card">
+  <h3>المفردات (اضغط البطاقة)</h3>
+  <div class="flips" data-flips="l2"></div>
+ </div>
+ <div class="card">
+  <h3>تحقق سريع</h3>
+  <div data-quiz="l2"></div>
+ </div>
+</section>
+
+<!-- الدرس ٣ -->
+<section class="view" id="v-l3">
+ <div class="card">
+  <h2>الدرس ٣: سلوك الموائع</h2>
+  <div class="big">الفكرة الرئيسة: الموائع (السوائل والغازات) تتدفق وتؤثر بضغط وبقوة طفو.</div>
+  <h3>الضغط</h3>
+  <div class="pts">
+   <div class="pt"><b class="k">القانون:</b> الضغط = القوة ÷ المساحة. الوحدة نيوتن/م² وتسمى <b>باسكال</b>، والكيلوباسكال = ١٠٠٠ باسكال.</div>
+   <div class="pt"><b class="k">العلاقة:</b> الضغط يزيد بزيادة القوة، ويقل بزيادة المساحة.</div>
+   <div class="pt"><b class="k">مثال الكتاب:</b> ولد وزنه ٥٣٠ نيوتن. على أصابع قدميه (٣٧ سم²) الضغط ١٤ نيوتن/سم². على كامل قدميه (٣٣٥ سم²) الضغط ١٫٦ نيوتن/سم² فقط.</div>
+   <div class="pt"><b class="k">الضغط الجوي:</b> عند مستوى سطح البحر ١٠١٫٣ كيلوباسكال، يعني ١٠١٣٠٠ نيوتن على كل متر مربع. <b>يقل كلما ارتفعنا</b> لأن جسيمات الهواء أقل.</div>
+   <div class="pt"><b class="k">الماصة:</b> نسحب الهواء من الماصة فيدفع الضغط الجوي العصير إلى أعلى. ولو العلبة مغلقة بإحكام ما تنفع، لأن الهواء لا يصل لسطح الشراب.</div>
+   <div class="pt"><b class="k">لماذا لا يتحطم جسمك؟</b> السوائل داخل الجسم تضغط للخارج بمقدار يتوازن مع الضغط الجوي.</div>
+   <div class="pt"><b class="k">الأذن في الطائرة:</b> الضغط الجوي يقل، فيصير ضغط الهواء داخل الأذن أكبر ويخرج بعضه مع «فرقعة».</div>
+  </div>
+  <h3>ضغط الغاز المحصور</h3>
+  <table class="t">
+   <tr><th>إذا...</th><th>الضغط</th><th>نوع العلاقة</th></tr>
+   <tr><td>قلّ الحجم (والحرارة ثابتة)</td><td>يزيد</td><td>عكسية</td></tr>
+   <tr><td>زادت درجة الحرارة (والحجم ثابت)</td><td>يزيد</td><td>طردية</td></tr>
+  </table>
+  <div class="big">السبب في الحالتين: تصادمات الجسيمات بجدار الإناء تزيد. ولذلك الإناء المحكم ينكمش بعد التجميد (يقل الضغط داخله)، والبالون يكبر على الجبل (الضغط حوله أقل).</div>
+  <h3>الطفو</h3>
+  <div class="pts">
+   <div class="pt"><b class="k">قوة الطفو:</b> قوة يؤثر بها المائع في الجسم إلى أعلى. سببها أن ضغط الماء يزيد مع العمق، فالضغط على أسفل الجسم أكبر من أعلاه.</div>
+   <div class="pt"><b class="k">يطفو أم يغمر؟</b> يطفو إذا كانت قوة الطفو <b>تساوي</b> وزنه، ويغمر إذا كانت <b>أقل</b> من وزنه.</div>
+   <div class="pt"><b class="k">مبدأ أرخميدس:</b> قوة الطفو المؤثرة في جسم داخل مائع تساوي <b>وزن المائع الذي يزيحه</b> الجسم.</div>
+  </div>
+  <h3>الكثافة</h3>
+  <div class="pts">
+   <div class="pt"><b class="k">القانون:</b> الكثافة = الكتلة ÷ الحجم، بوحدة جم/سم³. كثافة الماء ١٫٠٠ جم/سم³.</div>
+  </div>
+  <table class="t">
+   <tr><th>المقارنة</th><th>النتيجة</th></tr>
+   <tr><td>كثافة الجسم أكبر من كثافة المائع</td><td><b>يغمر</b></td></tr>
+   <tr><td>كثافة الجسم أقل من كثافة المائع</td><td><b>يطفو</b></td></tr>
+   <tr><td>متساويتان</td><td>يبقى عند مستواه، لا يغمر ولا يطفو</td></tr>
+  </table>
+  <div class="big">مثال الكتاب: عينة كتلتها ١٠٫٠ جم وحجمها ٤٫٦٠ سم³، كثافتها ١٠٫٠ ÷ ٤٫٦٠ = ٢٫١٧ جم/سم³، أكبر من ١٫٠٠ فتغمر في الماء.</div>
+  <h3>مبدأ باسكال والمكابس</h3>
+  <div class="pts">
+   <div class="pt"><b class="k">مبدأ باسكال:</b> الزيادة في الضغط على سائل محصور، الناتجة عن قوة خارجية، تنتقل <b>بالتساوي</b> إلى جميع أجزاء السائل.</div>
+   <div class="pt"><b class="k">المكابس الهيدروليكية:</b> رافعة السيارات وكرسي طبيب الأسنان. القوة = الضغط × المساحة.</div>
+   <div class="pt"><b class="k">مثال الكتاب:</b> مكبس صغير مساحته ١ م² عليه ٥٠٠ نيوتن، فالضغط ٥٠٠ نيوتن/م². المكبس الكبير مساحته ٢٠ م²، فالقوة عليه ٥٠٠ × ٢٠ = ١٠٠٠٠ نيوتن. قوة صغيرة ترفع جسمًا ثقيلًا.</div>
+   <div class="pt"><b class="k">مضخات القوة:</b> وعاء مثقوب فيه مائع يندفع خارجًا عند الضغط عليه: معجون الأسنان، الخردل، معجون الطماطم. و<b>القلب</b> فيه مضختا قوة: واحدة للرئتين، والثانية لباقي الجسم.</div>
+  </div>
+  <h3>انتبه لا تخلط</h3>
+  <ul class="trap">
+   <li><b>أرخميدس</b> = الطفو ووزن المائع المزاح. <b>باسكال</b> = انتقال الضغط في سائل محصور.</li>
+   <li>الكثافة الأكبر من المائع <b>تغمر</b>، والأقل <b>تطفو</b>.</li>
+   <li>نفس القوة على مساحة أصغر تعطي ضغطًا أكبر.</li>
+   <li>الضغط الجوي يقل مع الارتفاع، وضغط الماء يزيد مع العمق.</li>
+  </ul>
+ </div>
+ <div class="card">
+  <h3>المفردات (اضغط البطاقة)</h3>
+  <div class="flips" data-flips="l3"></div>
+ </div>
+ <div class="card">
+  <h3>تحقق سريع</h3>
+  <div data-quiz="l3"></div>
+ </div>
+</section>
+
+<!-- اختبار الفصل -->
+<section class="view" id="v-test">
+ <div class="card">
+  <h2>اختبار الفصل ٣ <span class="tag">من مراجعة الفصل في الكتاب</span></h2>
+  <div class="big">حل بدون ما ترجع للدروس. بعد كل إجابة يظهر التوضيح.</div>
+  <div data-quiz="test"></div>
+ </div>
+</section>
+
+<div class="score" id="score">أنجزت ٠ من ٠</div>
+<div class="foot">من كتاب العلوم · الصف الثاني المتوسط · الفصل الدراسي الأول</div>
+</main>
+
+<script>
+(function(){
+var AR=function(s){return String(s).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]})};
+var VOC={
+ l1:[['المادة','كل شيء يشغل حيزًا وله كتلة.'],['المادة الصلبة','مادة لها شكل ثابت وحجم ثابت، جسيماتها تهتز في أماكنها.'],['السائل','مادة لها حجم ثابت وشكل متغير يأخذ شكل الإناء.'],['اللزوجة','مقاومة السائل للجريان أو الانسياب.'],['التوتر السطحي','القوى غير المتوازنة المؤثرة في جسيمات سطح السائل، فيصبح السطح كغشاء مشدود.'],['الغاز','مادة ليس لها شكل ثابت ولا حجم ثابت، وتنتشر لتملأ الإناء.'],['البخار','مادة في الحالة الغازية، لكنها سائلة أو صلبة في درجة حرارة الغرفة.']],
+ l2:[['الطاقة الحرارية','مجموع طاقة الوضع والطاقة الحركية لجميع جسيمات الجسم.'],['درجة الحرارة','متوسط الطاقة الحركية لجسيمات الجسم.'],['الحرارة','انتقال الطاقة الحرارية من الجسم الأسخن إلى الأبرد.'],['الانصهار','تحول المادة من الحالة الصلبة إلى السائلة.'],['التجمد','تحول المادة من الحالة السائلة إلى الصلبة.'],['التبخر','تحول المادة من الحالة السائلة إلى الغازية.'],['التكثف','تحول المادة من الحالة الغازية إلى السائلة.'],['التسامي','تحول المادة من الصلبة إلى الغازية مباشرة دون المرور بالسائلة.']],
+ l3:[['الموائع','مواد تتدفق وليس لها شكل محدد: السوائل والغازات.'],['الضغط','القوة المؤثرة في وحدة المساحة: الضغط = القوة ÷ المساحة.'],['قوة الطفو','قوة يؤثر بها المائع في الجسم المغمور فيه إلى أعلى.'],['مبدأ أرخميدس','قوة الطفو المؤثرة في جسم داخل مائع تساوي وزن المائع الذي يزيحه الجسم.'],['الكثافة','كتلة وحدة الحجم: الكثافة = الكتلة ÷ الحجم.'],['مبدأ باسكال','الزيادة في الضغط على سائل محصور تنتقل بالتساوي إلى جميع أجزاء السائل.']]
+};
+var Q={
+ l1:[
+  {t:'tf',q:'الهواء ليس مادة لأننا لا نراه.',a:false,why:'المادة كل ما يشغل حيزًا وله كتلة، ولا يشترط أن تكون مرئية. الهواء مادة.'},
+  {t:'tf',q:'جسيمات المادة الصلبة لا تتحرك أبدًا.',a:false,why:'جسيمات الصلب تتحرك باستمرار، لكنها تهتز في أماكنها فقط.'},
+  {t:'mcq',q:'الحالة الرابعة للمادة التي تحدث عند درجات حرارة عالية جدًا هي:',o:['البلازما','البخار','السائلة','البلورية'],a:0,why:'البلازما توجد في النجوم والصواعق وأضواء النيون.'},
+  {t:'mcq',q:'أي مما يلي مادة صلبة غير بلورية؟',o:['الزجاج','ملح الطعام','السكر','الماس'],a:0,why:'الزجاج والمطاط والبلاستيك جسيماتها مرتبة عشوائيًا. الملح والسكر والماس بلورية.'},
+  {t:'fill',q:'بلورات ملح الطعام (كلوريد الصوديوم) شكلها ____.',bank:['مكعب','كروي','عشوائي'],a:0,why:'جسيمات الملح مرتبة في نمط ثلاثي الأبعاد يتكرر على شكل مكعب.'},
+  {t:'mcq',q:'سكبت ٥٠ مل عصير من إبريق في كأس. ماذا يحدث؟',o:['يتغير الشكل ويبقى الحجم ٥٠ مل','يتغير الشكل والحجم','يبقى الشكل ويتغير الحجم','لا يتغير شيء'],a:0,why:'السائل حجمه ثابت وشكله يتغير بحسب الإناء.'},
+  {t:'fill',q:'مقاومة السائل للجريان تسمى ____.',bank:['اللزوجة','التوتر السطحي','الكثافة'],a:0,why:'العسل لزوجته كبيرة فيجري ببطء.'},
+  {t:'tf',q:'تزداد لزوجة السائل كلما انخفضت درجة حرارته.',a:true,why:'لذلك العسل البارد أبطأ جريانًا من الدافئ.'},
+  {t:'mcq',q:'سبب طفو الإبرة فوق سطح الماء:',o:['التوتر السطحي','اللزوجة','الضغط الجوي','التسامي'],a:0,why:'جسيمات السطح تنجذب إلى أسفل وإلى الجوانب فقط، فيصبح السطح مشدودًا كغشاء رقيق.'},
+  {t:'mcq',q:'سائلان A وB، قوى التماسك بين جسيمات A أكبر. ماذا تستنتج؟',o:['لزوجة A أكبر','لزوجة B أكبر','لهما نفس اللزوجة','A غاز'],a:0,why:'اللزوجة تنشأ عن قوى التماسك بين الجسيمات، فكلما زادت زادت اللزوجة.'},
+  {t:'mcq',q:'وضعت ٢٥ مل من مادة صفراء في وعاء سعته ٥٠ مل فملأته كله. هذه المادة:',o:['غاز','سائل','صلب','صلب بلوري'],a:0,why:'الغاز ينتشر ليملأ الإناء كله، فحجمه غير ثابت.'},
+  {t:'tf',q:'يمكن ضغط الغاز وتمديده.',a:true,why:'جسيماته متباعدة، لذلك يمكن ضغطه وتمديده، مثل الهيليوم في البالونات.'},
+  {t:'fill',q:'المادة الغازية التي تكون سائلة أو صلبة في درجة حرارة الغرفة تسمى ____.',bank:['البخار','البلازما','البلورة'],a:0,why:'مثل بخار الماء.'}
+ ],
+ l2:[
+  {t:'mcq',q:'متوسط الطاقة الحركية لجسيمات الجسم هو:',o:['درجة الحرارة','الطاقة الحرارية','الحرارة','اللزوجة'],a:0,why:'درجة الحرارة متوسط، والطاقة الحرارية مجموع، والحرارة انتقال.'},
+  {t:'mcq',q:'مجموع طاقة الوضع والطاقة الحركية لكل جسيمات الجسم هو:',o:['الطاقة الحرارية','درجة الحرارة','الحرارة','الضغط'],a:0,why:'الطاقة الحرارية تعتمد على كمية المادة وعدد جسيماتها.'},
+  {t:'fill',q:'انتقال الطاقة الحرارية من الجسم الأسخن إلى الأبرد يسمى ____.',bank:['الحرارة','درجة الحرارة','الطاقة الحرارية'],a:0,why:'تنتقل الحرارة دائمًا من الأسخن إلى الأبرد عند التلامس.'},
+  {t:'mcq',q:'أربعة جسيمات طاقاتها ٢ و٤ و٨ و١٠. ما متوسط طاقتها؟',o:['٦','٢٤','٨','٤'],a:0,why:'(٢ + ٤ + ٨ + ١٠) ÷ ٤ = ٢٤ ÷ ٤ = ٦.'},
+  {t:'tf',q:'من عينتين ماء متشابهتين، الأسخن تملك طاقة حرارية أكبر.',a:true,why:'جسيماتها أسرع فطاقتها الحركية أكبر.'},
+  {t:'mcq',q:'لماذا تبقى درجة حرارة الجليد ثابتة أثناء انصهاره رغم استمرار التسخين؟',o:['لأن الطاقة تُستعمل لتغيير الحالة','لأن الجليد لا يمتص طاقة','لأن الجسيمات تتوقف','لأن الماء يتبخر'],a:0,why:'الطاقة المكتسبة تُستعمل لتحويل الصلب إلى سائل، فلا ترتفع درجة الحرارة حتى ينصهر كله.'},
+  {t:'tf',q:'درجة تجمد الماء تساوي درجة انصهاره، وهي صفر°س.',a:true,why:'درجة التجمد ودرجة الانصهار للمادة نفسها متساويتان.'},
+  {t:'mcq',q:'كيف تتصرف المواد غير البلورية مثل الزجاج عند تسخينها؟',o:['تصبح أكثر ليونة تدريجيًا','تنصهر عند درجة محددة','تتسامى','تتجمد'],a:0,why:'ليس لها تركيب بلوري يتحطم عند درجة محددة.'},
+  {t:'mcq',q:'لماذا يرش المزارعون الماء على أشجار البرتقال قبل أن تصل الحرارة إلى الصفر؟',o:['لأن الماء عند تجمده يطلق طاقة تحمي الثمار','لأن الماء يرفع درجة الغليان','لأن الماء يمنع التبخر','لأن الماء يمتص الطاقة من الثمار'],a:0,why:'التجمد يطلق طاقة للوسط المحيط فتحمي الثمار من التلف.'},
+  {t:'mcq',q:'الفرق بين الغليان والتبخر من السطح:',o:['الغليان في السائل كله عند درجة الغليان، والتبخر من السطح في درجات أقل','الغليان من السطح فقط','التبخر يحتاج ١٠٠°س','لا فرق بينهما'],a:0,why:'في الغليان تتكون فقاعات داخل السائل كله، والتبخر يحصل من السطح في أي درجة.'},
+  {t:'tf',q:'تبخر العرق يبرّد الجسم.',a:true,why:'الجزيئات الأسرع تتبخر وتغادر، فيبقى الأبطأ وتقل درجة الحرارة.'},
+  {t:'fill',q:'تكوّن قطرات ماء على السطح الخارجي لكأس ماء بارد يسمى ____.',bank:['التكثف','التبخر','التسامي'],a:0,why:'بخار الماء في الهواء يفقد طاقة عند الكأس البارد فيتحول إلى سائل.'},
+  {t:'mcq',q:'الجليد الجاف (ثاني أكسيد الكربون الصلب) يتحول إلى غاز مباشرة. هذه العملية:',o:['التسامي','الانصهار','التكثف','الغليان'],a:0,why:'التسامي تحول من الصلبة إلى الغازية دون المرور بالسائلة.'},
+  {t:'mcq',q:'أي التحولات التالية تفقد فيها المادة طاقة؟',o:['التجمد والتكثف','الانصهار والتبخر','التسامي والغليان','الانصهار والتسامي'],a:0,why:'التجمد والتكثف يطلقان طاقة. الباقي يمتص طاقة.'}
+ ],
+ l3:[
+  {t:'fill',q:'الضغط = القوة ÷ ____.',bank:['المساحة','الحجم','الكتلة'],a:0,why:'ووحدته نيوتن/م² وتسمى باسكال.'},
+  {t:'mcq',q:'الكيلوباسكال يساوي:',o:['١٠٠٠ باسكال','١٠٠ باسكال','١٠ باسكال','١٠٠٠٠٠ باسكال'],a:0,why:'كيلو تعني ألف.'},
+  {t:'mcq',q:'ولد وزنه ٥٣٠ نيوتن وقف على كامل قدميه بدل أصابعه. ماذا يحدث للضغط؟',o:['يقل لأن المساحة زادت','يزيد لأن المساحة زادت','لا يتغير','يزيد لأن الوزن زاد'],a:0,why:'على الأصابع ١٤ نيوتن/سم²، وعلى كامل القدمين ١٫٦ نيوتن/سم² فقط.'},
+  {t:'mcq',q:'قوة ٥٫٠ نيوتن تؤثر في مساحة ٢٫٠ م². الضغط يساوي:',o:['٢٫٥ نيوتن/م²','١٠ نيوتن/م²','٧٫٠ نيوتن/م²','٣٫٠ نيوتن/م²'],a:0,why:'٥٫٠ ÷ ٢٫٠ = ٢٫٥ نيوتن/م². ولو صارت القوة ١٠٫٠ نيوتن يصير الضغط ٥٫٠.'},
+  {t:'tf',q:'يزداد الضغط الجوي كلما صعدنا إلى أعلى.',a:false,why:'يقل الضغط الجوي مع الارتفاع لأن جسيمات الهواء أقل.'},
+  {t:'mcq',q:'الضغط الجوي عند مستوى سطح البحر تقريبًا:',o:['١٠١٫٣ كيلوباسكال','١٠١٫٣ باسكال','١٠ كيلوباسكال','١ نيوتن/م²'],a:0,why:'يعني ١٠١٣٠٠ نيوتن على كل متر مربع.'},
+  {t:'mcq',q:'لماذا لا تنفع الماصة إذا كانت العلبة مغلقة بإحكام حولها؟',o:['لأن الهواء لا يصل لسطح الشراب ليدفعه','لأن الشراب لزج','لأن الضغط داخل العلبة كبير','لأن الماصة قصيرة'],a:0,why:'الضغط الجوي هو الذي يدفع الشراب إلى أعلى بعد سحب الهواء من الماصة.'},
+  {t:'mcq',q:'إذا قلّ حجم الغاز المحصور والحرارة ثابتة، فإن ضغطه:',o:['يزيد','يقل','لا يتغير','يصير صفرًا'],a:0,why:'علاقة عكسية: حجم أقل يعني تصادمات أكثر بالجدار.'},
+  {t:'tf',q:'إذا زادت درجة حرارة غاز محصور وحجمه ثابت، يزيد ضغطه.',a:true,why:'علاقة طردية: الجسيمات أسرع فتزيد التصادمات.'},
+  {t:'mcq',q:'تؤثر الموائع في الأجسام المغمورة فيها بقوة إلى أعلى تسمى:',o:['قوة الطفو','الضغط الجوي','اللزوجة','التوتر السطحي'],a:0,why:'سببها أن الضغط على أسفل الجسم أكبر من أعلاه.'},
+  {t:'fill',q:'قوة الطفو المؤثرة في جسم داخل مائع تساوي وزن المائع الذي ____ الجسم.',bank:['يزيحه','يحمله','يمتصه'],a:0,why:'هذا مبدأ أرخميدس.'},
+  {t:'mcq',q:'جسم كثافته أكبر من كثافة الماء. عند وضعه في الماء:',o:['يغمر','يطفو','يبقى عند السطح','يتبخر'],a:0,why:'الكثافة الأكبر من المائع تغمر، والأقل تطفو.'},
+  {t:'mcq',q:'عينة كتلتها ١٠٫٠ جم وحجمها ٤٫٦٠ سم³. كثافتها تقريبًا:',o:['٢٫١٧ جم/سم³','٤٦ جم/سم³','٠٫٤٦ جم/سم³','١٤٫٦ جم/سم³'],a:0,why:'١٠٫٠ ÷ ٤٫٦٠ ≈ ٢٫١٧ جم/سم³، وهي أكبر من كثافة الماء ١٫٠٠ فتغمر.'},
+  {t:'mcq',q:'الزيادة في الضغط على سائل محصور تنتقل بالتساوي إلى جميع أجزائه. هذا مبدأ:',o:['باسكال','أرخميدس','التوتر السطحي','التسامي'],a:0,why:'وعليه تعمل المكابس الهيدروليكية.'},
+  {t:'mcq',q:'مكبس صغير مساحته ١ م² عليه قوة ٥٠٠ نيوتن، والمكبس الكبير مساحته ٢٠ م². القوة على المكبس الكبير:',o:['١٠٠٠٠ نيوتن','٥٠٠ نيوتن','٢٥ نيوتن','٥٢٠ نيوتن'],a:0,why:'الضغط ٥٠٠ نيوتن/م² ينتقل كما هو، والقوة = ٥٠٠ × ٢٠ = ١٠٠٠٠ نيوتن.'},
+  {t:'tf',q:'القلب يحتوي على مضختي قوة.',a:true,why:'واحدة تدفع الدم إلى الرئتين، والأخرى تدفع الدم الغني بالأكسجين إلى باقي الجسم.'},
+  {t:'mcq',q:'سحبنا الهواء من علبة معدنية فارغة وأغلقناها فتهشمت. السبب:',o:['الضغط الجوي خارجها أكبر من داخلها','الضغط داخلها أكبر','قوة الطفو','التوتر السطحي'],a:0,why:'لم يبق داخلها هواء يوازن الضغط الجوي من الخارج.'}
+ ],
+ test:[
+  {t:'fill',q:'(٢) مادة لها شكل متغير، لكن حجمها ثابت في أي إناء توضع فيه: ____.',bank:['السائل','الغاز','الصلب'],a:0,why:'السائل يأخذ شكل الإناء ويحافظ على حجمه.'},
+  {t:'fill',q:'(٣) انتقال الطاقة الحرارية من جسم إلى آخر يسمى ____.',bank:['الحرارة','درجة الحرارة','التكثف'],a:0,why:'من الأسخن إلى الأبرد.'},
+  {t:'fill',q:'(٥) تتحول المادة من الحالة الغازية إلى السائلة خلال عملية ____.',bank:['التكثف','التبخر','الانصهار'],a:0,why:'التكثف عكس التبخر.'},
+  {t:'fill',q:'(٧) تحسب ____ بقسمة الكتلة على الحجم.',bank:['الكثافة','الضغط','درجة الحرارة'],a:0,why:'الكثافة = الكتلة ÷ الحجم.'},
+  {t:'fill',q:'(٩) يوضح مبدأ ____ ما يحدث عند التأثير بقوة في مائع محصور.',bank:['باسكال','أرخميدس','الطفو'],a:0,why:'الضغط ينتقل بالتساوي إلى جميع أجزاء السائل.'},
+  {t:'mcq',q:'(١٠) أي مما يلي مادة صلبة متبلورة؟',o:['السكر','الزجاج','المطاط','البلاستيك'],a:0,why:'السكر بلوري، والباقي غير بلوري.'},
+  {t:'mcq',q:'(١١) أي مما يلي يصف المادة الصلبة؟',o:['لها شكل وحجم ثابتان','لها شكل ثابت وحجم متغير','يتغير شكلها بحسب الوعاء','لها خاصية الجريان'],a:0,why:'جسيماتها متراصة تهتز في أماكنها.'},
+  {t:'mcq',q:'(١٢) ما الخاصية التي تفسر طفو إبرة فوق سطح الماء؟',o:['التوتر السطحي','اللزوجة','درجة الحرارة','التركيب البلوري'],a:0,why:'سطح الماء مشدود كغشاء رقيق.'},
+  {t:'mcq',q:'(١٣) ماذا يحدث لجسم عند زيادة طاقته الحركية؟',o:['تتحرك جسيماته أسرع','يزداد تمسكه بالأجسام القريبة','تزداد كتلته','تتحرك جسيماته أبطأ'],a:0,why:'الطاقة الحركية مرتبطة بسرعة الجسيمات.'},
+  {t:'mcq',q:'(١٤) أي العمليات التالية تفقد جسيمات المادة طاقة خلالها؟',o:['التجمد','الانصهار','التسامي','الغليان'],a:0,why:'التجمد يطلق طاقة إلى الوسط المحيط.'},
+  {t:'mcq',q:'(١٥) يتكوّن بخار الماء في الهواء الغيوم في أثناء:',o:['التكثف','الانصهار','التبخر','التسامي'],a:0,why:'بخار الماء يفقد طاقة ويتحول إلى قطرات.'},
+  {t:'mcq',q:'(١٦) أي مما يلي يُعد وحدة لقياس الضغط؟',o:['نيوتن/م²','نيوتن','جم/سم³','كجم'],a:0,why:'نيوتن/م² هو الباسكال. وجم/سم³ وحدة الكثافة.'},
+  {t:'mcq',q:'(١٧) أي التغيرات التالية ينتج عنه زيادة ضغط غاز محصور في بالون؟',o:['زيادة درجة الحرارة','انخفاض درجة الحرارة','زيادة الحجم','زيادة الارتفاع'],a:0,why:'التسخين يسرّع الجسيمات فتزيد التصادمات.'},
+  {t:'mcq',q:'(١٨) في أي الحالات التالية يطفو الجسم على سطح سائل؟',o:['قوة الطفو تساوي وزن الجسم','قوة الطفو أقل من وزن الجسم','قوة الطفو تساوي صفرًا','لا علاقة لقوة الطفو'],a:0,why:'إذا كانت قوة الطفو أقل من الوزن يغمر الجسم.'},
+  {t:'mcq',q:'(١٩) قوة الطفو المؤثرة في جسم تساوي:',o:['وزن المائع المزاح','حجم الجسم','وزن الجسم دائمًا','حجم المائع'],a:0,why:'مبدأ أرخميدس.'},
+  {t:'mcq',q:'(٢٠) كرة في إناء كبير ممتلئ، والماء المزاح منها يُجمع في إناء صغير. ما المبدأ الذي يظهره ذلك؟',o:['مبدأ أرخميدس','مبدأ باسكال','مبدأ التوتر السطحي','مبدأ اللزوجة'],a:0,why:'وزن الماء المزاح يساوي قوة الطفو.'},
+  {t:'mcq',q:'(٢١) لماذا يسبب بخار الماء حروقًا أخطر مما يسببه الماء عند درجة الغليان؟',o:['لأن البخار يطلق طاقة إضافية عندما يتكثف على الجلد','لأن البخار أبرد','لأن البخار أثقل','لأن الماء لا يحمل طاقة'],a:0,why:'البخار يحمل الطاقة التي اكتسبها عند التبخر، ويطلقها عند التكثف.'},
+  {t:'mcq',q:'(٢٢) لماذا تصبح مرآة الحمام ضبابية عند الاستحمام بالماء الساخن؟',o:['بخار الماء يتكثف على المرآة الأبرد','الماء يتجمد على المرآة','المرآة تتبخر','الضغط الجوي يزيد'],a:0,why:'البخار يفقد طاقة عند المرآة فيتحول إلى قطرات صغيرة.'},
+  {t:'mcq',q:'(٢٤) قطعة ذهبية حجمها ١١٠ سم³ وكتلتها ١٨٠٠ جرام، وكثافة الذهب ١٩٫٣ جم/سم³. هل هي ذهب خالص؟',o:['لا، كثافتها حوالي ١٦٫٤ جم/سم³','نعم، كثافتها ١٩٫٣ جم/سم³','نعم، كثافتها أكبر من الذهب','لا يمكن الحكم'],a:0,why:'١٨٠٠ ÷ ١١٠ ≈ ١٦٫٤ جم/سم³، وهي أقل من ١٩٫٣.'},
+  {t:'mcq',q:'(٢٥) لماذا تفرغ بعض البالونات أو تنفجر عندما تُترك مدة طويلة في مكان مشمس؟',o:['الحرارة تزيد ضغط الغاز داخلها','الحرارة تقلل ضغط الغاز','الغاز يتجمد','الضغط الجوي يزيد'],a:0,why:'العلاقة بين الضغط ودرجة الحرارة طردية.'},
+  {t:'mcq',q:'(٢٧) في رسم تسخين الماء، لماذا يبقى الخط أفقيًا عند ١٠٠°س؟',o:['لأن الطاقة تُستعمل لتحويل الماء إلى بخار','لأن التسخين توقف','لأن الماء برد','لأن الماء تجمد'],a:0,why:'أثناء الغليان تثبت درجة الحرارة حتى يتبخر السائل كله.'},
+  {t:'mcq',q:'(٢٨) من جدول ضغط الماء: عند العمق صفر م الضغط ١٫٠ ضغط جوي، وعند ٢٥ م يصبح ٣٫٥. كيف يتغير الضغط مع العمق؟',o:['يزيد بانتظام، ٢٫٥ ضغط جوي لكل ٢٥ م','يقل كلما زاد العمق','لا يتغير','يزيد ١ ضغط جوي لكل ٢٥ م'],a:0,why:'٥٠ م ← ٦٫٠ و٧٥ م ← ٨٫٥، يزيد ٢٫٥ كل ٢٥ م. والضغط الجوي ١٠١٫٣ كيلوباسكال.'}
+ ]
+};
+var KEY='sci3-ch3-v1',S={};try{S=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}upd()}
+function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e}
+function shuffle(a,seed){var b=a.slice(),s=seed||7;for(var i=b.length-1;i>0;i--){s=(s*9301+49297)%233280;var j=Math.floor(s/233280*(i+1));var t=b[i];b[i]=b[j];b[j]=t}return b}
+document.querySelectorAll('[data-flips]').forEach(function(box){
+ VOC[box.dataset.flips].forEach(function(v){var f=el('div','flip',v[0]);f.onclick=function(){var o=f.classList.toggle('open');f.innerHTML=o?'<div><b>'+v[0]+'</b><br>'+v[1]+'</div>':v[0]};box.appendChild(f)});
+});
+function mark(q,box,id,good){box.classList.add('done');S[id]=good?1:0;save()}
+document.querySelectorAll('[data-quiz]').forEach(function(box){
+ var set=box.dataset.quiz;
+ Q[set].forEach(function(q,i){
+  var id=set+'-'+i,d=el('div','q');
+  d.appendChild(el('div','qt','<span class="n">'+AR(i+1)+'</span>'+q.q.replace('____','<span class="blank">؟</span>')));
+  var why=el('div','why','');
+  if(q.t==='tf'||q.t==='mcq'||q.t==='fill'){
+   var opts=q.t==='tf'?['صح','خطأ']:(q.t==='mcq'?q.o:q.bank);
+   var ans=q.t==='tf'?(q.a?0:1):q.a;
+   var order=q.t==='tf'?[0,1]:shuffle(opts.map(function(_,k){return k}),i*13+set.length);
+   var w=el('div','opts');
+   order.forEach(function(k){
+    var b=el('button','',opts[k]);
+    b.onclick=function(){
+     if(d.classList.contains('done'))return;
+     var good=k===ans;
+     b.classList.add(good?'ok':'no');
+     w.children[order.indexOf(ans)].classList.add('ok');
+     if(q.t==='fill')d.querySelector('.blank').textContent=opts[ans];
+     why.innerHTML=(good?'<b style="color:var(--ok)">صح!</b> ':'<b style="color:var(--no)">الإجابة الصحيحة: '+opts[ans]+'.</b> ')+q.why;
+     mark(q,d,id,good);
+    };
+    w.appendChild(b);
+   });
+   d.appendChild(w);
+   if(S[id]!=null){d.classList.add('done');w.children[order.indexOf(ans)].classList.add('ok');if(q.t==='fill')d.querySelector('.blank').textContent=opts[ans];why.innerHTML=q.why}
+  }else if(q.t==='order'){
+   var cur=shuffle(q.items.map(function(_,k){return k}),i*31+5);
+   if(cur.join()===q.items.map(function(_,k){return k}).join())cur.reverse();
+   var o=el('div','ord');
+   function draw(){o.innerHTML='';cur.forEach(function(k,p){var it=el('div','it','<span>'+q.items[k]+'</span>');var up=el('button','','▲'),dn=el('button','','▼');up.onclick=function(){if(p>0){var t=cur[p-1];cur[p-1]=cur[p];cur[p]=t;draw()}};dn.onclick=function(){if(p<cur.length-1){var t=cur[p+1];cur[p+1]=cur[p];cur[p]=t;draw()}};it.appendChild(up);it.appendChild(dn);o.appendChild(it)})}
+   draw();d.appendChild(o);
+   var r=el('div','row'),cb=el('button','btn','تحقّق'),sb=el('button','btn ghost','اعرض الترتيب'),res=el('span','','');
+   cb.onclick=function(){var good=cur.every(function(k,p){return k===p});if(good){o.classList.add('ok');why.innerHTML='<b style="color:var(--ok)">صح!</b> '+q.why;mark(q,d,id,true)}else{var n=cur.filter(function(k,p){return k===p}).length;res.textContent='في مكانه الصحيح: '+AR(n)+' من '+AR(cur.length)+'. حاول مرة ثانية.'}};
+   sb.onclick=function(){cur=q.items.map(function(_,k){return k});draw();o.classList.add('ok');why.innerHTML=q.why;if(S[id]==null)mark(q,d,id,false)};
+   r.appendChild(cb);r.appendChild(sb);r.appendChild(res);d.appendChild(r);
+   if(S[id]!=null){cur=q.items.map(function(_,k){return k});draw();o.classList.add('ok');d.classList.add('done');why.innerHTML=q.why}
+  }
+  d.appendChild(why);box.appendChild(d);
+ });
+});
+var curV='home';
+function upd(){
+ ['l1','l2','l3','test'].forEach(function(s){var n=Q[s].length,a=0;for(var i=0;i<n;i++)if(S[s+'-'+i]!=null)a++;var b=document.getElementById('pb-'+s);if(b)b.style.width=(a/n*100)+'%'});
+ var sc=document.getElementById('score');
+ if(curV==='home'){var t=0,a=0,r=0;['l1','l2','l3','test'].forEach(function(s){Q[s].forEach(function(_,i){t++;if(S[s+'-'+i]!=null){a++;r+=S[s+'-'+i]}})});sc.textContent='الفصل كله: أنجزت '+AR(a)+' من '+AR(t)+' · صح '+AR(r);return}
+ var n=Q[curV].length,a2=0,r2=0;for(var i=0;i<n;i++)if(S[curV+'-'+i]!=null){a2++;r2+=S[curV+'-'+i]}
+ sc.textContent='أنجزت '+AR(a2)+' من '+AR(n)+' · صح '+AR(r2);
+}
+function route(){var v=(location.hash||'#home').slice(1);if(!document.getElementById('v-'+v))v='home';curV=v;
+ document.querySelectorAll('.view').forEach(function(x){x.classList.toggle('on',x.id==='v-'+v)});
+ document.querySelectorAll('#tabs a').forEach(function(a){a.classList.toggle('on',a.dataset.v===v)});
+ window.scrollTo(0,0);upd()}
+window.addEventListener('hashchange',route);
+var rb=document.getElementById('reset'),armed=false;rb.onclick=function(){if(!armed){armed=true;rb.textContent='اضغط مرة ثانية للتأكيد';setTimeout(function(){armed=false;rb.textContent='ابدأ من جديد (مسح الإجابات)'},4000);return}S={};save();location.reload()};
+route();
+})();
+</script>
+</body>
+</html>

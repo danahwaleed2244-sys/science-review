@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>علوم ثاني متوسط · الفصل ١: طبيعة العلم · الأهم فقط</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+ --bg:light-dark(#fbf6ef,#1b1714);--card:light-dark(#ffffff,#26201b);--ink:light-dark(#2b231c,#efe6dc);--mut:light-dark(#7a6a5b,#b3a291);
+ --line:light-dark(#eadfd1,#3a3028);--acc:light-dark(#b4532a,#e3895c);--acc2:light-dark(#2f6f6a,#6cc0b7);--soft:light-dark(#fbeee5,#33261e);--soft2:light-dark(#e9f4f2,#1f3231);
+ --ok:light-dark(#2f7a4a,#6fd197);--okbg:light-dark(#e6f4eb,#1d3326);--no:light-dark(#b23b33,#ff8b80);--nobg:light-dark(#fbeceb,#3a1f1d)}
+*{box-sizing:border-box}
+body{margin:0;font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:17px;line-height:1.75}
+header{background:linear-gradient(135deg,var(--acc),#7c3b1f);color:#fff;padding:22px 16px 18px}
+header .in,main{max-width:860px;margin:0 auto}
+header h1{margin:0;font-size:24px}
+header p{margin:4px 0 0;opacity:.92;font-size:15px}
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:6px;padding:8px 12px;overflow-x:auto;justify-content:center}
+.tabs a{white-space:nowrap;text-decoration:none;color:var(--ink);border:1.5px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:500;font-size:15px}
+.tabs a.on{background:var(--acc);border-color:var(--acc);color:#fff}
+main{padding:14px 12px 60px}
+.view{display:none}.view.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:12px 0}
+h2{margin:0 0 6px;font-size:21px;color:var(--acc)}
+h3{margin:10px 0 6px;font-size:18px;color:var(--acc2)}
+.big{font-size:15px;color:var(--mut)}
+.pts{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin:8px 0}
+.pt{border:1px solid var(--line);border-inline-start:5px solid var(--acc2);border-radius:12px;padding:10px 12px;background:var(--card)}
+.pt b.k{color:var(--acc)}
+.trap{background:var(--soft);border:1px dashed var(--acc);border-radius:12px;padding:10px 14px}
+.trap li{margin:3px 0}
+.steps{counter-reset:s;list-style:none;padding:0;margin:6px 0;display:flex;flex-wrap:wrap;gap:6px}
+.steps li{counter-increment:s;background:var(--soft2);border-radius:999px;padding:4px 12px 4px 10px;font-size:15px}
+.steps li::before{content:counter(s,arabic-indic) ") ";font-weight:700;color:var(--acc2)}
+table.t{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0}
+table.t th,table.t td{border:1px solid var(--line);padding:6px 8px;text-align:right;vertical-align:top}
+table.t th{background:var(--soft2)}
+.flips{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px}
+.flip{border:1.5px solid var(--line);border-radius:12px;padding:10px;min-height:86px;cursor:pointer;background:var(--card);display:flex;align-items:center;justify-content:center;text-align:center;font-weight:700;color:var(--acc);user-select:none}
+.flip.open{font-weight:400;color:var(--ink);background:var(--soft2);font-size:15px}
+.q{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0;background:var(--card)}
+.q .qt{font-weight:500}
+.q .n{display:inline-block;min-width:26px;height:26px;border-radius:50%;background:var(--acc);color:#fff;text-align:center;font-size:14px;line-height:26px;margin-inline-end:6px}
+.opts{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.opts button{font:inherit;font-size:15px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:6px 12px;cursor:pointer}
+.opts button:hover{border-color:var(--acc2)}
+.opts button.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok);font-weight:700}
+.opts button.no{background:var(--nobg);border-color:var(--no);color:var(--no);text-decoration:line-through}
+.why{display:none;margin-top:6px;font-size:15px;color:var(--mut);border-top:1px dashed var(--line);padding-top:6px}
+.q.done .why{display:block}
+.blank{display:inline-block;min-width:90px;border-bottom:2px solid var(--acc);text-align:center;color:var(--acc2);font-weight:700}
+.ord{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.ord .it{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:10px;padding:6px 10px;background:var(--bg)}
+.ord .it span{flex:1}
+.ord .it button{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;width:34px;height:30px;cursor:pointer}
+.ord.ok .it{border-color:var(--ok);background:var(--okbg)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.btn{font:inherit;font-size:15px;border:none;border-radius:10px;padding:7px 14px;cursor:pointer;background:var(--acc2);color:#fff}
+.btn.ghost{background:transparent;color:var(--acc2);border:1.5px solid var(--acc2)}
+.score{position:sticky;bottom:10px;margin:16px auto 0;max-width:420px;background:var(--card);border:1.5px solid var(--acc2);border-radius:999px;padding:6px 14px;text-align:center;font-weight:700;box-shadow:0 4px 14px #0002}
+.bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:4px}
+.bar i{display:block;height:100%;background:var(--acc2);width:0;transition:width .3s}
+.home .lesson{display:block;text-decoration:none;color:inherit}
+.home .lesson:hover{border-color:var(--acc)}
+.foot{text-align:center;color:var(--mut);font-size:13px;margin-top:24px}
+.tag{display:inline-block;font-size:13px;background:var(--soft2);color:var(--acc2);border-radius:999px;padding:1px 9px;margin-inline-start:4px}
+</style>
+</head>
+<body>
+<header><div class="in">
+ <h1>علوم ثاني متوسط · الفصل ١: طبيعة العلم</h1>
+ <p>الأهم فقط من الدرسين، ومعه أسئلة سريعة تغطي التفاصيل اللي ممكن تجي في الاختبار المركزي.</p>
+</div></header>
+<nav class="tabs" id="tabs">
+ <a href="#home" data-v="home">البداية</a>
+ <a href="#l1" data-v="l1">الدرس ١: أسلوب العلم</a>
+ <a href="#l2" data-v="l2">الدرس ٢: حل المشكلات بطريقة علمية</a>
+ <a href="#test" data-v="test">اختبار الفصل</a>
+</nav>
+<main>
+
+<!-- البداية -->
+<section class="view" id="v-home"><div class="home">
+ <div class="card">
+  <h2>كيف تذاكر هذا الفصل؟</h2>
+  <ol>
+   <li>اقرأ بطاقات «الأهم» في الدرس الأول، ثم اقلب بطاقات المفردات وسمّعها.</li>
+   <li>حل «تحقق سريع» بدون ما ترجع للبطاقات. اللي تغلط فيه، ارجع له.</li>
+   <li>نفس الشيء في الدرس الثاني.</li>
+   <li>آخر شيء «اختبار الفصل»، وهو أسئلة مراجعة الفصل من الكتاب.</li>
+  </ol>
+  <p class="big">الوقت المتوقع: ٤٥ إلى ٦٠ دقيقة للفصل كله.</p>
+ </div>
+ <a class="card lesson" href="#l1"><h2>الدرس ١: أسلوب العلم</h2><div class="big">العلم، التقنية، علم الآثار، الجيولوجيا، مراحل التنقيب، ابن الهيثم</div><div class="bar"><i id="pb-l1"></i></div></a>
+ <a class="card lesson" href="#l2"><h2>الدرس ٢: حل المشكلات بطريقة علمية</h2><div class="big">خطوات الطريقة العلمية، الفرضية، المتغيرات والثوابت والضابط، تجربة النبات</div><div class="bar"><i id="pb-l2"></i></div></a>
+ <a class="card lesson" href="#test"><h2>اختبار الفصل</h2><div class="big">أسئلة مراجعة الفصل ١ من الكتاب</div><div class="bar"><i id="pb-test"></i></div></a>
+ <div class="row" style="justify-content:center"><button class="btn ghost" id="reset">ابدأ من جديد (مسح الإجابات)</button></div>
+</div></section>
+
+<!-- الدرس ١ -->
+<section class="view" id="v-l1">
+ <div class="card">
+  <h2>الدرس ١: أسلوب العلم</h2>
+  <div class="big">الفكرة الرئيسة: بالعلم نتعرف الحضارات القديمة.</div>
+  <h3>الأهم</h3>
+  <div class="pts">
+   <div class="pt"><b class="k">العلم:</b> أسلوب دقيق لفهم العالم من حولنا.</div>
+   <div class="pt"><b class="k">التقنية:</b> استعمال المعرفة العلمية للحصول على منتجات وأدوات جديدة. العلم والتقنية مرتبطان: تقدّم أحدهما يقدّم الآخر.</div>
+   <div class="pt"><b class="k">علم الآثار:</b> العلم الذي يدرس الأدوات وما خلّفته حضارات الإنسان. يدرس فترة تقدّر بـ<b>ثلاثة ملايين سنة</b>.</div>
+   <div class="pt"><b class="k">فرعا علم الآثار:</b> (١) الإنسان الذي عاش قبل تدوين التاريخ. (٢) الحضارات من بداية التاريخ، مثل دادان ولحيان وكندة في الجزيرة العربية، والحضارة الفرعونية.</div>
+   <div class="pt"><b class="k">الجيولوجيا:</b> علم يدرس الأرض: تركيبها، والعمليات الطبيعية فيها، وكيف تكوّنت. لذلك يُستشار الجيولوجي عند دراسة المنطقة الأثرية.</div>
+   <div class="pt"><b class="k">تقنيات دراسة الآثار:</b> الحاسوب، آلات التصوير، <b>الرادار</b>. الرادار يُستعمل <b>قبل الحفر</b> لكشف ما في باطن الأرض.</div>
+   <div class="pt"><b class="k">القطع الأثرية:</b> أشياء صنعها الإنسان قديمًا ولها أهمية تاريخية وثقافية، مثل الأدوات والأسلحة.</div>
+   <div class="pt"><b class="k">موقع الربذة</b> (منطقة المدينة المنورة): من أقدم المواقع، آثاره تعود إلى نحو <b>مليون ومئتي ألف سنة</b>.</div>
+   <div class="pt"><b class="k">ابن الهيثم</b> (وُلد ٣٥٤هـ): من رواد الطريقة العلمية، اعتمد على التجربة. في كتابه «المناظر» بيّن أن الإبصار يحدث بسقوط أشعة من الجسم المرئي على العين.</div>
+  </div>
+  <h3>مراحل استكشاف الموقع الأثري</h3>
+  <ol class="steps">
+   <li>الحفر والتنقيب (مسح بالرادار ثم الحفر)</li>
+   <li>التصوير والرسم وعمل خرائط تحدد مكان كل قطعة</li>
+   <li>العمل المختبري: ترقيم القطع، تنظيفها، وتقدير عمرها بالتحليل الكيميائي</li>
+  </ol>
+  <div class="pt" style="margin-top:8px">كثير من المواقع الأثرية اكتُشفت <b>دون قصد أو تخطيط</b>، والتنقيب يتم <b>ببطء وعناية شديدين</b>. العمل الميداني والعمل المختبري كلاهما مهم، وكل اكتشاف يخضع للاختبار العلمي.</div>
+  <h3>انتبه لا تخلط</h3>
+  <ul class="trap">
+   <li>علم الآثار يدرس <b>الإنسان وحضاراته</b>، والجيولوجيا تدرس <b>الأرض</b>.</li>
+   <li>العلم = <b>معرفة</b> (مثل معرفة عمر قطعة فخار). التقنية = <b>تطبيق</b> المعرفة (الرادار، الحاسوب، الكاميرا).</li>
+   <li>٣ ملايين سنة = الفترة التي يدرسها علم الآثار. مليون ومئتا ألف سنة = عمر آثار الربذة.</li>
+  </ul>
+ </div>
+ <div class="card">
+  <h3>المفردات (اضغط البطاقة)</h3>
+  <div class="flips" data-flips="l1"></div>
+ </div>
+ <div class="card">
+  <h3>تحقق سريع</h3>
+  <div data-quiz="l1"></div>
+ </div>
+</section>
+
+<!-- الدرس ٢ -->
+<section class="view" id="v-l2">
+ <div class="card">
+  <h2>الدرس ٢: حل المشكلات بطريقة علمية</h2>
+  <div class="big">الفكرة الرئيسة: لا بد من إجراء خطوات محددة لحل أي مشكلة بطريقة علمية.</div>
+  <h3>خطوات الطريقة العلمية (الشكل ٥)</h3>
+  <ol class="steps">
+   <li>تحديد المشكلة</li><li>الملاحظة</li><li>وضع فرضية</li><li>اختبار الفرضية</li><li>التخطيط للتجربة</li><li>تنفيذ التجربة</li><li>جمع البيانات</li><li>تحليل البيانات</li><li>استخلاص النتائج</li><li>التواصل في النتائج</li>
+  </ol>
+  <div class="big">ترتيب الخطوات قد يختلف من حالة إلى أخرى، لكن <b>تحديد المشكلة هو الخطوة الأولى</b> دائمًا.</div>
+  <h3>الأهم</h3>
+  <div class="pts">
+   <div class="pt"><b class="k">الطرائق العلمية:</b> خطوات منظمة تُتّبع في حل المشكلات.</div>
+   <div class="pt"><b class="k">الملاحظة:</b> الحصول على المعلومات بالحواس (خصوصًا السمع والبصر واللمس) وتدوينها. الملاحظات كثيرًا ما تؤدي إلى توقعات.</div>
+   <div class="pt"><b class="k">الفرضية:</b> تخمين علمي عن كيفية ارتباط المتغيرات بعضها ببعض، وهي <b>عبارة يمكن اختبارها</b>. ممكن أكثر من فرضية للمشكلة الواحدة.</div>
+   <div class="pt"><b class="k">المتغير المستقل:</b> العامل الذي <b>يغيّره الباحث</b>.<br><b class="k">المتغير التابع:</b> الناتج الذي <b>نقيسه</b>، ويتغير تبعًا للمستقل.</div>
+   <div class="pt"><b class="k">الثوابت:</b> عوامل لا تتغير في التجربة. نغيّر <b>متغيرًا واحدًا فقط</b> ونثبّت الباقي.</div>
+   <div class="pt"><b class="k">الضابط:</b> عامل يُستعمل <b>معيارًا للمقارنة</b> (مثل مقارنة تحليل تربة بتربة معروفة مسبقًا).</div>
+   <div class="pt"><b class="k">البيانات نوعان:</b> كمية (طول، درجة حرارة) ووصفية (أسرع من، أصغر من، أكثر بياضًا).</div>
+   <div class="pt"><b class="k">الاستنتاج:</b> النتيجة المستخلصة من التجربة. <b>إعادة التجربة</b> تقلل احتمال الخطأ.</div>
+   <div class="pt"><b class="k">التواصل:</b> نشر النتائج للآخرين (مثل المجلات العلمية) ليعيدوها ويبنوا عليها.</div>
+  </div>
+  <h3>تجربة النبات (مهمة جدًا)</h3>
+  <table class="t">
+   <tr><th>المشكلة</th><td>لماذا اصفرّت أوراق النبات مع أنه يُروى؟</td></tr>
+   <tr><th>الفرضية</th><td>ينمو النبات أفضل عند ريّه مرة واحدة كل أسبوع.</td></tr>
+   <tr><th>المتغير المستقل</th><td>عدد مرات الري.</td></tr>
+   <tr><th>المتغير التابع</th><td>نمو النبات (طوله، لونه، عدد الأوراق الساقطة).</td></tr>
+   <tr><th>الثوابت</th><td>نوع النبات وحجمه، نوع التربة وكميتها، مقدار الإضاءة.</td></tr>
+   <tr><th>النتيجة</th><td>(أ) ري مرة واحدة عند البدء: ذبل بشدة (٥٫١ سم). (ب) ري يومي: ذبلت معظم أوراقه (١٢٫٤ سم). (ج) ري أسبوعي: نما جيدًا (١٥٫٥ سم).</td></tr>
+   <tr><th>الاستنتاج</th><td>الري مرة واحدة كل أسبوع هو الأنسب لنمو هذا النبات.</td></tr>
+  </table>
+  <h3>انتبه لا تخلط</h3>
+  <ul class="trap">
+   <li>خطوات حل المشكلات اسمها <b>الطريقة العلمية</b>، وليست «القوانين العلمية».</li>
+   <li>العوامل الثابتة اسمها <b>الثوابت</b>، وليست «المتغيرات».</li>
+   <li>«تغيير النتائج» <b>ليس</b> من خطوات الطريقة العلمية.</li>
+   <li>الملاحظة = ما تراه بحواسك. الاستنتاج = تفسير مبني على الملاحظة.</li>
+   <li>عمل العلماء لا ينحصر في المختبر، فيه عمل ميداني أيضًا.</li>
+  </ul>
+ </div>
+ <div class="card">
+  <h3>المفردات (اضغط البطاقة)</h3>
+  <div class="flips" data-flips="l2"></div>
+ </div>
+ <div class="card">
+  <h3>تحقق سريع</h3>
+  <div data-quiz="l2"></div>
+ </div>
+</section>
+
+<!-- اختبار الفصل -->
+<section class="view" id="v-test">
+ <div class="card">
+  <h2>اختبار الفصل ١ <span class="tag">من مراجعة الفصل في الكتاب</span></h2>
+  <div class="big">حل بدون ما ترجع للدروس. بعد كل إجابة يظهر التوضيح.</div>
+  <div data-quiz="test"></div>
+ </div>
+</section>
+
+<div class="score" id="score">أنجزت ٠ من ٠</div>
+<div class="foot">من كتاب العلوم · الصف الثاني المتوسط · الفصل الدراسي الأول</div>
+</main>
+
+<script>
+(function(){
+var AR=function(s){return String(s).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]})};
+var VOC={
+ l1:[['العلم','أسلوب دقيق لفهم العالم من حولنا.'],['التقنية','استعمال المعرفة العلمية للحصول على منتجات وأدوات جديدة.'],['علم الآثار','العلم الذي يدرس الأدوات وما خلّفته حضارات الإنسان.'],['الجيولوجيا','علم يدرس الأرض: تركيبها والعمليات الطبيعية فيها وكيف تكوّنت.'],['القطع الأثرية','أشياء صنعها الإنسان قديمًا ولها أهمية تاريخية وثقافية.']],
+ l2:[['الطرائق العلمية','خطوات منظمة تُتّبع في حل المشكلات.'],['الملاحظة','الحصول على المعلومات باستخدام الحواس وتدوينها.'],['الفرضية','تخمين علمي عن ارتباط المتغيرات، عبارة يمكن اختبارها.'],['المتغير المستقل','العامل الذي يغيّره الباحث في التجربة.'],['المتغير التابع','الناتج الذي نقيسه، ويتغير تبعًا للمستقل.'],['الثابت','عامل لا يتغير في التجربة.'],['الضابط','عامل يُستعمل معيارًا للمقارنة.'],['الاستنتاج','النتيجة المستخلصة من التجربة.'],['التحليل','تجزئة الشيء ودراسة محتوياته للوصول إلى فهم شامل.']]
+};
+var Q={
+ l1:[
+  {t:'fill',q:'العلم أسلوب ____ لفهم العالم من حولنا.',bank:['دقيق','سريع','عشوائي'],a:0,why:'تعريف العلم في الكتاب: أسلوب دقيق لفهم العالم من حولنا.'},
+  {t:'tf',q:'يدرس علم الآثار عمليات الأرض.',a:false,why:'دراسة الأرض وعملياتها هي الجيولوجيا. علم الآثار يدرس الأدوات وما خلّفته حضارات الإنسان.'},
+  {t:'mcq',q:'استعمال المعرفة العلمية للحصول على منتجات وأدوات جديدة هو:',o:['العلم','التقنية','علم الآثار','الجيولوجيا'],a:1,why:'هذا تعريف التقنية.'},
+  {t:'mcq',q:'تقدَّر الفترة الزمنية التي يدرسها علم الآثار بـ:',o:['ثلاثة آلاف سنة','مئتي ألف سنة','مليون ومئتي ألف سنة','ثلاثة ملايين سنة'],a:3,why:'ثلاثة ملايين سنة. أما مليون ومئتا ألف سنة فهو عمر آثار موقع الربذة.'},
+  {t:'mcq',q:'من أمثلة الحضارات التي يدرسها الفرع الثاني لعلم الآثار في الجزيرة العربية:',o:['دادان ولحيان وكندة','الإنسان قبل تدوين التاريخ','الصخور والتربة','الرادار والحاسوب'],a:0,why:'الفرع الثاني يدرس الحضارات من بداية التاريخ، مثل دادان ولحيان وكندة.'},
+  {t:'mcq',q:'التقنية التي يستعملها الباحثون قبل الحفر لكشف ما في باطن الأرض:',o:['الكاميرا','الحاسوب','الرادار','المجهر'],a:2,why:'الرادار يكشف ما في باطن المنطقة قبل الحفر.'},
+  {t:'tf',q:'يُستشار الجيولوجي عند دراسة المنطقة الأثرية.',a:true,why:'لأن الجيولوجيا تدرس تركيب الأرض وكيف تكوّنت المنطقة.'},
+  {t:'tf',q:'يتم التنقيب عن الآثار بسرعة كبيرة.',a:false,why:'يتم ببطء وعناية شديدين حرصًا على الموقع وما فيه من آثار.'},
+  {t:'tf',q:'كثير من المواقع الأثرية اكتُشفت دون قصد أو تخطيط.',a:true,why:'هذا ما ورد في خلاصة الفصل.'},
+  {t:'order',q:'رتّب مراحل استكشاف الموقع الأثري:',items:['المسح بالرادار ثم الحفر','التصوير والرسم وعمل الخرائط','ترقيم القطع وتنظيفها','تقدير العمر بالتحليل الكيميائي'],why:'التنقيب أولًا، ثم التوثيق بالصور والخرائط قبل نقل القطع، ثم العمل المختبري.'},
+  {t:'fill',q:'يمكن تقدير أعمار بعض الآثار، ومنها العظام، باستخدام ____ الكيميائي.',bank:['التحليل','التنقيب','التصوير'],a:0,why:'التحليل الكيميائي يقدّر عمر القطع الأثرية.'},
+  {t:'mcq',q:'آثار موقع الربذة بمنطقة المدينة المنورة تعود إلى نحو:',o:['ثلاثة ملايين سنة','مليون ومئتي ألف سنة','مئتي ألف سنة','ألف سنة'],a:1,why:'نحو مليون ومئتي ألف سنة.'},
+  {t:'tf',q:'ابن الهيثم من رواد الطريقة العلمية، واعتمد على التجربة.',a:true,why:'وُلد عام ٣٥٤هـ، واعتمد على التجارب المبنية على الطريقة العلمية.'},
+  {t:'mcq',q:'أي مما يلي مثال على التقنية؟',o:['معرفة عمر قطعة فخار','الحاسوب','دراسة حضارة كندة','فهم تكوّن الأرض'],a:1,why:'الحاسوب أداة ناتجة عن تطبيق المعرفة، أي تقنية. الباقي معرفة (علم).'}
+ ],
+ l2:[
+  {t:'mcq',q:'ما الخطوة الأولى في الطريقة العلمية؟',o:['جمع البيانات','تحديد المشكلة','تكوين الفرضية','الاستنتاج'],a:1,why:'تحديد المشكلة هو الخطوة الأولى في الاستقصاء العلمي.'},
+  {t:'order',q:'رتّب خطوات الطريقة العلمية:',items:['تحديد المشكلة','الملاحظة','وضع فرضية','تنفيذ التجربة','تحليل البيانات','استخلاص النتائج','التواصل في النتائج'],why:'هذا الترتيب كما في الشكل ٥، وقد يختلف من حالة إلى أخرى.'},
+  {t:'tf',q:'الفرضية عبارة يمكن اختبارها.',a:true,why:'الفرضية تخمين علمي يمكن اختباره بإجراء تجربة.'},
+  {t:'tf',q:'المتغيرات عوامل تظل ثابتة في التجربة.',a:false,why:'العوامل الثابتة اسمها الثوابت. المتغيرات عوامل تتغير.'},
+  {t:'tf',q:'قد تتغير خطوات الطريقة العلمية من حالة إلى حالة، وقد يتغير تسلسلها.',a:true,why:'ترتيب الخطوات قد يختلف من حالة إلى أخرى.'},
+  {t:'mcq',q:'في تجربة النبات، المتغير المستقل هو:',o:['طول النبات','نوع التربة','عدد مرات الري','مقدار الإضاءة'],a:2,why:'الباحث يغيّر عدد مرات الري.'},
+  {t:'mcq',q:'في تجربة النبات، المتغير التابع هو:',o:['نمو النبات','عدد مرات الري','نوع النبات','كمية التربة'],a:0,why:'نمو النبات هو الناتج الذي نقيسه.'},
+  {t:'mcq',q:'أي مما يلي من الثوابت في تجربة النبات؟',o:['عدد مرات الري','طول النبات','نوع التربة وكميتها','عدد الأوراق الساقطة'],a:2,why:'نوع النبات وحجمه، ونوع التربة وكميتها، ومقدار الإضاءة كلها ثوابت.'},
+  {t:'fill',q:'العامل الذي يُستعمل معيارًا للمقارنة في بعض التجارب يسمى ____.',bank:['الضابط','الثابت','المتغير التابع'],a:0,why:'الضابط معيار للمقارنة، مثل مقارنة تحليل تربة بتربة معروفة مسبقًا.'},
+  {t:'mcq',q:'أي مما يلي بيانات وصفية؟',o:['طول النبات ١٢ سم','درجة حرارة ٣٠°','أكثر بياضًا','كتلة ٢ كجم'],a:2,why:'البيانات الوصفية يُعبَّر عنها بمصطلحات مثل أسرع من، أصغر من، أكثر بياضًا.'},
+  {t:'mcq',q:'لماذا يعيد الباحث التجربة؟',o:['لتكوين فرضية','لتقليل احتمال حدوث خطأ','لتغيير الثوابت','لتحديد المشكلة'],a:1,why:'إعادة التجربة والحصول على النتائج نفسها تؤكد صحتها وتقلل احتمال الخطأ.'},
+  {t:'mcq',q:'نشر العالِم نتائج تجربته في مجلة علمية يسمى مهارة:',o:['الملاحظة','التواصل','الاستنتاج','التحليل'],a:1,why:'هذه مهارة التواصل في النتائج.'},
+  {t:'tf',q:'الملاحظة هي نفسها الاستنتاج.',a:false,why:'الملاحظة ما تحصل عليه بحواسك. الاستنتاج تفسير مبني على الملاحظة والتجربة.'},
+  {t:'tf',q:'من المهم تثبيت كل العوامل في التجربة إلا العامل الذي تريد اختباره.',a:true,why:'نختبر متغيرًا واحدًا ونثبّت باقي العوامل.'},
+  {t:'mcq',q:'في تجربة النبات، أي نبات نما بصورة جيدة؟',o:['(أ) رُوي مرة واحدة عند البدء','(ب) رُوي يوميًا','(ج) رُوي مرة كل أسبوع','لا شيء منها'],a:2,why:'النبات (ج) وصل إلى ١٥٫٥ سم وأوراقه نضرة خضراء.'}
+ ],
+ test:[
+  {t:'fill',q:'(١) عامل يقوم الباحث بتغييره في أثناء التجربة: ____',bank:['المتغير المستقل','المتغير التابع','الثابت','الفرضية'],a:0,why:'المتغير المستقل.'},
+  {t:'fill',q:'(٢) عبارة يمكن فحصها واختبارها: ____',bank:['العلم','الفرضية','الثابت','الاستنتاج'],a:1,why:'الفرضية.'},
+  {t:'fill',q:'(٣) أسلوب منظم يتكوّن من عدة خطوات لحل المشكلات: ____',bank:['الطرائق العلمية','التقنية','العلم','الملاحظة'],a:0,why:'الطرائق العلمية.'},
+  {t:'fill',q:'(٤) أسلوب لفهم العالم من حولنا: ____',bank:['التقنية','العلم','الفرضية','الجيولوجيا'],a:1,why:'العلم.'},
+  {t:'fill',q:'(٥) عامل لا يتغير في أثناء التجربة: ____',bank:['الثابت','المتغير المستقل','المتغير التابع','الضابط'],a:0,why:'الثابت.'},
+  {t:'fill',q:'(٦) متغير يُقاس في أثناء التجربة: ____',bank:['المتغير المستقل','الثابت','المتغير التابع','الفرضية'],a:2,why:'المتغير التابع.'},
+  {t:'mcq',q:'(٧) ما الذي يفعله منفّذ التجربة بعد تحليله البيانات؟',o:['يجري التجربة','يصوغ فرضية','يستخلص النتائج','يحدد المشكلة'],a:2,why:'بعد تحليل البيانات يستخلص النتائج.'},
+  {t:'mcq',q:'(٨) يضع العلماء خرائط للمواقع الأثرية من أجل:',o:['تصوير قطع الآثار','حساب العمر الصحيح للقطع','تسجيل مكان وجود القطع الأثرية','اكتشاف القطع الأثرية'],a:2,why:'الخرائط توضح الموقع الدقيق لكل قطعة.'},
+  {t:'mcq',q:'(٩) ينشر العالِم نتائج تجاربه. ما اسم هذه المهارة؟',o:['الملاحظة','التواصل','الاستنتاج','تكوين الفرضية'],a:1,why:'التواصل.'},
+  {t:'mcq',q:'(١٠) أي مما يأتي لا يُعدّ من خطوات الطريقة العلمية؟',o:['اختبار الفرضية','الملاحظة','تغيير النتائج','الاستنتاج'],a:2,why:'تغيير النتائج ليس من خطوات الطريقة العلمية.'},
+  {t:'mcq',q:'(١١) يجب إعادة التجربة من أجل:',o:['تكوين فرضية','تقليل احتمال حدوث خطأ','تغيير الضوابط','تحديد المشكلة'],a:1,why:'لتقليل احتمال حدوث خطأ.'},
+  {t:'mcq',q:'(١٢) ما التقنية التي تساعد عالم الآثار على رؤية مكان مطمور قبل استكشافه؟',o:['الحاسوب','رسم الخرائط','الرادار','الكاميرا'],a:2,why:'الرادار.'},
+  {t:'mcq',q:'(١٣) ما الخطوة الأولى في الطريقة العلمية؟',o:['جمع العينات','الوصول إلى الاستنتاجات','ضبط المتغيرات','تحديد المشكلة'],a:3,why:'تحديد المشكلة.'},
+  {t:'mcq',q:'(١٤) عثر عالم آثار على قطع موزعة في عدة طبقات. ماذا يستنتج؟',o:['أن القطع كلها من زمن واحد','أن أناسًا عاشوا في المكان في أزمنة متعاقبة، والطبقات الأعمق أقدم','أن الطبقات العليا أقدم','لا يمكن استنتاج شيء'],a:1,why:'الطبقات الأعمق تعود إلى أزمنة أقدم.'},
+  {t:'tf',q:'(١٥) «ينحصر عمل العلماء داخل المختبرات» عبارة صحيحة.',a:false,why:'غير صحيحة، فالعلماء يعملون في الميدان أيضًا (الحفر والرادار).'},
+  {t:'tf',q:'(١٦) تُحل كل المشكلات العلمية باتباع الخطوات نفسها وبالترتيب نفسه.',a:false,why:'ترتيب الخطوات قد يختلف من حالة إلى أخرى.'},
+  {t:'mcq',q:'(٢٣) جمع جيولوجي ٢٫٥ كجم من تربة، والتحليل يحتاج ٢٠ جرامًا فقط. ما النسبة المئوية للعينة التي ستُحلَّل؟',o:['٪٨','٪٠٫٨','٪٠٫٠٨','٪٢٠'],a:1,why:'٢٫٥ كجم = ٢٥٠٠ جرام، و٢٠ ÷ ٢٥٠٠ × ١٠٠ = ٪٠٫٨'}
+ ]
+};
+var KEY='sci2-ch1-v1',S={};try{S=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}upd()}
+function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e}
+function shuffle(a,seed){var b=a.slice(),s=seed||7;for(var i=b.length-1;i>0;i--){s=(s*9301+49297)%233280;var j=Math.floor(s/233280*(i+1));var t=b[i];b[i]=b[j];b[j]=t}return b}
+document.querySelectorAll('[data-flips]').forEach(function(box){
+ VOC[box.dataset.flips].forEach(function(v){var f=el('div','flip',v[0]);f.onclick=function(){var o=f.classList.toggle('open');f.innerHTML=o?'<div><b>'+v[0]+'</b><br>'+v[1]+'</div>':v[0]};box.appendChild(f)});
+});
+function mark(q,box,id,good){box.classList.add('done');S[id]=good?1:0;save()}
+document.querySelectorAll('[data-quiz]').forEach(function(box){
+ var set=box.dataset.quiz;
+ Q[set].forEach(function(q,i){
+  var id=set+'-'+i,d=el('div','q');
+  d.appendChild(el('div','qt','<span class="n">'+AR(i+1)+'</span>'+q.q.replace('____','<span class="blank">؟</span>')));
+  var why=el('div','why','');
+  if(q.t==='tf'||q.t==='mcq'||q.t==='fill'){
+   var opts=q.t==='tf'?['صح','خطأ']:(q.t==='mcq'?q.o:q.bank);
+   var ans=q.t==='tf'?(q.a?0:1):q.a;
+   var order=q.t==='tf'?[0,1]:shuffle(opts.map(function(_,k){return k}),i*13+set.length);
+   var w=el('div','opts');
+   order.forEach(function(k){
+    var b=el('button','',opts[k]);
+    b.onclick=function(){
+     if(d.classList.contains('done'))return;
+     var good=k===ans;
+     b.classList.add(good?'ok':'no');
+     w.children[order.indexOf(ans)].classList.add('ok');
+     if(q.t==='fill')d.querySelector('.blank').textContent=opts[ans];
+     why.innerHTML=(good?'<b style="color:var(--ok)">صح!</b> ':'<b style="color:var(--no)">الإجابة الصحيحة: '+opts[ans]+'.</b> ')+q.why;
+     mark(q,d,id,good);
+    };
+    w.appendChild(b);
+   });
+   d.appendChild(w);
+   if(S[id]!=null){d.classList.add('done');w.children[order.indexOf(ans)].classList.add('ok');if(q.t==='fill')d.querySelector('.blank').textContent=opts[ans];why.innerHTML=q.why}
+  }else if(q.t==='order'){
+   var cur=shuffle(q.items.map(function(_,k){return k}),i*31+5);
+   if(cur.join()===q.items.map(function(_,k){return k}).join())cur.reverse();
+   var o=el('div','ord');
+   function draw(){o.innerHTML='';cur.forEach(function(k,p){var it=el('div','it','<span>'+q.items[k]+'</span>');var up=el('button','','▲'),dn=el('button','','▼');up.onclick=function(){if(p>0){var t=cur[p-1];cur[p-1]=cur[p];cur[p]=t;draw()}};dn.onclick=function(){if(p<cur.length-1){var t=cur[p+1];cur[p+1]=cur[p];cur[p]=t;draw()}};it.appendChild(up);it.appendChild(dn);o.appendChild(it)})}
+   draw();d.appendChild(o);
+   var r=el('div','row'),cb=el('button','btn','تحقّق'),sb=el('button','btn ghost','اعرض الترتيب'),res=el('span','','');
+   cb.onclick=function(){var good=cur.every(function(k,p){return k===p});if(good){o.classList.add('ok');why.innerHTML='<b style="color:var(--ok)">صح!</b> '+q.why;mark(q,d,id,true)}else{var n=cur.filter(function(k,p){return k===p}).length;res.textContent='في مكانه الصحيح: '+AR(n)+' من '+AR(cur.length)+'. حاول مرة ثانية.'}};
+   sb.onclick=function(){cur=q.items.map(function(_,k){return k});draw();o.classList.add('ok');why.innerHTML=q.why;if(S[id]==null)mark(q,d,id,false)};
+   r.appendChild(cb);r.appendChild(sb);r.appendChild(res);d.appendChild(r);
+   if(S[id]!=null){cur=q.items.map(function(_,k){return k});draw();o.classList.add('ok');d.classList.add('done');why.innerHTML=q.why}
+  }
+  d.appendChild(why);box.appendChild(d);
+ });
+});
+var curV='home';
+function upd(){
+ ['l1','l2','test'].forEach(function(s){var n=Q[s].length,a=0;for(var i=0;i<n;i++)if(S[s+'-'+i]!=null)a++;var b=document.getElementById('pb-'+s);if(b)b.style.width=(a/n*100)+'%'});
+ var sc=document.getElementById('score');
+ if(curV==='home'){var t=0,a=0,r=0;['l1','l2','test'].forEach(function(s){Q[s].forEach(function(_,i){t++;if(S[s+'-'+i]!=null){a++;r+=S[s+'-'+i]}})});sc.textContent='الفصل كله: أنجزت '+AR(a)+' من '+AR(t)+' · صح '+AR(r);return}
+ var n=Q[curV].length,a2=0,r2=0;for(var i=0;i<n;i++)if(S[curV+'-'+i]!=null){a2++;r2+=S[curV+'-'+i]}
+ sc.textContent='أنجزت '+AR(a2)+' من '+AR(n)+' · صح '+AR(r2);
+}
+function route(){var v=(location.hash||'#home').slice(1);if(!document.getElementById('v-'+v))v='home';curV=v;
+ document.querySelectorAll('.view').forEach(function(x){x.classList.toggle('on',x.id==='v-'+v)});
+ document.querySelectorAll('#tabs a').forEach(function(a){a.classList.toggle('on',a.dataset.v===v)});
+ window.scrollTo(0,0);upd()}
+window.addEventListener('hashchange',route);
+var rb=document.getElementById('reset'),armed=false;rb.onclick=function(){if(!armed){armed=true;rb.textContent='اضغط مرة ثانية للتأكيد';setTimeout(function(){armed=false;rb.textContent='ابدأ من جديد (مسح الإجابات)'},4000);return}S={};save();location.reload()};
+route();
+})();
+</script>
+</body>
+</html>

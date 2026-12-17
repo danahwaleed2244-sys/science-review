@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>علوم ثاني متوسط · الفصل ٥: جهازا الدوران والمناعة · الأهم فقط</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+ --bg:light-dark(#fbf5f6,#1a1416);--card:light-dark(#ffffff,#231b1e);--ink:light-dark(#2c1a1f,#f0e2e5);--mut:light-dark(#6e5359,#b9a2a8);
+ --line:light-dark(#ecdadf,#3d2b31);--acc:light-dark(#a3243b,#f08a9b);--acc2:light-dark(#0f7b78,#6fd3cf);--soft:light-dark(#fbe9ec,#33202a);--soft2:light-dark(#e3f4f3,#16302f);
+ --ok:light-dark(#2f7a4a,#6fd197);--okbg:light-dark(#e6f4eb,#1d3326);--no:light-dark(#b23b33,#ff8b80);--nobg:light-dark(#fbeceb,#3a1f1d)}
+*{box-sizing:border-box}
+body{margin:0;font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:17px;line-height:1.75}
+header{background:linear-gradient(135deg,#a3243b,#0f7b78);color:#fff;padding:22px 16px 18px}
+header .in,main{max-width:860px;margin:0 auto}
+header h1{margin:0;font-size:24px}
+header p{margin:4px 0 0;opacity:.92;font-size:15px}
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:6px;padding:8px 12px;overflow-x:auto;justify-content:center}
+.tabs a{white-space:nowrap;text-decoration:none;color:var(--ink);border:1.5px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:500;font-size:15px}
+.tabs a.on{background:var(--acc);border-color:var(--acc);color:#fff}
+main{padding:14px 12px 60px}
+.view{display:none}.view.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:12px 0}
+h2{margin:0 0 6px;font-size:21px;color:var(--acc)}
+h3{margin:10px 0 6px;font-size:18px;color:var(--acc2)}
+.big{font-size:15px;color:var(--mut)}
+.pts{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin:8px 0}
+.pt{border:1px solid var(--line);border-inline-start:5px solid var(--acc2);border-radius:12px;padding:10px 12px;background:var(--card)}
+.pt b.k{color:var(--acc)}
+.trap{background:var(--soft);border:1px dashed var(--acc);border-radius:12px;padding:10px 14px}
+.trap li{margin:3px 0}
+.steps{counter-reset:s;list-style:none;padding:0;margin:6px 0;display:flex;flex-wrap:wrap;gap:6px}
+.steps li{counter-increment:s;background:var(--soft2);border-radius:999px;padding:4px 12px 4px 10px;font-size:15px}
+.steps li::before{content:counter(s,arabic-indic) ") ";font-weight:700;color:var(--acc2)}
+table.t{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0}
+table.t th,table.t td{border:1px solid var(--line);padding:6px 8px;text-align:right;vertical-align:top}
+table.t th{background:var(--soft2)}
+.flips{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px}
+.flip{border:1.5px solid var(--line);border-radius:12px;padding:10px;min-height:86px;cursor:pointer;background:var(--card);display:flex;align-items:center;justify-content:center;text-align:center;font-weight:700;color:var(--acc);user-select:none}
+.flip.open{font-weight:400;color:var(--ink);background:var(--soft2);font-size:15px}
+.q{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0;background:var(--card)}
+.q .qt{font-weight:500}
+.q .n{display:inline-block;min-width:26px;height:26px;border-radius:50%;background:var(--acc);color:#fff;text-align:center;font-size:14px;line-height:26px;margin-inline-end:6px}
+.opts{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.opts button{font:inherit;font-size:15px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:6px 12px;cursor:pointer}
+.opts button:hover{border-color:var(--acc2)}
+.opts button.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok);font-weight:700}
+.opts button.no{background:var(--nobg);border-color:var(--no);color:var(--no);text-decoration:line-through}
+.why{display:none;margin-top:6px;font-size:15px;color:var(--mut);border-top:1px dashed var(--line);padding-top:6px}
+.q.done .why{display:block}
+.blank{display:inline-block;min-width:90px;border-bottom:2px solid var(--acc);text-align:center;color:var(--acc2);font-weight:700}
+.ord{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.ord .it{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:10px;padding:6px 10px;background:var(--bg)}
+.ord .it span{flex:1}
+.ord .it button{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;width:34px;height:30px;cursor:pointer}
+.ord.ok .it{border-color:var(--ok);background:var(--okbg)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.btn{font:inherit;font-size:15px;border:none;border-radius:10px;padding:7px 14px;cursor:pointer;background:var(--acc2);color:#fff}
+.btn.ghost{background:transparent;color:var(--acc2);border:1.5px solid var(--acc2)}
+.score{position:sticky;bottom:10px;margin:16px auto 0;max-width:420px;background:var(--card);border:1.5px solid var(--acc2);border-radius:999px;padding:6px 14px;text-align:center;font-weight:700;box-shadow:0 4px 14px #0002}
+.bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:4px}
+.bar i{display:block;height:100%;background:var(--acc2);width:0;transition:width .3s}
+.home .lesson{display:block;text-decoration:none;color:inherit}
+.home .lesson:hover{border-color:var(--acc)}
+.foot{text-align:center;color:var(--mut);font-size:13px;margin-top:24px}
+.tag{display:inline-block;font-size:13px;background:var(--soft2);color:var(--acc2);border-radius:999px;padding:1px 9px;margin-inline-start:4px}
+</style>
+</head>
+<body>
+<header><div class="in">
+ <h1>علوم ثاني متوسط · الفصل ٥: جهازا الدوران والمناعة</h1>
+ <p>الأهم فقط من الدرسين، ومعه أسئلة سريعة تغطي التفاصيل اللي ممكن تجي في الاختبار المركزي.</p>
+</div></header>
+<nav class="tabs" id="tabs">
+ <a href="#home" data-v="home">البداية</a>
+ <a href="#l1" data-v="l1">الدرس ١: جهاز الدوران</a>
+ <a href="#l2" data-v="l2">الدرس ٢: المناعة والمرض</a>
+ <a href="#test" data-v="test">اختبار الفصل</a>
+</nav>
+<main>
+
+<!-- البداية -->
+<section class="view" id="v-home"><div class="home">
+ <div class="card">
+  <h2>كيف تذاكر هذا الفصل؟</h2>
+  <ol>
+   <li>اقرأ بطاقات «الأهم» في الدرس الأول، وركّز على جدول فصائل الدم ومسار الدم في القلب.</li>
+   <li>اقلب بطاقات المفردات وسمّعها، ثم حل «تحقق سريع» بدون ما ترجع للبطاقات.</li>
+   <li>في الدرس الثاني ركّز على خطَّي الدفاع، وأنواع المناعة الأربعة، وجدول مسببات الأمراض.</li>
+   <li>بعدها «اختبار الفصل» من مراجعة الفصل في الكتاب.</li>
+  </ol>
+  <p class="big">الوقت المتوقع: ٥٠ إلى ٦٠ دقيقة للفصل كله.</p>
+ </div>
+ <a class="card lesson" href="#l1"><h2>الدرس ١: جهاز الدوران</h2><div class="big">وظائف الدم ومكوناته، التخثر، فصائل الدم والعامل الريزيسي، أمراض الدم، القلب والدورات الثلاث، الأوعية، ضغط الدم، الجهاز اللمفي</div><div class="bar"><i id="pb-l1"></i></div></a>
+ <a class="card lesson" href="#l2"><h2>الدرس ٢: المناعة والمرض</h2><div class="big">خطا الدفاع، الالتهاب، الخلايا التائية والبائية، أنواع المناعة، التطعيم، مسببات الأمراض، الأمراض المعدية وغير المعدية</div><div class="bar"><i id="pb-l2"></i></div></a>
+ <a class="card lesson" href="#test"><h2>اختبار الفصل</h2><div class="big">أسئلة مراجعة الفصل ٥ من الكتاب</div><div class="bar"><i id="pb-test"></i></div></a>
+ <div class="row" style="justify-content:center"><button class="btn ghost" id="reset">ابدأ من جديد (مسح الإجابات)</button></div>
+</div></section>
+
+<!-- الدرس ١ -->
+<section class="view" id="v-l1">
+ <div class="card">
+  <h2>الدرس ١: جهاز الدوران</h2>
+  <div class="big">الفكرة الرئيسة: الدم يتحرك في الجسم عبر القلب والأوعية الدموية، ينقل الغذاء والأكسجين ويخلّص الجسم من الفضلات.</div>
+  <h3>وظائف الدم الأربع</h3>
+  <div class="pts">
+   <div class="pt"><b class="k">١</b> ينقل <b>الأكسجين</b> من الرئتين إلى الخلايا، و<b>ثاني أكسيد الكربون</b> من الخلايا إلى الرئتين.</div>
+   <div class="pt"><b class="k">٢</b> ينقل <b>الفضلات</b> من الخلايا إلى <b>الكليتين</b>.</div>
+   <div class="pt"><b class="k">٣</b> ينقل <b>المواد الغذائية</b> ومواد أخرى إلى الخلايا.</div>
+   <div class="pt"><b class="k">٤</b> خلاياه وجزيئاته <b>تمنع الإصابة بالجراثيم</b> وتساعد على <b>التئام الجروح</b>.</div>
+  </div>
+  <h3>مكونات الدم</h3>
+  <div class="pts">
+   <div class="pt"><b class="k">بالأرقام:</b> البلازما ٪٥٥ والخلايا ٪٤٥. الدم نحو ٪٨ من كتلة الجسم (شخص كتلته ٤٥ كجم فيه نحو ٣٫٦ كجم دم).</div>
+  </div>
+  <table class="t">
+   <tr><th>المكوّن</th><th>أهم ما فيه</th></tr>
+   <tr><td><b>البلازما</b></td><td>الجزء السائل، أكثر من نصف الدم، معظمها ماء. يذوب فيها الأكسجين والغذاء والأملاح والفضلات.</td></tr>
+   <tr><td><b>خلايا الدم الحمراء</b></td><td>قرصية، <b>بلا نواة</b> عندما تنضج، فيها <b>الهيموجلوبين</b> الذي يحمل الأكسجين. تعيش نحو <b>١٢٠ يومًا</b>، وتُنتج في مركز العظام الطويلة مثل الفخذ. نحو ٥ ملايين في الملمتر المكعب.</td></tr>
+   <tr><td><b>خلايا الدم البيضاء</b></td><td>تهاجم البكتيريا والفيروسات والأجسام الغريبة، وتخرج من الشعيرات إلى الأنسجة. من ٥٠٠٠ إلى ١٠٠٠٠ في الملمتر المكعب، وتعيش من أيام إلى أشهر.</td></tr>
+   <tr><td><b>الصفائح الدموية</b></td><td>أجزاء خلوية غير منتظمة تساعد على <b>تخثر الدم</b>. نحو ٤٠٠٠٠٠ في الملمتر المكعب، وتعيش ٥ إلى ٩ أيام.</td></tr>
+  </table>
+  <h3>تخثر الدم</h3>
+  <div class="pts">
+   <div class="pt"><b class="k">الترتيب:</b> جرح ← الصفائح تلتصق به وتفرز مواد كيميائية ← تتكوّن شبكة خيوط <b>الفايبرين</b> تحتجز خلايا الدم ← خثرة تتصلب وتصير <b>قشرة</b> ← خلايا الجلد تنقسم وتكوّن جلدًا جديدًا.</div>
+   <div class="pt"><b class="k">الهيموفيليا (نزف الدم الوراثي):</b> دمهم يخلو من أحد عوامل التخثر، فالنزف يستمر.</div>
+  </div>
+  <h3>فصائل الدم (نظام ABO)</h3>
+  <table class="t">
+   <tr><th>الفصيلة</th><th>مولد الضد على الخلايا</th><th>تستقبل من</th><th>تمنح</th></tr>
+   <tr><td><b>A</b></td><td>A</td><td>A و O</td><td>A و AB</td></tr>
+   <tr><td><b>B</b></td><td>B</td><td>B و O</td><td>B و AB</td></tr>
+   <tr><td><b>AB</b></td><td>A و B</td><td>الجميع</td><td>AB فقط</td></tr>
+   <tr><td><b>O</b></td><td>لا يوجد</td><td>O فقط</td><td>الجميع</td></tr>
+  </table>
+  <div class="pts">
+   <div class="pt"><b class="k">المانح العام:</b> فصيلة <b>O</b>. <b class="k">المستقبل العام:</b> فصيلة <b>AB</b> (لا تحتوي أجسامًا مضادة).</div>
+   <div class="pt"><b class="k">العامل الريزيسي Rh:</b> علامة كيميائية وراثية؛ إذا وُجد فالدم موجب (+)، وإذا لم يوجد فسالب (−). نقل دم موجب لشخص سالب يكوّن أجسامًا مضادة تجمّع خلايا الدم الحمراء. لذلك يُفحص قبل نقل الدم وأثناء الحمل.</div>
+   <div class="pt"><b class="k">تاريخ:</b> أول نقل دم ١٦٦٥م بين كلبين، وأول نقل ناجح بين البشر ١٨١٨م.</div>
+  </div>
+  <h3>أمراض الدم</h3>
+  <div class="pts">
+   <div class="pt"><b class="k">الأنيميا (فقر الدم):</b> خلايا الدم الحمراء لا تنقل أكسجينًا كافيًا. من أسبابها: فقدان دم كثير، نقص الحديد أو الفيتامينات. <b>الأنيميا المنجلية</b> وراثية: شكل الخلايا غير طبيعي فتسد الشعيرات.</div>
+   <div class="pt"><b class="k">اللوكيميا (سرطان الدم):</b> خلايا بيضاء غير مكتملة بأعداد كبيرة لا تهاجم الأجسام الغريبة، وتملأ نخاع العظم. علاجها: أدوية، نقل دم، زراعة نخاع.</div>
+  </div>
+  <h3>القلب والدورات الثلاث</h3>
+  <div class="pts">
+   <div class="pt"><b class="k">القلب:</b> عضو من نسيج عضلي قلبي خلف عظمة القص بين الرئتين. <b>٤ حجرات</b>: أذينان في الأعلى وبطينان في الأسفل. بين كل أذين والبطين الذي تحته <b>صمام</b> يسمح بمرور الدم في اتجاه واحد، وجدار يمنع اختلاط الدم الغني بالأكسجين بالفقير.</div>
+   <div class="pt"><b class="k">الدورة القلبية:</b> أوعية تغذي القلب نفسه. انسدادها يسبب <b>الذبحة القلبية</b>.</div>
+   <div class="pt"><b class="k">الدورة الرئوية (الصغرى):</b> من القلب إلى الرئتين والعودة. يخرج CO₂ ويدخل O₂ <b>بالانتشار</b>.</div>
+   <div class="pt"><b class="k">الدورة الجسمية (الكبرى):</b> الدم الغني بالأكسجين إلى كل الجسم <b>عدا القلب والرئتين</b>. هي أكبر الدورات، ويخرج الدم فيها من البطين الأيسر عبر <b>الأبهر</b> (أكبر شريان).</div>
+   <div class="pt"><b class="k">مسار الدم:</b> الأذين الأيمن ← البطين الأيمن ← الشريان الرئوي ← الرئتان ← الوريد الرئوي ← <b>الأذين الأيسر</b> ← البطين الأيسر ← الأبهر.</div>
+  </div>
+  <h3>الأوعية الدموية</h3>
+  <table class="t">
+   <tr><th>الوعاء</th><th>اتجاه الدم</th><th>ما يميزه</th></tr>
+   <tr><td><b>الشريان</b></td><td>بعيدًا عن القلب</td><td>جدار سميك مرن (نسيج ضام وعضلات ملساء)، والضغط فيه أعلى</td></tr>
+   <tr><td><b>الوريد</b></td><td>إلى القلب</td><td>فيه <b>صمامات</b> تمنع رجوع الدم، والعضلات الهيكلية تضغط عليه فتدفع الدم</td></tr>
+   <tr><td><b>الشعيرة الدموية</b></td><td>تربط الشرايين بالأوردة</td><td>جدارها <b>خلية واحدة</b>؛ يتم عبرها تبادل الغذاء والأكسجين والفضلات بالانتشار</td></tr>
+  </table>
+  <h3>ضغط الدم وأمراض القلب</h3>
+  <div class="pts">
+   <div class="pt"><b class="k">ضغط الدم:</b> القوة التي يؤثر بها الدم على جدران الأوعية. أعلى في الشرايين منه في الأوردة. <b>النبض</b> موجات الضغط مع كل نبضة.</div>
+   <div class="pt"><b class="k">التحكم فيه:</b> خلايا عصبية في جدران بعض الشرايين تحس بالتغير وترسل للدماغ، فيأمر القلب بزيادة ضرباته أو تقليلها.</div>
+   <div class="pt"><b class="k">تصلب الشرايين:</b> ترسّب الدهون على جدران الشرايين. خطره كبير في الشرايين القلبية (ذبحة قلبية). من أسباب <b>ارتفاع ضغط الدم</b> لأن الأوعية تفقد مرونتها.</div>
+   <div class="pt"><b class="k">الوقاية:</b> الفحص الدوري، الرياضة، الغذاء الصحي، والابتعاد عن <b>التدخين</b> (يقبض الأوعية، ويسرّع نبض القلب، ويزيد أول أكسيد الكربون في الدم).</div>
+  </div>
+  <h3>الجهاز اللمفي</h3>
+  <div class="pts">
+   <div class="pt"><b class="k">وظيفته:</b> يجمع السائل النسيجي المتسرب من الشعيرات ويعيده إلى الدم. إذا تعطل تنتفخ الأنسجة.</div>
+   <div class="pt"><b class="k">اللمف:</b> السائل النسيجي بعد دخوله الأوعية اللمفية؛ فيه ماء ومواد مذابة و<b>خلايا لمفية</b> (نوع من الخلايا البيضاء).</div>
+   <div class="pt"><b class="k">العقد اللمفية:</b> تشبه حبة الفاصوليا، <b>ترشّح</b> المخلوقات الدقيقة والمواد الغريبة.</div>
+   <div class="pt"><b class="k">حركة اللمف:</b> لا يوجد قلب يضخه؛ يتحرك بانقباض العضلات الملساء في الأوعية اللمفية والعضلات الهيكلية، وصماماته تمنع رجوعه. يصب في وعاء دموي كبير قرب العنق.</div>
+  </div>
+  <h3>انتبه لا تخلط</h3>
+  <ul class="trap">
+   <li>الهيموجلوبين في <b>الحمراء</b> يحمل الأكسجين. الصفائح للتخثر. البيضاء للدفاع.</li>
+   <li>O تمنح الجميع وتستقبل من O فقط. AB تستقبل من الجميع وتمنح AB فقط.</li>
+   <li>الدم الغني بالأكسجين يدخل القلب أولًا في <b>الأذين الأيسر</b>.</li>
+   <li>الشريان بعيدًا عن القلب، والوريد إلى القلب (ولا علاقة للون بالتسمية).</li>
+   <li>ضغط الدم أكبر ما يمكن في <b>الشرايين</b>، وتبادل المواد يتم في <b>الشعيرات</b>.</li>
+  </ul>
+ </div>
+ <div class="card">
+  <h3>المفردات (اضغط البطاقة)</h3>
+  <div class="flips" data-flips="l1"></div>
+ </div>
+ <div class="card">
+  <h3>تحقق سريع</h3>
+  <div data-quiz="l1"></div>
+ </div>
+</section>
+
+<!-- الدرس ٢ -->
+<section class="view" id="v-l2">
+ <div class="card">
+  <h2>الدرس ٢: المناعة والمرض</h2>
+  <div class="big">الفكرة الرئيسة: للجسم خطوط دفاع ضد مسببات الأمراض، وبعض الأمراض معدية وبعضها غير معدية.</div>
+  <h3>خط الدفاع الأول (غير متخصص)</h3>
+  <div class="pts">
+   <div class="pt"><b class="k">الجلد:</b> معظم البكتيريا لا تنفذ عبر الجلد السليم، وإفرازات الغدد الدهنية <b>حمضية</b> تثبط نمو المسببات.</div>
+   <div class="pt"><b class="k">الجهاز التنفسي:</b> شعيرات تشبه الأهداب، ومخاط، وإنزيمات، والعطس والسعال.</div>
+   <div class="pt"><b class="k">الجهاز الهضمي:</b> اللعاب والإنزيمات والمخاط و<b>حمض الهيدروكلوريك</b> في المعدة الذي يقتل البكتيريا.</div>
+   <div class="pt"><b class="k">الجهاز الدوراني:</b> خلايا الدم البيضاء تتجول وتهضم المخلوقات والمواد الغريبة.</div>
+   <div class="pt"><b class="k">الالتهاب:</b> عند الضرر أو هجوم المسببات: احمرار، ارتفاع حرارة، انتفاخ، ألم. تتسع الشعيرات ويزيد تدفق الدم وتنجذب الخلايا البيضاء.</div>
+  </div>
+  <h3>خط الدفاع الثاني: المناعة النوعية (متخصص)</h3>
+  <div class="pts">
+   <div class="pt"><b class="k">مولد الضد:</b> جزيء معقد غريب عن الجسم، منفصل أو على سطح المسبب.</div>
+   <div class="pt"><b class="k">الخلايا التائية (T):</b> <b>القاتلة</b> تفرز إنزيمات تحطم المواد الغريبة، و<b>المساعدة</b> تحفز الخلايا البائية.</div>
+   <div class="pt"><b class="k">الخلايا البائية (B):</b> تنتج <b>الأجسام المضادة</b>، وهي بروتينات ترتبط بمولد ضد <b>محدد</b> فتجعله غير فعال.</div>
+   <div class="pt"><b class="k">خلايا الذاكرة:</b> نوع من الخلايا البائية تحفظ الأجسام المضادة لمواجهة المسبب نفسه إذا هاجم مرة ثانية.</div>
+   <div class="pt"><b class="k">المراحل الأربع:</b> تمييز المسبب ← التعبئة ← القضاء على المسببات ← المناعة.</div>
+  </div>
+  <h3>أنواع المناعة</h3>
+  <table class="t">
+   <tr><th></th><th>نشطة (الجسم ينتج الأجسام المضادة)</th><th>سلبية (أجسام مضادة جاهزة)</th></tr>
+   <tr><td><b>طبيعية</b> (بدون تدخل طبي)</td><td>بعد الإصابة بالمرض</td><td>الطفل من أمه، وتبقى عدة أشهر</td></tr>
+   <tr><td><b>اصطناعية</b> (بتدخل طبي)</td><td><b>التطعيم</b> (الطعم)</td><td>حقن أجسام مضادة جاهزة</td></tr>
+  </table>
+  <div class="pts">
+   <div class="pt"><b class="k">التطعيم:</b> طعم من مولدات الضد يُعطى بالحقن أو بالفم، يقي من مرض معين لكنه <b>ليس علاجًا</b>. المناعة السلبية لا تدوم طويلًا، لذلك يحتاج الطفل التطعيم.</div>
+  </div>
+  <h3>المرض عبر التاريخ</h3>
+  <div class="pts">
+   <div class="pt"><b class="k">باستور:</b> كيميائي فرنسي، أثبت أن المخلوقات الدقيقة تسبب الأمراض وتلف الحليب، وابتكر <b>البسترة</b>: تسخين السائل إلى درجة تقتل معظم البكتيريا.</div>
+   <div class="pt"><b class="k">ليستر:</b> جراح إنجليزي ربط الإصابة بعدم النظافة، وخفّض الوفيات بغسل الجلد واليدين بحمض الكربوليك.</div>
+   <div class="pt"><b class="k">كوخ:</b> طبيب ألماني وضع طرائق لتحديد مسبب المرض: يوجد المسبب في كل حالة، يُفصل ويُنمّى وحده، يُحقن في حيوان سليم فيمرض، ثم يؤخذ منه ويُنمّى ويقارن بالأصلي.</div>
+   <div class="pt"><b class="k">المضادات الحيوية:</b> بعضها مصنوع من بكتيريا وفطريات في التربة، مثل <b>الستربتومايسين</b>.</div>
+  </div>
+  <h3>مسببات الأمراض (جدول ٣)</h3>
+  <table class="t">
+   <tr><th>المسبب</th><th>أمثلة</th></tr>
+   <tr><td><b>البكتيريا</b></td><td>التيتانوس، السل، التيفوئيد، التهاب الحلق، التهاب الرئة البكتيري، الطاعون</td></tr>
+   <tr><td><b>الأوليات</b></td><td>الملاريا، مرض النوم</td></tr>
+   <tr><td><b>الفطريات</b></td><td>قدم الرياضي، القوباء الحلقية</td></tr>
+   <tr><td><b>الفيروسات</b></td><td>الرشح، الأنفلونزا، الإيدز، الجدري، شلل الأطفال</td></tr>
+  </table>
+  <div class="pts">
+   <div class="pt"><b class="k">كيف تسبب المرض؟</b> البكتيريا تبطئ عمل الخلايا وبعضها ينتج مواد سامة. الفيروس يدخل الخلية ويتضاعف ثم يحطمها ويخرج ليهاجم غيرها.</div>
+  </div>
+  <h3>الأمراض المعدية</h3>
+  <div class="pts">
+   <div class="pt"><b class="k">تعريفها:</b> أمراض تسببها الفيروسات أو البكتيريا أو الأوليات أو الفطريات، وتنتقل من مخلوق مصاب أو من البيئة.</div>
+   <div class="pt"><b class="k">طرق الانتقال:</b> الاتصال المباشر، الطعام، الماء، الهواء، الأدوات الملوثة (مقبض الباب والهاتف)، أو <b>ناقل حيوي</b> مثل البعوض والذباب والفئران.</div>
+   <div class="pt"><b class="k">الإيدز:</b> يسببه فيروس <b>HIV</b> الذي يهاجم <b>الخلايا التائية المساعدة</b>، فلا يُنتج الجسم أجسامًا مضادة كافية ويعجز عن مكافحة الأمراض الأخرى. من طرق انتقاله الحقن الملوثة، ومن الأم إلى جنينها. لا علاج له حتى الآن، لكن توجد أدوية تساعد.</div>
+   <div class="pt"><b class="k">مكافحتها:</b> غسل الجرح بالماء والصابون أولًا ثم تعقيمه وتغطيته، الاستحمام، تنظيف الأسنان، غسل اليدين، الرياضة والغذاء المتوازن والراحة.</div>
+  </div>
+  <h3>الأمراض غير المعدية</h3>
+  <div class="pts">
+   <div class="pt"><b class="k">تعريفها:</b> لا تنتقل من شخص لآخر، مثل السكري والسرطان وأمراض القلب والحساسية. كثير منها <b>مزمن</b>.</div>
+   <div class="pt"><b class="k">الحساسية:</b> تفاعل قوي من جهاز المناعة ضد مادة غريبة (<b>مسبب الحساسية</b>): حبوب اللقاح، الغبار، عث الغبار، بعض الأطعمة، بعض المضادات الحيوية. يفرز الجسم <b>الهستامين</b> فيحدث احمرار وتورم، وتُعالج بمضادات الهستامين.</div>
+   <div class="pt"><b class="k">السكري:</b> خلل في <b>الأنسولين</b> الذي يفرزه <b>البنكرياس</b> (ينقل الجلوكوز من الدم إلى الخلايا). النوع الأول: البنكرياس يفرز قليلًا أو لا يفرز. النوع الثاني: الجسم لا يستجيب للأنسولين. أعراضه: إعياء، عطش، تبول متكرر، خدر في الأطراف.</div>
+   <div class="pt"><b class="k">السرطان:</b> نمو وتكاثر للخلايا لا يمكن السيطرة عليه؛ تضغط على الأنسجة وتنتشر عبر الدم والأوعية اللمفية وتكوّن أورامًا. من المسرطنات: <b>التدخين</b>، الأسبستوس، المذيبات، المعادن الثقيلة، الأشعة السينية وفوق البنفسجية.</div>
+   <div class="pt"><b class="k">الوقاية من السرطان:</b> معرفة العلامات المبكرة (ورم، نزيف غير عادي، ألم مستمر، سعال أو بحة مستمرة، تغير الشامات)، ترك التدخين، غذاء قليل الدهون، واقي الشمس.</div>
+  </div>
+  <h3>انتبه لا تخلط</h3>
+  <ul class="trap">
+   <li>خط الدفاع الأول <b>غير متخصص</b>، والثاني (جهاز المناعة) <b>متخصص</b>.</li>
+   <li>التائية المساعدة <b>تحفز</b> البائية، والبائية هي التي <b>تنتج</b> الأجسام المضادة.</li>
+   <li>التطعيم = اصطناعية نشطة. حقن أجسام مضادة جاهزة = اصطناعية سلبية.</li>
+   <li>كل جسم مضاد لمولد ضد واحد محدد، لذلك تطعيم الحصبة لا يحمي من أمراض تشبهها.</li>
+   <li>الملاريا من <b>الأوليات</b> وليست بكتيريا ولا فيروسًا.</li>
+  </ul>
+ </div>
+ <div class="card">
+  <h3>المفردات (اضغط البطاقة)</h3>
+  <div class="flips" data-flips="l2"></div>
+ </div>
+ <div class="card">
+  <h3>تحقق سريع</h3>
+  <div data-quiz="l2"></div>
+ </div>
+</section>
+
+<!-- اختبار الفصل -->
+<section class="view" id="v-test">
+ <div class="card">
+  <h2>اختبار الفصل ٥ <span class="tag">من مراجعة الفصل في الكتاب</span></h2>
+  <div class="big">حل بدون ما ترجع للدروس. بعد كل إجابة يظهر التوضيح.</div>
+  <div data-quiz="test"></div>
+ </div>
+</section>
+
+<div class="score" id="score">أنجزت ٠ من ٠</div>
+<div class="foot">من كتاب العلوم · الصف الثاني المتوسط · الفصل الدراسي الأول</div>
+</main>
+
+<script>
+(function(){
+var AR=function(s){return String(s).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]})};
+var VOC={
+ l1:[['البلازما','الجزء السائل من الدم، معظمه ماء، ويشكل أكثر من نصف حجم الدم.'],['الهيموجلوبين','جزيء في خلايا الدم الحمراء يحمل الأكسجين من الرئتين إلى خلايا الجسم.'],['الصفائح الدموية','أجزاء خلوية غير منتظمة الشكل تساعد على تخثر الدم.'],['الشريان','وعاء دموي يحمل الدم بعيدًا عن القلب، جداره سميك مرن.'],['الوريد','وعاء دموي يعيد الدم إلى القلب، وفيه صمامات.'],['الشعيرات الدموية','أوعية دقيقة سمك جدارها خلية واحدة، تربط الشرايين بالأوردة.'],['اللمف','السائل النسيجي بعد أن ينتشر إلى الأوعية اللمفية.']],
+ l2:[['مولد الضد','جزيء معقد غريب عن الجسم، منفصل أو على سطح المسبب.'],['الأجسام المضادة','بروتينات ترتبط بمولد ضد محدد فتجعله غير فعال.'],['المناعة الطبيعية','يكتسبها الجسم دون تدخل طبي، مثل إنتاج أجسام مضادة بعد الإصابة.'],['المناعة الاصطناعية','تنتج بتدخل طبي: التطعيم أو حقن أجسام مضادة جاهزة.'],['البسترة','تسخين السائل إلى درجة حرارة معينة تقتل معظم البكتيريا.'],['الأمراض المعدية','أمراض تسببها مخلوقات دقيقة وتنتقل من مخلوق إلى آخر.'],['الأمراض غير المعدية','أمراض لا تنتقل من شخص لآخر، مثل السكري والسرطان.'],['الحساسية','تفاعل قوي من جهاز المناعة ضد مادة غريبة.']]
+};
+var Q={
+ l1:[
+  {t:'mcq',q:'أي مما يلي ليس من وظائف الدم؟',o:['هضم الطعام','نقل الأكسجين إلى الخلايا','نقل الفضلات إلى الكليتين','المساعدة على التئام الجروح'],a:0,why:'الهضم وظيفة الجهاز الهضمي. الدم ينقل الأكسجين والغذاء والفضلات ويحمي الجسم.'},
+  {t:'fill',q:'تشكل البلازما نحو ____ من حجم الدم.',bank:['٪٥٥','٪٤٥','٪٨'],a:0,why:'البلازما ٪٥٥ والخلايا ٪٤٥.'},
+  {t:'tf',q:'الدم يشكل نحو ٪٨ من كتلة الجسم.',a:true,why:'شخص كتلته ٤٥ كجم فيه نحو ٣٫٦ كجم دم.'},
+  {t:'tf',q:'خلايا الدم الحمراء الناضجة تحتوي على نواة.',a:false,why:'لا تحتوي على نواة عندما تنضج.'},
+  {t:'mcq',q:'كم تعيش خلية الدم الحمراء تقريبًا؟',o:['١٢٠ يومًا','٥ إلى ٩ أيام','سنة كاملة','يومًا واحدًا'],a:0,why:'تعيش نحو ١٢٠ يومًا، والصفائح ٥ إلى ٩ أيام.'},
+  {t:'mcq',q:'أين تُنتج خلايا الدم الحمراء؟',o:['في مركز العظام الطويلة مثل الفخذ','في القلب','في الكليتين','في الرئتين'],a:0,why:'تُنتج في مركز العظام الطويلة.'},
+  {t:'fill',q:'تتكون شبكة خيوط ____ التي تحتجز خلايا الدم أثناء التخثر.',bank:['الفايبرين','الهيموجلوبين','البلازما'],a:0,why:'الصفائح تفرز مواد تساعد على تكوين خيوط الفايبرين.'},
+  {t:'mcq',q:'مرض وراثي يخلو فيه الدم من أحد عوامل التخثر:',o:['الهيموفيليا','اللوكيميا','الأنيميا المنجلية','تصلب الشرايين'],a:0,why:'الهيموفيليا (نزف الدم الوراثي).'},
+  {t:'mcq',q:'شخص فصيلة دمه A، من أي فصيلة يمكن أن يستقبل؟',o:['A و O','A و AB','B و O','AB فقط'],a:0,why:'A تستقبل من A ومن O.'},
+  {t:'mcq',q:'فصيلة AB تمنح الدم إلى:',o:['AB فقط','الجميع','A و B','O فقط'],a:0,why:'AB مستقبل عام، لكنها لا تمنح إلا AB.'},
+  {t:'fill',q:'فصيلة الدم ____ تسمى المانح العام.',bank:['O','AB','A'],a:0,why:'O لا تحتوي مولدات ضد على خلاياها، فتمنح الجميع.'},
+  {t:'tf',q:'نقل دم موجب العامل الريزيسي لشخص سالب قد يسبب تجمع خلايا الدم الحمراء.',a:true,why:'يكوّن الشخص السالب أجسامًا مضادة تهاجم الدم الموجب.'},
+  {t:'mcq',q:'سبب الأنيميا المنجلية أن خلايا الدم الحمراء:',o:['شكلها غير طبيعي فتسد الشعيرات','عددها كبير جدًا','تفقد الهيموجلوبين بسبب الحديد فقط','تتحول إلى خلايا بيضاء'],a:0,why:'وراثية: شكل الخلايا وتركيبها غير طبيعيين.'},
+  {t:'mcq',q:'الدورة التي تنقل الدم إلى جميع أعضاء الجسم عدا القلب والرئتين:',o:['الجسمية','الرئوية','القلبية','اللمفية'],a:0,why:'الدورة الجسمية (الكبرى) أكبر الدورات الثلاث.'},
+  {t:'mcq',q:'أكبر شريان في الجسم يخرج من البطين الأيسر:',o:['الأبهر','الشريان الرئوي','الوريد الرئوي','الشريان القلبي'],a:0,why:'البطين الأيسر يدفع الدم عبر الأبهر إلى الجسم.'},
+  {t:'mcq',q:'أي الأوعية فيها صمامات تمنع رجوع الدم؟',o:['الأوردة','الشرايين','الشعيرات الدموية','الأبهر فقط'],a:0,why:'صمامات الأوردة تضمن حركة الدم نحو القلب.'},
+  {t:'tf',q:'سمك جدار الشعيرة الدموية خلية واحدة فقط.',a:true,why:'لذلك تنتقل المواد عبره بالانتشار.'},
+  {t:'mcq',q:'ترسّب الدهون على جدران الشرايين يسمى:',o:['تصلب الشرايين','الأنيميا','اللوكيميا','الهيموفيليا'],a:0,why:'تصلب الشرايين، ومن نتائجه ارتفاع ضغط الدم.'},
+  {t:'mcq',q:'وظيفة العقد اللمفية:',o:['ترشيح المخلوقات الدقيقة والمواد الغريبة','ضخ اللمف','إنتاج الهيموجلوبين','تخثر الدم'],a:0,why:'تشبه حبة الفاصوليا وترشّح اللمف.'},
+  {t:'tf',q:'للجهاز اللمفي قلب خاص يضخ اللمف.',a:false,why:'لا يوجد قلب، يتحرك اللمف بانقباض العضلات الملساء والهيكلية.'}
+ ],
+ l2:[
+  {t:'mcq',q:'أي مما يلي من خط الدفاع الأول؟',o:['الجلد','الخلايا البائية','الأجسام المضادة','خلايا الذاكرة'],a:0,why:'خط الدفاع الأول: الجلد والجهاز التنفسي والهضمي والدوراني.'},
+  {t:'tf',q:'خط الدفاع الأول متخصص ضد مسبب مرض معين.',a:false,why:'الأول غير متخصص، والثاني (المناعة النوعية) متخصص.'},
+  {t:'fill',q:'يقتل حمض ____ في المعدة البكتيريا.',bank:['الهيدروكلوريك','الكربوليك','الأمينو'],a:0,why:'حمض الهيدروكلوريك يساعد في الهضم وقتل البكتيريا.'},
+  {t:'mcq',q:'من علامات الالتهاب:',o:['احمرار وانتفاخ وألم وارتفاع حرارة','انخفاض الحرارة','توقف تدفق الدم','زيادة الصفائح فقط'],a:0,why:'تتسع الشعيرات ويزيد تدفق الدم.'},
+  {t:'mcq',q:'الخلايا التي تفرز إنزيمات تحطم المواد الغريبة:',o:['الخلايا التائية القاتلة','الخلايا التائية المساعدة','خلايا الدم الحمراء','الصفائح الدموية'],a:0,why:'القاتلة تحطم، والمساعدة تحفز البائية.'},
+  {t:'mcq',q:'الخلايا التي تنتج الأجسام المضادة:',o:['الخلايا البائية','الخلايا التائية القاتلة','خلايا الدم الحمراء','العقد اللمفية'],a:0,why:'التائية المساعدة تحفز البائية لإنتاج الأجسام المضادة.'},
+  {t:'fill',q:'____ نوع من الخلايا البائية تواجه المسبب نفسه إذا هاجم مرة أخرى.',bank:['خلايا الذاكرة','الخلايا القاتلة','الصفائح'],a:0,why:'تحتفظ بالأجسام المضادة لمولدات ضد معينة.'},
+  {t:'mcq',q:'التطعيم يعطي مناعة:',o:['اصطناعية نشطة','طبيعية سلبية','اصطناعية سلبية','طبيعية نشطة'],a:0,why:'تدخل طبي (اصطناعية)، والجسم ينتج الأجسام المضادة بنفسه (نشطة).'},
+  {t:'mcq',q:'الطفل حديث الولادة يحمل أجسامًا مضادة من أمه. هذه مناعة:',o:['طبيعية سلبية','اصطناعية نشطة','اصطناعية سلبية','لا تعد مناعة'],a:0,why:'أجسام جاهزة بدون تدخل طبي، وتبقى عدة أشهر.'},
+  {t:'tf',q:'الطعم يعالج المرض بعد الإصابة به.',a:false,why:'الطعم وقاية وليس علاجًا.'},
+  {t:'mcq',q:'من ابتكر البسترة؟',o:['لويس باستور','روبرت كوخ','جوزيف ليستر','مخترع المجهر'],a:0,why:'باستور، كيميائي فرنسي.'},
+  {t:'mcq',q:'الملاريا يسببها:',o:['الأوليات','البكتيريا','الفيروسات','الفطريات'],a:0,why:'من جدول ٣: الأوليات تسبب الملاريا ومرض النوم.'},
+  {t:'mcq',q:'مرض قدم الرياضي يسببه:',o:['الفطريات','الفيروسات','البكتيريا','الأوليات'],a:0,why:'الفطريات: قدم الرياضي والقوباء الحلقية.'},
+  {t:'mcq',q:'أي الأمراض التالية تسببه البكتيريا؟',o:['السل','الأنفلونزا','الجدري','الملاريا'],a:0,why:'السل والتيتانوس والتيفوئيد من البكتيريا.'},
+  {t:'tf',q:'البعوض والذباب من النواقل الحيوية للأمراض.',a:true,why:'الناقل الحيوي ينقل المسبب، مثل البعوض والذباب والفئران.'},
+  {t:'mcq',q:'بمَ يختلف فيروس HIV عن غيره من الفيروسات؟',o:['يهاجم الخلايا التائية المساعدة في جهاز المناعة','يعيش خارج الجسم فقط','يُعالج بالمضادات الحيوية','لا يتضاعف داخل الخلايا'],a:0,why:'فلا يُنتج الجسم أجسامًا مضادة كافية.'},
+  {t:'mcq',q:'الهرمون الذي يفرزه البنكرياس وينقل الجلوكوز إلى الخلايا:',o:['الأنسولين','الهستامين','الهيموجلوبين','الفايبرين'],a:0,why:'خلل الأنسولين يسبب السكري.'},
+  {t:'tf',q:'السكري مرض معدٍ.',a:false,why:'لا ينتقل من شخص لآخر، فهو غير معدٍ.'},
+  {t:'fill',q:'عند الحساسية يفرز الجسم ____ فيحدث احمرار وتورم.',bank:['الهستامين','الأنسولين','البلازما'],a:0,why:'وتعالج بمضادات الهستامين.'},
+  {t:'mcq',q:'أي مما يلي من مسببات السرطان (المسرطنات)؟',o:['التدخين','غسل اليدين','الرياضة','الغذاء قليل الدهون'],a:0,why:'التدخين يسبب سرطان الرئة، ومن المسرطنات أيضًا الأسبستوس والأشعة فوق البنفسجية.'}
+ ],
+ test:[
+  {t:'fill',q:'(١) مادة كيميائية في خلايا الدم الحمراء: ____',bank:['الهيموجلوبين','الهستامين','الأنسولين','البلازما'],a:0,why:'يحمل الأكسجين.'},
+  {t:'fill',q:'(٢) أجزاء خلوية تساعد على تجلط الدم: ____',bank:['الصفائح الدموية','خلايا الذاكرة','الخلايا البيضاء','اللمف'],a:0,why:'تساعد على تكوين الخثرة.'},
+  {t:'fill',q:'(٣) تحدث ____ عندما يكوّن الجسم الأجسام المضادة الخاصة به.',bank:['المناعة النشطة','المناعة السلبية','الحساسية','البسترة'],a:0,why:'النشطة: الجسم ينتج الأجسام المضادة بنفسه.'},
+  {t:'fill',q:'(٤) ____ تحفز إفراز الهستامين.',bank:['مسببات الحساسية','الأجسام المضادة','الصفائح','الأوردة'],a:0,why:'المواد المثيرة للتحسس.'},
+  {t:'fill',q:'(٥) يسمى تسخين سائل لقتل البكتيريا الضارة فيه ____',bank:['البسترة','التطعيم','التخثر','الانتشار'],a:0,why:'ابتكرها باستور.'},
+  {t:'mcq',q:'(٦) أين تحدث عملية تبادل الغذاء والأكسجين والفضلات؟',o:['الشعيرات','الشرايين','الأوردة','الأوعية اللمفية'],a:0,why:'جدارها خلية واحدة، فتنتقل المواد بالانتشار.'},
+  {t:'mcq',q:'(٧) ما الذي يسبب الأمراض المعدية؟',o:['المخلوقات الحية','الوراثة','المواد الكيميائية','التحسس'],a:0,why:'فيروسات وبكتيريا وأوليات وفطريات.'},
+  {t:'mcq',q:'(٨) أين يكون ضغط الدم أكبر ما يمكن؟',o:['الشرايين','الشعيرات الدموية','الأوردة','الأوعية اللمفية'],a:0,why:'ضغط الدم في الشرايين أعلى منه في الأوردة.'},
+  {t:'mcq',q:'(٩) أي الخلايا تهاجم مسببات المرض؟',o:['خلايا الدم البيضاء','خلايا الدم الحمراء','الصفائح الدموية','الخلايا العصبية'],a:0,why:'البيضاء للدفاع.'},
+  {t:'mcq',q:'(١٠) أي مما يلي يحمل الأكسجين في الدم؟',o:['خلايا الدم الحمراء','الصفائح الدموية','خلايا الدم البيضاء','اللمف'],a:0,why:'بالهيموجلوبين الذي فيها.'},
+  {t:'mcq',q:'(١١) أي نوع من مولدات الضد تحتوي عليه فصيلة الدم O؟',o:['لا يوجد مولدات ضد','A فقط','B فقط','A و B'],a:0,why:'لذلك O مانح عام.'},
+  {t:'mcq',q:'(١٢) أين يدخل الدم الغني بالأكسجين أولًا؟',o:['الأذين الأيسر','الأذين الأيمن','البطين الأيمن','البطين الأيسر'],a:0,why:'يعود من الرئتين عبر الوريد الرئوي إلى الأذين الأيسر.'},
+  {t:'mcq',q:'(١٣) ما الذي يتكون في الدم لمحاربة مولدات الضد؟',o:['الأجسام المضادة','الهرمونات','المواد المسببة للحساسية','مسببات المرض'],a:0,why:'ترتبط بمولد الضد فتجعله غير فعال.'},
+  {t:'mcq',q:'(١٤) أي الأمراض التالية يسببه فيروس يهاجم خلايا الدم البيضاء؟',o:['الإيدز','الحصبة','الأنفلونزا','شلل الأطفال'],a:0,why:'HIV يهاجم الخلايا التائية المساعدة، وهي من الخلايا البيضاء.'},
+  {t:'mcq',q:'(١٥) قارن بين عمر الخلايا: أيها الأطول عمرًا عادة؟',o:['الحمراء نحو ١٢٠ يومًا، والصفائح ٥ إلى ٩ أيام','الصفائح ١٢٠ يومًا','كلها يوم واحد','البيضاء دائمًا أقصر من الصفائح'],a:0,why:'البيضاء تعيش من أيام إلى أشهر.'},
+  {t:'mcq',q:'(١٦) أي ترتيب صحيح لمراحل تجلط الدم بعد الجرح؟',o:['الصفائح تلتصق ← خيوط الفايبرين ← خثرة ← قشرة','قشرة ← خثرة ← الصفائح','خيوط الفايبرين ← جرح ← الصفائح','خثرة ← الصفائح ← جرح'],a:0,why:'ثم تنقسم خلايا الجلد لتكوين جلد جديد.'},
+  {t:'mcq',q:'(١٧) وعاء يعيد الدم إلى القلب وفيه صمامات:',o:['الوريد','الشريان','الشعيرة','الأبهر'],a:0,why:'الشريان بعيدًا عن القلب، والشعيرة للتبادل.'},
+  {t:'mcq',q:'(١٨) ما الفرق بين الأجسام المضادة ومولدات الضد والمضادات الحيوية؟',o:['مولد الضد غريب عن الجسم، والجسم المضاد بروتين من الجسم يحاربه، والمضاد الحيوي دواء يقتل البكتيريا','كلها بروتينات ينتجها الجسم','كلها أدوية','الجسم المضاد يدخل من خارج الجسم دائمًا'],a:0,why:'المضادات الحيوية مثل الستربتومايسين من بكتيريا وفطريات التربة.'},
+  {t:'mcq',q:'(١٩) أي مما يلي مرض بكتيري؟',o:['التهاب الحلق','الرشح','الأنفلونزا','القوباء الحلقية'],a:0,why:'التهاب الحلق من البكتيريا في جدول ٣. الرشح والأنفلونزا فيروسية، والقوباء الحلقية فطرية.'},
+  {t:'mcq',q:'(٢٠) صنّف: أي مما يلي مرض غير معدٍ؟',o:['السكري','التيفوئيد','القوباء الحلقية','الأنفلونزا'],a:0,why:'السكري والسرطان غير معدية.'},
+  {t:'mcq',q:'(٢١) قلّت إصابات شلل الأطفال كثيرًا بعد نحو ١٩٥٥م. ما سبب ذلك؟',o:['بدء إعطاء لقاح شلل الأطفال','انتشار المضادات الحيوية','ارتفاع حرارة الجو','زيادة عدد السكان'],a:0,why:'الطعم يمنح مناعة اصطناعية نشطة.'},
+  {t:'mcq',q:'(٢٥) في ١ مم³ من الدم: ٥٠٠٠٠٠٠ حمراء و٧٥٠٠ بيضاء و٤٠٠٠٠٠ صفيحة. المجموع:',o:['٥٤٠٧٥٠٠','٥٠٤٧٥٠٠','٥٤٧٥٠٠٠','٤٠٧٥٠٠'],a:0,why:'٥٠٠٠٠٠٠ + ٧٥٠٠ + ٤٠٠٠٠٠ = ٥٤٠٧٥٠٠، ونسبة الحمراء منه نحو ٪٩٢٫٥.'}
+ ]
+};
+var KEY='sci5-ch5-v1',S={};try{S=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}upd()}
+function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e}
+function shuffle(a,seed){var b=a.slice(),s=seed||7;for(var i=b.length-1;i>0;i--){s=(s*9301+49297)%233280;var j=Math.floor(s/233280*(i+1));var t=b[i];b[i]=b[j];b[j]=t}return b}
+document.querySelectorAll('[data-flips]').forEach(function(box){
+ VOC[box.dataset.flips].forEach(function(v){var f=el('div','flip',v[0]);f.onclick=function(){var o=f.classList.toggle('open');f.innerHTML=o?'<div><b>'+v[0]+'</b><br>'+v[1]+'</div>':v[0]};box.appendChild(f)});
+});
+function mark(q,box,id,good){box.classList.add('done');S[id]=good?1:0;save()}
+document.querySelectorAll('[data-quiz]').forEach(function(box){
+ var set=box.dataset.quiz;
+ Q[set].forEach(function(q,i){
+  var id=set+'-'+i,d=el('div','q');
+  d.appendChild(el('div','qt','<span class="n">'+AR(i+1)+'</span>'+q.q.replace('____','<span class="blank">؟</span>')));
+  var why=el('div','why','');
+  if(q.t==='tf'||q.t==='mcq'||q.t==='fill'){
+   var opts=q.t==='tf'?['صح','خطأ']:(q.t==='mcq'?q.o:q.bank);
+   var ans=q.t==='tf'?(q.a?0:1):q.a;
+   var order=q.t==='tf'?[0,1]:shuffle(opts.map(function(_,k){return k}),i*13+set.length);
+   var w=el('div','opts');
+   order.forEach(function(k){
+    var b=el('button','',opts[k]);
+    b.onclick=function(){
+     if(d.classList.contains('done'))return;
+     var good=k===ans;
+     b.classList.add(good?'ok':'no');
+     w.children[order.indexOf(ans)].classList.add('ok');
+     if(q.t==='fill')d.querySelector('.blank').textContent=opts[ans];
+     why.innerHTML=(good?'<b style="color:var(--ok)">صح!</b> ':'<b style="color:var(--no)">الإجابة الصحيحة: '+opts[ans]+'.</b> ')+q.why;
+     mark(q,d,id,good);
+    };
+    w.appendChild(b);
+   });
+   d.appendChild(w);
+   if(S[id]!=null){d.classList.add('done');w.children[order.indexOf(ans)].classList.add('ok');if(q.t==='fill')d.querySelector('.blank').textContent=opts[ans];why.innerHTML=q.why}
+  }else if(q.t==='order'){
+   var cur=shuffle(q.items.map(function(_,k){return k}),i*31+5);
+   if(cur.join()===q.items.map(function(_,k){return k}).join())cur.reverse();
+   var o=el('div','ord');
+   function draw(){o.innerHTML='';cur.forEach(function(k,p){var it=el('div','it','<span>'+q.items[k]+'</span>');var up=el('button','','▲'),dn=el('button','','▼');up.onclick=function(){if(p>0){var t=cur[p-1];cur[p-1]=cur[p];cur[p]=t;draw()}};dn.onclick=function(){if(p<cur.length-1){var t=cur[p+1];cur[p+1]=cur[p];cur[p]=t;draw()}};it.appendChild(up);it.appendChild(dn);o.appendChild(it)})}
+   draw();d.appendChild(o);
+   var r=el('div','row'),cb=el('button','btn','تحقّق'),sb=el('button','btn ghost','اعرض الترتيب'),res=el('span','','');
+   cb.onclick=function(){var good=cur.every(function(k,p){return k===p});if(good){o.classList.add('ok');why.innerHTML='<b style="color:var(--ok)">صح!</b> '+q.why;mark(q,d,id,true)}else{var n=cur.filter(function(k,p){return k===p}).length;res.textContent='في مكانه الصحيح: '+AR(n)+' من '+AR(cur.length)+'. حاول مرة ثانية.'}};
+   sb.onclick=function(){cur=q.items.map(function(_,k){return k});draw();o.classList.add('ok');why.innerHTML=q.why;if(S[id]==null)mark(q,d,id,false)};
+   r.appendChild(cb);r.appendChild(sb);r.appendChild(res);d.appendChild(r);
+   if(S[id]!=null){cur=q.items.map(function(_,k){return k});draw();o.classList.add('ok');d.classList.add('done');why.innerHTML=q.why}
+  }
+  d.appendChild(why);box.appendChild(d);
+ });
+});
+var curV='home';
+function upd(){
+ ['l1','l2','test'].forEach(function(s){var n=Q[s].length,a=0;for(var i=0;i<n;i++)if(S[s+'-'+i]!=null)a++;var b=document.getElementById('pb-'+s);if(b)b.style.width=(a/n*100)+'%'});
+ var sc=document.getElementById('score');
+ if(curV==='home'){var t=0,a=0,r=0;['l1','l2','test'].forEach(function(s){Q[s].forEach(function(_,i){t++;if(S[s+'-'+i]!=null){a++;r+=S[s+'-'+i]}})});sc.textContent='الفصل كله: أنجزت '+AR(a)+' من '+AR(t)+' · صح '+AR(r);return}
+ var n=Q[curV].length,a2=0,r2=0;for(var i=0;i<n;i++)if(S[curV+'-'+i]!=null){a2++;r2+=S[curV+'-'+i]}
+ sc.textContent='أنجزت '+AR(a2)+' من '+AR(n)+' · صح '+AR(r2);
+}
+function route(){var v=(location.hash||'#home').slice(1);if(!document.getElementById('v-'+v))v='home';curV=v;
+ document.querySelectorAll('.view').forEach(function(x){x.classList.toggle('on',x.id==='v-'+v)});
+ document.querySelectorAll('#tabs a').forEach(function(a){a.classList.toggle('on',a.dataset.v===v)});
+ window.scrollTo(0,0);upd()}
+window.addEventListener('hashchange',route);
+var rb=document.getElementById('reset'),armed=false;rb.onclick=function(){if(!armed){armed=true;rb.textContent='اضغط مرة ثانية للتأكيد';setTimeout(function(){armed=false;rb.textContent='ابدأ من جديد (مسح الإجابات)'},4000);return}S={};save();location.reload()};
+route();
+})();
+</script>
+</body>
+</html>

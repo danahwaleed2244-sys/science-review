@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>علوم ثاني متوسط · الفصل ٤: الطاقة وتحولاتها · الأهم فقط</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+ --bg:light-dark(#f5f5fb,#15161f);--card:light-dark(#ffffff,#1d1f2c);--ink:light-dark(#20223a,#e4e5f2);--mut:light-dark(#5e6180,#a7aac4);
+ --line:light-dark(#dcdded,#33364d);--acc:light-dark(#3b3f9e,#a9adf0);--acc2:light-dark(#9a6f0c,#e8c060);--soft:light-dark(#ebecf8,#21233a);--soft2:light-dark(#f8f1de,#332b17);
+ --ok:light-dark(#2f7a4a,#6fd197);--okbg:light-dark(#e6f4eb,#1d3326);--no:light-dark(#b23b33,#ff8b80);--nobg:light-dark(#fbeceb,#3a1f1d)}
+*{box-sizing:border-box}
+body{margin:0;font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:17px;line-height:1.75}
+header{background:linear-gradient(135deg,#3b3f9e,#a5780f);color:#fff;padding:22px 16px 18px}
+header .in,main{max-width:860px;margin:0 auto}
+header h1{margin:0;font-size:24px}
+header p{margin:4px 0 0;opacity:.92;font-size:15px}
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:6px;padding:8px 12px;overflow-x:auto;justify-content:center}
+.tabs a{white-space:nowrap;text-decoration:none;color:var(--ink);border:1.5px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:500;font-size:15px}
+.tabs a.on{background:var(--acc);border-color:var(--acc);color:#fff}
+main{padding:14px 12px 60px}
+.view{display:none}.view.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:12px 0}
+h2{margin:0 0 6px;font-size:21px;color:var(--acc)}
+h3{margin:10px 0 6px;font-size:18px;color:var(--acc2)}
+.big{font-size:15px;color:var(--mut)}
+.pts{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin:8px 0}
+.pt{border:1px solid var(--line);border-inline-start:5px solid var(--acc2);border-radius:12px;padding:10px 12px;background:var(--card)}
+.pt b.k{color:var(--acc)}
+.trap{background:var(--soft);border:1px dashed var(--acc);border-radius:12px;padding:10px 14px}
+.trap li{margin:3px 0}
+.steps{counter-reset:s;list-style:none;padding:0;margin:6px 0;display:flex;flex-wrap:wrap;gap:6px}
+.steps li{counter-increment:s;background:var(--soft2);border-radius:999px;padding:4px 12px 4px 10px;font-size:15px}
+.steps li::before{content:counter(s,arabic-indic) ") ";font-weight:700;color:var(--acc2)}
+table.t{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0}
+table.t th,table.t td{border:1px solid var(--line);padding:6px 8px;text-align:right;vertical-align:top}
+table.t th{background:var(--soft2)}
+.flips{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px}
+.flip{border:1.5px solid var(--line);border-radius:12px;padding:10px;min-height:86px;cursor:pointer;background:var(--card);display:flex;align-items:center;justify-content:center;text-align:center;font-weight:700;color:var(--acc);user-select:none}
+.flip.open{font-weight:400;color:var(--ink);background:var(--soft2);font-size:15px}
+.q{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0;background:var(--card)}
+.q .qt{font-weight:500}
+.q .n{display:inline-block;min-width:26px;height:26px;border-radius:50%;background:var(--acc);color:#fff;text-align:center;font-size:14px;line-height:26px;margin-inline-end:6px}
+.opts{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.opts button{font:inherit;font-size:15px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:6px 12px;cursor:pointer}
+.opts button:hover{border-color:var(--acc2)}
+.opts button.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok);font-weight:700}
+.opts button.no{background:var(--nobg);border-color:var(--no);color:var(--no);text-decoration:line-through}
+.why{display:none;margin-top:6px;font-size:15px;color:var(--mut);border-top:1px dashed var(--line);padding-top:6px}
+.q.done .why{display:block}
+.blank{display:inline-block;min-width:90px;border-bottom:2px solid var(--acc);text-align:center;color:var(--acc2);font-weight:700}
+.ord{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.ord .it{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:10px;padding:6px 10px;background:var(--bg)}
+.ord .it span{flex:1}
+.ord .it button{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;width:34px;height:30px;cursor:pointer}
+.ord.ok .it{border-color:var(--ok);background:var(--okbg)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.btn{font:inherit;font-size:15px;border:none;border-radius:10px;padding:7px 14px;cursor:pointer;background:var(--acc2);color:#fff}
+.btn.ghost{background:transparent;color:var(--acc2);border:1.5px solid var(--acc2)}
+.score{position:sticky;bottom:10px;margin:16px auto 0;max-width:420px;background:var(--card);border:1.5px solid var(--acc2);border-radius:999px;padding:6px 14px;text-align:center;font-weight:700;box-shadow:0 4px 14px #0002}
+.bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:4px}
+.bar i{display:block;height:100%;background:var(--acc2);width:0;transition:width .3s}
+.home .lesson{display:block;text-decoration:none;color:inherit}
+.home .lesson:hover{border-color:var(--acc)}
+.foot{text-align:center;color:var(--mut);font-size:13px;margin-top:24px}
+.tag{display:inline-block;font-size:13px;background:var(--soft2);color:var(--acc2);border-radius:999px;padding:1px 9px;margin-inline-start:4px}
+</style>
+</head>
+<body>
+<header><div class="in">
+ <h1>علوم ثاني متوسط · الفصل ٤: الطاقة وتحولاتها</h1>
+ <p>الأهم فقط من الدرسين، ومعه أسئلة سريعة تغطي التفاصيل اللي ممكن تجي في الاختبار المركزي.</p>
+</div></header>
+<nav class="tabs" id="tabs">
+ <a href="#home" data-v="home">البداية</a>
+ <a href="#l1" data-v="l1">الدرس ١: ما الطاقة؟</a>
+ <a href="#l2" data-v="l2">الدرس ٢: تحولات الطاقة</a>
+ <a href="#test" data-v="test">اختبار الفصل</a>
+ <a href="#unit" data-v="unit">اختبار الوحدة</a>
+</nav>
+<main>
+
+<!-- البداية -->
+<section class="view" id="v-home"><div class="home">
+ <div class="card">
+  <h2>كيف تذاكر هذا الفصل؟</h2>
+  <ol>
+   <li>اقرأ بطاقات «الأهم» في الدرس الأول، ثم اقلب بطاقات المفردات وسمّعها.</li>
+   <li>حل «تحقق سريع» بدون ما ترجع للبطاقات. اللي تغلط فيه، ارجع له.</li>
+   <li>نفس الشيء في الدرس الثاني. ركّز على سلاسل التحول (من أي شكل إلى أي شكل).</li>
+   <li>بعدها «اختبار الفصل» من مراجعة الفصل، ثم «اختبار الوحدة» وهو الاختبار المقنن للفصلين ٣ و٤.</li>
+  </ol>
+  <p class="big">الوقت المتوقع: ٤٥ إلى ٦٠ دقيقة للفصل كله.</p>
+ </div>
+ <a class="card lesson" href="#l1"><h2>الدرس ١: ما الطاقة؟</h2><div class="big">نقل الطاقة، الطاقة الحركية، طاقة الوضع، الحرارية، الكيميائية، الإشعاعية، الكهربائية، النووية</div><div class="bar"><i id="pb-l1"></i></div></a>
+ <a class="card lesson" href="#l2"><h2>الدرس ٢: تحولات الطاقة</h2><div class="big">قانون حفظ الطاقة، تحولات في السيارة والعضلات والمذياع، انتقال الحرارة، المولد والتوربين، محطات الطاقة</div><div class="bar"><i id="pb-l2"></i></div></a>
+ <a class="card lesson" href="#test"><h2>اختبار الفصل</h2><div class="big">أسئلة مراجعة الفصل ٤ من الكتاب</div><div class="bar"><i id="pb-test"></i></div></a>
+ <a class="card lesson" href="#unit"><h2>اختبار الوحدة</h2><div class="big">الاختبار المقنن للوحدة الثانية (الفصلان ٣ و٤) من الكتاب</div><div class="bar"><i id="pb-unit"></i></div></a>
+ <div class="row" style="justify-content:center"><button class="btn ghost" id="reset">ابدأ من جديد (مسح الإجابات)</button></div>
+</div></section>
+
+<!-- الدرس ١ -->
+<section class="view" id="v-l1">
+ <div class="card">
+  <h2>الدرس ١: ما الطاقة؟</h2>
+  <div class="big">الفكرة الرئيسة: الطاقة تصاحب التغير في المادة، ولها أشكال كثيرة.</div>
+  <h3>طبيعة الطاقة</h3>
+  <div class="pts">
+   <div class="pt"><b class="k">الطاقة:</b> المقدرة على إنجاز شغل أو إحداث تغيير.</div>
+   <div class="pt"><b class="k">نقل الطاقة:</b> عندما تنتقل الطاقة من جسم إلى آخر يحدث تغيير. صوت خطواتك يصل لأذنك، وأوراق الشجر تتحرك بطاقة الرياح، والمقعد يسخن بأشعة الشمس.</div>
+  </div>
+  <h3>الطاقة الحركية وطاقة الوضع</h3>
+  <table class="t">
+   <tr><th></th><th>الطاقة الحركية</th><th>طاقة الوضع</th></tr>
+   <tr><td>ما هي؟</td><td>طاقة الجسم بسبب <b>حركته</b></td><td>طاقة مختزنة (كامنة) بسبب <b>موضعه</b></td></tr>
+   <tr><td>تعتمد على</td><td><b>الكتلة والسرعة</b></td><td><b>الكتلة والارتفاع</b> عن سطح الأرض</td></tr>
+   <tr><td>مثال</td><td>كرة البولنج الأسرع تُسقط قوارير أكثر</td><td>الإناء على الرف الأعلى طاقة وضعه أكبر</td></tr>
+  </table>
+  <div class="pts">
+   <div class="pt"><b class="k">الجسم الساكن:</b> ليس له طاقة حركية.</div>
+   <div class="pt"><b class="k">الكتلة مهمة:</b> كرة طائرة بنفس سرعة كرة البولنج طاقتها الحركية أقل، لأن كتلتها أقل.</div>
+   <div class="pt"><b class="k">من وضع إلى حركة:</b> الكرة المرفوعة إذا تُركت تسقط، فتتحول طاقة وضعها إلى طاقة حركية.</div>
+  </div>
+  <h3>أشكال أخرى للطاقة</h3>
+  <div class="pts">
+   <div class="pt"><b class="k">الحرارية:</b> تزداد بزيادة درجة الحرارة. كوب الكاكاو الساخن طاقته الحرارية أكبر من كوب الماء البارد، والماء البارد أكبر من الثلج بنفس الكتلة. جسمك ينتج طاقة حرارية من التفاعلات الكيميائية فيه.</div>
+   <div class="pt"><b class="k">الكيميائية:</b> طاقة مخزونة في <b>الروابط الكيميائية</b> بين الذرات، مثل الطعام (السكر) والوقود. الشمعة تحول الكيميائية إلى حرارية وضوئية.</div>
+   <div class="pt"><b class="k">الضوئية (الإشعاعية):</b> الطاقة التي يحملها الضوء. سرعة الضوء نحو ٣٠٠٠٠٠ كم/ث. الجسم الذي يمتص الضوء يسخن.</div>
+   <div class="pt"><b class="k">الكهربائية:</b> طاقة يحملها التيار الكهربائي، من المقبس أو البطاريات. السلك المسخّن يطلق طاقة إشعاعية (المدفأة).</div>
+   <div class="pt"><b class="k">النووية:</b> مخزنة في <b>أنوية الذرات</b>. المحطات النووية تستخدم ذرات مثل اليورانيوم لتوليد الكهرباء، وتحتاج معدات معقدة.</div>
+  </div>
+  <h3>انتبه لا تخلط</h3>
+  <ul class="trap">
+   <li>الحركية: <b>الكتلة والسرعة</b>. الوضع: <b>الكتلة والارتفاع</b>.</li>
+   <li>سيارتان مسرعتان تتصادمان بضرر أكبر لأن طاقتهما الحركية أكبر.</li>
+   <li>كرة قدم وكرة تنس لهما نفس الطاقة الحركية؟ كرة التنس أسرع لأن كتلتها أقل.</li>
+   <li>الطاقة الكيميائية في <b>الروابط</b>، والنووية في <b>النواة</b>.</li>
+  </ul>
+ </div>
+ <div class="card">
+  <h3>المفردات (اضغط البطاقة)</h3>
+  <div class="flips" data-flips="l1"></div>
+ </div>
+ <div class="card">
+  <h3>تحقق سريع</h3>
+  <div data-quiz="l1"></div>
+ </div>
+</section>
+
+<!-- الدرس ٢ -->
+<section class="view" id="v-l2">
+ <div class="card">
+  <h2>الدرس ٢: تحولات الطاقة</h2>
+  <div class="big">الفكرة الرئيسة: الطاقة تتحول من شكل إلى آخر، ولا تُستحدث ولا تفنى.</div>
+  <h3>تتبع التحولات</h3>
+  <div class="pts">
+   <div class="pt"><b class="k">الدراجة:</b> كيميائية في العضلات ← حركية. صعود التل: حركية ← وضع. وجسمك والأجزاء المحتكة تسخن: حرارية.</div>
+   <div class="pt"><b class="k">قانون حفظ الطاقة:</b> الطاقة لا تُستحدث ولا تفنى إلا بقدرة الله تعالى، لكنها تتحول من شكل إلى آخر. الطاقة الكلية تبقى ثابتة.</div>
+   <div class="pt"><b class="k">الكرة المقذوفة لأعلى:</b> وهي تصعد تقل سرعتها، فتتحول الحركية إلى وضع. في <b>أعلى نقطة</b> أكبر طاقة وضع، وعند اليد <b>أكبر طاقة حركية</b>. والطاقة الكلية لا تتغير (بإهمال مقاومة الهواء).</div>
+  </div>
+  <h3>تحولات أخرى</h3>
+  <div class="pts">
+   <div class="pt"><b class="k">محرك السيارة:</b> كيميائية (الوقود) ← حركية، وجزء منها ← حرارية فيسخن المحرك. كلما كانت الحركية الناتجة أكبر كانت <b>كفاءة</b> المحرك أكبر. السيارات المهجنة فيها محرك كهربائي ومحرك جازولين، فتقطع مسافة أكبر بنفس الوقود.</div>
+   <div class="pt"><b class="k">العضلات:</b> كيميائية ← حركية بتفاعلات تغيّر شكل الجزيئات فتنقبض العضلة. العضلات تعمل أزواجًا: عند ثني الذراع تنقبض العضلة الثنائية الرؤوس وتنبسط الثلاثية الرؤوس.</div>
+   <div class="pt"><b class="k">الكتلة الحيوية:</b> المواد في المخلوقات الحية فيها طاقة كيميائية. البكتيريا والفطريات تحللها فتطلق حرارة، وكومة السماد قد تصل إلى ٦٠°س.</div>
+   <div class="pt"><b class="k">المذياع:</b> كهربائية ← حركية في مكبر الصوت ← صوتية في الهواء ← حركية لطبلة الأذن ← كهربائية وكيميائية في الأعصاب والدماغ ← وفي النهاية حرارية.</div>
+   <div class="pt"><b class="k">تحولات إلى حرارية:</b> الاحتراق (كيميائية ← حرارية)، والتيار في الأسلاك (كهربائية ← حرارية). والبخار يحرك القطارات (حرارية ← حركية). والسلك الساخن يتوهج (حرارية ← إشعاعية).</div>
+  </div>
+  <h3>انتقال الحرارة وتوليد الكهرباء</h3>
+  <div class="pts">
+   <div class="pt"><b class="k">انتقال الحرارة:</b> تنتقل الطاقة الحرارية <b>من الأعلى حرارة إلى الأقل</b> فقط. المشروب الساخن يعطي حرارة للملعقة وللهواء. جسمك (٣٧°س) يفقد حرارة لهواء الغرفة (٢٥°س).</div>
+   <div class="pt"><b class="k">المولد الكهربائي:</b> جهاز يحوّل الطاقة <b>الحركية إلى كهربائية</b> في وجود مجال مغناطيسي. أبسطه ملف أسلاك يدور داخل مجال مغناطيسي.</div>
+   <div class="pt"><b class="k">التوربين:</b> مجموعة شفرات مراوح، يدفعها البخار أو الماء أو الرياح فتدور، وتدير العمود المتصل بالمولد.</div>
+   <div class="pt"><b class="k">محطة الوقود الأحفوري:</b> حرق الوقود يغلي الماء في المرجل، والبخار يدير التوربين، والتوربين يدير المولد، ثم يبرد البخار ويعود ماء.</div>
+  </div>
+  <div class="big">السلسلة كاملة: الكيميائية في الوقود ← الحرارية في الماء ← الحركية في البخار ← الحركية في التوربين ← الكهربائية من المولد.</div>
+  <div class="pts">
+   <div class="pt"><b class="k">مصادر الكهرباء:</b> معظمها من الوقود الأحفوري (الفحم والنفط والغاز الطبيعي)، ثم المائية والنووية والرياح والشمسية. في محطات الماء والرياح تتحول الحركية إلى كهربائية <b>مباشرة</b> بدون بخار. في شكل الكتاب: الفحم ٪٣٨ والنووية ٪١٠، يعني الفحم ٣٫٨ مرة قدر النووية.</div>
+  </div>
+  <h3>انتبه لا تخلط</h3>
+  <ul class="trap">
+   <li><b>قانون حفظ الطاقة</b> (الطاقة لا تفنى) يختلف عن <b>المحافظة على الطاقة وترشيدها</b> (لا نسرف في استهلاكها).</li>
+   <li>المولد: حركية ← كهربائية. المحرك الكهربائي العكس.</li>
+   <li>مصباح يحوّل ٪١٠ من الكهرباء إلى ضوء، و٪٩٠ الباقية تتحول غالبًا إلى حرارة.</li>
+   <li>في كل تحول تقريبًا يتحول جزء من الطاقة إلى <b>حرارية</b>.</li>
+  </ul>
+ </div>
+ <div class="card">
+  <h3>المفردات (اضغط البطاقة)</h3>
+  <div class="flips" data-flips="l2"></div>
+ </div>
+ <div class="card">
+  <h3>تحقق سريع</h3>
+  <div data-quiz="l2"></div>
+ </div>
+</section>
+
+<!-- اختبار الفصل -->
+<section class="view" id="v-test">
+ <div class="card">
+  <h2>اختبار الفصل ٤ <span class="tag">من مراجعة الفصل في الكتاب</span></h2>
+  <div class="big">حل بدون ما ترجع للدروس. بعد كل إجابة يظهر التوضيح.</div>
+  <div data-quiz="test"></div>
+ </div>
+</section>
+
+<!-- اختبار الوحدة -->
+<section class="view" id="v-unit">
+ <div class="card">
+  <h2>اختبار الوحدة الثانية <span class="tag">الاختبار المقنن في الكتاب</span></h2>
+  <div class="big">يشمل الفصل ٣ (حالات المادة) والفصل ٤ (الطاقة). شبيه بأسئلة الاختبار المركزي.</div>
+  <div data-quiz="unit"></div>
+ </div>
+</section>
+
+<div class="score" id="score">أنجزت ٠ من ٠</div>
+<div class="foot">من كتاب العلوم · الصف الثاني المتوسط · الفصل الدراسي الأول</div>
+</main>
+
+<script>
+(function(){
+var AR=function(s){return String(s).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]})};
+var VOC={
+ l1:[['الطاقة','المقدرة على إنجاز شغل أو إحداث تغيير.'],['الطاقة الحركية','طاقة لدى الجسم بسبب حركته، وتعتمد على كتلته وسرعته.'],['طاقة الوضع','طاقة مختزنة (كامنة) في الجسم بسبب موضعه، وتعتمد على كتلته وارتفاعه.'],['الطاقة الكيميائية','طاقة مخزونة في الروابط الكيميائية بين الذرات.'],['طاقة الإشعاع','الطاقة التي يحملها الضوء.'],['الطاقة الكهربائية','طاقة يحملها التيار الكهربائي.'],['الطاقة النووية','طاقة مخزنة في أنوية الذرات.']],
+ l2:[['قانون حفظ الطاقة','الطاقة لا تُستحدث ولا تفنى إلا بقدرة الله تعالى، لكنها تتحول من شكل إلى آخر.'],['المولد الكهربائي','جهاز يحوّل الطاقة الحركية إلى طاقة كهربائية في وجود مجال مغناطيسي.'],['التوربين','مجموعة من شفرات المراوح تدور فتحرك ملف المولد لإنتاج الكهرباء.'],['التحول','تغيير البنية أو التركيب أو الشكل أو الطبيعة.']]
+};
+var Q={
+ l1:[
+  {t:'fill',q:'الطاقة هي المقدرة على إنجاز شغل أو إحداث ____.',bank:['تغيير','حركة','ضوء'],a:0,why:'تعريف الطاقة في الكتاب.'},
+  {t:'tf',q:'الجسم الساكن ليس له طاقة حركية.',a:true,why:'الطاقة الحركية بسبب الحركة، فإذا كان ساكنًا فطاقته الحركية صفر.'},
+  {t:'mcq',q:'تعتمد الطاقة الحركية على:',o:['كتلة الجسم وسرعته','كتلة الجسم وارتفاعه','ارتفاع الجسم فقط','لون الجسم'],a:0,why:'كلما زادت الكتلة أو السرعة زادت الطاقة الحركية.'},
+  {t:'mcq',q:'كرة بولنج وكرة طائرة تتحركان بنفس السرعة. أيهما طاقتها الحركية أكبر؟',o:['كرة البولنج لأن كتلتها أكبر','الكرة الطائرة لأنها أخف','متساويتان','لا يمكن المقارنة'],a:0,why:'بنفس السرعة، الكتلة الأكبر طاقتها الحركية أكبر.'},
+  {t:'mcq',q:'إناءان متماثلان على رف، أحدهما في الأعلى. أيهما طاقة وضعه أكبر؟',o:['الإناء الأعلى','الإناء الأسفل','متساويان','الذي يتحرك'],a:0,why:'طاقة الوضع تزداد بزيادة الارتفاع عن سطح الأرض.'},
+  {t:'tf',q:'عندما تسقط كرة مرفوعة، تتحول طاقة وضعها إلى طاقة حركية.',a:true,why:'تقل طاقة الوضع مع نزولها وتزيد سرعتها.'},
+  {t:'mcq',q:'لماذا يسبب تصادم سيارتين مسرعتين أضرارًا أكبر من سيارتين بطيئتين؟',o:['لأن طاقتهما الحركية أكبر','لأن طاقة وضعهما أكبر','لأن كتلتهما أكبر','لأنهما أسخن'],a:0,why:'الطاقة الحركية تزداد بزيادة السرعة.'},
+  {t:'mcq',q:'الطاقة المخزونة في الطعام والوقود:',o:['كيميائية','نووية','إشعاعية','حركية'],a:0,why:'مخزونة في الروابط الكيميائية بين الذرات.'},
+  {t:'mcq',q:'عند احتراق الشمعة تتحول الطاقة الكيميائية إلى:',o:['حرارية وضوئية','نووية','حركية فقط','طاقة وضع'],a:0,why:'لهب الشمعة يعطي حرارة وضوءًا.'},
+  {t:'fill',q:'الطاقة التي يحملها الضوء تسمى طاقة ____.',bank:['الإشعاع','الوضع','الحركة'],a:0,why:'وتسمى أيضًا الطاقة الضوئية.'},
+  {t:'mcq',q:'الطاقة المخزنة في أنوية الذرات مثل اليورانيوم:',o:['نووية','كيميائية','كهربائية','حرارية'],a:0,why:'تستخدمها المحطات النووية لتوليد الكهرباء.'},
+  {t:'tf',q:'كوب كاكاو ساخن طاقته الحرارية أكبر من كوب ماء بارد له نفس الكتلة.',a:true,why:'الطاقة الحرارية تزداد بزيادة درجة الحرارة.'},
+  {t:'mcq',q:'كرة قدم وكرة تنس لهما نفس الطاقة الحركية. أيهما أسرع؟',o:['كرة التنس','كرة القدم','متساويتان','لا تتحركان'],a:0,why:'كتلة التنس أقل، فتحتاج سرعة أكبر لتعطي نفس الطاقة.'}
+ ],
+ l2:[
+  {t:'fill',q:'الطاقة لا تُستحدث ولا تفنى إلا بقدرة الله، وإنما ____ من شكل إلى آخر.',bank:['تتحول','تختفي','تتضاعف'],a:0,why:'هذا قانون حفظ الطاقة.'},
+  {t:'mcq',q:'كرة قُذفت إلى أعلى. أين تكون طاقة وضعها أكبر ما يمكن؟',o:['في أعلى نقطة','عند اليد','في منتصف الطريق','طاقة وضعها ثابتة'],a:0,why:'في أعلى نقطة أكبر ارتفاع، وعند اليد أكبر طاقة حركية.'},
+  {t:'tf',q:'عندما تصعد الكرة المقذوفة تقل طاقتها الكلية.',a:false,why:'الطاقة الكلية ثابتة؛ الحركية تتحول إلى وضع فقط (بإهمال مقاومة الهواء).'},
+  {t:'mcq',q:'في محرك السيارة تتحول طاقة الوقود الكيميائية إلى:',o:['حركية، وجزء منها إلى حرارية','نووية','إشعاعية فقط','طاقة وضع فقط'],a:0,why:'لذلك يسخن المحرك. وكلما كانت الحركية الناتجة أكبر زادت كفاءته.'},
+  {t:'mcq',q:'السيارات المهجنة (Hybrid) تستخدم:',o:['محركًا كهربائيًا ومحرك جازولين','محركًا نوويًا','البخار فقط','الطاقة الشمسية فقط'],a:0,why:'فتقطع مسافة أكبر بنفس كمية الوقود.'},
+  {t:'mcq',q:'تحولات الطاقة في العضلات:',o:['كيميائية ← حركية','حركية ← وضع','كهربائية ← إشعاعية','حرارية ← نووية'],a:0,why:'تفاعلات كيميائية في الخلايا تجعل العضلة تنقبض.'},
+  {t:'mcq',q:'عند ثني الذراع:',o:['تنقبض العضلة الثنائية الرؤوس وتنبسط الثلاثية','تنقبض الثلاثية وتنبسط الثنائية','تنقبض العضلتان معًا','تنبسط العضلتان'],a:0,why:'العضلات تعمل أزواجًا متعاكسة، وعند مد الذراع يحصل العكس.'},
+  {t:'tf',q:'ترتفع درجة حرارة كومة السماد لأن البكتيريا والفطريات تحلل المواد فتطلق طاقة حرارية.',a:true,why:'قد تصل إلى ٦٠°س.'},
+  {t:'mcq',q:'في مكبر الصوت تتحول الطاقة:',o:['الكهربائية إلى حركية ثم صوتية','الصوتية إلى كهربائية','الكيميائية إلى نووية','الحرارية إلى كيميائية'],a:0,why:'المكبر يهتز فيحدث موجات صوتية تصل للأذن.'},
+  {t:'mcq',q:'جسمك ٣٧°س والهواء حولك ٢٥°س. ماذا يحدث؟',o:['يفقد جسمك طاقة حرارية','يكتسب جسمك طاقة حرارية','لا تنتقل حرارة','ينتقل البرد إلى جسمك'],a:0,why:'الحرارة تنتقل من الأعلى درجة حرارة إلى الأقل فقط.'},
+  {t:'mcq',q:'المولد الكهربائي يحوّل الطاقة:',o:['الحركية إلى كهربائية','الكهربائية إلى حركية','الكيميائية إلى حرارية','النووية إلى كيميائية'],a:0,why:'ملف أسلاك يدور داخل مجال مغناطيسي فينتج تيارًا.'},
+  {t:'fill',q:'مجموعة شفرات المراوح التي يدفعها البخار أو الماء أو الرياح تسمى ____.',bank:['التوربين','المولد','المرجل'],a:0,why:'التوربين يدير العمود المتصل بالمولد.'},
+  {t:'mcq',q:'الترتيب الصحيح في محطة تعمل بالنفط:',o:['كيميائية ← حرارية ← حركية ← كهربائية','حرارية ← كيميائية ← كهربائية ← حركية','كهربائية ← حركية ← حرارية ← كيميائية','حركية ← كيميائية ← حرارية ← كهربائية'],a:0,why:'الوقود يحترق، يغلي الماء، البخار يدير التوربين، والمولد يعطي الكهرباء.'},
+  {t:'tf',q:'في محطات الرياح والماء الجاري تتحول الحركية إلى كهربائية مباشرة بدون بخار.',a:true,why:'الرياح أو الماء تدير التوربين مباشرة.'},
+  {t:'mcq',q:'في شكل الكتاب: الفحم ٪٣٨ والطاقة النووية ٪١٠ من الكهرباء. الفحم كم مرة قدر النووية؟',o:['٣٫٨ مرة','٢٨ مرة','٤٨ مرة','٠٫٣٨ مرة'],a:0,why:'٣٨ ÷ ١٠ = ٣٫٨.'},
+  {t:'mcq',q:'مصباح يحوّل ٪١٠ من الكهرباء إلى ضوء. أين تذهب الباقي؟',o:['تتحول غالبًا إلى حرارية','تفنى','تبقى كهربائية','تتحول إلى نووية'],a:0,why:'الطاقة لا تفنى، والباقي يظهر غالبًا حرارة (المصباح يسخن).'}
+ ],
+ test:[
+  {t:'mcq',q:'(١) ما العلاقة بين الطاقة النووية والطاقة الكهربائية؟',o:['المحطات النووية تحوّل النووية إلى كهربائية','الكهربائية مخزنة في النواة','لا علاقة بينهما','النووية تنتج من التيار'],a:0,why:'الطاقة المخزنة في أنوية الذرات تستخدم لتوليد الكهرباء.'},
+  {t:'mcq',q:'(٨) ما نوع طاقة كتاب مستقر على سطح طاولة؟',o:['وضع','حركية','إشعاعية','كهربائية'],a:0,why:'ساكن لكنه مرتفع عن الأرض.'},
+  {t:'mcq',q:'(٩) يمكن وصف الطاقة الضوئية بأنها طاقة:',o:['إشعاعية','كهربائية','حركية','نووية'],a:0,why:'الطاقة التي يحملها الضوء هي طاقة الإشعاع.'},
+  {t:'mcq',q:'(١٠) ما تحولات الطاقة التي تحدث في العضلات؟',o:['كيميائية ← حركية','حركية ← وضع','حرارية ← إشعاعية','حركية ← كهربائية'],a:0,why:'تفاعلات كيميائية تجعل العضلة تنقبض.'},
+  {t:'mcq',q:'(١١) ما تحولات الطاقة التي تحدث في المولدات الكهربائية؟',o:['من حركية إلى كهربائية','من حرارية إلى إشعاعية','من إشعاعية إلى كهربائية','من كهربائية إلى حرارية'],a:0,why:'تعريف المولد الكهربائي.'},
+  {t:'mcq',q:'(١٢) ما شكل الطاقة التي في الطعام؟',o:['كيميائية','إشعاعية','وضع','كهربائية'],a:0,why:'مخزونة في الروابط الكيميائية.'},
+  {t:'mcq',q:'(١٣) أكثر مصادر الطاقة استخدامًا في توليد الكهرباء في العالم:',o:['الفحم الحجري','الغاز الطبيعي','الطاقة النووية','النفط'],a:0,why:'في شكل الكتاب الفحم ٪٣٨، وهو الأكبر.'},
+  {t:'mcq',q:'(١٤) طاقة الكرة المتحركة هي:',o:['طاقة حركة','طاقة وضع','طاقة كيميائية','طاقة كهربائية'],a:0,why:'كل جسم متحرك له طاقة حركية.'},
+  {t:'mcq',q:'(١٥) تعتمد الطاقة الحركية على:',o:['سرعة الجسم وكتلته','سرعة الجسم وموضعه','كتلة الجسم وارتفاعه','ارتفاع الجسم وسرعته'],a:0,why:'الحركية: كتلة وسرعة. الوضع: كتلة وارتفاع.'},
+  {t:'mcq',q:'(١٦) طاقة الوضع المخزنة في كرة تكون بسبب:',o:['موضعها','حركتها','التفاعلات الكيميائية فيها','حجمها'],a:0,why:'طاقة الوضع بسبب الموضع والارتفاع.'},
+  {t:'mcq',q:'(١٧) في الأرجوحة، متى تكون طاقة الوضع أكبر ما يمكن؟',o:['في أعلى نقطة','في أسفل نقطة','في المنتصف','ثابتة دائمًا'],a:0,why:'في أعلى نقطة أكبر طاقة وضع، وفي أسفل نقطة أكبر طاقة حركية.'},
+  {t:'mcq',q:'(١٨) لوح يتزلج على سطح مستوٍ وتتباطأ سرعته حتى يتوقف. أين ذهبت طاقته الحركية؟',o:['تحولت إلى طاقة حرارية بسبب الاحتكاك','فنيت','تحولت إلى طاقة نووية','تحولت إلى طاقة وضع'],a:0,why:'الطاقة لا تفنى، والاحتكاك يحولها إلى حرارة.'},
+  {t:'mcq',q:'(١٩) تحولات الطاقة في المحمصة الكهربائية:',o:['كهربائية ← حرارية وإشعاعية','حرارية ← كهربائية','كيميائية ← كهربائية','حركية ← كهربائية'],a:0,why:'أسلاك المحمصة تسخن وتتوهج.'},
+  {t:'mcq',q:'(٢٠) الفرق بين قانون حفظ الطاقة والمحافظة على الطاقة:',o:['القانون يعني أن الطاقة لا تفنى، والمحافظة تعني ترشيد استهلاكها','لا فرق بينهما','القانون يعني ترشيد الاستهلاك','المحافظة تعني أن الطاقة لا تفنى'],a:0,why:'لا تخلط بين القانون العلمي وبين ترشيد الاستهلاك.'},
+  {t:'mcq',q:'(٢٢) تحولات الطاقة عند تملس قطعة خشب بورق الصنفرة حتى تسخن:',o:['حركية ← حرارية','حرارية ← حركية','كيميائية ← كهربائية','وضع ← نووية'],a:0,why:'الاحتكاك يحول الحركة إلى حرارة.'},
+  {t:'mcq',q:'(٢٤) محطة طاقة تزود ١٠٠٠٠ منزل. كم محطة تلزم لتزويد ٣٠٠٠٠٠ منزل؟',o:['٣٠','٣٠٠','٣','٣٠٠٠'],a:0,why:'٣٠٠٠٠٠ ÷ ١٠٠٠٠ = ٣٠.'},
+  {t:'mcq',q:'(٢٥) في جدول الكتاب: الفحم ٪٢٣، النفط ٪٣٩، الغاز الطبيعي ٪٢٣. ما النسبة المئوية للوقود الأحفوري؟',o:['٪٨٥','٪٦٢','٪٤٦','٪٩٧'],a:0,why:'٢٣ + ٣٩ + ٢٣ = ٨٥.'},
+  {t:'mcq',q:'(٢٦) الباقي: النووية ٪٨ والكهرومائية ٪٤ وأخرى ٪٣. كم ضعفًا يبلغ الوقود الأحفوري بالنسبة لها؟',o:['حوالي ٥٫٧ أضعاف','٨٥ ضعفًا','ضعفان','١٥ ضعفًا'],a:0,why:'المصادر الأخرى ٨ + ٤ + ٣ = ٪١٥، و٨٥ ÷ ١٥ ≈ ٥٫٧.'}
+ ],
+ unit:[
+  {t:'mcq',q:'(١) ما حالة المادة التي تكون الجسيمات فيها متلاصقة وتهتز في أماكنها؟',o:['الصلبة','السائلة','الغازية','البلازما'],a:0,why:'جسيمات الصلب تهتز في أماكنها دون أن تبتعد.'},
+  {t:'mcq',q:'(٢) كرة وُضعت في إناء ممتلئ بالماء. حجم الماء المزاح:',o:['يساوي حجم الكرة','أكبر من حجم الكرة','أقل من حجم الكرة','ضعف حجم الكرة'],a:0,why:'الجسم المغمور يزيح ماء بقدر حجمه.'},
+  {t:'mcq',q:'(٣) قوة الدفع المؤثرة في الكرة تساوي:',o:['وزن الماء المزاح','كثافة الماء المزاح','حجم الماء المزاح','وزن الكرة'],a:0,why:'مبدأ أرخميدس.'},
+  {t:'mcq',q:'(٤) العملية التي يبرد فيها الغاز ليتحول إلى سائل:',o:['التكثف','التسامي','الغليان','التجمد'],a:0,why:'التكثف عكس التبخر.'},
+  {t:'mcq',q:'(٥) أي مما يلي مادة صلبة غير بلورية؟',o:['الزجاج','الماس','السكر','الرمل'],a:0,why:'جسيمات الزجاج مرتبة عشوائيًا.'},
+  {t:'mcq',q:'(٦) أي العمليات تمتص خلالها جسيمات المادة الطاقة؟',o:['الانصهار والتبخر','التجمد والغليان','التكثف والانصهار','التسامي والتجمد'],a:0,why:'التجمد والتكثف يطلقان طاقة.'},
+  {t:'mcq',q:'(٧) إذا تحرك المكبس إلى أسفل في أسطوانة فيها غاز:',o:['يقل حجم الغاز ويزداد ضغطه','يقل الحجم والضغط','تقل التصادمات','تنخفض درجة الحرارة'],a:0,why:'الحجم والضغط علاقة عكسية.'},
+  {t:'mcq',q:'(٨) تزداد طاقة حركة الجسم المتحرك إذا:',o:['زادت سرعته','قلت كتلته','زاد ارتفاعه','زادت درجة حرارته'],a:0,why:'الحركية تعتمد على الكتلة والسرعة.'},
+  {t:'mcq',q:'(٩) مجموع كهرباء العالم ٢٠٢٧ × ١٠¹⁰ كيلو واط.ساعة، ونصيب النووية ٪١٢٫٢. كمية الطاقة النووية:',o:['٢٤٧٫٢٩ × ١٠¹⁰','٤١٤٫٣٢ × ١٠¹⁰','٦٢٧٫٣١ × ١٠¹⁰','١٢٠٫٥٣ × ١٠¹⁰'],a:0,why:'٢٠٢٧ × ٠٫١٢٢ ≈ ٢٤٧٫٢٩.'},
+  {t:'mcq',q:'(١٠) حسب قانون حفظ الطاقة، عند تحول الطاقة الكيميائية إلى حرارية:',o:['لا يتغير مجموع كميتي الطاقة الحرارية والكيميائية','يتغير المجموع','تتغير الكيميائية فقط','تتغير الحرارية فقط'],a:0,why:'ما نقص من الكيميائية زاد في الحرارية.'},
+  {t:'mcq',q:'(١١) لاعب ضرب الكرة فطارت عاليًا. عند سقوطها من أقصى ارتفاع تتحول:',o:['طاقة وضعها إلى طاقة حركة','طاقة حركتها إلى وضع','الحرارية إلى وضع','الحرارية إلى حركة'],a:0,why:'وهي تنزل يقل ارتفاعها وتزيد سرعتها.'},
+  {t:'mcq',q:'(١٢) بالون مربوط بإحكام وُضع قرب مدفأة. ماذا يحدث له؟',o:['يتمدد لأن ضغط الغاز داخله يزيد بالتسخين','ينكمش','لا يتغير','يتجمد الغاز'],a:0,why:'الضغط ودرجة الحرارة علاقة طردية. وفي الماء البارد ينكمش.'},
+  {t:'mcq',q:'(١٤) لماذا تستطيع بعض الحشرات المشي على سطح الماء؟',o:['التوتر السطحي','اللزوجة','الكثافة','الضغط الجوي'],a:0,why:'سطح الماء مشدود كغشاء رقيق.'},
+  {t:'mcq',q:'(١٥) جسم طافٍ في سائل. قوة دفع السائل عليه:',o:['تساوي وزنه وتتجه إلى أعلى','أكبر من وزنه وتتجه إلى أسفل','أقل من وزنه','صفر'],a:0,why:'الجسم يطفو إذا تساوت قوة الطفو مع وزنه.'},
+  {t:'mcq',q:'(١٦) جسم كثافته ٠٫٢٣ جم/سم³ وحجمه ٥٢ سم³. كتلته:',o:['١١٫٩٦ جم','٢٢٦ جم','٥٢٫٢٣ جم','٠٫٠٠٤ جم'],a:0,why:'الكتلة = الكثافة × الحجم = ٠٫٢٣ × ٥٢ = ١١٫٩٦ جم.'},
+  {t:'mcq',q:'(٢٢) رافعة السيارات الهيدروليكية تعمل على مبدأ:',o:['باسكال','أرخميدس','حفظ الطاقة','التوتر السطحي'],a:0,why:'الضغط ينتقل بالتساوي في السائل المحصور.'},
+  {t:'mcq',q:'(٢٣) ضغط الأنبوب ٥٠٠ نيوتن/م². إذا زادت مساحة المكبس الأيمن إلى ٤٠ م²، تصبح القوة إلى أعلى:',o:['٢٠٠٠٠ نيوتن','١٠٠٠٠ نيوتن','٥٤٠ نيوتن','١٢٫٥ نيوتن'],a:0,why:'القوة = الضغط × المساحة = ٥٠٠ × ٤٠.'},
+  {t:'mcq',q:'(٢٤) لماذا تتفلطح إطارات السيارات في الجو البارد؟',o:['يقل ضغط الهواء داخلها بانخفاض الحرارة','يزيد ضغطها','يتبخر الهواء','يزيد حجم الهواء'],a:0,why:'الضغط يقل عند انخفاض درجة الحرارة.'},
+  {t:'mcq',q:'(٢٧) كرة تنس ترتد ولا تصل لنفس الارتفاع، وتسخن قليلًا. كيف يفسر ذلك قانون حفظ الطاقة؟',o:['جزء من طاقتها تحول إلى حرارية','الطاقة فنيت','الكرة اكتسبت طاقة','طاقة الوضع زادت'],a:0,why:'الطاقة لم تفن، بل تحول جزء منها إلى حرارة عند الاصطدام بالأرض.'}
+ ]
+};
+var KEY='sci4-ch4-v1',S={};try{S=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}upd()}
+function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e}
+function shuffle(a,seed){var b=a.slice(),s=seed||7;for(var i=b.length-1;i>0;i--){s=(s*9301+49297)%233280;var j=Math.floor(s/233280*(i+1));var t=b[i];b[i]=b[j];b[j]=t}return b}
+document.querySelectorAll('[data-flips]').forEach(function(box){
+ VOC[box.dataset.flips].forEach(function(v){var f=el('div','flip',v[0]);f.onclick=function(){var o=f.classList.toggle('open');f.innerHTML=o?'<div><b>'+v[0]+'</b><br>'+v[1]+'</div>':v[0]};box.appendChild(f)});
+});
+function mark(q,box,id,good){box.classList.add('done');S[id]=good?1:0;save()}
+document.querySelectorAll('[data-quiz]').forEach(function(box){
+ var set=box.dataset.quiz;
+ Q[set].forEach(function(q,i){
+  var id=set+'-'+i,d=el('div','q');
+  d.appendChild(el('div','qt','<span class="n">'+AR(i+1)+'</span>'+q.q.replace('____','<span class="blank">؟</span>')));
+  var why=el('div','why','');
+  if(q.t==='tf'||q.t==='mcq'||q.t==='fill'){
+   var opts=q.t==='tf'?['صح','خطأ']:(q.t==='mcq'?q.o:q.bank);
+   var ans=q.t==='tf'?(q.a?0:1):q.a;
+   var order=q.t==='tf'?[0,1]:shuffle(opts.map(function(_,k){return k}),i*13+set.length);
+   var w=el('div','opts');
+   order.forEach(function(k){
+    var b=el('button','',opts[k]);
+    b.onclick=function(){
+     if(d.classList.contains('done'))return;
+     var good=k===ans;
+     b.classList.add(good?'ok':'no');
+     w.children[order.indexOf(ans)].classList.add('ok');
+     if(q.t==='fill')d.querySelector('.blank').textContent=opts[ans];
+     why.innerHTML=(good?'<b style="color:var(--ok)">صح!</b> ':'<b style="color:var(--no)">الإجابة الصحيحة: '+opts[ans]+'.</b> ')+q.why;
+     mark(q,d,id,good);
+    };
+    w.appendChild(b);
+   });
+   d.appendChild(w);
+   if(S[id]!=null){d.classList.add('done');w.children[order.indexOf(ans)].classList.add('ok');if(q.t==='fill')d.querySelector('.blank').textContent=opts[ans];why.innerHTML=q.why}
+  }else if(q.t==='order'){
+   var cur=shuffle(q.items.map(function(_,k){return k}),i*31+5);
+   if(cur.join()===q.items.map(function(_,k){return k}).join())cur.reverse();
+   var o=el('div','ord');
+   function draw(){o.innerHTML='';cur.forEach(function(k,p){var it=el('div','it','<span>'+q.items[k]+'</span>');var up=el('button','','▲'),dn=el('button','','▼');up.onclick=function(){if(p>0){var t=cur[p-1];cur[p-1]=cur[p];cur[p]=t;draw()}};dn.onclick=function(){if(p<cur.length-1){var t=cur[p+1];cur[p+1]=cur[p];cur[p]=t;draw()}};it.appendChild(up);it.appendChild(dn);o.appendChild(it)})}
+   draw();d.appendChild(o);
+   var r=el('div','row'),cb=el('button','btn','تحقّق'),sb=el('button','btn ghost','اعرض الترتيب'),res=el('span','','');
+   cb.onclick=function(){var good=cur.every(function(k,p){return k===p});if(good){o.classList.add('ok');why.innerHTML='<b style="color:var(--ok)">صح!</b> '+q.why;mark(q,d,id,true)}else{var n=cur.filter(function(k,p){return k===p}).length;res.textContent='في مكانه الصحيح: '+AR(n)+' من '+AR(cur.length)+'. حاول مرة ثانية.'}};
+   sb.onclick=function(){cur=q.items.map(function(_,k){return k});draw();o.classList.add('ok');why.innerHTML=q.why;if(S[id]==null)mark(q,d,id,false)};
+   r.appendChild(cb);r.appendChild(sb);r.appendChild(res);d.appendChild(r);
+   if(S[id]!=null){cur=q.items.map(function(_,k){return k});draw();o.classList.add('ok');d.classList.add('done');why.innerHTML=q.why}
+  }
+  d.appendChild(why);box.appendChild(d);
+ });
+});
+var curV='home';
+function upd(){
+ ['l1','l2','test','unit'].forEach(function(s){var n=Q[s].length,a=0;for(var i=0;i<n;i++)if(S[s+'-'+i]!=null)a++;var b=document.getElementById('pb-'+s);if(b)b.style.width=(a/n*100)+'%'});
+ var sc=document.getElementById('score');
+ if(curV==='home'){var t=0,a=0,r=0;['l1','l2','test','unit'].forEach(function(s){Q[s].forEach(function(_,i){t++;if(S[s+'-'+i]!=null){a++;r+=S[s+'-'+i]}})});sc.textContent='الفصل كله: أنجزت '+AR(a)+' من '+AR(t)+' · صح '+AR(r);return}
+ var n=Q[curV].length,a2=0,r2=0;for(var i=0;i<n;i++)if(S[curV+'-'+i]!=null){a2++;r2+=S[curV+'-'+i]}
+ sc.textContent='أنجزت '+AR(a2)+' من '+AR(n)+' · صح '+AR(r2);
+}
+function route(){var v=(location.hash||'#home').slice(1);if(!document.getElementById('v-'+v))v='home';curV=v;
+ document.querySelectorAll('.view').forEach(function(x){x.classList.toggle('on',x.id==='v-'+v)});
+ document.querySelectorAll('#tabs a').forEach(function(a){a.classList.toggle('on',a.dataset.v===v)});
+ window.scrollTo(0,0);upd()}
+window.addEventListener('hashchange',route);
+var rb=document.getElementById('reset'),armed=false;rb.onclick=function(){if(!armed){armed=true;rb.textContent='اضغط مرة ثانية للتأكيد';setTimeout(function(){armed=false;rb.textContent='ابدأ من جديد (مسح الإجابات)'},4000);return}S={};save();location.reload()};
+route();
+})();
+</script>
+</body>
+</html>
