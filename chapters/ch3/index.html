@@ -85,6 +85,7 @@ table.t th{background:var(--soft2)}
 .dg [data-p]{cursor:pointer;transition:filter .25s,opacity .25s,transform .25s}
 .dg [data-p]:hover{filter:brightness(1.12)}
 .dg [data-p].sel{filter:drop-shadow(0 0 6px #ffc400) drop-shadow(0 0 2px #ffc400);stroke:#ffc400;stroke-width:3}
+.dg [data-p].sel text{stroke:none}
 .dg.dim [data-p]:not(.sel){opacity:.45}
 .dg-info{background:var(--soft2);border-radius:12px;padding:10px 14px;min-height:64px;line-height:1.9}
 .dg-info b{color:var(--acc)}
@@ -355,15 +356,15 @@ table.t th{background:var(--soft2)}
 <h3>تحولات حالة المادة</h3>
 <div class="dg" data-dg="ch">
 <svg viewBox="0 0 420 300" role="img" aria-label="تحولات المادة بين الحالات">
- <defs><marker id="ah3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+ <defs><marker id="ah3r" viewBox="0 0 10 10" refX="7" refY="5" markerUnits="userSpaceOnUse" markerWidth="18" markerHeight="18" orient="auto"><path d="M0 0L10 5L0 10z" fill="#e85d4a"/></marker><marker id="ah3b" viewBox="0 0 10 10" refX="7" refY="5" markerUnits="userSpaceOnUse" markerWidth="18" markerHeight="18" orient="auto"><path d="M0 0L10 5L0 10z" fill="#3b82f6"/></marker></defs>
  <rect x="20" y="200" width="110" height="60" rx="14" fill="#dbe7ff"/><text x="75" y="236" text-anchor="middle" font-size="15" fill="#1d3a8a">صلبة</text>
  <rect x="290" y="200" width="110" height="60" rx="14" fill="#d8f3ec"/><text x="345" y="236" text-anchor="middle" font-size="15" fill="#0e5c52">سائلة</text>
  <rect x="155" y="20" width="110" height="60" rx="14" fill="#fff0d9"/><text x="210" y="56" text-anchor="middle" font-size="15" fill="#8a4b00">غازية</text>
- <g data-p="me"><path d="M135 215 L285 215" stroke="#e85d4a" stroke-width="7" fill="none" marker-end="url(#ah3)"/><text x="210" y="207" text-anchor="middle" font-size="13" fill="currentColor">انصهار</text></g>
- <g data-p="fr"><path d="M285 248 L135 248" stroke="#3b82f6" stroke-width="7" fill="none" marker-end="url(#ah3)"/><text x="210" y="275" text-anchor="middle" font-size="13" fill="currentColor">تجمد</text></g>
- <g data-p="ev"><path d="M330 195 L262 85" stroke="#e85d4a" stroke-width="7" fill="none" marker-end="url(#ah3)"/><text x="335" y="135" text-anchor="middle" font-size="13" fill="currentColor">تبخر</text></g>
- <g data-p="co"><path d="M240 85 L305 192" stroke="#3b82f6" stroke-width="7" fill="none" marker-end="url(#ah3)"/><text x="248" y="150" font-size="13" fill="currentColor">تكثف</text></g>
- <g data-p="su"><path d="M85 195 L160 80" stroke="#e85d4a" stroke-width="7" fill="none" stroke-dasharray="10 6" marker-end="url(#ah3)"/><text x="88" y="130" text-anchor="middle" font-size="13" fill="currentColor">تسامٍ</text></g>
+ <g data-p="me"><path d="M135 215 L285 215" stroke="#e85d4a" stroke-width="7" fill="none" marker-end="url(#ah3r)"/><text x="210" y="207" text-anchor="middle" font-size="13" fill="currentColor">انصهار</text></g>
+ <g data-p="fr"><path d="M285 248 L135 248" stroke="#3b82f6" stroke-width="7" fill="none" marker-end="url(#ah3b)"/><text x="210" y="275" text-anchor="middle" font-size="13" fill="currentColor">تجمد</text></g>
+ <g data-p="ev"><path d="M330 195 L262 85" stroke="#e85d4a" stroke-width="7" fill="none" marker-end="url(#ah3r)"/><text x="335" y="135" text-anchor="middle" font-size="13" fill="currentColor">تبخر</text></g>
+ <g data-p="co"><path d="M240 85 L305 192" stroke="#3b82f6" stroke-width="7" fill="none" marker-end="url(#ah3b)"/><text x="248" y="150" font-size="13" fill="currentColor">تكثف</text></g>
+ <g data-p="su"><path d="M85 195 L160 80" stroke="#e85d4a" stroke-width="7" fill="none" stroke-dasharray="10 6" marker-end="url(#ah3r)"/><text x="88" y="130" text-anchor="middle" font-size="13" fill="currentColor">تسامٍ</text></g>
 </svg>
 <div class="dg-row"><button class="btn dg-play" type="button">شغّل التحولات</button><button class="btn ghost dg-clear" type="button">مسح التحديد</button></div>
 <div class="dg-chips"></div>

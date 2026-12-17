@@ -85,6 +85,7 @@ table.t th{background:var(--soft2)}
 .dg [data-p]{cursor:pointer;transition:filter .25s,opacity .25s,transform .25s}
 .dg [data-p]:hover{filter:brightness(1.12)}
 .dg [data-p].sel{filter:drop-shadow(0 0 6px #ffc400) drop-shadow(0 0 2px #ffc400);stroke:#ffc400;stroke-width:3}
+.dg [data-p].sel text{stroke:none}
 .dg.dim [data-p]:not(.sel){opacity:.45}
 .dg-info{background:var(--soft2);border-radius:12px;padding:10px 14px;min-height:64px;line-height:1.9}
 .dg-info b{color:var(--acc)}
@@ -277,7 +278,7 @@ table.t th{background:var(--soft2)}
 <h3>من الوقود إلى الكهرباء</h3>
 <div class="dg" data-dg="pw">
 <svg viewBox="0 0 420 170" role="img" aria-label="سلسلة تحولات الطاقة في محطة الكهرباء">
- <defs><marker id="ah4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#888"/></marker></defs>
+ <defs><marker id="ah4" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M0 0L10 5L0 10z" fill="#888"/></marker></defs>
  <path d="M342 70 L322 70 M262 70 L242 70 M182 70 L162 70 M102 70 L82 70" stroke="#888" stroke-width="3" marker-end="url(#ah4)"/>
  <g data-p="fu"><rect x="345" y="40" width="65" height="60" rx="10" fill="#57534e"/><text x="377" y="75" text-anchor="middle" font-size="12" fill="#fff">الوقود</text><text x="377" y="125" text-anchor="middle" font-size="11" fill="currentColor">كيميائية</text></g>
  <g data-p="bo"><rect x="265" y="40" width="55" height="60" rx="10" fill="#ef4444"/><text x="292" y="75" text-anchor="middle" font-size="12" fill="#fff">المرجل</text><text x="292" y="125" text-anchor="middle" font-size="11" fill="currentColor">حرارية</text></g>
