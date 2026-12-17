@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>English 2nd Intermediate · Unit 1: Are You Here on Vacation?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+ --bg:light-dark(#f4fafb,#121819);--card:light-dark(#ffffff,#241e18);--ink:light-dark(#2e2318,#efe5da);--mut:light-dark(#6f5c4a,#b8a693);
+ --line:light-dark(#d5e8eb,#2a3a3c);--acc:light-dark(#1b7f8c,#7fd6e0);--acc2:light-dark(#d0632a,#f5a27a);--soft:light-dark(#dff3f5,#14272a);--soft2:light-dark(#fbe7dc,#2e1c14);
+ --ok:light-dark(#2f7a4a,#6fd197);--okbg:light-dark(#e6f4eb,#1d3326);--no:light-dark(#b23b33,#ff8b80);--nobg:light-dark(#fbeceb,#3a1f1d)}
+*{box-sizing:border-box}
+body{margin:0;font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:17px;line-height:1.75}
+header{background:linear-gradient(135deg,#1b7f8c,#d0632a);color:#fff;padding:22px 16px 18px}
+header .in,main{max-width:860px;margin:0 auto}
+header h1{margin:0;font-size:24px}
+header p{margin:4px 0 0;opacity:.92;font-size:15px}
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:6px;padding:8px 12px;overflow-x:auto;justify-content:center}
+.tabs a{white-space:nowrap;text-decoration:none;color:var(--ink);border:1.5px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:500;font-size:15px}
+.tabs a.on{background:var(--acc);border-color:var(--acc);color:#fff}
+main{padding:14px 12px 60px}
+.view{display:none}.view.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:12px 0}
+h2{margin:0 0 6px;font-size:21px;color:var(--acc)}
+h3{margin:10px 0 6px;font-size:18px;color:var(--acc2)}
+.big{font-size:15px;color:var(--mut)}
+.pts{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin:8px 0}
+.pt{border:1px solid var(--line);border-inline-start:5px solid var(--acc2);border-radius:12px;padding:10px 12px;background:var(--card)}
+.pt b.k{color:var(--acc)}
+.trap{background:var(--soft);border:1px dashed var(--acc);border-radius:12px;padding:10px 14px}
+.trap li{margin:3px 0}
+.steps{counter-reset:s;list-style:none;padding:0;margin:6px 0;display:flex;flex-wrap:wrap;gap:6px}
+.steps li{counter-increment:s;background:var(--soft2);border-radius:999px;padding:4px 12px 4px 10px;font-size:15px}
+.steps li::before{content:counter(s,arabic-indic) ") ";font-weight:700;color:var(--acc2)}
+table.t{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0}
+table.t th,table.t td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+table.t th{background:var(--soft2)}
+.flips{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px}
+.flip{border:1.5px solid var(--line);border-radius:12px;padding:10px;min-height:86px;cursor:pointer;background:var(--card);display:flex;align-items:center;justify-content:center;text-align:center;font-weight:700;color:var(--acc);user-select:none}
+.flip.open{font-weight:400;color:var(--ink);background:var(--soft2);font-size:15px}
+.q{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0;background:var(--card)}
+.q .qt{font-weight:500}
+.q .n{display:inline-block;min-width:26px;height:26px;border-radius:50%;background:var(--acc);color:#fff;text-align:center;font-size:14px;line-height:26px;margin-inline-end:6px}
+.opts{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.opts button{font:inherit;font-size:15px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:6px 12px;cursor:pointer}
+.opts button:hover{border-color:var(--acc2)}
+.opts button.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok);font-weight:700}
+.opts button.no{background:var(--nobg);border-color:var(--no);color:var(--no);text-decoration:line-through}
+.why{display:none;margin-top:6px;font-size:15px;color:var(--mut);border-top:1px dashed var(--line);padding-top:6px}
+.q.done .why{display:block}
+.blank{display:inline-block;min-width:90px;border-bottom:2px solid var(--acc);text-align:center;color:var(--acc2);font-weight:700}
+.ord{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.ord .it{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:10px;padding:6px 10px;background:var(--bg)}
+.ord .it span{flex:1}
+.ord .it button{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;width:34px;height:30px;cursor:pointer}
+.ord.ok .it{border-color:var(--ok);background:var(--okbg)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.btn{font:inherit;font-size:15px;border:none;border-radius:10px;padding:7px 14px;cursor:pointer;background:var(--acc2);color:#fff}
+.btn.ghost{background:transparent;color:var(--acc2);border:1.5px solid var(--acc2)}
+.score{position:sticky;bottom:10px;margin:16px auto 0;max-width:420px;background:var(--card);border:1.5px solid var(--acc2);border-radius:999px;padding:6px 14px;text-align:center;font-weight:700;box-shadow:0 4px 14px #0002}
+.bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:4px}
+.bar i{display:block;height:100%;background:var(--acc2);width:0;transition:width .3s}
+.home .lesson{display:block;text-decoration:none;color:inherit}
+.home .lesson:hover{border-color:var(--acc)}
+.foot{text-align:center;color:var(--mut);font-size:13px;margin-top:24px}
+.tag{display:inline-block;font-size:13px;background:var(--soft2);color:var(--acc2);border-radius:999px;padding:1px 9px;margin-inline-start:4px}
+</style>
+</head>
+<body>
+<header><div class="in">
+ <h1>English 2nd Intermediate · Unit 1: Are You Here on Vacation?</h1>
+ <p>Super Goal 2 · key points only: words and expressions, grammar, reading and writing. Quick questions after each part.</p>
+</div></header>
+<nav class="tabs" id="tabs">
+ <a href="#home" data-v="home">Start</a>
+ <a href="#l1" data-v="l1">Words &amp; Expressions</a>
+ <a href="#l2" data-v="l2">Grammar</a>
+ <a href="#l3" data-v="l3">Reading &amp; Writing</a>
+ <a href="#test" data-v="test">Unit Quiz</a>
+</nav>
+<main>
+
+<section class="view" id="v-home"><div class="home">
+ <div class="card">
+  <h2>How to study</h2>
+  <ol>
+   <li>Read the rule and the example, then cover it and say it yourself.</li>
+   <li>Flip the cards, then answer the quick questions.</li>
+   <li>If you get one wrong, go back to the rule and try again.</li>
+   <li>Do the Unit Quiz on the last day.</li>
+  </ol>
+ </div>
+ <a class="card lesson" href="#l1"><h2>Words &amp; Expressions</h2><div class="big">Greetings, farewells, introductions, Real Talk</div><div class="bar"><i id="pb-l1"></i></div></a>
+ <a class="card lesson" href="#l2"><h2>Grammar</h2><div class="big">Verb be · Wh- questions · Prepositions and directions</div><div class="bar"><i id="pb-l2"></i></div></a>
+ <a class="card lesson" href="#l3"><h2>Reading &amp; Writing</h2><div class="big">The Place to Stay (youth hostels) · polite requests</div><div class="bar"><i id="pb-l3"></i></div></a>
+ <a class="card lesson" href="#test"><h2>Unit Quiz</h2><div class="big">Mixed questions from the whole unit</div><div class="bar"><i id="pb-test"></i></div></a>
+ <div class="row" style="justify-content:center"><button class="btn ghost" id="reset">Start again (clear answers)</button></div>
+</div></section>
+
+<section class="view" id="v-l1">
+ <div class="card">
+  <h2>Greetings and farewells</h2>
+  <table class="t">
+   <tr><th>Greetings</th><th>Farewells</th></tr>
+   <tr><td>Hi. · How are you? · Fine, thanks. How about you? · It's good to see you.</td><td>Bye. · Take care. · Good night. · See you tomorrow.</td></tr>
+  </table>
+  <h2>Introductions</h2>
+  <div class="pts">
+   <div class="pt"><b class="k">Introduce yourself:</b> My name is Robert Atkinson, but everyone calls me Bob. · I'm Faris. I'm from Saudi Arabia.</div>
+   <div class="pt"><b class="k">Introduce a friend:</b> Lee, I'd like to introduce you to Joe. → Nice to meet you. → Nice to meet you, too.</div>
+   <div class="pt"><b class="k">Ask for spelling:</b> How do you spell your last name? → F-O-U-R-N-I-E-R.</div>
+   <div class="pt"><b class="k">Ask for directions:</b> Excuse me. Where's the restaurant? → Behind the elevators, on your right.</div>
+   <div class="pt"><b class="k">Thanks and apologies:</b> Thank you so much. → You're welcome. · I'm so sorry. → That's all right.</div>
+  </div>
+  <h2>Real Talk (from the hotel conversation)</h2>
+  <table class="t">
+   <tr><th>Expression</th><th>Meaning</th></tr>
+   <tr><td>Here you are.</td><td>used when you give something to someone (تفضل)</td></tr>
+   <tr><td>Have a nice stay.</td><td>wish someone a good time in a place (إقامة سعيدة)</td></tr>
+  </table>
+ </div>
+ <div class="card"><h3>Flash cards (tap a card)</h3><div class="flips" data-flips="l1"></div></div>
+ <div class="card"><h3>Quick questions</h3><div data-quiz="l1"></div></div>
+</section>
+
+<section class="view" id="v-l2">
+ <div class="card">
+  <h2>Simple present of the verb be</h2>
+  <div class="pts">
+   <div class="pt"><b class="k">Use:</b> to talk about situations that exist now or are always true: I'm on vacation. Riyadh is in Saudi Arabia.</div>
+   <div class="pt"><b class="k">Forms:</b> I am · he / she / it is · you / we / they are.</div>
+  </div>
+  <table class="t">
+   <tr><th>Yes-No question</th><th>Short answer (+)</th><th>Short answer (−)</th></tr>
+   <tr><td>Are you here on vacation?</td><td>Yes, I am.</td><td>No, I'm not.</td></tr>
+   <tr><td>Is Ahmed happy in his new job?</td><td>Yes, he is.</td><td>No, he isn't.</td></tr>
+   <tr><td>Are they from Egypt?</td><td>Yes, they are.</td><td>No, they aren't.</td></tr>
+  </table>
+  <h2>Information questions</h2>
+  <table class="t">
+   <tr><th>Question</th><th>Answer</th></tr>
+   <tr><td>How are you doing?</td><td>Fine, thanks.</td></tr>
+   <tr><td>What are your names?</td><td>My name is Saud, and his name is Ali.</td></tr>
+   <tr><td>When is the festival?</td><td>It's in February.</td></tr>
+   <tr><td>Where are you from?</td><td>I'm from Jeddah.</td></tr>
+   <tr><td>Who is that tall man?</td><td>That's my uncle.</td></tr>
+   <tr><td>Why are you studying?</td><td>Because we have a test!</td></tr>
+  </table>
+  <div class="pts">
+   <div class="pt"><b class="k">Remember:</b> How (حال/طريقة) · What (ماذا) · When (متى) · Where (أين) · Who (من) · Why (لماذا، والجواب Because).</div>
+   <div class="pt"><b class="k">Prepositions of place:</b> across from, between, next to, on, near, far from.</div>
+  </div>
+  <table class="t">
+   <tr><th>Example from the book</th><th>Meaning</th></tr>
+   <tr><td>The park is across from the school.</td><td>across from = مقابل</td></tr>
+   <tr><td>The bank is between the post office and the restaurant.</td><td>between = بين</td></tr>
+   <tr><td>The pharmacy is next to the bookstore.</td><td>next to = بجانب</td></tr>
+   <tr><td>The bus stop is on the corner.</td><td>on the corner = على الزاوية</td></tr>
+   <tr><td>The museum is near the hotel. · The airport is far from town.</td><td>near = قريب · far from = بعيد عن</td></tr>
+  </table>
+  <div class="pts">
+   <div class="pt"><b class="k">Asking for directions:</b> Can you tell me where the nearest bank is? · Excuse me. Where is the Art Museum? · Is this the right way to the subway station? · How can I get to the post office?</div>
+   <div class="pt"><b class="k">Giving directions:</b> Turn right onto Park Avenue. · Turn left at the next corner. · Go straight ahead for two blocks. · Go east on Second Street.</div>
+   <div class="pt"><b class="k">Pronunciation:</b> Yes-No questions go up at the end (Are you a student? ↗). Wh- questions go down (Where is she from? ↘).</div>
+  </div>
+ </div>
+ <div class="card"><h3>Flash cards (tap a card)</h3><div class="flips" data-flips="l2"></div></div>
+ <div class="card"><h3>Quick questions</h3><div data-quiz="l2"></div></div>
+</section>
+
+<section class="view" id="v-l3">
+ <div class="card">
+  <h2>Reading: The Place to Stay</h2>
+  <div class="pts">
+   <div class="pt"><b class="k">Main idea:</b> Youth hostels are the perfect place for young travelers on a low budget.</div>
+   <div class="pt"><b class="k">Numbers:</b> more than 4000 hostels in over 80 countries. S.A.Y.H.A. (Saudi Arabian Youth Hostels Association) has hostels in 21 cities in the Kingdom.</div>
+   <div class="pt"><b class="k">Why cheap?</b> Guests usually share rooms and bathrooms.</div>
+   <div class="pt"><b class="k">Facilities:</b> laundry room, telephones, Internet, restaurant. Some have a kitchen.</div>
+   <div class="pt"><b class="k">Socializing:</b> guests from different places meet and share experiences. S.A.Y.H.A. holds sports and painting competitions.</div>
+  </div>
+  <h2>Writing: polite language</h2>
+  <table class="t">
+   <tr><th>Not polite</th><th>Polite</th></tr>
+   <tr><td>What do you want?</td><td>Can I help you, sir?</td></tr>
+   <tr><td>I want to make a reservation.</td><td>I would like to make a reservation.</td></tr>
+   <tr><td>Tell me where the restaurant is.</td><td>Excuse me. Where is the restaurant?</td></tr>
+   <tr><td>Give me your credit card.</td><td>May I have your credit card?</td></tr>
+   <tr><td>Say that again.</td><td>Could you repeat that, please?</td></tr>
+  </table>
+  <div class="pts">
+   <div class="pt"><b class="k">Rule:</b> <i>would like</i> is a polite form of <i>want</i>. Use <i>Can / Could / May</i> to ask politely: Could you spell your last name? May I see your passport, please?</div>
+  </div>
+ </div>
+ <div class="card"><h3>Flash cards (tap a card)</h3><div class="flips" data-flips="l3"></div></div>
+ <div class="card"><h3>Quick questions</h3><div data-quiz="l3"></div></div>
+</section>
+
+<section class="view" id="v-test">
+ <div class="card">
+  <h2>Unit Quiz</h2>
+  <div class="big">Answer without looking at the cards. The explanation shows after each answer.</div>
+  <div data-quiz="test"></div>
+ </div>
+</section>
+
+<div class="score" id="score">Done 0 of 0</div>
+<div class="foot">From Super Goal 2 · Second Intermediate · Unit 1</div>
+</main>
+
+<script>
+(function(){
+var AR=function(s){return String(s)};
+var VOC={
+ l1:[['Take care.','مع السلامة (وداع)'],['See you tomorrow.','أشوفك بكرة (وداع)'],['Nice to meet you.','تشرفت بمعرفتك'],['nickname','اسم الدلع / اللقب: Pancho'],['last name','اسم العائلة'],['Here you are.','تفضل (عند إعطاء شيء)'],['Have a nice stay.','إقامة سعيدة'],['reservation','حجز'],['concierge','موظف الاستقبال للخدمات والجولات'],['key card','بطاقة مفتاح الغرفة']],
+ l2:[['I','am'],['he / she / it','is'],['you / we / they','are'],['When','متى: When is the festival?'],['Where','أين: Where are you from?'],['Who','من: Who is that tall man?'],['Why','لماذا: Because we have a test!'],['across from','مقابل'],['far from','بعيد عن'],['Go straight ahead.','امشِ على طول']],
+ l3:[['youth hostel','نُزل للشباب بسعر رخيص'],['backpackers','مسافرون بحقيبة ظهر'],['low budget','ميزانية قليلة'],['accommodations','أماكن الإقامة'],['inexpensive','غير مكلف، رخيص'],['would like','طريقة مهذبة لـ want'],['Could you...?','طلب بأدب']]
+};
+var Q={
+ l1:[
+  {t:'mcq',q:'Which one is a farewell?',o:['How are you?','Take care.','Nice to meet you.','It\'s good to see you.'],a:1,why:'Take care = goodbye.'},
+  {t:'mcq',q:'"Lee, I\'d like to introduce you to Joe." Joe answers:',o:['Nice to meet you, Lee.','Good night.','You\'re welcome.','Here you are.'],a:0,why:'We say Nice to meet you when we meet someone new.'},
+  {t:'mcq',q:'"Thank you so much." The answer is:',o:['That\'s all right.','You\'re welcome.','Fine, thanks.','Take care.'],a:1,why:'Thank you → You\'re welcome.'},
+  {t:'mcq',q:'"I\'m so sorry." The answer is:',o:['You\'re welcome.','That\'s all right.','Nice to meet you.','Yes, I am.'],a:1,why:'Sorry → That\'s all right.'},
+  {t:'fill',q:'My name is William, but my friends call me ____.',bank:['Bill','Pancho','Bob'],a:0,why:'Bill is the nickname for William in the book.'},
+  {t:'mcq',q:'We say "Here you are." when we:',o:['say goodbye','give something to someone','ask for directions','say sorry'],a:1,why:'Real Talk: used when you give something to someone.'},
+  {t:'mcq',q:'"Have a nice stay." means:',o:['wish someone a good time in a place','ask someone to leave','ask about a name','say thank you'],a:0,why:'Real Talk meaning.'},
+  {t:'tf',q:'In the conversation, Ibrahim is at the hotel on vacation with his family.',a:true,why:'"No, I\'m here on vacation with my family."'},
+  {t:'mcq',q:'Where can Ibrahim find out about city tours?',o:['At the restaurant','With the concierge','In room 705','At the airport'],a:1,why:'"With the concierge. He\'s at the desk to the right."'},
+  {t:'fill',q:'Excuse me. ____ is the restaurant? Behind the elevators.',bank:['Where','Who','When'],a:0,why:'We ask about a place with Where.'}
+ ],
+ l2:[
+  {t:'fill',q:'Riyadh ____ in Saudi Arabia.',bank:['is','am','are'],a:0,why:'Riyadh = it → is.'},
+  {t:'fill',q:'____ you here for the festival?',bank:['Are','Is','Am'],a:0,why:'you → are.'},
+  {t:'mcq',q:'Is Ahmed happy in his new job? (−)',o:['No, he isn\'t.','No, he aren\'t.','No, I\'m not.','No, it isn\'t.'],a:0,why:'Ahmed = he → he isn\'t.'},
+  {t:'mcq',q:'Are they from Egypt? (+)',o:['Yes, they is.','Yes, they are.','Yes, we are.','Yes, it is.'],a:1,why:'they → are.'},
+  {t:'mcq',q:'"____ is the festival?" "It\'s in February."',o:['Where','When','Who','Why'],a:1,why:'February is a time → When.'},
+  {t:'mcq',q:'"____ is that tall man?" "That\'s my uncle."',o:['Who','What','Where','How'],a:0,why:'We ask about a person with Who.'},
+  {t:'mcq',q:'"Why are you studying?"',o:['Because we have a test!','I\'m from Jeddah.','Fine, thanks.','It\'s in February.'],a:0,why:'Why → Because.'},
+  {t:'mcq',q:'"Where are you from?"',o:['Fine, thanks.','I\'m from Jeddah.','My name is Saud.','That\'s my uncle.'],a:1,why:'Where → a place.'},
+  {t:'fill',q:'I ____ a novelist, and my friend is a poet.',bank:['am','is','are'],a:0,why:'I → am.'},
+  {t:'tf',q:'Yes-No questions usually have a rising intonation at the end.',a:true,why:'Are you a student? ↗'},
+  {t:'fill',q:'The bank is ____ the post office and the restaurant.',bank:['between','across','far'],a:0,why:'between ... and ...'},
+  {t:'mcq',q:'"Is the airport near the city?"',o:['No, it isn\'t. It\'s far from the city.','Yes, there is.','Turn left.','It\'s on Fridays.'],a:0,why:'near ≠ far from.'},
+  {t:'mcq',q:'Which sentence gives directions?',o:['Turn left at the next corner.','Nice to meet you.','I\'m on vacation.','Here you are.'],a:0,why:'Turn left / Turn right / Go straight ahead.'}
+ ],
+ l3:[
+  {t:'tf',q:'Young tourists are usually rich.',a:false,why:'Many are backpackers or students on a low budget.'},
+  {t:'tf',q:'The rooms in youth hostels are usually cheap.',a:true,why:'Guests share rooms and bathrooms.'},
+  {t:'tf',q:'You are allowed to cook in all youth hostels.',a:false,why:'Only SOME hostels offer cooking facilities.'},
+  {t:'tf',q:'Hostels are good places for meeting people.',a:true,why:'Hostels are the place for socializing.'},
+  {t:'mcq',q:'S.A.Y.H.A. offers accommodations in ____ cities across the Kingdom.',o:['21','80','4000','12'],a:0,why:'21 cities.'},
+  {t:'mcq',q:'Which is more polite?',o:['I want to make a reservation.','I would like to make a reservation.'],a:1,why:'would like is a polite form of want.'},
+  {t:'mcq',q:'Which is more polite?',o:['Give me your credit card.','May I have your credit card?'],a:1,why:'Use May to ask politely.'},
+  {t:'mcq',q:'Which is more polite?',o:['Could you repeat that, please?','Say that again.'],a:0,why:'Could you...please? is polite.'},
+  {t:'fill',q:'____ you spell your last name?',bank:['Could','Do','Are'],a:0,why:'Could you spell your last name?'}
+ ],
+ test:[
+  {t:'mcq',q:'Choose the greeting:',o:['See you tomorrow.','How are you?','Good night.','Bye.'],a:1,why:'How are you? is a greeting.'},
+  {t:'fill',q:'They ____ here for the writers festival.',bank:['are','is','am'],a:0,why:'they → are.'},
+  {t:'mcq',q:'Is the museum open on Fridays? (+)',o:['Yes, it is.','Yes, they are.','Yes, I am.','Yes, he is.'],a:0,why:'the museum = it.'},
+  {t:'mcq',q:'"____ are your names?" "My name is Saud, and his name is Ali."',o:['What','Where','When','Why'],a:0,why:'What are your names?'},
+  {t:'mcq',q:'"How are you doing?"',o:['Fine, thanks.','I\'m from Jeddah.','Because we have a test.','It\'s in February.'],a:0,why:'How → Fine, thanks.'},
+  {t:'mcq',q:'"Are you Dr. Philips?"',o:['No, I\'m Luke Robbins.','You\'re welcome.','Fine, thanks.','That\'s all right.'],a:0,why:'Matching from the book.'},
+  {t:'mcq',q:'"Let me introduce you to my sister, Amina."',o:['Nice to meet you.','You\'re welcome.','Take care.','No, I\'m not.'],a:0,why:'Meeting someone new.'},
+  {t:'fill',q:'The park is ____ from the school.',bank:['across','between','next'],a:0,why:'across from = مقابل.'},
+  {t:'mcq',q:'Why are youth hostels inexpensive?',o:['Guests share rooms and bathrooms.','They are in castles.','They have no Internet.','They are only in Saudi Arabia.'],a:0,why:'From the reading.'},
+  {t:'mcq',q:'Most hostels have:',o:['a laundry room and Internet','a swimming pool','a cinema','a zoo'],a:0,why:'Laundry room, telephones, Internet, restaurant.'},
+  {t:'mcq',q:'Choose the polite question:',o:['Spell your last name.','Could you spell your last name?'],a:1,why:'Could you...?'},
+  {t:'tf',q:'"Would you like breakfast?" is more polite than "Do you want breakfast?"',a:true,why:'would like = polite want.'},
+  {t:'mcq',q:'How long is Ibrahim staying at the hotel?',o:['Four days','Two weeks','One night','Seven days'],a:0,why:'"Four days."'},
+  {t:'mcq',q:'Ibrahim\'s room number is:',o:['507','705','750','570'],a:1,why:'"Room seven-oh-five."'},
+  {t:'order',q:'Put the words in order:',items:['Where','are','you','from?'],why:'Where are you from?'}
+ ]
+};
+
+var KEY='en8-u1-v1',S={};try{S=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}upd()}
+function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e}
+function shuffle(a,seed){var b=a.slice(),s=seed||7;for(var i=b.length-1;i>0;i--){s=(s*9301+49297)%233280;var j=Math.floor(s/233280*(i+1));var t=b[i];b[i]=b[j];b[j]=t}return b}
+document.querySelectorAll('[data-flips]').forEach(function(box){
+ VOC[box.dataset.flips].forEach(function(v){var f=el('div','flip',v[0]);f.onclick=function(){var o=f.classList.toggle('open');f.innerHTML=o?'<div><b>'+v[0]+'</b><br>'+v[1]+'</div>':v[0]};box.appendChild(f)});
+});
+function mark(q,box,id,good){box.classList.add('done');S[id]=good?1:0;save()}
+document.querySelectorAll('[data-quiz]').forEach(function(box){
+ var set=box.dataset.quiz;
+ Q[set].forEach(function(q,i){
+  var id=set+'-'+i,d=el('div','q');
+  d.appendChild(el('div','qt','<span class="n">'+AR(i+1)+'</span>'+q.q.replace('____','<span class="blank">?</span>')));
+  var why=el('div','why','');
+  if(q.t==='tf'||q.t==='mcq'||q.t==='fill'){
+   var opts=q.t==='tf'?['True','False']:(q.t==='mcq'?q.o:q.bank);
+   var ans=q.t==='tf'?(q.a?0:1):q.a;
+   var order=q.t==='tf'?[0,1]:shuffle(opts.map(function(_,k){return k}),i*13+set.length);
+   var w=el('div','opts');
+   order.forEach(function(k){
+    var b=el('button','',opts[k]);
+    b.onclick=function(){
+     if(d.classList.contains('done'))return;
+     var good=k===ans;
+     b.classList.add(good?'ok':'no');
+     w.children[order.indexOf(ans)].classList.add('ok');
+     if(q.t==='fill')d.querySelector('.blank').textContent=opts[ans];
+     why.innerHTML=(good?'<b style="color:var(--ok)">Correct!</b> ':'<b style="color:var(--no)">Answer: '+opts[ans]+'.</b> ')+q.why;
+     mark(q,d,id,good);
+    };
+    w.appendChild(b);
+   });
+   d.appendChild(w);
+   if(S[id]!=null){d.classList.add('done');w.children[order.indexOf(ans)].classList.add('ok');if(q.t==='fill')d.querySelector('.blank').textContent=opts[ans];why.innerHTML=q.why}
+  }else if(q.t==='order'){
+   var cur=shuffle(q.items.map(function(_,k){return k}),i*31+5);
+   if(cur.join()===q.items.map(function(_,k){return k}).join())cur.reverse();
+   var o=el('div','ord');
+   function draw(){o.innerHTML='';cur.forEach(function(k,p){var it=el('div','it','<span>'+q.items[k]+'</span>');var up=el('button','','▲'),dn=el('button','','▼');up.onclick=function(){if(p>0){var t=cur[p-1];cur[p-1]=cur[p];cur[p]=t;draw()}};dn.onclick=function(){if(p<cur.length-1){var t=cur[p+1];cur[p+1]=cur[p];cur[p]=t;draw()}};it.appendChild(up);it.appendChild(dn);o.appendChild(it)})}
+   draw();d.appendChild(o);
+   var r=el('div','row'),cb=el('button','btn','Check'),sb=el('button','btn ghost','Show order'),res=el('span','','');
+   cb.onclick=function(){var good=cur.every(function(k,p){return k===p});if(good){o.classList.add('ok');why.innerHTML='<b style="color:var(--ok)">Correct!</b> '+q.why;mark(q,d,id,true)}else{var n=cur.filter(function(k,p){return k===p}).length;res.textContent='In place: '+n+' of '+cur.length+'. Try again.'}};
+   sb.onclick=function(){cur=q.items.map(function(_,k){return k});draw();o.classList.add('ok');why.innerHTML=q.why;if(S[id]==null)mark(q,d,id,false)};
+   r.appendChild(cb);r.appendChild(sb);r.appendChild(res);d.appendChild(r);
+   if(S[id]!=null){cur=q.items.map(function(_,k){return k});draw();o.classList.add('ok');d.classList.add('done');why.innerHTML=q.why}
+  }
+  d.appendChild(why);box.appendChild(d);
+ });
+});
+var curV='home';
+function upd(){
+ ['l1','l2','l3','test'].forEach(function(s){var n=Q[s].length,a=0;for(var i=0;i<n;i++)if(S[s+'-'+i]!=null)a++;var b=document.getElementById('pb-'+s);if(b)b.style.width=(a/n*100)+'%'});
+ var sc=document.getElementById('score');
+ if(curV==='home'){var t=0,a=0,r=0;['l1','l2','l3','test'].forEach(function(s){Q[s].forEach(function(_,i){t++;if(S[s+'-'+i]!=null){a++;r+=S[s+'-'+i]}})});sc.textContent='Whole unit: done '+a+' of '+t+' · correct '+r;return}
+ var n=Q[curV].length,a2=0,r2=0;for(var i=0;i<n;i++)if(S[curV+'-'+i]!=null){a2++;r2+=S[curV+'-'+i]}
+ sc.textContent='Done '+a2+' of '+n+' · correct '+r2;
+}
+function route(){var v=(location.hash||'#home').slice(1);if(!document.getElementById('v-'+v))v='home';curV=v;
+ document.querySelectorAll('.view').forEach(function(x){x.classList.toggle('on',x.id==='v-'+v)});
+ document.querySelectorAll('#tabs a').forEach(function(a){a.classList.toggle('on',a.dataset.v===v)});
+ window.scrollTo(0,0);upd()}
+window.addEventListener('hashchange',route);
+var rb=document.getElementById('reset'),armed=false;rb.onclick=function(){if(!armed){armed=true;rb.textContent='Tap again to confirm';setTimeout(function(){armed=false;rb.textContent='Start again (clear answers)'},4000);return}S={};save();location.reload()};
+route();
+})();
+</script>
+</body>
+</html>

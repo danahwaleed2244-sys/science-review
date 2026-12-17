@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>English 2nd Intermediate · Unit 3: Who’s Who</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+ --bg:light-dark(#fcf6f7,#1a1415);--card:light-dark(#ffffff,#241e18);--ink:light-dark(#2e2318,#efe5da);--mut:light-dark(#6f5c4a,#b8a693);
+ --line:light-dark(#eed9dc,#3c2a2d);--acc:light-dark(#b23a48,#f29aa4);--acc2:light-dark(#2d5fa8,#8fb6ee);--soft:light-dark(#f8e1e4,#2e181b);--soft2:light-dark(#e1eaf8,#172133);
+ --ok:light-dark(#2f7a4a,#6fd197);--okbg:light-dark(#e6f4eb,#1d3326);--no:light-dark(#b23b33,#ff8b80);--nobg:light-dark(#fbeceb,#3a1f1d)}
+*{box-sizing:border-box}
+body{margin:0;font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:17px;line-height:1.75}
+header{background:linear-gradient(135deg,#b23a48,#2d5fa8);color:#fff;padding:22px 16px 18px}
+header .in,main{max-width:860px;margin:0 auto}
+header h1{margin:0;font-size:24px}
+header p{margin:4px 0 0;opacity:.92;font-size:15px}
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:6px;padding:8px 12px;overflow-x:auto;justify-content:center}
+.tabs a{white-space:nowrap;text-decoration:none;color:var(--ink);border:1.5px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:500;font-size:15px}
+.tabs a.on{background:var(--acc);border-color:var(--acc);color:#fff}
+main{padding:14px 12px 60px}
+.view{display:none}.view.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:12px 0}
+h2{margin:0 0 6px;font-size:21px;color:var(--acc)}
+h3{margin:10px 0 6px;font-size:18px;color:var(--acc2)}
+.big{font-size:15px;color:var(--mut)}
+.pts{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin:8px 0}
+.pt{border:1px solid var(--line);border-inline-start:5px solid var(--acc2);border-radius:12px;padding:10px 12px;background:var(--card)}
+.pt b.k{color:var(--acc)}
+.trap{background:var(--soft);border:1px dashed var(--acc);border-radius:12px;padding:10px 14px}
+.trap li{margin:3px 0}
+.steps{counter-reset:s;list-style:none;padding:0;margin:6px 0;display:flex;flex-wrap:wrap;gap:6px}
+.steps li{counter-increment:s;background:var(--soft2);border-radius:999px;padding:4px 12px 4px 10px;font-size:15px}
+.steps li::before{content:counter(s,arabic-indic) ") ";font-weight:700;color:var(--acc2)}
+table.t{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0}
+table.t th,table.t td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+table.t th{background:var(--soft2)}
+.flips{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px}
+.flip{border:1.5px solid var(--line);border-radius:12px;padding:10px;min-height:86px;cursor:pointer;background:var(--card);display:flex;align-items:center;justify-content:center;text-align:center;font-weight:700;color:var(--acc);user-select:none}
+.flip.open{font-weight:400;color:var(--ink);background:var(--soft2);font-size:15px}
+.q{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0;background:var(--card)}
+.q .qt{font-weight:500}
+.q .n{display:inline-block;min-width:26px;height:26px;border-radius:50%;background:var(--acc);color:#fff;text-align:center;font-size:14px;line-height:26px;margin-inline-end:6px}
+.opts{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.opts button{font:inherit;font-size:15px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:6px 12px;cursor:pointer}
+.opts button:hover{border-color:var(--acc2)}
+.opts button.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok);font-weight:700}
+.opts button.no{background:var(--nobg);border-color:var(--no);color:var(--no);text-decoration:line-through}
+.why{display:none;margin-top:6px;font-size:15px;color:var(--mut);border-top:1px dashed var(--line);padding-top:6px}
+.q.done .why{display:block}
+.blank{display:inline-block;min-width:90px;border-bottom:2px solid var(--acc);text-align:center;color:var(--acc2);font-weight:700}
+.ord{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.ord .it{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:10px;padding:6px 10px;background:var(--bg)}
+.ord .it span{flex:1}
+.ord .it button{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;width:34px;height:30px;cursor:pointer}
+.ord.ok .it{border-color:var(--ok);background:var(--okbg)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.btn{font:inherit;font-size:15px;border:none;border-radius:10px;padding:7px 14px;cursor:pointer;background:var(--acc2);color:#fff}
+.btn.ghost{background:transparent;color:var(--acc2);border:1.5px solid var(--acc2)}
+.score{position:sticky;bottom:10px;margin:16px auto 0;max-width:420px;background:var(--card);border:1.5px solid var(--acc2);border-radius:999px;padding:6px 14px;text-align:center;font-weight:700;box-shadow:0 4px 14px #0002}
+.bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:4px}
+.bar i{display:block;height:100%;background:var(--acc2);width:0;transition:width .3s}
+.home .lesson{display:block;text-decoration:none;color:inherit}
+.home .lesson:hover{border-color:var(--acc)}
+.foot{text-align:center;color:var(--mut);font-size:13px;margin-top:24px}
+.tag{display:inline-block;font-size:13px;background:var(--soft2);color:var(--acc2);border-radius:999px;padding:1px 9px;margin-inline-start:4px}
+</style>
+</head>
+<body>
+<header><div class="in">
+ <h1>English 2nd Intermediate · Unit 3: Who’s Who</h1>
+ <p>Super Goal 2 · key points only: words and expressions, grammar, reading and writing. Quick questions after each part.</p>
+</div></header>
+<nav class="tabs" id="tabs">
+ <a href="#home" data-v="home">Start</a>
+ <a href="#l1" data-v="l1">Words &amp; Expressions</a>
+ <a href="#l2" data-v="l2">Grammar</a>
+ <a href="#l3" data-v="l3">Reading &amp; Writing</a>
+ <a href="#test" data-v="test">Unit Quiz</a>
+</nav>
+<main>
+
+<section class="view" id="v-home"><div class="home">
+ <div class="card">
+  <h2>How to study</h2>
+  <ol>
+   <li>Read the rule and the example, then cover it and say it yourself.</li>
+   <li>Flip the cards, then answer the quick questions.</li>
+   <li>If you get one wrong, go back to the rule and try again.</li>
+   <li>Do the Unit Quiz on the last day.</li>
+  </ol>
+ </div>
+ <a class="card lesson" href="#l1"><h2>Words &amp; Expressions</h2><div class="big">Jobs, professions, goals, Real Talk</div><div class="bar"><i id="pb-l1"></i></div></a>
+ <a class="card lesson" href="#l2"><h2>Grammar</h2><div class="big">Simple present · want + infinitive · who / that / which</div><div class="bar"><i id="pb-l2"></i></div></a>
+ <a class="card lesson" href="#l3"><h2>Reading &amp; Writing</h2><div class="big">Jobs and Employment in Saudi Arabia · and, but, because</div><div class="bar"><i id="pb-l3"></i></div></a>
+ <a class="card lesson" href="#test"><h2>Unit Quiz</h2><div class="big">Mixed questions from the whole unit</div><div class="bar"><i id="pb-test"></i></div></a>
+ <div class="row" style="justify-content:center"><button class="btn ghost" id="reset">Start again (clear answers)</button></div>
+</div></section>
+
+<section class="view" id="v-l1">
+ <div class="card">
+  <h2>People and their jobs</h2>
+  <table class="t">
+   <tr><th>Person</th><th>Job now</th><th>Goal</th></tr>
+   <tr><td>Hussain Saleh</td><td>salesperson in a furniture store; studies business management at night</td><td>wants to be a marketing manager</td></tr>
+   <tr><td>Judy Simpson</td><td>nurse; works long hours</td><td>studying to be a child psychologist</td></tr>
+   <tr><td>Oscar Gutierrez</td><td>travel agent; organizes tours (exciting job)</td><td>wants to have his own business</td></tr>
+   <tr><td>Rajesh Narwal</td><td>call center representative; studies computer science</td><td>wants to be a computer programmer</td></tr>
+   <tr><td>Lee Jinho</td><td>graphic designer in an advertising firm; stressful, a lot of deadlines</td><td>(happy to design)</td></tr>
+   <tr><td>Yousef Qassim</td><td>engineer at a construction company (roads and bridges)</td><td>hopes to be president of the company</td></tr>
+  </table>
+  <div class="pts">
+   <div class="pt"><b class="k">Name the job:</b> helps customers on the phone → call center representative · arranges trips → travel agent · takes care of sick people → nurse · sells things → salesperson.</div>
+   <div class="pt"><b class="k">Adjectives for jobs:</b> easy, difficult, boring, exciting, stressful, fun, interesting, satisfying.</div>
+  </div>
+  <h2>Conversation: What does your father do?</h2>
+  <div class="pts">
+   <div class="pt">David's dad is a pilot; David wants to be a pilot just like him. Ross's dad is a writer for a sports magazine; Ross wants to be a chemistry teacher because he loves experiments and likes teaching kids.</div>
+  </div>
+  <table class="t">
+   <tr><th>Real Talk</th><th>Meaning</th></tr>
+   <tr><td>You know…</td><td>used to explain something you just said</td></tr>
+   <tr><td>yeah</td><td>yes</td></tr>
+  </table>
+ </div>
+ <div class="card"><h3>Flash cards (tap a card)</h3><div class="flips" data-flips="l1"></div></div>
+ <div class="card"><h3>Quick questions</h3><div data-quiz="l1"></div></div>
+</section>
+
+<section class="view" id="v-l2">
+ <div class="card">
+  <h2>Simple present tense</h2>
+  <div class="pts">
+   <div class="pt"><b class="k">Use:</b> for things that are true in general or happen all the time.</div>
+  </div>
+  <table class="t">
+   <tr><th>Affirmative (+)</th><th>Negative (−)</th></tr>
+   <tr><td>I / You / We / They work in a hospital.</td><td>I / You / We / They don't work in a hospital.</td></tr>
+   <tr><td>He / She works in a hospital.</td><td>He / She doesn't work in a hospital.</td></tr>
+  </table>
+  <div class="pts">
+   <div class="pt"><b class="k">he / she / it + s:</b> works. Add <b>-es</b> after s, x, ch, sh: dresses, fixes, teaches, washes.</div>
+   <div class="pt"><b class="k">Wh- questions:</b> Where does he work? → He works in a hospital. · Where do they work? → They work in a hospital.</div>
+   <div class="pt"><b class="k">What do you do?</b> = What's your job? → I'm a salesperson.</div>
+  </div>
+  <h2>Job names</h2>
+  <table class="t">
+   <tr><th>Ending</th><th>Examples</th></tr>
+   <tr><td>-er</td><td>driver, photographer, reporter, waiter (a teacher teaches, a writer writes)</td></tr>
+   <tr><td>-ist</td><td>receptionist, scientist, dentist, journalist</td></tr>
+   <tr><td>-or</td><td>actor, director, doctor, translator</td></tr>
+  </table>
+  <h2>want + infinitive</h2>
+  <div class="pts">
+   <div class="pt">What do you want to be? → I want to be an engineer. · What does he want to be? → He wants to be a pilot.</div>
+  </div>
+  <h2>Relative pronouns: who, that, which</h2>
+  <div class="pts">
+   <div class="pt"><b class="k">People:</b> who or that. The waiter who/that is serving the customers is friendly.</div>
+   <div class="pt"><b class="k">Things and animals:</b> that or which. My uncle works in a factory that/which makes cars.</div>
+   <div class="pt"><b class="k">Define a job:</b> A civil engineer is someone who designs roads and bridges.</div>
+  </div>
+ </div>
+ <div class="card"><h3>Flash cards (tap a card)</h3><div class="flips" data-flips="l2"></div></div>
+ <div class="card"><h3>Quick questions</h3><div data-quiz="l2"></div></div>
+</section>
+
+<section class="view" id="v-l3">
+ <div class="card">
+  <h2>Reading: Jobs and Employment in Saudi Arabia</h2>
+  <div class="pts">
+   <div class="pt"><b class="k">Three themes of the vision:</b> a good society, a strong economy and a determined nation.</div>
+   <div class="pt"><b class="k">Employment goals for 2030:</b> lower unemployment from 11.6% to 7% · increase women's participation in the workforce from 22% to 30%.</div>
+   <div class="pt"><b class="k">Supporting the economy:</b> a Job Creation Team, helping new businesses, improving technology and digital systems, training and advice, improving education.</div>
+   <div class="pt"><b class="k">Young people:</b> half of the people in Saudi Arabia are under 25, a huge asset.</div>
+   <div class="pt"><b class="k">Culture:</b> a culture of determination and achieving goals.</div>
+  </div>
+  <h2>Writing: and, but, because</h2>
+  <div class="pts">
+   <div class="pt"><b class="k">and</b> connects similar ideas: Guy specializes in living room and dining room furniture.</div>
+   <div class="pt"><b class="k">but</b> connects contrasting ideas: Martin likes working on ships, but he doesn't like working every day.</div>
+   <div class="pt"><b class="k">because</b> gives a reason: Martin's job is very exciting because he travels all over the world.</div>
+  </div>
+ </div>
+ <div class="card"><h3>Flash cards (tap a card)</h3><div class="flips" data-flips="l3"></div></div>
+ <div class="card"><h3>Quick questions</h3><div data-quiz="l3"></div></div>
+</section>
+
+<section class="view" id="v-test">
+ <div class="card">
+  <h2>Unit Quiz</h2>
+  <div class="big">Answer without looking at the cards. The explanation shows after each answer.</div>
+  <div data-quiz="test"></div>
+ </div>
+</section>
+
+<div class="score" id="score">Done 0 of 0</div>
+<div class="foot">From Super Goal 2 · Second Intermediate · Unit 3</div>
+</main>
+
+<script>
+(function(){
+var AR=function(s){return String(s)};
+var VOC={
+ l1:[['salesperson','بائع'],['travel agent','وكيل سفر'],['nurse','ممرض / ممرضة'],['call center representative','موظف مركز اتصال'],['graphic designer','مصمم جرافيك'],['engineer','مهندس'],['psychologist','أخصائي نفسي'],['stressful','مرهق'],['satisfying','مُرضٍ'],['deadline','موعد التسليم'],['You know…','لتوضيح ما قلته'],['yeah','yes']],
+ l2:[['He works.','he/she/it + s'],['teaches, fixes, washes','نضيف es بعد s, x, ch, sh'],['doesn\'t + verb','النفي مع he/she'],['What do you do?','What\'s your job?'],['-er / -ist / -or','نهايات أسماء المهن'],['want to be','يريد أن يصبح'],['who / that','للأشخاص'],['which / that','للأشياء والحيوانات']],
+ l3:[['unemployment','البطالة'],['workforce','القوى العاملة'],['asset','ثروة / مصدر قوة'],['determined nation','وطن طموح'],['and','لأفكار متشابهة'],['but','لأفكار متعاكسة'],['because','للسبب']]
+};
+var Q={
+ l1:[
+  {t:'mcq',q:'Takes care of sick people:',o:['nurse','travel agent','salesperson','engineer'],a:0,why:'A nurse takes care of sick people.'},
+  {t:'mcq',q:'Arranges trips:',o:['travel agent','graphic designer','nurse','pilot'],a:0,why:'A travel agent arranges trips.'},
+  {t:'mcq',q:'Helps customers on the phone:',o:['call center representative','engineer','writer','dentist'],a:0,why:'Rajesh is a call center representative.'},
+  {t:'mcq',q:'What does Hussain want to be?',o:['a marketing manager','a pilot','a nurse','a lawyer'],a:0,why:'He studies business management at night.'},
+  {t:'mcq',q:'Judy is studying to be:',o:['a child psychologist','a doctor','a teacher','a travel agent'],a:0,why:'She likes to help young children.'},
+  {t:'tf',q:'Lee Jinho thinks his job is very stressful.',a:true,why:'He has a lot of deadlines.'},
+  {t:'mcq',q:'Yousef Qassim\'s company builds:',o:['roads and bridges','computers','furniture','airplanes'],a:0,why:'A construction company.'},
+  {t:'mcq',q:'What does Ross want to be?',o:['a chemistry teacher','a pilot','a writer','a lawyer'],a:0,why:'He loves doing experiments and likes teaching kids.'},
+  {t:'mcq',q:'David\'s father is a:',o:['pilot','writer','teacher','nurse'],a:0,why:'"My dad\'s a pilot."'},
+  {t:'fill',q:'"____" = yes',bank:['yeah','You know','So'],a:0,why:'Real Talk: yeah = yes.'}
+ ],
+ l2:[
+  {t:'fill',q:'Fadwa is a teacher. She ____ in an elementary school.',bank:['teaches','teach','teachs'],a:0,why:'she + teach + es.'},
+  {t:'fill',q:'Omar and Ali are engineers. They ____ for a construction company.',bank:['work','works','working'],a:0,why:'they → work.'},
+  {t:'fill',q:'Adnan is a bus driver. He ____ a bus for the city.',bank:['drives','drive','driving'],a:0,why:'he → drives.'},
+  {t:'mcq',q:'Negative: "She works in a hospital."',o:['She doesn\'t work in a hospital.','She don\'t work in a hospital.','She doesn\'t works in a hospital.','She not work in a hospital.'],a:0,why:'doesn\'t + base verb.'},
+  {t:'mcq',q:'"What do you do?" means:',o:['What\'s your job?','What are you doing now?','How are you?','Where do you live?'],a:0,why:'From the book.'},
+  {t:'mcq',q:'"____ does he work?" "He works in a bank."',o:['Where','Who','When','How'],a:0,why:'Place → Where.'},
+  {t:'mcq',q:'Which job ends in -ist?',o:['journalist','actor','waiter','driver'],a:0,why:'receptionist, scientist, dentist, journalist.'},
+  {t:'fill',q:'He ____ to be a pilot.',bank:['wants','want','wanting'],a:0,why:'he → wants + to + verb.'},
+  {t:'fill',q:'The neighbor ____ lives downstairs is a chef.',bank:['who','which','what'],a:0,why:'People → who.'},
+  {t:'fill',q:'Is English a language ____ is easy to learn?',bank:['which','who','where'],a:0,why:'Things → which.'},
+  {t:'fill',q:'He works for a construction company ____ builds roads and bridges.',bank:['which','who','when'],a:0,why:'A company is a thing → which.'}
+ ],
+ l3:[
+  {t:'mcq',q:'The vision is built around three themes: a good society, a strong economy and:',o:['a determined nation','a big city','a rich family','a new school'],a:0,why:'From the reading.'},
+  {t:'mcq',q:'What percentage of people in Saudi Arabia are under the age of 25?',o:['half (50%)','11.6%','22%','30%'],a:0,why:'Half of the people are under 25.'},
+  {t:'mcq',q:'One employment goal for 2030 is to lower unemployment to:',o:['7%','11.6%','22%','50%'],a:0,why:'From 11.6% to 7%.'},
+  {t:'mcq',q:'Women\'s participation in the workforce goal: from 22% to:',o:['30%','7%','50%','25%'],a:0,why:'From 22% to 30%.'},
+  {t:'tf',q:'The country started a Job Creation Team to help people find jobs.',a:true,why:'From the reading.'},
+  {t:'mcq',q:'What kind of culture is the country building?',o:['a culture of determination and achieving goals','a culture of games','a culture of travel','a culture of shopping'],a:0,why:'From the reading.'},
+  {t:'fill',q:'Martin likes working on ships, ____ he doesn\'t like working every day.',bank:['but','because','and'],a:0,why:'Contrast → but.'},
+  {t:'fill',q:'His job is exciting ____ he travels all over the world.',bank:['because','but','and'],a:0,why:'Reason → because.'}
+ ],
+ test:[
+  {t:'fill',q:'My uncle is a writer. He ____ history books.',bank:['writes','write','writing'],a:0,why:'he → writes.'},
+  {t:'fill',q:'Hameed is a journalist. He ____ for the city newspaper.',bank:['writes','write','is write'],a:0,why:'he → writes.'},
+  {t:'mcq',q:'"____ does he want to be?" "He wants to be a computer programmer."',o:['What','Where','Who','When'],a:0,why:'What does he want to be?'},
+  {t:'mcq',q:'Add -es: wash →',o:['washes','washs','washies','washing'],a:0,why:'-es after sh.'},
+  {t:'mcq',q:'They\'re scientists. They ____ in a laboratory.',o:['work','works','working','to work'],a:0,why:'they → work.'},
+  {t:'mcq',q:'He\'s a translator. He ____ five languages.',o:['speaks','speak','speaking','to speak'],a:0,why:'he → speaks.'},
+  {t:'mcq',q:'Which job ends in -or?',o:['translator','dentist','reporter','receptionist'],a:0,why:'actor, director, doctor, translator.'},
+  {t:'fill',q:'The salesperson ____ helped me was very friendly.',bank:['who','which','where'],a:0,why:'People → who.'},
+  {t:'fill',q:'Would you like a job ____ has a large salary?',bank:['which','who','when'],a:0,why:'Things → which.'},
+  {t:'mcq',q:'A civil engineer is someone ____ designs roads and bridges.',o:['who','which','where','what'],a:0,why:'someone → who.'},
+  {t:'mcq',q:'Oscar Gutierrez wants to:',o:['have his own business one day','be a nurse','be a pilot','stop traveling'],a:0,why:'From Listen and Discuss.'},
+  {t:'tf',q:'Rajesh says the salary is good, but he would like to learn more things.',a:true,why:'He studies computer science.'},
+  {t:'mcq',q:'Which connector gives a reason?',o:['because','but','and','or'],a:0,why:'because = سبب.'},
+  {t:'mcq',q:'Half of the people in Saudi Arabia are under the age of:',o:['25','30','18','40'],a:0,why:'From the reading.'},
+  {t:'order',q:'Put the words in order:',items:['I','want','to','be','an','engineer.'],why:'I want to be an engineer.'}
+ ]
+};
+
+var KEY='en8-u3-v1',S={};try{S=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}upd()}
+function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e}
+function shuffle(a,seed){var b=a.slice(),s=seed||7;for(var i=b.length-1;i>0;i--){s=(s*9301+49297)%233280;var j=Math.floor(s/233280*(i+1));var t=b[i];b[i]=b[j];b[j]=t}return b}
+document.querySelectorAll('[data-flips]').forEach(function(box){
+ VOC[box.dataset.flips].forEach(function(v){var f=el('div','flip',v[0]);f.onclick=function(){var o=f.classList.toggle('open');f.innerHTML=o?'<div><b>'+v[0]+'</b><br>'+v[1]+'</div>':v[0]};box.appendChild(f)});
+});
+function mark(q,box,id,good){box.classList.add('done');S[id]=good?1:0;save()}
+document.querySelectorAll('[data-quiz]').forEach(function(box){
+ var set=box.dataset.quiz;
+ Q[set].forEach(function(q,i){
+  var id=set+'-'+i,d=el('div','q');
+  d.appendChild(el('div','qt','<span class="n">'+AR(i+1)+'</span>'+q.q.replace('____','<span class="blank">?</span>')));
+  var why=el('div','why','');
+  if(q.t==='tf'||q.t==='mcq'||q.t==='fill'){
+   var opts=q.t==='tf'?['True','False']:(q.t==='mcq'?q.o:q.bank);
+   var ans=q.t==='tf'?(q.a?0:1):q.a;
+   var order=q.t==='tf'?[0,1]:shuffle(opts.map(function(_,k){return k}),i*13+set.length);
+   var w=el('div','opts');
+   order.forEach(function(k){
+    var b=el('button','',opts[k]);
+    b.onclick=function(){
+     if(d.classList.contains('done'))return;
+     var good=k===ans;
+     b.classList.add(good?'ok':'no');
+     w.children[order.indexOf(ans)].classList.add('ok');
+     if(q.t==='fill')d.querySelector('.blank').textContent=opts[ans];
+     why.innerHTML=(good?'<b style="color:var(--ok)">Correct!</b> ':'<b style="color:var(--no)">Answer: '+opts[ans]+'.</b> ')+q.why;
+     mark(q,d,id,good);
+    };
+    w.appendChild(b);
+   });
+   d.appendChild(w);
+   if(S[id]!=null){d.classList.add('done');w.children[order.indexOf(ans)].classList.add('ok');if(q.t==='fill')d.querySelector('.blank').textContent=opts[ans];why.innerHTML=q.why}
+  }else if(q.t==='order'){
+   var cur=shuffle(q.items.map(function(_,k){return k}),i*31+5);
+   if(cur.join()===q.items.map(function(_,k){return k}).join())cur.reverse();
+   var o=el('div','ord');
+   function draw(){o.innerHTML='';cur.forEach(function(k,p){var it=el('div','it','<span>'+q.items[k]+'</span>');var up=el('button','','▲'),dn=el('button','','▼');up.onclick=function(){if(p>0){var t=cur[p-1];cur[p-1]=cur[p];cur[p]=t;draw()}};dn.onclick=function(){if(p<cur.length-1){var t=cur[p+1];cur[p+1]=cur[p];cur[p]=t;draw()}};it.appendChild(up);it.appendChild(dn);o.appendChild(it)})}
+   draw();d.appendChild(o);
+   var r=el('div','row'),cb=el('button','btn','Check'),sb=el('button','btn ghost','Show order'),res=el('span','','');
+   cb.onclick=function(){var good=cur.every(function(k,p){return k===p});if(good){o.classList.add('ok');why.innerHTML='<b style="color:var(--ok)">Correct!</b> '+q.why;mark(q,d,id,true)}else{var n=cur.filter(function(k,p){return k===p}).length;res.textContent='In place: '+n+' of '+cur.length+'. Try again.'}};
+   sb.onclick=function(){cur=q.items.map(function(_,k){return k});draw();o.classList.add('ok');why.innerHTML=q.why;if(S[id]==null)mark(q,d,id,false)};
+   r.appendChild(cb);r.appendChild(sb);r.appendChild(res);d.appendChild(r);
+   if(S[id]!=null){cur=q.items.map(function(_,k){return k});draw();o.classList.add('ok');d.classList.add('done');why.innerHTML=q.why}
+  }
+  d.appendChild(why);box.appendChild(d);
+ });
+});
+var curV='home';
+function upd(){
+ ['l1','l2','l3','test'].forEach(function(s){var n=Q[s].length,a=0;for(var i=0;i<n;i++)if(S[s+'-'+i]!=null)a++;var b=document.getElementById('pb-'+s);if(b)b.style.width=(a/n*100)+'%'});
+ var sc=document.getElementById('score');
+ if(curV==='home'){var t=0,a=0,r=0;['l1','l2','l3','test'].forEach(function(s){Q[s].forEach(function(_,i){t++;if(S[s+'-'+i]!=null){a++;r+=S[s+'-'+i]}})});sc.textContent='Whole unit: done '+a+' of '+t+' · correct '+r;return}
+ var n=Q[curV].length,a2=0,r2=0;for(var i=0;i<n;i++)if(S[curV+'-'+i]!=null){a2++;r2+=S[curV+'-'+i]}
+ sc.textContent='Done '+a2+' of '+n+' · correct '+r2;
+}
+function route(){var v=(location.hash||'#home').slice(1);if(!document.getElementById('v-'+v))v='home';curV=v;
+ document.querySelectorAll('.view').forEach(function(x){x.classList.toggle('on',x.id==='v-'+v)});
+ document.querySelectorAll('#tabs a').forEach(function(a){a.classList.toggle('on',a.dataset.v===v)});
+ window.scrollTo(0,0);upd()}
+window.addEventListener('hashchange',route);
+var rb=document.getElementById('reset'),armed=false;rb.onclick=function(){if(!armed){armed=true;rb.textContent='Tap again to confirm';setTimeout(function(){armed=false;rb.textContent='Start again (clear answers)'},4000);return}S={};save();location.reload()};
+route();
+})();
+</script>
+</body>
+</html>

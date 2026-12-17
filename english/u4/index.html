@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>English 2nd Intermediate · Unit 4: Favorite Pastimes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+ --bg:light-dark(#f6fbf5,#131812);--card:light-dark(#ffffff,#241e18);--ink:light-dark(#2e2318,#efe5da);--mut:light-dark(#6f5c4a,#b8a693);
+ --line:light-dark(#d8e9d6,#2b3a2a);--acc:light-dark(#2f7d32,#93d696);--acc2:light-dark(#c27c0e,#f2c26c);--soft:light-dark(#e3f3e3,#162a17);--soft2:light-dark(#fbefd8,#2e2412);
+ --ok:light-dark(#2f7a4a,#6fd197);--okbg:light-dark(#e6f4eb,#1d3326);--no:light-dark(#b23b33,#ff8b80);--nobg:light-dark(#fbeceb,#3a1f1d)}
+*{box-sizing:border-box}
+body{margin:0;font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:17px;line-height:1.75}
+header{background:linear-gradient(135deg,#2f7d32,#c27c0e);color:#fff;padding:22px 16px 18px}
+header .in,main{max-width:860px;margin:0 auto}
+header h1{margin:0;font-size:24px}
+header p{margin:4px 0 0;opacity:.92;font-size:15px}
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:6px;padding:8px 12px;overflow-x:auto;justify-content:center}
+.tabs a{white-space:nowrap;text-decoration:none;color:var(--ink);border:1.5px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:500;font-size:15px}
+.tabs a.on{background:var(--acc);border-color:var(--acc);color:#fff}
+main{padding:14px 12px 60px}
+.view{display:none}.view.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:12px 0}
+h2{margin:0 0 6px;font-size:21px;color:var(--acc)}
+h3{margin:10px 0 6px;font-size:18px;color:var(--acc2)}
+.big{font-size:15px;color:var(--mut)}
+.pts{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin:8px 0}
+.pt{border:1px solid var(--line);border-inline-start:5px solid var(--acc2);border-radius:12px;padding:10px 12px;background:var(--card)}
+.pt b.k{color:var(--acc)}
+.trap{background:var(--soft);border:1px dashed var(--acc);border-radius:12px;padding:10px 14px}
+.trap li{margin:3px 0}
+.steps{counter-reset:s;list-style:none;padding:0;margin:6px 0;display:flex;flex-wrap:wrap;gap:6px}
+.steps li{counter-increment:s;background:var(--soft2);border-radius:999px;padding:4px 12px 4px 10px;font-size:15px}
+.steps li::before{content:counter(s,arabic-indic) ") ";font-weight:700;color:var(--acc2)}
+table.t{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0}
+table.t th,table.t td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+table.t th{background:var(--soft2)}
+.flips{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px}
+.flip{border:1.5px solid var(--line);border-radius:12px;padding:10px;min-height:86px;cursor:pointer;background:var(--card);display:flex;align-items:center;justify-content:center;text-align:center;font-weight:700;color:var(--acc);user-select:none}
+.flip.open{font-weight:400;color:var(--ink);background:var(--soft2);font-size:15px}
+.q{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0;background:var(--card)}
+.q .qt{font-weight:500}
+.q .n{display:inline-block;min-width:26px;height:26px;border-radius:50%;background:var(--acc);color:#fff;text-align:center;font-size:14px;line-height:26px;margin-inline-end:6px}
+.opts{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.opts button{font:inherit;font-size:15px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:6px 12px;cursor:pointer}
+.opts button:hover{border-color:var(--acc2)}
+.opts button.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok);font-weight:700}
+.opts button.no{background:var(--nobg);border-color:var(--no);color:var(--no);text-decoration:line-through}
+.why{display:none;margin-top:6px;font-size:15px;color:var(--mut);border-top:1px dashed var(--line);padding-top:6px}
+.q.done .why{display:block}
+.blank{display:inline-block;min-width:90px;border-bottom:2px solid var(--acc);text-align:center;color:var(--acc2);font-weight:700}
+.ord{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.ord .it{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:10px;padding:6px 10px;background:var(--bg)}
+.ord .it span{flex:1}
+.ord .it button{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;width:34px;height:30px;cursor:pointer}
+.ord.ok .it{border-color:var(--ok);background:var(--okbg)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.btn{font:inherit;font-size:15px;border:none;border-radius:10px;padding:7px 14px;cursor:pointer;background:var(--acc2);color:#fff}
+.btn.ghost{background:transparent;color:var(--acc2);border:1.5px solid var(--acc2)}
+.score{position:sticky;bottom:10px;margin:16px auto 0;max-width:420px;background:var(--card);border:1.5px solid var(--acc2);border-radius:999px;padding:6px 14px;text-align:center;font-weight:700;box-shadow:0 4px 14px #0002}
+.bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:4px}
+.bar i{display:block;height:100%;background:var(--acc2);width:0;transition:width .3s}
+.home .lesson{display:block;text-decoration:none;color:inherit}
+.home .lesson:hover{border-color:var(--acc)}
+.foot{text-align:center;color:var(--mut);font-size:13px;margin-top:24px}
+.tag{display:inline-block;font-size:13px;background:var(--soft2);color:var(--acc2);border-radius:999px;padding:1px 9px;margin-inline-start:4px}
+</style>
+</head>
+<body>
+<header><div class="in">
+ <h1>English 2nd Intermediate · Unit 4: Favorite Pastimes</h1>
+ <p>Super Goal 2 · key points only: words and expressions, grammar, reading and writing. Quick questions after each part.</p>
+</div></header>
+<nav class="tabs" id="tabs">
+ <a href="#home" data-v="home">Start</a>
+ <a href="#l1" data-v="l1">Words &amp; Expressions</a>
+ <a href="#l2" data-v="l2">Grammar</a>
+ <a href="#l3" data-v="l3">Reading &amp; Writing</a>
+ <a href="#test" data-v="test">Unit Quiz</a>
+</nav>
+<main>
+
+<section class="view" id="v-home"><div class="home">
+ <div class="card">
+  <h2>How to study</h2>
+  <ol>
+   <li>Read the rule and the example, then cover it and say it yourself.</li>
+   <li>Flip the cards, then answer the quick questions.</li>
+   <li>If you get one wrong, go back to the rule and try again.</li>
+   <li>Do the Unit Quiz on the last day.</li>
+  </ol>
+ </div>
+ <a class="card lesson" href="#l1"><h2>Words &amp; Expressions</h2><div class="big">Free-time activities, online habits, Real Talk</div><div class="bar"><i id="pb-l1"></i></div></a>
+ <a class="card lesson" href="#l2"><h2>Grammar</h2><div class="big">How often · adverbs of frequency · know how to · gerunds and infinitives</div><div class="bar"><i id="pb-l2"></i></div></a>
+ <a class="card lesson" href="#l3"><h2>Reading &amp; Writing</h2><div class="big">Sky High! (aeromodelling) · gerunds in writing</div><div class="bar"><i id="pb-l3"></i></div></a>
+ <a class="card lesson" href="#test"><h2>Unit Quiz</h2><div class="big">Mixed questions from the whole unit</div><div class="bar"><i id="pb-test"></i></div></a>
+ <div class="row" style="justify-content:center"><button class="btn ghost" id="reset">Start again (clear answers)</button></div>
+</div></section>
+
+<section class="view" id="v-l1">
+ <div class="card">
+  <h2>What do young people do in their free time?</h2>
+  <div class="pts">
+   <div class="pt">They hang out with friends · exercise (play sports or work out) · eat in food courts or restaurants · travel and meet people · play video games or board games · have a hobby (cook, paint, read, make things).</div>
+  </div>
+  <table class="t">
+   <tr><th>Saudi youth online (ages 15–34)</th><th>U.S. teens online (ages 12–17)</th></tr>
+   <tr><td>Social networks 94.5% · games, films, videos 90.7% · software and apps 84% · calls 57.7% · emails 57.1%</td><td>Emails 89% · online games 81% · news and current events 76% · buy things online 43% · health and fitness 31%</td></tr>
+  </table>
+  <div class="pts">
+   <div class="pt"><b class="k">Ali:</b> practices basketball three times a week. <b class="k">Josh:</b> likes hockey, knows how to ice-skate, goes to the rink on weekends.</div>
+   <div class="pt"><b class="k">Teens</b> = teenagers (13–19).</div>
+  </div>
+  <h2>Conversation: an unusual hobby</h2>
+  <div class="pts">
+   <div class="pt">Rick flies <b>model</b> airplanes on the weekend and likes aerobatics. He invites Jason to the flying club. At first Jason thinks Rick flies real planes.</div>
+  </div>
+  <table class="t">
+   <tr><th>Real Talk</th><th>Meaning</th></tr>
+   <tr><td>You mean, + statement</td><td>a way to confirm you understand correctly</td></tr>
+   <tr><td>stuff like that</td><td>that kind of thing</td></tr>
+   <tr><td>You should come along… sometime</td><td>a way to make an invitation</td></tr>
+   <tr><td>I see</td><td>I understand</td></tr>
+  </table>
+ </div>
+ <div class="card"><h3>Flash cards (tap a card)</h3><div class="flips" data-flips="l1"></div></div>
+ <div class="card"><h3>Quick questions</h3><div data-quiz="l1"></div></div>
+</section>
+
+<section class="view" id="v-l2">
+ <div class="card">
+  <h2>How often? Frequency expressions</h2>
+  <div class="pts">
+   <div class="pt">How often do you work out? → I work out every day / once a week / twice a week / three times a week.</div>
+  </div>
+  <h2>Adverbs of frequency</h2>
+  <table class="t">
+   <tr><th>100% → 0%</th><th>Position</th></tr>
+   <tr><td>always · usually · often · sometimes · seldom · never</td><td>after the verb <b>be</b>, before other verbs: She usually goes shopping. He is always late. (Sometimes can also start the sentence.)</td></tr>
+  </table>
+  <h2>know how to</h2>
+  <div class="pts">
+   <div class="pt">I know how to ski. (= I can ski.) · I don't know how to ski. (= I can't ski.)</div>
+  </div>
+  <h2>Gerunds and infinitives after verbs</h2>
+  <table class="t">
+   <tr><th>Gerund (verb + ing)</th><th>Infinitive (to + verb)</th></tr>
+   <tr><td>can't stand, dislike, enjoy, feel like, recommend, spend time, suggest (+ like, love, hate, prefer)</td><td>hope, want, would like, would love (+ like, love, hate, prefer)</td></tr>
+   <tr><td>He enjoys skateboarding in the park.</td><td>We hope to win the cup this year.</td></tr>
+  </table>
+  <div class="pts">
+   <div class="pt"><b class="k">Both:</b> like, love, hate, prefer: I like to watch TV, but I prefer to play games online. = I like watching TV.</div>
+   <div class="pt"><b class="k">Gerund as subject:</b> Painting is a relaxing hobby. Playing football is a lot of fun.</div>
+   <div class="pt"><b class="k">Pronunciation:</b> do you → /dəjə/: Do you exercise? Where do you play?</div>
+  </div>
+ </div>
+ <div class="card"><h3>Flash cards (tap a card)</h3><div class="flips" data-flips="l2"></div></div>
+ <div class="card"><h3>Quick questions</h3><div data-quiz="l2"></div></div>
+</section>
+
+<section class="view" id="v-l3">
+ <div class="card">
+  <h2>Reading: Sky High!</h2>
+  <div class="pts">
+   <div class="pt"><b class="k">Aeromodelling:</b> the hobby of flying small-sized airplanes; it attracts people of all ages.</div>
+   <div class="pt"><b class="k">Old kinds:</b> elastic-propelled planes and planes attached to two cables. <b class="k">Now:</b> radio-controlled airplanes, controlled by radio signals.</div>
+  </div>
+  <table class="t">
+   <tr><th>Sizes</th><th>Prices</th><th>Engines</th><th>Speed</th></tr>
+   <tr><td>Mini Flyer 9 in (23 cm) to jet models 9 m wingspan</td><td>$30 to several thousand dollars</td><td>electric motors to jet turbines</td><td>jet models 380 km per hour (faster than a Formula 1 car)</td></tr>
+  </table>
+  <div class="pts">
+   <div class="pt"><b class="k">Competitions:</b> launchings, landings and maneuvers in the air. In the U.S. the Academy of Model Aeronautics has more than 170,000 members in 250 clubs.</div>
+  </div>
+  <h2>Writing: Noura's hobby</h2>
+  <div class="pts">
+   <div class="pt">Painting is my hobby (gerund = subject). I enjoy drawing and painting (gerund = object). I love painting because it's a relaxing and creative pastime.</div>
+  </div>
+ </div>
+ <div class="card"><h3>Flash cards (tap a card)</h3><div class="flips" data-flips="l3"></div></div>
+ <div class="card"><h3>Quick questions</h3><div data-quiz="l3"></div></div>
+</section>
+
+<section class="view" id="v-test">
+ <div class="card">
+  <h2>Unit Quiz</h2>
+  <div class="big">Answer without looking at the cards. The explanation shows after each answer.</div>
+  <div data-quiz="test"></div>
+ </div>
+</section>
+
+<div class="score" id="score">Done 0 of 0</div>
+<div class="foot">From Super Goal 2 · Second Intermediate · Unit 4</div>
+</main>
+
+<script>
+(function(){
+var AR=function(s){return String(s)};
+var VOC={
+ l1:[['pastime','هواية / تسلية'],['hang out','يقضي وقتًا مع'],['work out','يتمرن'],['board games','ألعاب لوحية'],['rink','حلبة تزلج'],['teens','المراهقون 13-19'],['You mean, ...','للتأكد أنك فهمت'],['stuff like that','أشياء من هذا النوع'],['You should come along sometime.','دعوة'],['I see','فهمت']],
+ l2:[['How often?','كم مرة؟'],['once a week','مرة في الأسبوع'],['twice a week','مرتين في الأسبوع'],['seldom','نادرًا'],['never','أبدًا'],['know how to','يعرف كيف = can'],['enjoy / can\'t stand + ing','بعدها gerund'],['hope / want + to','بعدها infinitive'],['like, love, hate, prefer','تأتي مع الاثنين']],
+ l3:[['aeromodelling','هواية الطائرات المصغرة'],['radio-controlled','يُتحكم بها لاسلكيًا'],['wingspan','طول الجناحين'],['propulsion','طريقة الدفع'],['maneuvers','مناورات'],['Painting is my hobby.','gerund فاعل']]
+};
+var Q={
+ l1:[
+  {t:'tf',q:'Ali often works out.',a:true,why:'He practices basketball three times a week.'},
+  {t:'tf',q:'Josh knows how to ice-skate.',a:true,why:'"I know how to ice-skate very well."'},
+  {t:'tf',q:'Teens seldom buy things online.',a:false,why:'43% buy things online.'},
+  {t:'tf',q:'Most teens are not interested in reading about current events.',a:false,why:'76% get news about current events.'},
+  {t:'mcq',q:'The top online activity of Saudi youth is:',o:['social networks','emails','calls','apps'],a:0,why:'94.5% participate in social networks.'},
+  {t:'mcq',q:'What is Rick\'s pastime?',o:['flying model airplanes','playing hockey','painting','cooking'],a:0,why:'"I fly model airplanes."'},
+  {t:'mcq',q:'How often does Rick do it?',o:['on the weekend','every day','once a year','never'],a:0,why:'"I normally do it on the weekend."'},
+  {t:'mcq',q:'"You should come along to the flying club sometime" is:',o:['an invitation','an apology','a farewell','a complaint'],a:0,why:'Real Talk: a way to make an invitation.'},
+  {t:'mcq',q:'"I see" means:',o:['I understand','I look','I\'m sorry','Goodbye'],a:0,why:'Real Talk.'},
+  {t:'mcq',q:'"Teens" means people aged:',o:['13-19','5-12','20-30','15-34'],a:0,why:'Teens means teenagers (13-19).'}
+ ],
+ l2:[
+  {t:'mcq',q:'"How often do you work out?"',o:['Twice a week.','At the gym.','With my friends.','Yes, I do.'],a:0,why:'How often → frequency.'},
+  {t:'mcq',q:'Correct position:',o:['She usually goes shopping.','She goes usually shopping.','Usually she goes shopping usually.','She goes shopping usual.'],a:0,why:'Before the main verb.'},
+  {t:'mcq',q:'Correct position:',o:['He is always late.','He always is late.','Always he late is.','He is late always is.'],a:0,why:'After the verb be.'},
+  {t:'mcq',q:'Which adverb means almost never?',o:['seldom','usually','often','always'],a:0,why:'seldom = نادرًا.'},
+  {t:'mcq',q:'"I know how to ski." =',o:['I can ski.','I can\'t ski.','I like skiing.','I want to ski.'],a:0,why:'know how to = can.'},
+  {t:'fill',q:'He enjoys ____ in the park.',bank:['skateboarding','to skateboard','skateboard'],a:0,why:'enjoy + gerund.'},
+  {t:'fill',q:'We hope ____ the cup this year.',bank:['to win','winning','win'],a:0,why:'hope + infinitive.'},
+  {t:'fill',q:'We can\'t stand ____.',bank:['losing','to lose','lose'],a:0,why:'can\'t stand + gerund.'},
+  {t:'fill',q:'I\'d like ____ a professional football player.',bank:['to be','being','be'],a:0,why:'would like + infinitive.'},
+  {t:'fill',q:'Our coach recommends ____ out at the gym.',bank:['working','to work','work'],a:0,why:'recommend + gerund.'},
+  {t:'mcq',q:'Which verb can take BOTH a gerund and an infinitive?',o:['prefer','enjoy','hope','want'],a:0,why:'like, love, hate, prefer.'}
+ ],
+ l3:[
+  {t:'mcq',q:'Aeromodelling is the hobby of:',o:['flying small-sized airplanes','building real jets','watching planes','traveling'],a:0,why:'From the reading.'},
+  {t:'mcq',q:'Nowadays, the big thing is:',o:['radio-controlled airplanes','elastic-propelled planes','paper planes','planes on two cables'],a:0,why:'From the reading.'},
+  {t:'mcq',q:'The price of the airplanes varies from $30 to:',o:['several thousand dollars','$50','$100','one million dollars'],a:0,why:'From the reading.'},
+  {t:'mcq',q:'Jet models can travel at:',o:['380 kilometers per hour','23 kilometers per hour','9 kilometers per hour','170 kilometers per hour'],a:0,why:'236 miles (380 km) per hour.'},
+  {t:'tf',q:'Jet models are faster than the top speed of a Formula 1 race car.',a:true,why:'From the reading.'},
+  {t:'mcq',q:'The Academy of Model Aeronautics has more than ____ members.',o:['170,000','250','9,000','30'],a:0,why:'170,000 members in 250 clubs.'},
+  {t:'mcq',q:'In "Painting is my hobby," painting is:',o:['a gerund as subject','a gerund as object','an infinitive','an adverb'],a:0,why:'It is the subject.'},
+  {t:'mcq',q:'In "I enjoy drawing," drawing is:',o:['a gerund as object','a gerund as subject','an infinitive','a noun ending -er'],a:0,why:'It comes after the verb enjoy.'}
+ ],
+ test:[
+  {t:'mcq',q:'"____ do you play basketball?" "Three times a week."',o:['How often','How much','Where','Who'],a:0,why:'Frequency → How often.'},
+  {t:'mcq',q:'Order from most to least:',o:['always, usually, often, sometimes, seldom, never','never, always, often, seldom','often, always, never, usually','sometimes, always, never, seldom'],a:0,why:'From 100% to 0%.'},
+  {t:'fill',q:'She ____ takes a shower in the morning. (every day)',bank:['always','never','seldom'],a:0,why:'every day = always.'},
+  {t:'fill',q:'I spend a lot of time ____.',bank:['practicing','to practice','practice'],a:0,why:'spend time + gerund.'},
+  {t:'fill',q:'When it\'s raining, we prefer ____ to the mall.',bank:['to go','go','goes'],a:0,why:'prefer + infinitive (or going).'},
+  {t:'fill',q:'Sometimes we want ____ things like magazines.',bank:['to buy','buying','buy'],a:0,why:'want + infinitive.'},
+  {t:'fill',q:'When we don\'t feel like ____, we eat in the food court.',bank:['shopping','to shop','shop'],a:0,why:'feel like + gerund.'},
+  {t:'mcq',q:'"I don\'t know how to cook." =',o:['I can\'t cook.','I can cook.','I like cooking.','I never eat.'],a:0,why:'don\'t know how to = can\'t.'},
+  {t:'mcq',q:'What does Jason think Rick\'s hobby is at first?',o:['flying real planes','flying model planes','painting','hockey'],a:0,why:'"I\'d love to go up in the air with you."'},
+  {t:'mcq',q:'"stuff like that" means:',o:['that kind of thing','a strong no','goodbye','I understand'],a:0,why:'Real Talk.'},
+  {t:'mcq',q:'People control radio-controlled planes through:',o:['radio signals','two cables','elastic','their hands'],a:0,why:'From the reading.'},
+  {t:'mcq',q:'At competitions, fliers do launchings, landings and:',o:['maneuvers in the air','races on the ground','swimming','painting'],a:0,why:'From the reading.'},
+  {t:'tf',q:'Playing football is a lot of fun. (Playing is a gerund as a subject.)',a:true,why:'Gerund as a subject.'},
+  {t:'mcq',q:'Most U.S. teens online:',o:['send and receive emails','buy clothes','look for diets','never use the Internet'],a:0,why:'89% send and receive emails.'},
+  {t:'order',q:'Put the words in order:',items:['How','often','do','you','work','out?'],why:'How often do you work out?'}
+ ]
+};
+
+var KEY='en8-u4-v1',S={};try{S=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}upd()}
+function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e}
+function shuffle(a,seed){var b=a.slice(),s=seed||7;for(var i=b.length-1;i>0;i--){s=(s*9301+49297)%233280;var j=Math.floor(s/233280*(i+1));var t=b[i];b[i]=b[j];b[j]=t}return b}
+document.querySelectorAll('[data-flips]').forEach(function(box){
+ VOC[box.dataset.flips].forEach(function(v){var f=el('div','flip',v[0]);f.onclick=function(){var o=f.classList.toggle('open');f.innerHTML=o?'<div><b>'+v[0]+'</b><br>'+v[1]+'</div>':v[0]};box.appendChild(f)});
+});
+function mark(q,box,id,good){box.classList.add('done');S[id]=good?1:0;save()}
+document.querySelectorAll('[data-quiz]').forEach(function(box){
+ var set=box.dataset.quiz;
+ Q[set].forEach(function(q,i){
+  var id=set+'-'+i,d=el('div','q');
+  d.appendChild(el('div','qt','<span class="n">'+AR(i+1)+'</span>'+q.q.replace('____','<span class="blank">?</span>')));
+  var why=el('div','why','');
+  if(q.t==='tf'||q.t==='mcq'||q.t==='fill'){
+   var opts=q.t==='tf'?['True','False']:(q.t==='mcq'?q.o:q.bank);
+   var ans=q.t==='tf'?(q.a?0:1):q.a;
+   var order=q.t==='tf'?[0,1]:shuffle(opts.map(function(_,k){return k}),i*13+set.length);
+   var w=el('div','opts');
+   order.forEach(function(k){
+    var b=el('button','',opts[k]);
+    b.onclick=function(){
+     if(d.classList.contains('done'))return;
+     var good=k===ans;
+     b.classList.add(good?'ok':'no');
+     w.children[order.indexOf(ans)].classList.add('ok');
+     if(q.t==='fill')d.querySelector('.blank').textContent=opts[ans];
+     why.innerHTML=(good?'<b style="color:var(--ok)">Correct!</b> ':'<b style="color:var(--no)">Answer: '+opts[ans]+'.</b> ')+q.why;
+     mark(q,d,id,good);
+    };
+    w.appendChild(b);
+   });
+   d.appendChild(w);
+   if(S[id]!=null){d.classList.add('done');w.children[order.indexOf(ans)].classList.add('ok');if(q.t==='fill')d.querySelector('.blank').textContent=opts[ans];why.innerHTML=q.why}
+  }else if(q.t==='order'){
+   var cur=shuffle(q.items.map(function(_,k){return k}),i*31+5);
+   if(cur.join()===q.items.map(function(_,k){return k}).join())cur.reverse();
+   var o=el('div','ord');
+   function draw(){o.innerHTML='';cur.forEach(function(k,p){var it=el('div','it','<span>'+q.items[k]+'</span>');var up=el('button','','▲'),dn=el('button','','▼');up.onclick=function(){if(p>0){var t=cur[p-1];cur[p-1]=cur[p];cur[p]=t;draw()}};dn.onclick=function(){if(p<cur.length-1){var t=cur[p+1];cur[p+1]=cur[p];cur[p]=t;draw()}};it.appendChild(up);it.appendChild(dn);o.appendChild(it)})}
+   draw();d.appendChild(o);
+   var r=el('div','row'),cb=el('button','btn','Check'),sb=el('button','btn ghost','Show order'),res=el('span','','');
+   cb.onclick=function(){var good=cur.every(function(k,p){return k===p});if(good){o.classList.add('ok');why.innerHTML='<b style="color:var(--ok)">Correct!</b> '+q.why;mark(q,d,id,true)}else{var n=cur.filter(function(k,p){return k===p}).length;res.textContent='In place: '+n+' of '+cur.length+'. Try again.'}};
+   sb.onclick=function(){cur=q.items.map(function(_,k){return k});draw();o.classList.add('ok');why.innerHTML=q.why;if(S[id]==null)mark(q,d,id,false)};
+   r.appendChild(cb);r.appendChild(sb);r.appendChild(res);d.appendChild(r);
+   if(S[id]!=null){cur=q.items.map(function(_,k){return k});draw();o.classList.add('ok');d.classList.add('done');why.innerHTML=q.why}
+  }
+  d.appendChild(why);box.appendChild(d);
+ });
+});
+var curV='home';
+function upd(){
+ ['l1','l2','l3','test'].forEach(function(s){var n=Q[s].length,a=0;for(var i=0;i<n;i++)if(S[s+'-'+i]!=null)a++;var b=document.getElementById('pb-'+s);if(b)b.style.width=(a/n*100)+'%'});
+ var sc=document.getElementById('score');
+ if(curV==='home'){var t=0,a=0,r=0;['l1','l2','l3','test'].forEach(function(s){Q[s].forEach(function(_,i){t++;if(S[s+'-'+i]!=null){a++;r+=S[s+'-'+i]}})});sc.textContent='Whole unit: done '+a+' of '+t+' · correct '+r;return}
+ var n=Q[curV].length,a2=0,r2=0;for(var i=0;i<n;i++)if(S[curV+'-'+i]!=null){a2++;r2+=S[curV+'-'+i]}
+ sc.textContent='Done '+a2+' of '+n+' · correct '+r2;
+}
+function route(){var v=(location.hash||'#home').slice(1);if(!document.getElementById('v-'+v))v='home';curV=v;
+ document.querySelectorAll('.view').forEach(function(x){x.classList.toggle('on',x.id==='v-'+v)});
+ document.querySelectorAll('#tabs a').forEach(function(a){a.classList.toggle('on',a.dataset.v===v)});
+ window.scrollTo(0,0);upd()}
+window.addEventListener('hashchange',route);
+var rb=document.getElementById('reset'),armed=false;rb.onclick=function(){if(!armed){armed=true;rb.textContent='Tap again to confirm';setTimeout(function(){armed=false;rb.textContent='Start again (clear answers)'},4000);return}S={};save();location.reload()};
+route();
+})();
+</script>
+</body>
+</html>
