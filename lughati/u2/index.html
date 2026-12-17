@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>لغتي ثاني متوسط · الوحدة الثانية: نوادر وقيم · الأهم فقط</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+ --bg:light-dark(#fcf6f7,#1a1416);--card:light-dark(#ffffff,#241e18);--ink:light-dark(#2e2318,#efe5da);--mut:light-dark(#6f5c4a,#b8a693);
+ --line:light-dark(#efdde1,#3a2b2f);--acc:light-dark(#b0304a,#f08aa0);--acc2:light-dark(#1f7a7a,#7fd3d3);--soft:light-dark(#f9e3e8,#2e1a1f);--soft2:light-dark(#e0f2f2,#152727);
+ --ok:light-dark(#2f7a4a,#6fd197);--okbg:light-dark(#e6f4eb,#1d3326);--no:light-dark(#b23b33,#ff8b80);--nobg:light-dark(#fbeceb,#3a1f1d)}
+*{box-sizing:border-box}
+body{margin:0;font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:17px;line-height:1.75}
+header{background:linear-gradient(135deg,#b0304a,#1f7a7a);color:#fff;padding:22px 16px 18px}
+header .in,main{max-width:860px;margin:0 auto}
+header h1{margin:0;font-size:24px}
+header p{margin:4px 0 0;opacity:.92;font-size:15px}
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:6px;padding:8px 12px;overflow-x:auto;justify-content:center}
+.tabs a{white-space:nowrap;text-decoration:none;color:var(--ink);border:1.5px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:500;font-size:15px}
+.tabs a.on{background:var(--acc);border-color:var(--acc);color:#fff}
+main{padding:14px 12px 60px}
+.view{display:none}.view.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:12px 0}
+h2{margin:0 0 6px;font-size:21px;color:var(--acc)}
+h3{margin:10px 0 6px;font-size:18px;color:var(--acc2)}
+.big{font-size:15px;color:var(--mut)}
+.pts{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin:8px 0}
+.pt{border:1px solid var(--line);border-inline-start:5px solid var(--acc2);border-radius:12px;padding:10px 12px;background:var(--card)}
+.pt b.k{color:var(--acc)}
+.trap{background:var(--soft);border:1px dashed var(--acc);border-radius:12px;padding:10px 14px}
+.trap li{margin:3px 0}
+.steps{counter-reset:s;list-style:none;padding:0;margin:6px 0;display:flex;flex-wrap:wrap;gap:6px}
+.steps li{counter-increment:s;background:var(--soft2);border-radius:999px;padding:4px 12px 4px 10px;font-size:15px}
+.steps li::before{content:counter(s,arabic-indic) ") ";font-weight:700;color:var(--acc2)}
+table.t{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0}
+table.t th,table.t td{border:1px solid var(--line);padding:6px 8px;text-align:right;vertical-align:top}
+table.t th{background:var(--soft2)}
+.flips{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px}
+.flip{border:1.5px solid var(--line);border-radius:12px;padding:10px;min-height:86px;cursor:pointer;background:var(--card);display:flex;align-items:center;justify-content:center;text-align:center;font-weight:700;color:var(--acc);user-select:none}
+.flip.open{font-weight:400;color:var(--ink);background:var(--soft2);font-size:15px}
+.q{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0;background:var(--card)}
+.q .qt{font-weight:500}
+.q .n{display:inline-block;min-width:26px;height:26px;border-radius:50%;background:var(--acc);color:#fff;text-align:center;font-size:14px;line-height:26px;margin-inline-end:6px}
+.opts{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.opts button{font:inherit;font-size:15px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:6px 12px;cursor:pointer}
+.opts button:hover{border-color:var(--acc2)}
+.opts button.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok);font-weight:700}
+.opts button.no{background:var(--nobg);border-color:var(--no);color:var(--no);text-decoration:line-through}
+.why{display:none;margin-top:6px;font-size:15px;color:var(--mut);border-top:1px dashed var(--line);padding-top:6px}
+.q.done .why{display:block}
+.blank{display:inline-block;min-width:90px;border-bottom:2px solid var(--acc);text-align:center;color:var(--acc2);font-weight:700}
+.ord{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.ord .it{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:10px;padding:6px 10px;background:var(--bg)}
+.ord .it span{flex:1}
+.ord .it button{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;width:34px;height:30px;cursor:pointer}
+.ord.ok .it{border-color:var(--ok);background:var(--okbg)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.btn{font:inherit;font-size:15px;border:none;border-radius:10px;padding:7px 14px;cursor:pointer;background:var(--acc2);color:#fff}
+.btn.ghost{background:transparent;color:var(--acc2);border:1.5px solid var(--acc2)}
+.score{position:sticky;bottom:10px;margin:16px auto 0;max-width:420px;background:var(--card);border:1.5px solid var(--acc2);border-radius:999px;padding:6px 14px;text-align:center;font-weight:700;box-shadow:0 4px 14px #0002}
+.bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:4px}
+.bar i{display:block;height:100%;background:var(--acc2);width:0;transition:width .3s}
+.home .lesson{display:block;text-decoration:none;color:inherit}
+.home .lesson:hover{border-color:var(--acc)}
+.foot{text-align:center;color:var(--mut);font-size:13px;margin-top:24px}
+.tag{display:inline-block;font-size:13px;background:var(--soft2);color:var(--acc2);border-radius:999px;padding:1px 9px;margin-inline-start:4px}
+</style>
+</head>
+<body>
+<header><div class="in">
+ <h1>لغتي ثاني متوسط · الوحدة الثانية: نوادر وقيم</h1>
+ <p>الأهم فقط من الكتاب: النصوص، وتنوين النصب، والأسماء الخمسة، والجملة الفعلية المنفية، ونائب الفاعل. بعد كل جزء أسئلة سريعة.</p>
+</div></header>
+<nav class="tabs" id="tabs">
+ <a href="#home" data-v="home">البداية</a>
+ <a href="#l1" data-v="l1">النصوص</a>
+ <a href="#l2" data-v="l2">تنوين النصب</a>
+ <a href="#l3" data-v="l3">الأسماء الخمسة</a>
+ <a href="#l4" data-v="l4">النفي</a>
+ <a href="#l5" data-v="l5">نائب الفاعل</a>
+ <a href="#test" data-v="test">اختبار تجريبي</a>
+</nav>
+<main>
+
+<section class="view" id="v-home"><div class="home">
+ <div class="card">
+  <h2>كيف تذاكر؟</h2>
+  <ol>
+   <li>اقرأ القاعدة ومثالها، ثم غطّها وقلها بكلامك.</li>
+   <li>اقلب البطاقات، ثم حل الأسئلة السريعة.</li>
+   <li>إذا أخطأت ارجع للقاعدة وأعد السؤال.</li>
+   <li>في آخر يوم حل الاختبار التجريبي (من نموذج اختبار الكتاب).</li>
+  </ol>
+ </div>
+ <a class="card lesson" href="#l1"><h2>النصوص</h2><div class="big">رُدّ إليه أمانته، الصدقة والكوب، جحا والوليمة، الضيف الثقيل، تحويل النص السردي إلى حواري</div><div class="bar"><i id="pb-l1"></i></div></a>
+ <a class="card lesson" href="#l2"><h2>الرسم الإملائي</h2><div class="big">رسم الكلمات المنونة تنوين نصب</div><div class="bar"><i id="pb-l2"></i></div></a>
+ <a class="card lesson" href="#l3"><h2>الصنف اللغوي</h2><div class="big">الأسماء الخمسة</div><div class="bar"><i id="pb-l3"></i></div></a>
+ <a class="card lesson" href="#l4"><h2>الأسلوب اللغوي</h2><div class="big">الجملة الفعلية المنفية: ما، لا، لن، لم</div><div class="bar"><i id="pb-l4"></i></div></a>
+ <a class="card lesson" href="#l5"><h2>الوظيفة النحوية</h2><div class="big">نائب الفاعل وبناء الفعل للمجهول</div><div class="bar"><i id="pb-l5"></i></div></a>
+ <a class="card lesson" href="#test"><h2>اختبار تجريبي</h2><div class="big">نص (ثلاثية الحكمة) وأسئلة من كل الوحدة</div><div class="bar"><i id="pb-test"></i></div></a>
+ <div class="row" style="justify-content:center"><button class="btn ghost" id="reset">ابدأ من جديد (مسح الإجابات)</button></div>
+</div></section>
+
+<section class="view" id="v-l1">
+ <div class="card">
+  <h2>نص الاستماع: رُدّ إليه أمانته</h2>
+  <div class="pts">
+   <div class="pt"><b class="k">الشخصيات:</b> القاضي إياس بن معاوية، المدّعي (صاحب الوديعة)، المدّعى عليه (خائن الأمانة).</div>
+   <div class="pt"><b class="k">القيم:</b> الأمانة، والعدل، وفطنة القاضي.</div>
+   <div class="pt"><b class="k">أعلم أن:</b> الاستفهام يخرج عن غرضه الأصلي إلى أغراض بلاغية أخرى، مثل: التمني، التعجب، التحسر، الإنكار، التوبيخ، التقرير والتأكيد، التشويق.</div>
+  </div>
+  <h2>الفهم القرائي: الصدقة والكوب</h2>
+  <div class="pts">
+   <div class="pt"><b class="k">القصة:</b> غني كريم لكن له عادتان سيئتان: يتفاخر بصدقته، ويمنّ على الفقراء. فوضع أحد الظرفاء أمامه كوبًا صغيرًا حفر تحته حفرة، فلم يمتلئ مهما وضع فيه من دراهم.</div>
+   <div class="pt"><b class="k">الدرس:</b> التباهي والتفاخر لن ينفعك، وسيبتلع أجرك وثوابك، كما ابتلعت الحفرة الدراهم. ﴿يا أيها الذين آمنوا لا تبطلوا صدقاتكم بالمن والأذى﴾.</div>
+  </div>
+  <table class="t">
+   <tr><th>الكلمة</th><th>معناها في الكتاب</th></tr>
+   <tr><td>يتباهى</td><td>يتفاخر</td></tr>
+   <tr><td>العادة</td><td>الأمر المتكرر في حياتنا</td></tr>
+   <tr><td>يُرائي</td><td>يُريه أنه متصف بالخير على خلاف ما هو عليه</td></tr>
+   <tr><td>نفِد / نفَذ</td><td>نفِد: فني، لم يبق منه شيء · نفَذ: مضى وتحقق</td></tr>
+  </table>
+  <h2>استراتيجية القراءة: جحا والوليمة</h2>
+  <div class="pts">
+   <div class="pt"><b class="k">القصة:</b> ذهب جحا إلى الوليمة بثياب بالية فلم يرحب به أحد، فعاد ولبس رداء جديدًا، فاستقبلوه بالترحاب، فأرخى رداءه في الصحن وقال: كُلْ يا ردائي؛ لأن التقدير كان لردائه.</div>
+   <div class="pt"><b class="k">الخطوتان الأولى والثانية للقراءة المتعمقة:</b> نحدد الجملة المفتاحية، وموضوعها، والفكرة الرئيسة، ثم نحوّل الفكرة الرئيسة إلى سؤال.</div>
+  </div>
+  <h2>التحليل الأدبي: الضيف الثقيل</h2>
+  <div class="pts">
+   <div class="pt"><b class="k">الشاعر:</b> محمد الهراوي، شاعر مصري، رائد في شعر الأطفال، له (ديوان الهراوي للأطفال).</div>
+   <div class="pt"><b class="k">موضوع النص:</b> آداب الزيارة. أبياته خفيفة قصيرة، وبدأ بنهي (لا تكن ضيفًا ثقيلًا) وانتهى بأمر.</div>
+  </div>
+  <table class="t">
+   <tr><th>الكلمة</th><th>معناها</th></tr>
+   <tr><td>عِبء</td><td>حمل ثقيل</td></tr>
+   <tr><td>إزاء</td><td>مقابل</td></tr>
+   <tr><td>الخِلّ</td><td>الصديق الناصح</td></tr>
+   <tr><td>كِراء</td><td>أجر</td></tr>
+  </table>
+  <h2>الكتابة: تحويل نص سردي إلى نص حواري</h2>
+  <div class="pts">
+   <div class="pt"><b class="k">النمط السردي:</b> طريقة في الكتابة يسوق فيها الكاتب حدثًا أو أحداثًا، أو خبرًا أو أخبارًا حقيقية أو خيالية.</div>
+   <div class="pt"><b class="k">من أنواعه:</b> سردي، سردي حواري، سردي قصصي. <b class="k">ومن أنواع النصوص:</b> وصفي، حواري، سردي قصصي، سردي إخباري، شعري.</div>
+  </div>
+ </div>
+ <div class="card"><h3>بطاقات (اضغط البطاقة)</h3><div class="flips" data-flips="l1"></div></div>
+ <div class="card"><h3>أسئلة سريعة</h3><div data-quiz="l1"></div></div>
+</section>
+
+<section class="view" id="v-l2">
+ <div class="card">
+  <h2>رسم الكلمات المنونة تنوين نصب</h2>
+  <div class="pts">
+   <div class="pt"><b class="k">التنوين:</b> نون ساكنة تلحق آخر الأسماء المعربة، تُنطق ولا تُكتب. أنواعه: تنوين ضم (مرّ رجلٌ)، تنوين فتح (دُعي جحا يومًا)، تنوين كسر (كان ذا مالٍ).</div>
+   <div class="pt"><b class="k">النون الأصلية:</b> حرف أصلي في بنية الكلمة، يُنطق ويُكتب: كان، الإنسان.</div>
+   <div class="pt"><b class="k">علامة تنوين النصب:</b> فتحتان على الحرف الأخير. و<b>ألف التنوين</b> ألف زائدة تلحق بعض الأسماء عند تنوينها تنوين نصب.</div>
+  </div>
+  <table class="t">
+   <tr><th>تُكتب ألف التنوين إذا انتهى الاسم</th><th>لا تُكتب إذا انتهى الاسم</th></tr>
+   <tr><td>بحرف صحيح غير الهمزة التي فوق الألف والتاء المربوطة: مكانًا، وقتًا، جائعًا، مستمدًا</td><td>بهمزة قبلها ألف: رداءً</td></tr>
+   <tr><td>بهمزة متطرفة قبلها حرف ساكن: جزءًا، عبئًا</td><td>بألف مقصورة: هدًى</td></tr>
+   <tr><td></td><td>بتاء مربوطة: عمامةً</td></tr>
+   <tr><td></td><td>بهمزة فوق الألف: خطأً</td></tr>
+  </table>
+  <div class="pts">
+   <div class="pt"><b class="k">لاحظ:</b> جزء ← جزءًا (قبلها ساكن، فتكتب الألف) · جزاء ← جزاءً (قبلها ألف، فلا تكتب).</div>
+   <div class="pt"><b class="k">حروف الانفصال:</b> الحروف التي لا تتصل بما بعدها، وهي ستة: (ا، د، ذ، ر، ز، و).</div>
+   <div class="pt"><b class="k">من فوائد الدرس:</b> القِرى: طعام الضيوف · الخُرس: طعام الولادة · الوليمة: طعام العرس · المأدبة: طعام الدعوة.</div>
+   <div class="pt"><b class="k">الرسم الكتابي:</b> رسم حرفي (ف، ق) بخط الرقعة.</div>
+  </div>
+ </div>
+ <div class="card"><h3>بطاقات (اضغط البطاقة)</h3><div class="flips" data-flips="l2"></div></div>
+ <div class="card"><h3>أسئلة سريعة</h3><div data-quiz="l2"></div></div>
+</section>
+
+<section class="view" id="v-l3">
+ <div class="card">
+  <h2>الأسماء الخمسة</h2>
+  <div class="pts">
+   <div class="pt"><b class="k">هي:</b> أبو، أخو، حمو، ذو، فو.</div>
+  </div>
+  <table class="t">
+   <tr><th>الحالة</th><th>العلامة</th><th>مثال من نص الصدقة والكوب</th></tr>
+   <tr><td>الرفع</td><td>الواو</td><td>ظلّ <b>أبو</b> ثابت يضع درهمًا وراء آخر (اسم ظلّ)</td></tr>
+   <tr><td>النصب</td><td>الألف</td><td>كان الغنيّ <b>ذا</b> مالٍ وفير (خبر كان) · قال له: يا <b>أخا</b> العرب (منادى)</td></tr>
+   <tr><td>الجر</td><td>الياء</td><td>قال متفاخرًا بملء <b>فيه</b> (اسم مجرور)</td></tr>
+  </table>
+  <div class="pts">
+   <div class="pt"><b class="k">انتبه:</b> (هذه، أنا، الذي) ليست من الأسماء الخمسة: اسم إشارة، ضمير، اسم موصول.</div>
+   <div class="pt"><b class="k">من تطبيقات الكتاب:</b> أبو بكر الصديق أول الخلفاء (مبتدأ مرفوع بالواو) · يا بني صُنْ فاك عن النميمة (مفعول به منصوب بالألف) · مررت بطالب ذي خُلُق (مجرور بالياء) · عاد حموك (فاعل مرفوع بالواو).</div>
+  </div>
+ </div>
+ <div class="card"><h3>بطاقات (اضغط البطاقة)</h3><div class="flips" data-flips="l3"></div></div>
+ <div class="card"><h3>أسئلة سريعة</h3><div data-quiz="l3"></div></div>
+</section>
+
+<section class="view" id="v-l4">
+ <div class="card">
+  <h2>الجملة الخبرية المنفية (الفعلية)</h2>
+  <div class="pts">
+   <div class="pt"><b class="k">أدوات نفي الفعل:</b> ما، لا، لن، لم. أمثلة: <b>ما</b> جحدتُها · <b>لا</b> أُعطي أحدًا درهمًا · التباهي والتفاخر <b>لن</b> ينفعَك · <b>لم</b> يجدْ جحا من ينهض للقائه.</div>
+  </div>
+  <table class="t">
+   <tr><th>لم: حرف جزم (المضارع بعدها مجزوم)</th><th>لن: حرف نصب (المضارع بعدها منصوب)</th></tr>
+   <tr><td>السكون إذا كان صحيح الآخر: لم يحدثْ</td><td>الفتحة الظاهرة إذا كان صحيح الآخر أو معتلًا بالواو أو الياء</td></tr>
+   <tr><td>حذف حرف العلة إذا كان معتل الآخر: لم يخشَ</td><td>الفتحة المقدرة إذا كان معتل الآخر بالألف</td></tr>
+   <tr><td>حذف النون إذا كان من الأفعال الخمسة: لم يذهبوا</td><td>حذف النون إذا كان من الأفعال الخمسة</td></tr>
+  </table>
+  <div class="pts">
+   <div class="pt"><b class="k">انتبه إلى ضبط الفعل بعد (لا):</b> في النفي يبقى الفعل مرفوعًا: لا يُطيلُ الزائرُ بقاءه، لا أكونُ طالبًا كسولًا. وفي النهي يُجزم: لا تكنْ ضيفًا ثقيلًا، لا تُكثرِ الضحك، ﴿لا تبطلوا صدقاتكم﴾.</div>
+  </div>
+ </div>
+ <div class="card"><h3>بطاقات (اضغط البطاقة)</h3><div class="flips" data-flips="l4"></div></div>
+ <div class="card"><h3>أسئلة سريعة</h3><div data-quiz="l4"></div></div>
+</section>
+
+<section class="view" id="v-l5">
+ <div class="card">
+  <h2>نائب الفاعل</h2>
+  <div class="pts">
+   <div class="pt"><b class="k">تعريفه:</b> اسم مرفوع أُسند إليه الفعل المبني للمجهول، يأتي بعد الفعل ولكنه لم يحدث منه الفعل: (حُفِرتْ تحته حفرةٌ عميقة).</div>
+   <div class="pt"><b class="k">بناء الماضي للمجهول:</b> يُضم أوله ويُكسر ما قبل آخره: أخفى الطريفُ جزءًا ← أُخفِيَ جزءٌ.</div>
+   <div class="pt"><b class="k">بناء المضارع للمجهول:</b> يُضم أوله ويُفتح ما قبل آخره: يُخفي الطريفُ جزءًا ← يُخفَى جزءٌ.</div>
+  </div>
+  <table class="t">
+   <tr><th>علامة رفعه</th><th>متى؟</th></tr>
+   <tr><td>الضمة</td><td>المفرد، جمع التكسير، جمع المؤنث السالم: يُملأ الكوبُ بالدراهم · قُوِّمت ألسنتُكم · تُمحى السيئاتُ</td></tr>
+   <tr><td>الواو</td><td>جمع المذكر السالم والأسماء الخمسة: دُهش الحاضرون · أُزعج أبو بكر</td></tr>
+   <tr><td>الألف</td><td>المثنى: ذُمّت عادتان سيئتان من الغني</td></tr>
+  </table>
+  <div class="pts">
+   <div class="pt"><b class="k">نائب الفاعل المؤنث:</b> تلحق الفعلَ تاءٌ ساكنة في آخر الماضي، وتاءٌ متحركة في أول المضارع.</div>
+   <div class="pt"><b class="k">أسباب حذف الفاعل:</b> العلم به (﴿وخُلق الإنسان ضعيفًا﴾)، أو الجهل به (سُرق البيت)، أو الرغبة في إخفائه (رُكب الحصان)، أو الخوف عليه (كُسر الزجاج)، أو الخوف منه (سُرق الحصان)، أو حفظ شرفه (عُمل عملٌ منكر).</div>
+   <div class="pt"><b class="k">نموذج معرب:</b> (تُمحى السيئاتُ بالحسنات): تُمحى فعل مضارع مبني للمجهول مرفوع وعلامة رفعه الضمة المقدرة · السيئاتُ نائب فاعل مرفوع وعلامة رفعه الضمة الظاهرة.</div>
+   <div class="pt"><b class="k">اللحن:</b> الخطأ والميل عن الصواب في قواعد اللغة.</div>
+  </div>
+ </div>
+ <div class="card"><h3>بطاقات (اضغط البطاقة)</h3><div class="flips" data-flips="l5"></div></div>
+ <div class="card"><h3>أسئلة سريعة</h3><div data-quiz="l5"></div></div>
+</section>
+
+<section class="view" id="v-test">
+ <div class="card">
+  <h2>اختبار تجريبي</h2>
+  <div class="pts">
+   <div class="pt"><b class="k">من نص نموذج الاختبار (ثلاثية الحكمة):</b> لا تغضب، لا تيأس، لا تستعجل: ثلاث منهيات من أهم ما يجب أن يحذر منها الإنسان. فالغضب بركان يحرق أجمل رياضك، واليأس قنوط، والعجلة ضد الحياة وضد التوقيت الزمني الذي يحكم الحياة.</div>
+  </div>
+  <div class="big">حل بدون ما ترجع للبطاقات. بعد كل إجابة يظهر التوضيح.</div>
+  <div data-quiz="test"></div>
+ </div>
+</section>
+
+<div class="score" id="score">أنجزت ٠ من ٠</div>
+<div class="foot">من كتاب لغتي الخالدة · الصف الثاني المتوسط · الفصل الدراسي الأول · الوحدة الثانية</div>
+</main>
+
+<script>
+(function(){
+var AR=function(s){return String(s).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]})};
+var VOC={
+ l1:[['يتباهى','يتفاخر'],['العادة','الأمر المتكرر في حياتنا'],['يرائي','يريه أنه متصف بالخير على خلاف ما هو عليه'],['نفِد','فني، لم يبق منه شيء'],['نفَذ','مضى وتحقق'],['عِبء','حمل ثقيل'],['إزاء','مقابل'],['الخِلّ','الصديق الناصح'],['كِراء','أجر'],['النمط السردي','يسوق فيه الكاتب حدثًا أو أخبارًا حقيقية أو خيالية']],
+ l2:[['التنوين','نون ساكنة تلحق آخر الأسماء المعربة، تنطق ولا تكتب'],['النون الأصلية','حرف أصلي يُنطق ويُكتب: كان'],['مكانًا، وقتًا','حرف صحيح: تكتب الألف'],['جزءًا، عبئًا','همزة قبلها ساكن: تكتب الألف'],['رداءً','همزة قبلها ألف: لا تكتب الألف'],['هدًى','ألف مقصورة: لا تكتب الألف'],['عمامةً','تاء مربوطة: لا تكتب الألف'],['خطأً','همزة فوق الألف: لا تكتب الألف']],
+ l3:[['الأسماء الخمسة','أبو، أخو، حمو، ذو، فو'],['رفعها','بالواو: ظل أبو ثابت'],['نصبها','بالألف: كان الغني ذا مال'],['جرها','بالياء: بملء فيه']],
+ l4:[['أدوات نفي الفعل','ما، لا، لن، لم'],['لم','حرف جزم: لم يحدثْ، لم يخشَ، لم يذهبوا'],['لن','حرف نصب: لن ينفعَك'],['لا النافية','الفعل بعدها مرفوع: لا يطيلُ'],['لا الناهية','الفعل بعدها مجزوم: لا تكنْ']],
+ l5:[['نائب الفاعل','اسم مرفوع أسند إليه الفعل المبني للمجهول'],['الماضي للمجهول','يضم أوله ويكسر ما قبل آخره: أُخفِي'],['المضارع للمجهول','يضم أوله ويفتح ما قبل آخره: يُخفَى'],['علامات رفعه','الضمة، الواو، الألف'],['اللحن','الخطأ والميل عن الصواب في قواعد اللغة']]
+};
+var Q={
+ l1:[
+  {t:'mcq',q:'القاضي في نص (رُدّ إليه أمانته):',o:['إياس بن معاوية','صاحب الوديعة','خائن الأمانة','جحا'],a:0,why:'إياس بن معاوية هو القاضي.'},
+  {t:'mcq',q:'من الأغراض البلاغية التي يخرج إليها الاستفهام:',o:['التعجب والتوبيخ والتشويق','الأمر فقط','النداء فقط','الشرط'],a:0,why:'ومنها أيضًا التمني والتحسر والإنكار والتقرير.'},
+  {t:'mcq',q:'العادتان السيئتان عند الغني في (الصدقة والكوب):',o:['التفاخر بالصدقة والمنّ على الفقراء','البخل والكذب','الغضب والعجلة','الكسل والنوم'],a:0,why:'كان يتفاخر على المساكين ويمنّ عليهم.'},
+  {t:'mcq',q:'الدرس الذي فهمه الغني من الكوب المثقوب:',o:['التباهي والتفاخر يبتلع الأجر','الكوب صغير','الدراهم قليلة','الظريف بخيل'],a:0,why:'كما ابتلعت الحفرة الدراهم يبتلع التفاخر الأجر.'},
+  {t:'mcq',q:'(استمر يتباهى أمام الناس) معنى يتباهى:',o:['يتفاخر','يتسع','يتكبر','يتكلم'],a:0,why:'يتباهى: يتفاخر.'},
+  {t:'mcq',q:'(أنا أموالي نفِدت) معنى نفِدت:',o:['انتهت ولم يبق منها شيء','مضت وتحققت','زادت','سُرقت'],a:0,why:'نفِد: فني. أما نفَذ: مضى وتحقق.'},
+  {t:'mcq',q:'لماذا قال جحا: كُلْ يا ردائي؟',o:['لأن التقدير كان لردائه لا لشخصه','لأنه جائع','لأن الرداء متسخ','لأنه نسي'],a:0,why:'استقبلوه بالترحاب لما لبس الرداء الجديد.'},
+  {t:'mcq',q:'شاعر قصيدة (الضيف الثقيل):',o:['محمد الهراوي','سعد الرفاعي','أحمد شوقي','حافظ إبراهيم'],a:0,why:'محمد الهراوي، شاعر مصري، رائد في شعر الأطفال.'},
+  {t:'mcq',q:'تدور قصيدة (الضيف الثقيل) حول:',o:['آداب الزيارة','آداب الأكل','آداب الطريق','آداب المسجد'],a:0,why:'تنهى عن أن يكون الضيف ثقيلًا.'},
+  {t:'mcq',q:'معنى (عِبء):',o:['حمل ثقيل','أجر','مقابل','الصديق الناصح'],a:0,why:'لا تكن عبئًا عليهم: حملًا ثقيلًا.'},
+  {t:'mcq',q:'معنى (الخِلّ):',o:['الصديق الناصح','الضيف','الأجر','الساكن'],a:0,why:'الخل: الصديق.'},
+  {t:'tf',q:'بدأت قصيدة (الضيف الثقيل) بنهي وانتهت بأمر.',a:true,why:'بدأت بـ (لا تكن ضيفًا ثقيلًا).'},
+  {t:'mcq',q:'(الفلاح: أيها القاضي، لقد سرق لص نقودي) هذا النص:',o:['حواري','وصفي','شعري','إخباري'],a:0,why:'فيه حوار بين شخصين.'}
+ ],
+ l2:[
+  {t:'mcq',q:'التنوين نون ساكنة:',o:['تُنطق ولا تُكتب','تُكتب ولا تُنطق','تُنطق وتُكتب','لا تُنطق ولا تُكتب'],a:0,why:'أما النون الأصلية فتنطق وتكتب.'},
+  {t:'mcq',q:'النون في (الإنسان):',o:['نون أصلية','تنوين نصب','تنوين ضم','تنوين كسر'],a:0,why:'حرف أصلي في بنية الكلمة.'},
+  {t:'mcq',q:'الكلمة التي تكتب معها ألف التنوين:',o:['وقتًا','هدًى','عمامةً','رداءً'],a:0,why:'تنتهي بحرف صحيح.'},
+  {t:'mcq',q:'لا تكتب ألف التنوين في (رداءً) لأن الاسم ينتهي:',o:['بهمزة قبلها ألف','بحرف صحيح','بتاء مربوطة','بألف مقصورة'],a:0,why:'همزة قبلها ألف.'},
+  {t:'mcq',q:'لا تكتب ألف التنوين في (خطأً) لأن الاسم ينتهي:',o:['بهمزة فوق الألف','بهمزة قبلها ساكن','بحرف صحيح','بتاء مربوطة'],a:0,why:'الهمزة على الألف.'},
+  {t:'mcq',q:'لا تكتب ألف التنوين في (هدًى) لأن الاسم ينتهي:',o:['بألف مقصورة','بتاء مربوطة','بهمزة قبلها ألف','بحرف صحيح'],a:0,why:'الألف المقصورة لا تلحقها ألف التنوين.'},
+  {t:'fill',q:'أخفى الظريف ____ من الكوب في التراب.',bank:['جزءًا','جزءً','جزأً'],a:0,why:'همزة متطرفة قبلها ساكن، فتكتب ألف التنوين.'},
+  {t:'fill',q:'وضع على رأسه ____ بالية.',bank:['عمامةً','عمامتًا','عمامةًا'],a:0,why:'تاء مربوطة، فلا تكتب ألف التنوين.'},
+  {t:'fill',q:'كان ذلك ____ كبيرًا.',bank:['خطأً','خطأًا','خطئًا'],a:0,why:'همزة فوق الألف، فلا تكتب ألف التنوين.'},
+  {t:'fill',q:'انتظر الظريف ____ يسيرًا.',bank:['وقتًا','وقتً','وقتٌ'],a:0,why:'ينتهي بحرف صحيح، فتكتب ألف التنوين.'},
+  {t:'mcq',q:'طعام العرس يسمى:',o:['الوليمة','القِرى','الخُرس','المأدبة'],a:0,why:'القرى للضيوف، والخرس للولادة، والمأدبة للدعوة.'},
+  {t:'mcq',q:'من حروف الانفصال:',o:['ز','ب','ت','ف'],a:0,why:'حروف الانفصال: ا، د، ذ، ر، ز، و.'}
+ ],
+ l3:[
+  {t:'mcq',q:'الأسماء الخمسة هي:',o:['أبو، أخو، حمو، ذو، فو','هذا، هذه، ذلك، تلك، هؤلاء','أنا، أنت، هو، هي، نحن','الذي، التي، اللذان، اللتان، الذين'],a:0,why:'هذه هي الأسماء الخمسة.'},
+  {t:'mcq',q:'ترفع الأسماء الخمسة بـ:',o:['الواو','الألف','الياء','الضمة'],a:0,why:'ظلّ أبو ثابت يضع درهمًا.'},
+  {t:'mcq',q:'تنصب الأسماء الخمسة بـ:',o:['الألف','الواو','الياء','الفتحة'],a:0,why:'كان الغني ذا مال.'},
+  {t:'mcq',q:'تجر الأسماء الخمسة بـ:',o:['الياء','الواو','الألف','الكسرة'],a:0,why:'بملء فيه.'},
+  {t:'mcq',q:'(كان الغنيّ ذا مالٍ وفير) كلمة (ذا):',o:['خبر كان منصوب بالألف','اسم كان مرفوع بالواو','مجرور بالياء','مبتدأ'],a:0,why:'كان تنصب الخبر.'},
+  {t:'mcq',q:'(قال له: يا أخا العرب) كلمة (أخا):',o:['منادى منصوب بالألف','فاعل مرفوع','مجرور بالياء','مبتدأ'],a:0,why:'منادى منصوب.'},
+  {t:'mcq',q:'أي جملة فيها اسم من الأسماء الخمسة؟',o:['تفاهم مع حميك بلطف','خذ هذه عشرة دراهم','أنا أموالي نفدت','ماذا فعلت بالمال الذي أعطيتك'],a:0,why:'حميك: من الأسماء الخمسة.'},
+  {t:'fill',q:'يا بني صُنْ ____ عن النميمة.',bank:['فاك','فوك','فيك'],a:0,why:'مفعول به منصوب بالألف.'},
+  {t:'fill',q:'مررت بطالب ____ خُلُق.',bank:['ذي','ذو','ذا'],a:0,why:'مجرور بالياء.'},
+  {t:'fill',q:'عاد ____ مبهورًا من جمال مدينة العُلا.',bank:['حموك','حماك','حميك'],a:0,why:'فاعل مرفوع بالواو.'}
+ ],
+ l4:[
+  {t:'mcq',q:'أدوات نفي الجملة الفعلية في الدرس:',o:['ما، لا، لن، لم','ليس، ما، لا','إن، أن، ليت','هل، الهمزة'],a:0,why:'ما جحدتها، لا أعطي، لن ينفعك، لم يجد.'},
+  {t:'mcq',q:'(لم) حرف:',o:['جزم','نصب','جر','نداء'],a:0,why:'يجزم الفعل المضارع بعده.'},
+  {t:'mcq',q:'(لن) حرف:',o:['نصب','جزم','جر','استفهام'],a:0,why:'ينصب الفعل المضارع بعده.'},
+  {t:'mcq',q:'علامة الجزم في (لم يذهبوا):',o:['حذف النون','السكون','حذف حرف العلة','الفتحة'],a:0,why:'من الأفعال الخمسة.'},
+  {t:'mcq',q:'علامة الجزم في (لم يخشَ):',o:['حذف حرف العلة','السكون','حذف النون','الفتحة المقدرة'],a:0,why:'الفعل معتل الآخر.'},
+  {t:'mcq',q:'علامة الجزم في (لم يحدثْ):',o:['السكون','حذف النون','حذف حرف العلة','الضمة'],a:0,why:'الفعل صحيح الآخر.'},
+  {t:'fill',q:'التباهي والتفاخر لن ____ صاحبه.',bank:['ينفعَ','ينفعُ','ينفعْ'],a:0,why:'لن تنصب المضارع بالفتحة.'},
+  {t:'fill',q:'لم ____ جحا من ينهض للقائه.',bank:['يجدْ','يجدُ','يجدَ'],a:0,why:'لم تجزم المضارع بالسكون.'},
+  {t:'mcq',q:'(لا تكن ضيفًا ثقيلًا) الأسلوب:',o:['نهي','نفي','استفهام','تعجب'],a:0,why:'الفعل بعد لا مجزوم: تكنْ.'},
+  {t:'mcq',q:'(لا يُطيلُ الزائرُ بقاءه عند المضيف) الأسلوب:',o:['نفي','نهي','أمر','نداء'],a:0,why:'الفعل بعد لا مرفوع.'}
+ ],
+ l5:[
+  {t:'mcq',q:'نائب الفاعل اسم:',o:['مرفوع','منصوب','مجرور','مجزوم'],a:0,why:'اسم مرفوع أسند إليه الفعل المبني للمجهول.'},
+  {t:'mcq',q:'(حُفِرتْ تحت الكوب حفرةٌ عميقة) نائب الفاعل:',o:['حفرة','الكوب','عميقة','تحت'],a:0,why:'الفعل مبني للمجهول، وحفرة نائب فاعل.'},
+  {t:'mcq',q:'يُبنى الماضي للمجهول بـ:',o:['ضم أوله وكسر ما قبل آخره','ضم أوله وفتح ما قبل آخره','فتح أوله','كسر أوله'],a:0,why:'أخفى ← أُخفِيَ.'},
+  {t:'mcq',q:'يُبنى المضارع للمجهول بـ:',o:['ضم أوله وفتح ما قبل آخره','ضم أوله وكسر ما قبل آخره','فتح أوله وكسر ما قبل آخره','لا يتغير'],a:0,why:'يُخفي ← يُخفَى.'},
+  {t:'mcq',q:'(رفع الطريفُ الكوبَ) عند البناء للمجهول:',o:['رُفِع الكوبُ','رَفَع الكوبُ','يُرفَع الطريفُ','رُفِع الطريفُ'],a:0,why:'يحذف الفاعل ويصير المفعول به نائب فاعل مرفوعًا.'},
+  {t:'mcq',q:'علامة رفع نائب الفاعل في (دُهش الحاضرون):',o:['الواو','الضمة','الألف','الياء'],a:0,why:'جمع مذكر سالم.'},
+  {t:'mcq',q:'علامة رفع نائب الفاعل في (ذُمّت عادتان سيئتان):',o:['الألف','الواو','الضمة','الياء'],a:0,why:'مثنى.'},
+  {t:'mcq',q:'علامة رفع نائب الفاعل في (أُزعج أبو بكر من لحن الرجل):',o:['الواو','الضمة','الألف','الياء'],a:0,why:'من الأسماء الخمسة.'},
+  {t:'mcq',q:'(سُرق البيت) حُذف الفاعل:',o:['للجهل به','للعلم به','للخوف عليه','لحفظ شرفه'],a:0,why:'لا يمكن تعيينه.'},
+  {t:'mcq',q:'(يُعرَف المتعففون بأحوالهم) إعراب (المتعففون):',o:['نائب فاعل مرفوع بالواو','فاعل مرفوع بالضمة','مفعول به منصوب','مبتدأ'],a:0,why:'الفعل مبني للمجهول، والاسم جمع مذكر سالم.'},
+  {t:'tf',q:'إذا كان نائب الفاعل مؤنثًا لحقت الماضي تاء ساكنة في آخره.',a:true,why:'ويلحق المضارع تاء متحركة في أوله.'}
+ ],
+ test:[
+  {t:'mcq',q:'في نص (ثلاثية الحكمة) بيّن الكاتب أن رسول الله ﷺ كان يغضب لـ:',o:['لحقوق الإسلام وواجباته','لمصاعب الدنيا','لمشكلات بيته','للأذى من الكفار'],a:0,why:'ما كان يغضب للدنيا أو لنفسه قط، وإنما غضبه لحقوق الإسلام.'},
+  {t:'mcq',q:'(إياك أن تغضب، فالغضب بركان) الصورة: شبّه الغضب بـ:',o:['البركان','الرياض','الشمس','النهر'],a:0,why:'بركان يحرق أجمل رياضك.'},
+  {t:'mcq',q:'وصف الكاتب الإنسان المستعجل بأنه:',o:['غير ناضج','قليل الإدراك','قليل الوعي','غير واضح'],a:0,why:'المستعجل دائمًا هو إنسان غير ناضج.'},
+  {t:'mcq',q:'الكلمة التي تكتب معها ألف التنوين:',o:['ضيفًا','رداءً','هدًى','عمامةً'],a:0,why:'تنتهي بحرف صحيح.'},
+  {t:'fill',q:'فرأى ____ وضياءً في ذلك الموقف.',bank:['هدًى','هدًا','هدىًا'],a:0,why:'ألف مقصورة، فلا تكتب ألف التنوين.'},
+  {t:'mcq',q:'(جزاء) عند تنوينها تنوين نصب:',o:['جزاءً','جزاءًا','جزائًا','جزأً'],a:0,why:'همزة قبلها ألف، فلا تكتب ألف التنوين.'},
+  {t:'mcq',q:'(أبو بكر الصديق أول الخلفاء الراشدين) (أبو):',o:['مبتدأ مرفوع بالواو','خبر منصوب بالألف','مجرور بالياء','فاعل'],a:0,why:'اسم من الأسماء الخمسة في أول الجملة.'},
+  {t:'fill',q:'إن ____ من واساك.',bank:['أخاك','أخوك','أخيك'],a:0,why:'اسم إنّ منصوب بالألف.'},
+  {t:'fill',q:'المرء كثير ب____.',bank:['أخيه','أخوه','أخاه'],a:0,why:'مجرور بحرف الجر، وعلامة جره الياء.'},
+  {t:'mcq',q:'(لن يندمَ المتأني) الفعل (يندمَ):',o:['منصوب بالفتحة','مجزوم بالسكون','مرفوع بالضمة','مجزوم بحذف النون'],a:0,why:'لن تنصب المضارع.'},
+  {t:'mcq',q:'(لم يفهموا الدرس) علامة جزم الفعل:',o:['حذف النون','السكون','حذف حرف العلة','الفتحة'],a:0,why:'من الأفعال الخمسة.'},
+  {t:'mcq',q:'(لا تيأسْ) الأسلوب:',o:['نهي','نفي','استفهام','خبر'],a:0,why:'لا الناهية تجزم المضارع.'},
+  {t:'mcq',q:'(تُمحى السيئاتُ بالحسنات) إعراب (السيئات):',o:['نائب فاعل مرفوع بالضمة','فاعل منصوب','مفعول به','مبتدأ'],a:0,why:'الفعل تُمحى مبني للمجهول.'},
+  {t:'mcq',q:'بناء (يُبتلع) في (يُبتلع الأجرُ بالتفاخر):',o:['مبني للمجهول','مبني للمعلوم','فعل أمر','فعل ماض'],a:0,why:'ضم أوله وفتح ما قبل آخره.'},
+  {t:'mcq',q:'(الصدقة والكوب) يعلمنا أن:',o:['المن والتفاخر يبطلان الصدقة','الكوب لا يمتلئ','المال لا ينفد','الظريف غني'],a:0,why:'﴿لا تبطلوا صدقاتكم بالمن والأذى﴾.'}
+ ]
+};
+var KEY='a8-u2-v1',S={};try{S=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}upd()}
+function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e}
+function shuffle(a,seed){var b=a.slice(),s=seed||7;for(var i=b.length-1;i>0;i--){s=(s*9301+49297)%233280;var j=Math.floor(s/233280*(i+1));var t=b[i];b[i]=b[j];b[j]=t}return b}
+document.querySelectorAll('[data-flips]').forEach(function(box){
+ VOC[box.dataset.flips].forEach(function(v){var f=el('div','flip',v[0]);f.onclick=function(){var o=f.classList.toggle('open');f.innerHTML=o?'<div><b>'+v[0]+'</b><br>'+v[1]+'</div>':v[0]};box.appendChild(f)});
+});
+function mark(q,box,id,good){box.classList.add('done');S[id]=good?1:0;save()}
+document.querySelectorAll('[data-quiz]').forEach(function(box){
+ var set=box.dataset.quiz;
+ Q[set].forEach(function(q,i){
+  var id=set+'-'+i,d=el('div','q');
+  d.appendChild(el('div','qt','<span class="n">'+AR(i+1)+'</span>'+q.q.replace('____','<span class="blank">؟</span>')));
+  var why=el('div','why','');
+  if(q.t==='tf'||q.t==='mcq'||q.t==='fill'){
+   var opts=q.t==='tf'?['صح','خطأ']:(q.t==='mcq'?q.o:q.bank);
+   var ans=q.t==='tf'?(q.a?0:1):q.a;
+   var order=q.t==='tf'?[0,1]:shuffle(opts.map(function(_,k){return k}),i*13+set.length);
+   var w=el('div','opts');
+   order.forEach(function(k){
+    var b=el('button','',opts[k]);
+    b.onclick=function(){
+     if(d.classList.contains('done'))return;
+     var good=k===ans;
+     b.classList.add(good?'ok':'no');
+     w.children[order.indexOf(ans)].classList.add('ok');
+     if(q.t==='fill')d.querySelector('.blank').textContent=opts[ans];
+     why.innerHTML=(good?'<b style="color:var(--ok)">صح!</b> ':'<b style="color:var(--no)">الإجابة الصحيحة: '+opts[ans]+'.</b> ')+q.why;
+     mark(q,d,id,good);
+    };
+    w.appendChild(b);
+   });
+   d.appendChild(w);
+   if(S[id]!=null){d.classList.add('done');w.children[order.indexOf(ans)].classList.add('ok');if(q.t==='fill')d.querySelector('.blank').textContent=opts[ans];why.innerHTML=q.why}
+  }else if(q.t==='order'){
+   var cur=shuffle(q.items.map(function(_,k){return k}),i*31+5);
+   if(cur.join()===q.items.map(function(_,k){return k}).join())cur.reverse();
+   var o=el('div','ord');
+   function draw(){o.innerHTML='';cur.forEach(function(k,p){var it=el('div','it','<span>'+q.items[k]+'</span>');var up=el('button','','▲'),dn=el('button','','▼');up.onclick=function(){if(p>0){var t=cur[p-1];cur[p-1]=cur[p];cur[p]=t;draw()}};dn.onclick=function(){if(p<cur.length-1){var t=cur[p+1];cur[p+1]=cur[p];cur[p]=t;draw()}};it.appendChild(up);it.appendChild(dn);o.appendChild(it)})}
+   draw();d.appendChild(o);
+   var r=el('div','row'),cb=el('button','btn','تحقّق'),sb=el('button','btn ghost','اعرض الترتيب'),res=el('span','','');
+   cb.onclick=function(){var good=cur.every(function(k,p){return k===p});if(good){o.classList.add('ok');why.innerHTML='<b style="color:var(--ok)">صح!</b> '+q.why;mark(q,d,id,true)}else{var n=cur.filter(function(k,p){return k===p}).length;res.textContent='في مكانه الصحيح: '+AR(n)+' من '+AR(cur.length)+'. حاول مرة ثانية.'}};
+   sb.onclick=function(){cur=q.items.map(function(_,k){return k});draw();o.classList.add('ok');why.innerHTML=q.why;if(S[id]==null)mark(q,d,id,false)};
+   r.appendChild(cb);r.appendChild(sb);r.appendChild(res);d.appendChild(r);
+   if(S[id]!=null){cur=q.items.map(function(_,k){return k});draw();o.classList.add('ok');d.classList.add('done');why.innerHTML=q.why}
+  }
+  d.appendChild(why);box.appendChild(d);
+ });
+});
+var curV='home';
+function upd(){
+ ['l1','l2','l3','l4','l5','test'].forEach(function(s){var n=Q[s].length,a=0;for(var i=0;i<n;i++)if(S[s+'-'+i]!=null)a++;var b=document.getElementById('pb-'+s);if(b)b.style.width=(a/n*100)+'%'});
+ var sc=document.getElementById('score');
+ if(curV==='home'){var t=0,a=0,r=0;['l1','l2','l3','l4','l5','test'].forEach(function(s){Q[s].forEach(function(_,i){t++;if(S[s+'-'+i]!=null){a++;r+=S[s+'-'+i]}})});sc.textContent='الوحدة كلها: أنجزت '+AR(a)+' من '+AR(t)+' · صح '+AR(r);return}
+ var n=Q[curV].length,a2=0,r2=0;for(var i=0;i<n;i++)if(S[curV+'-'+i]!=null){a2++;r2+=S[curV+'-'+i]}
+ sc.textContent='أنجزت '+AR(a2)+' من '+AR(n)+' · صح '+AR(r2);
+}
+function route(){var v=(location.hash||'#home').slice(1);if(!document.getElementById('v-'+v))v='home';curV=v;
+ document.querySelectorAll('.view').forEach(function(x){x.classList.toggle('on',x.id==='v-'+v)});
+ document.querySelectorAll('#tabs a').forEach(function(a){a.classList.toggle('on',a.dataset.v===v)});
+ window.scrollTo(0,0);upd()}
+window.addEventListener('hashchange',route);
+var rb=document.getElementById('reset'),armed=false;rb.onclick=function(){if(!armed){armed=true;rb.textContent='اضغط مرة ثانية للتأكيد';setTimeout(function(){armed=false;rb.textContent='ابدأ من جديد (مسح الإجابات)'},4000);return}S={};save();location.reload()};
+route();
+})();
+</script>
+</body>
+</html>
