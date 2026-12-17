@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>لغتي ثاني متوسط · الوحدة الأولى: تقنيات · الأهم فقط</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+ --bg:light-dark(#f5faf6,#141a16);--card:light-dark(#ffffff,#241e18);--ink:light-dark(#2e2318,#efe5da);--mut:light-dark(#6f5c4a,#b8a693);
+ --line:light-dark(#d9e8de,#2c3a31);--acc:light-dark(#2f7a4f,#7fd1a0);--acc2:light-dark(#6b4aa0,#b9a2e6);--soft:light-dark(#e2f3e8,#16291e);--soft2:light-dark(#ede6f7,#221a30);
+ --ok:light-dark(#2f7a4a,#6fd197);--okbg:light-dark(#e6f4eb,#1d3326);--no:light-dark(#b23b33,#ff8b80);--nobg:light-dark(#fbeceb,#3a1f1d)}
+*{box-sizing:border-box}
+body{margin:0;font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:17px;line-height:1.75}
+header{background:linear-gradient(135deg,#2f7a4f,#6b4aa0);color:#fff;padding:22px 16px 18px}
+header .in,main{max-width:860px;margin:0 auto}
+header h1{margin:0;font-size:24px}
+header p{margin:4px 0 0;opacity:.92;font-size:15px}
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:6px;padding:8px 12px;overflow-x:auto;justify-content:center}
+.tabs a{white-space:nowrap;text-decoration:none;color:var(--ink);border:1.5px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:500;font-size:15px}
+.tabs a.on{background:var(--acc);border-color:var(--acc);color:#fff}
+main{padding:14px 12px 60px}
+.view{display:none}.view.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:12px 0}
+h2{margin:0 0 6px;font-size:21px;color:var(--acc)}
+h3{margin:10px 0 6px;font-size:18px;color:var(--acc2)}
+.big{font-size:15px;color:var(--mut)}
+.pts{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin:8px 0}
+.pt{border:1px solid var(--line);border-inline-start:5px solid var(--acc2);border-radius:12px;padding:10px 12px;background:var(--card)}
+.pt b.k{color:var(--acc)}
+.trap{background:var(--soft);border:1px dashed var(--acc);border-radius:12px;padding:10px 14px}
+.trap li{margin:3px 0}
+.steps{counter-reset:s;list-style:none;padding:0;margin:6px 0;display:flex;flex-wrap:wrap;gap:6px}
+.steps li{counter-increment:s;background:var(--soft2);border-radius:999px;padding:4px 12px 4px 10px;font-size:15px}
+.steps li::before{content:counter(s,arabic-indic) ") ";font-weight:700;color:var(--acc2)}
+table.t{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0}
+table.t th,table.t td{border:1px solid var(--line);padding:6px 8px;text-align:right;vertical-align:top}
+table.t th{background:var(--soft2)}
+.flips{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px}
+.flip{border:1.5px solid var(--line);border-radius:12px;padding:10px;min-height:86px;cursor:pointer;background:var(--card);display:flex;align-items:center;justify-content:center;text-align:center;font-weight:700;color:var(--acc);user-select:none}
+.flip.open{font-weight:400;color:var(--ink);background:var(--soft2);font-size:15px}
+.q{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0;background:var(--card)}
+.q .qt{font-weight:500}
+.q .n{display:inline-block;min-width:26px;height:26px;border-radius:50%;background:var(--acc);color:#fff;text-align:center;font-size:14px;line-height:26px;margin-inline-end:6px}
+.opts{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.opts button{font:inherit;font-size:15px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:6px 12px;cursor:pointer}
+.opts button:hover{border-color:var(--acc2)}
+.opts button.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok);font-weight:700}
+.opts button.no{background:var(--nobg);border-color:var(--no);color:var(--no);text-decoration:line-through}
+.why{display:none;margin-top:6px;font-size:15px;color:var(--mut);border-top:1px dashed var(--line);padding-top:6px}
+.q.done .why{display:block}
+.blank{display:inline-block;min-width:90px;border-bottom:2px solid var(--acc);text-align:center;color:var(--acc2);font-weight:700}
+.ord{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.ord .it{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:10px;padding:6px 10px;background:var(--bg)}
+.ord .it span{flex:1}
+.ord .it button{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;width:34px;height:30px;cursor:pointer}
+.ord.ok .it{border-color:var(--ok);background:var(--okbg)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.btn{font:inherit;font-size:15px;border:none;border-radius:10px;padding:7px 14px;cursor:pointer;background:var(--acc2);color:#fff}
+.btn.ghost{background:transparent;color:var(--acc2);border:1.5px solid var(--acc2)}
+.score{position:sticky;bottom:10px;margin:16px auto 0;max-width:420px;background:var(--card);border:1.5px solid var(--acc2);border-radius:999px;padding:6px 14px;text-align:center;font-weight:700;box-shadow:0 4px 14px #0002}
+.bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:4px}
+.bar i{display:block;height:100%;background:var(--acc2);width:0;transition:width .3s}
+.home .lesson{display:block;text-decoration:none;color:inherit}
+.home .lesson:hover{border-color:var(--acc)}
+.foot{text-align:center;color:var(--mut);font-size:13px;margin-top:24px}
+.tag{display:inline-block;font-size:13px;background:var(--soft2);color:var(--acc2);border-radius:999px;padding:1px 9px;margin-inline-start:4px}
+</style>
+</head>
+<body>
+<header><div class="in">
+ <h1>لغتي ثاني متوسط · الوحدة الأولى: تقنيات</h1>
+ <p>الأهم فقط من الكتاب: النصوص، والهمزة المتوسطة، والظروف، والجملة الاسمية المنفية، والفاعل. بعد كل جزء أسئلة سريعة.</p>
+</div></header>
+<nav class="tabs" id="tabs">
+ <a href="#home" data-v="home">البداية</a>
+ <a href="#l1" data-v="l1">النصوص</a>
+ <a href="#l2" data-v="l2">الرسم الإملائي</a>
+ <a href="#l3" data-v="l3">الظروف</a>
+ <a href="#l4" data-v="l4">النفي</a>
+ <a href="#l5" data-v="l5">الفاعل</a>
+ <a href="#test" data-v="test">اختبار تجريبي</a>
+</nav>
+<main>
+
+<section class="view" id="v-home"><div class="home">
+ <div class="card">
+  <h2>كيف تذاكر؟</h2>
+  <ol>
+   <li>اقرأ القاعدة ومثالها، ثم غطّها وقلها بكلامك.</li>
+   <li>اقلب البطاقات، ثم حل الأسئلة السريعة.</li>
+   <li>إذا أخطأت ارجع للقاعدة وأعد السؤال.</li>
+   <li>في آخر يوم حل الاختبار التجريبي (من نموذج اختبار الكتاب).</li>
+  </ol>
+ </div>
+ <a class="card lesson" href="#l1"><h2>النصوص</h2><div class="big">رسّام القلب، التلفاز، قصيدة تقنيّ، القصة والمقابلة</div><div class="bar"><i id="pb-l1"></i></div></a>
+ <a class="card lesson" href="#l2"><h2>الرسم الإملائي</h2><div class="big">الهمزة المتوسطة على الياء، والهمزة المتوسطة على السطر</div><div class="bar"><i id="pb-l2"></i></div></a>
+ <a class="card lesson" href="#l3"><h2>الصنف اللغوي</h2><div class="big">ظرف الزمان وظرف المكان</div><div class="bar"><i id="pb-l3"></i></div></a>
+ <a class="card lesson" href="#l4"><h2>الأسلوب اللغوي</h2><div class="big">الجملة الاسمية المنفية: ليس، لا النافية للجنس، ما</div><div class="bar"><i id="pb-l4"></i></div></a>
+ <a class="card lesson" href="#l5"><h2>الوظيفة النحوية</h2><div class="big">الفاعل: أنواعه وعلامات رفعه</div><div class="bar"><i id="pb-l5"></i></div></a>
+ <a class="card lesson" href="#test"><h2>اختبار تجريبي</h2><div class="big">نص (اللغة العربية والذكاء الاصطناعي) وأسئلة من كل الوحدة</div><div class="bar"><i id="pb-test"></i></div></a>
+ <div class="row" style="justify-content:center"><button class="btn ghost" id="reset">ابدأ من جديد (مسح الإجابات)</button></div>
+</div></section>
+
+<section class="view" id="v-l1">
+ <div class="card">
+  <h2>الفهم القرائي: رسّام القلب</h2>
+  <div class="pts">
+   <div class="pt"><b class="k">الفكرة:</b> القلب يكتب «رسالة» ليست كلمات، بل خطوطًا متعرجة تسمى <b>رسم القلب</b>، تعطي الطبيب صورة واضحة لحالة القلب وتشخيص ما به من أمراض.</div>
+   <div class="pt"><b class="k">لماذا يُرسم؟</b> انقباض أي عضلة يسبب شحنة كهربائية صغيرة، والقلب عضلة، فقاس العلماء التيار الذي يسببه انقباض القلب أثناء ضرباته.</div>
+   <div class="pt"><b class="k">والر:</b> صنع آلة فيها عمود من الزئبق، لكن تسجيلها ليس دقيقًا، والآلة غير عملية.</div>
+   <div class="pt"><b class="k">أينتهوفن (هولندا، أوائل القرن العشرين):</b> صنع جهاز الجلفانومتر: خيط رفيع من الكوارتز مغطى بطبقة من الفضة بين قطبي مغناطيس، يتذبذب مع أي تيار كهربائي ضئيل.</div>
+   <div class="pt"><b class="k">بعد ذلك:</b> أول جهاز (١٩٠٣م) كان ضخمًا، ثم صغر حتى صار يحمل إلى جانب سرير المريض. ورسّام القلب أساس الدراسة العلمية لأمراض القلب.</div>
+  </div>
+  <table class="t">
+   <tr><th>الكلمة</th><th>معناها في الكتاب</th></tr>
+   <tr><td>التشخيص</td><td>تعرّف نوع المرض ببعض الأعراض المميزة</td></tr>
+   <tr><td>الانقباض</td><td>تقلص عضلات القلب لدفع الدم داخل الشرايين</td></tr>
+   <tr><td>العضو الحيوي</td><td>جزء مهم من جسم الإنسان</td></tr>
+   <tr><td>الأمراض الجرثومية</td><td>ما ينتقل عن طريق العدوى</td></tr>
+   <tr><td>أومأ</td><td>مرادفها: أشار</td></tr>
+   <tr><td>معمل</td><td>جمعها: معامل</td></tr>
+   <tr><td>طرائق</td><td>مفردها: طريقة</td></tr>
+   <tr><td>يسوءه</td><td>ضدها: يسرّه</td></tr>
+  </table>
+  <h2>استراتيجية القراءة: التلفاز</h2>
+  <div class="pts">
+   <div class="pt"><b class="k">الخطوة الأولى للقراءة المتعمقة:</b> نحدد لكل فقرة <b>الجملة المفتاحية</b> و<b>موضوعها</b>، ثم نلخص الأفكار الرئيسة (شجرة الذاكرة).</div>
+   <div class="pt"><b class="k">ف١:</b> التلفاز من أبرز ما ابتدعه الإنسان المعاصر: صغير بحجمه، كبير بمدلوله.</div>
+   <div class="pt"><b class="k">ف٢:</b> فيه عالم: الملاعب والمسارح والأنباء والعلوم والفنون، وأوقات للأطفال، وهم لا يستطيعون التمييز بين الواقعي والخيالي.</div>
+   <div class="pt"><b class="k">ف٣:</b> التلفاز مصدر فائدة وتسلية، لكن إياك أن تلهو به على حساب واجباتك اليومية؛ لئلا يكون مضيعة لوقتك وطاقتك.</div>
+  </div>
+  <h2>التحليل الأدبي: قصيدة (تقنيّ)</h2>
+  <div class="pts">
+   <div class="pt"><b class="k">الشاعر:</b> سعد بن سعيد الرفاعي، أديب سعودي معاصر، مهتم بأدب الطفل.</div>
+   <div class="pt"><b class="k">يحث الشاعر على:</b> استخدام التقنية (وأحاذر سوء استعمالِ · لا تتبع إفك الضُّلّالِ). <b class="k">النص ينتمي إلى:</b> العصر الحديث.</div>
+   <div class="pt"><b class="k">إضاءة:</b> (التقنية) مصطلح معرّب من مصطلح (تكنولوجيا).</div>
+  </div>
+  <h2>الكتابة والتحدث</h2>
+  <div class="pts">
+   <div class="pt"><b class="k">القصة:</b> حكاية أدبية نثرية حقيقية أو خيالية تدور حول حدث أو أحداث تصل إلى عقدة تنتهي بحل.</div>
+   <div class="pt"><b class="k">عناصرها:</b> الشخصيات، الزمان، المكان، الأحداث وتفاعلها، الفكرة. (مثال الكتاب: قصة «قيمة التواضع»: المصباح اغترّ بنفسه فأطفأه الهواء، فعرف قيمة التواضع.)</div>
+   <div class="pt"><b class="k">المقابلة:</b> محاور يسأل وضيف يجيب؛ تبدأ بالتحية والترحيب بالضيف، ثم أسئلة واضحة عن موضوع اللقاء.</div>
+  </div>
+ </div>
+ <div class="card"><h3>بطاقات (اضغط البطاقة)</h3><div class="flips" data-flips="l1"></div></div>
+ <div class="card"><h3>أسئلة سريعة</h3><div data-quiz="l1"></div></div>
+</section>
+
+<section class="view" id="v-l2">
+ <div class="card">
+  <h2>الهمزة المتوسطة</h2>
+  <div class="pts">
+   <div class="pt"><b class="k">القاعدة:</b> ننظر إلى حركة الهمزة وحركة الحرف الذي قبلها، ونكتبها على الحرف المناسب للحركة الأقوى.</div>
+   <div class="pt"><b class="k">ترتيب القوة:</b> الكسرة (تناسبها الياء) ← الضمة (الواو) ← الفتحة (الألف) ← السكون (لا يناسبه حرف).</div>
+  </div>
+  <h3>تُكتب على ياء (نبرة) إذا كانت:</h3>
+  <table class="t">
+   <tr><th>حالتها</th><th>مثال</th></tr>
+   <tr><td>مكسورة بعد كسر أو ضم أو فتح أو سكون</td><td>مبادِئه، سُئِل، أوائِل، وظائِف، طرائِق</td></tr>
+   <tr><td>مضمومة بعد كسر</td><td>يبتدِئون</td></tr>
+   <tr><td>مفتوحة بعد كسر</td><td>رِئَة (الرئة)</td></tr>
+   <tr><td>ساكنة بعد كسر</td><td>الزِّئْبق</td></tr>
+  </table>
+  <div class="pts">
+   <div class="pt"><b class="k">انتبه:</b> الهمزة المتوسطة المكسورة لا ننظر إلى حركة الحرف الذي قبلها، وتكتب على ياء غير منقوطة (نبرة).</div>
+   <div class="pt"><b class="k">مشيئة وما شابهها:</b> همزة مفتوحة قبلها ياء ساكنة قبلها كسرة، فتكتب على نبرة.</div>
+   <div class="pt"><b class="k">على الواو وعلى الألف (من نص رسّام القلب):</b> المؤلمة، مأمونة، كفاءة.</div>
+  </div>
+  <h3>تُكتب مفردة على السطر</h3>
+  <div class="pts">
+   <div class="pt">إذا كانت <b>مفتوحة</b> وقبلها <b>ألف مد</b> أو <b>واو مد</b> ساكنة: قراءة، يسوءه، مروءة.</div>
+   <div class="pt"><b class="k">انتبه:</b> (هيأة) تكتب على الألف حسب قاعدة الأقوى، فهي همزة متوسطة مفتوحة قبلها ساكن.</div>
+  </div>
+  <h2>الرسم الكتابي</h2>
+  <div class="pts">
+   <div class="pt">رسم حرفي (ن، ي) منفردين ومتصلين بخط الرقعة: (إحسان، مؤمنون، يقين) تنتهي بحرف النون · (القاضي، نقي، عنزي) تنتهي بحرف الياء.</div>
+  </div>
+ </div>
+ <div class="card"><h3>بطاقات (اضغط البطاقة)</h3><div class="flips" data-flips="l2"></div></div>
+ <div class="card"><h3>أسئلة سريعة</h3><div data-quiz="l2"></div></div>
+</section>
+
+<section class="view" id="v-l3">
+ <div class="card">
+  <h2>ظرف الزمان وظرف المكان</h2>
+  <div class="pts">
+   <div class="pt"><b class="k">الظرف (المفعول فيه):</b> اسم منصوب على الظرفية يبين زمان الفعل أو مكانه، ويتضمن معنى (في).</div>
+   <div class="pt"><b class="k">ظرف الزمان:</b> اسم منصوب على الظرفية دال على زمان حدوث الفعل، يتضمن معنى (في): ليلًا، صيفًا، شتاءً، نهارًا، اليومَ، الآنَ.</div>
+   <div class="pt"><b class="k">ظرف المكان:</b> اسم منصوب على الظرفية دال على مكان حدوث الفعل، يتضمن معنى (في): وسطَ، أمامَ، شمالًا، خلفَ، فوقَ، بينَ.</div>
+   <div class="pt"><b class="k">من أمثلة الكتاب:</b> توجد <b>اليومَ</b> أنواع صغيرة من أجهزة رسم القلب (زمان) · يُصنع الجلفانومتر من خيط رفيع <b>فوقَه</b> طبقة من الفضة (مكان) · يوضع الجلفانومتر <b>بينَ</b> قطبي مغناطيس (مكان) · لا يُستغنى <b>الآنَ</b> عن رسّام القلب (زمان).</div>
+   <div class="pt"><b class="k">انتبه:</b> «اليومُ جميلٌ»: (اليوم) هنا ليس ظرفًا، بل مبتدأ مرفوع.</div>
+  </div>
+ </div>
+ <div class="card"><h3>بطاقات (اضغط البطاقة)</h3><div class="flips" data-flips="l3"></div></div>
+ <div class="card"><h3>أسئلة سريعة</h3><div data-quiz="l3"></div></div>
+</section>
+
+<section class="view" id="v-l4">
+ <div class="card">
+  <h2>الجملة الاسمية المنفية</h2>
+  <table class="t">
+   <tr><th>أداة النفي</th><th>عملها</th><th>مثال</th></tr>
+   <tr><td><b>ليس</b></td><td>فعل ناسخ من أخوات كان: ترفع المبتدأ اسمًا لها، وتنصب الخبر خبرًا لها</td><td>هذا التسجيلُ ليسَ دقيقًا</td></tr>
+   <tr><td><b>لا النافية للجنس</b></td><td>تنصب المبتدأ اسمًا لها، وترفع الخبر خبرًا لها (تنفي الخبر عن الجنس كله)</td><td>لا مخترعَ خاسرٌ</td></tr>
+   <tr><td><b>ما</b></td><td>تنفي الجملة الاسمية وتعمل عمل ليس</td><td>ما التلفازُ نهايةً للاكتشافات العلمية</td></tr>
+  </table>
+  <div class="pts">
+   <div class="pt"><b class="k">معاني (ما):</b> موصولة بمعنى الذي، نافية، تعجبية (ما أجملَ!)، استفهامية (ما اسمك؟). النافية فقط هي أداة النفي.</div>
+   <div class="pt"><b class="k">تذكر:</b> ليس: اسمها مرفوع وخبرها منصوب · لا النافية للجنس: اسمها منصوب وخبرها مرفوع.</div>
+   <div class="pt"><b class="k">إضاءة:</b> التمني والاستفهام والأمر والنداء أساليب طلبية (يُطلب بها أداء شيء ما)، أما النفي فجملة خبرية.</div>
+  </div>
+ </div>
+ <div class="card"><h3>بطاقات (اضغط البطاقة)</h3><div class="flips" data-flips="l4"></div></div>
+ <div class="card"><h3>أسئلة سريعة</h3><div data-quiz="l4"></div></div>
+</section>
+
+<section class="view" id="v-l5">
+ <div class="card">
+  <h2>الفاعل</h2>
+  <div class="pts">
+   <div class="pt"><b class="k">تعريفه:</b> اسم مرفوع يأتي بعد فعل مبني للمعلوم، ويدل على من قام بالفعل.</div>
+  </div>
+  <h3>أنواعه</h3>
+  <table class="t">
+   <tr><th>النوع</th><th>مثال</th></tr>
+   <tr><td>اسم ظاهر</td><td>طلعَ النورُ · ألّف الجزريُّ كتابًا</td></tr>
+   <tr><td>ضمير بارز (متصل)</td><td>نحن فهِمْنا · العلماء يكتشفون الخلل (واو الجماعة)</td></tr>
+   <tr><td>ضمير مستتر</td><td>طارقٌ فهِمَ (هو) · أحمد نجح (هو)</td></tr>
+  </table>
+  <h3>علامات رفعه</h3>
+  <table class="t">
+   <tr><th>العلامة</th><th>متى؟</th></tr>
+   <tr><td>الضمة</td><td>المفرد، جمع التكسير، جمع المؤنث السالم</td></tr>
+   <tr><td>الألف</td><td>المثنى (نجح الطالبان)</td></tr>
+   <tr><td>الواو</td><td>جمع المذكر السالم (نجح المعلمون) والأسماء الخمسة (جاء أبوك، حضر أخوك)</td></tr>
+  </table>
+  <div class="pts">
+   <div class="pt"><b class="k">المستتر جائز أو واجب:</b> ذهب الفلاحُ إلى الحقل وزرع أرضه: (زرع) فاعله مستتر جوازًا تقديره (هو)، لأنه يجوز أن يحل محله الاسم الظاهر (زرع الفلاحُ). أما (نستذكر الدرس) ففاعله مستتر وجوبًا (نحن)، لأنه لا يحل محله الاسم الظاهر.</div>
+   <div class="pt"><b class="k">الفاعل المؤنث:</b> تلحق الفعلَ الماضي تاءٌ ساكنة في آخره (قالتْ)، والفعلَ المضارع تاءٌ متحركة في أوله (تقولُ).</div>
+   <div class="pt"><b class="k">تصويب من الكتاب:</b> «استفاد الممرضة» صوابها: استفادت الممرضة · «قفزت الطب» صوابها: قفز الطب.</div>
+  </div>
+ </div>
+ <div class="card"><h3>بطاقات (اضغط البطاقة)</h3><div class="flips" data-flips="l5"></div></div>
+ <div class="card"><h3>أسئلة سريعة</h3><div data-quiz="l5"></div></div>
+</section>
+
+<section class="view" id="v-test">
+ <div class="card">
+  <h2>اختبار تجريبي</h2>
+  <div class="pts">
+   <div class="pt"><b class="k">من نص نموذج الاختبار (اللغة العربية والذكاء الاصطناعي):</b> يحتفي العالم في الثامن عشر من ديسمبر من كل عام باليوم العالمي للغة العربية، لأنه اليوم الذي أصدرت فيه الجمعية العامة للأمم المتحدة عام ١٩٧٣م قرارًا بإدخال اللغة العربية ضمن اللغات الرسمية. وفي عام ٢٠١٩م جاء الاحتفاء تحت عنوان (اللغة العربية والذكاء الاصطناعي).</div>
+  </div>
+  <div class="big">حل بدون ما ترجع للبطاقات. بعد كل إجابة يظهر التوضيح.</div>
+  <div data-quiz="test"></div>
+ </div>
+</section>
+
+<div class="score" id="score">أنجزت ٠ من ٠</div>
+<div class="foot">من كتاب لغتي الخالدة · الصف الثاني المتوسط · الفصل الدراسي الأول · الوحدة الأولى</div>
+</main>
+
+<script>
+(function(){
+var AR=function(s){return String(s).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]})};
+var VOC={
+ l1:[['التشخيص','تعرّف نوع المرض ببعض الأعراض المميزة'],['الانقباض','تقلص عضلات القلب لدفع الدم داخل الشرايين'],['العضو الحيوي','جزء مهم من جسم الإنسان'],['الأمراض الجرثومية','ما ينتقل عن طريق العدوى'],['الجلفانومتر','آلة تستخدم لإظهار أي تيار كهربائي'],['أومأ','مرادفها: أشار'],['طرائق','مفردها: طريقة'],['يسوءه','ضدها: يسرّه'],['القصة','حكاية أدبية نثرية حقيقية أو خيالية تصل إلى عقدة تنتهي بحل'],['التقنية','مصطلح معرّب من (تكنولوجيا)']],
+ l2:[['ترتيب قوة الحركات','الكسرة ثم الضمة ثم الفتحة ثم السكون'],['الكسرة','يناسبها الياء (النبرة)'],['الضمة','يناسبها الواو'],['الفتحة','يناسبها الألف'],['الهمزة المكسورة','على نبرة دائمًا، لا ننظر لما قبلها'],['قراءة، مروءة','مفتوحة بعد ألف أو واو مد: على السطر'],['هيأة','على الألف حسب قاعدة الأقوى']],
+ l3:[['ظرف الزمان','منصوب على الظرفية، يدل على زمان الفعل، يتضمن معنى (في)'],['ظرف المكان','منصوب على الظرفية، يدل على مكان الفعل، يتضمن معنى (في)'],['ظروف زمان','ليلًا، صيفًا، شتاءً، نهارًا، اليوم، الآن'],['ظروف مكان','وسط، أمام، شمالًا، خلف، فوق، بين'],['اليومُ جميلٌ','اليوم هنا مبتدأ، ليس ظرفًا']],
+ l4:[['ليس','فعل ناسخ: اسمها مرفوع وخبرها منصوب'],['لا النافية للجنس','اسمها منصوب وخبرها مرفوع'],['ما النافية','تعمل عمل ليس'],['معاني ما','موصولة، نافية، تعجبية، استفهامية'],['الأساليب الطلبية','التمني، الاستفهام، الأمر، النداء']],
+ l5:[['الفاعل','اسم مرفوع بعد فعل مبني للمعلوم، يدل على من فعل الفعل'],['أنواعه','اسم ظاهر، ضمير بارز، ضمير مستتر'],['المستتر جوازًا','يجوز أن يحل محله الاسم الظاهر'],['المستتر وجوبًا','لا يحل محله الاسم الظاهر'],['الألف','علامة رفع المثنى'],['الواو','علامة رفع جمع المذكر السالم والأسماء الخمسة'],['الضمة','المفرد وجمع التكسير وجمع المؤنث السالم'],['الفاعل المؤنث','تاء ساكنة آخر الماضي، تاء متحركة أول المضارع']]
+};
+var Q={
+ l1:[
+  {t:'mcq',q:'يسمى خط القلب المتعرج الذي يقرؤه الطبيب:',o:['رسم القلب','نبض القلب','صوت القلب','ضغط الدم'],a:0,why:'تلك الرسالة التي تسمى رسم القلب تعطي الطبيب صورة واضحة لحالة القلب.'},
+  {t:'mcq',q:'يُرسم القلب كهربائيًا لأن:',o:['انقباض العضلة يسبب شحنة كهربائية صغيرة','القلب يصدر صوتًا','الدم يحمل الكهرباء','الطبيب يضع فيه تيارًا'],a:0,why:'القلب عضلة، وانقباض أي عضلة يسبب شحنة كهربائية صغيرة.'},
+  {t:'mcq',q:'صنع أينتهوفن جهازًا اسمه:',o:['الجلفانومتر','الترمومتر','البارومتر','الميكروسكوب'],a:0,why:'الجلفانومتر آلة تستخدم لإظهار أي تيار كهربائي.'},
+  {t:'tf',q:'آلة (والر) كانت دقيقة وعملية.',a:false,why:'تسجيلها ليس دقيقًا، والآلة غير عملية.'},
+  {t:'mcq',q:'مرادف (أومأ):',o:['أشار','مدّ يده','تحدث إليه','نظر'],a:0,why:'أومأ: أشار.'},
+  {t:'mcq',q:'جمع (معمل):',o:['معامل','معاملات','معملان','عمّال'],a:0,why:'جمع معمل: معامل.'},
+  {t:'mcq',q:'ضد (يسوءه):',o:['يسرّه','يغضبه','يضحكه','يحزنه'],a:0,why:'ضد يسوءه: يسرّه.'},
+  {t:'mcq',q:'(تقلص عضلات القلب لدفع الدم داخل الشرايين) معنى:',o:['الانقباض','التشخيص','العضو الحيوي','الأمراض الجرثومية'],a:0,why:'هذا معنى الانقباض.'},
+  {t:'mcq',q:'الخطوة الأولى للقراءة المتعمقة أن نحدد لكل فقرة:',o:['الجملة المفتاحية وموضوعها','عدد كلماتها','أصعب كلمة فيها','اسم الكاتب'],a:0,why:'نملأ جدول: رقم الفقرة، الجملة المفتاحية، موضوعها.'},
+  {t:'tf',q:'يحذرنا نص (التلفاز) من أن نلهو به على حساب واجباتنا اليومية.',a:true,why:'لئلا يكون ذلك مضيعة لوقتك وطاقتك.'},
+  {t:'mcq',q:'يحث الشاعر في قصيدة (تقنيّ) على:',o:['استخدام التقنية','الابتعاد عن التقنية','ترك الدراسة','السفر'],a:0,why:'مع الحذر من سوء استعمالها.'},
+  {t:'mcq',q:'قصيدة (تقنيّ) تنتمي إلى:',o:['العصر الحديث','العصر القديم','العصر الجاهلي','العصر العباسي'],a:0,why:'الشاعر سعد الرفاعي أديب سعودي معاصر.'},
+  {t:'mcq',q:'من عناصر القصة:',o:['الشخصيات والزمان والمكان والأحداث والفكرة','المقدمة والخاتمة فقط','القافية والوزن','العنوان فقط'],a:0,why:'هذه عناصر القصة كما في الكتاب.'}
+ ],
+ l2:[
+  {t:'mcq',q:'أقوى الحركات:',o:['الكسرة','الضمة','الفتحة','السكون'],a:0,why:'الترتيب: الكسرة ثم الضمة ثم الفتحة ثم السكون.'},
+  {t:'mcq',q:'الحرف الذي يناسب الضمة:',o:['الواو','الياء','الألف','لا شيء'],a:0,why:'الكسرة للياء، والضمة للواو، والفتحة للألف.'},
+  {t:'mcq',q:'كُتبت الهمزة في (مبادِئه) على نبرة لأن:',o:['الهمزة مكسورة','ما قبلها مضموم','ما قبلها ساكن','الهمزة مفتوحة'],a:0,why:'الهمزة المكسورة تكتب على نبرة.'},
+  {t:'mcq',q:'كُتبت الهمزة في (يبتدِئون) على نبرة لأنها:',o:['مضمومة بعد كسر','مفتوحة بعد فتح','ساكنة بعد ضم','مضمومة بعد ضم'],a:0,why:'الكسرة أقوى من الضمة، فتكتب على الياء.'},
+  {t:'mcq',q:'الهمزة في (الرِّئَة):',o:['مفتوحة بعد كسر فتكتب على نبرة','مفتوحة بعد فتح فتكتب على ألف','ساكنة فتكتب على السطر','مضمومة فتكتب على واو'],a:0,why:'الكسرة أقوى من الفتحة.'},
+  {t:'mcq',q:'الهمزة في (سُئِل) كتبت على نبرة لأنها:',o:['مكسورة بعد ضم','مضمومة بعد ضم','مفتوحة بعد ضم','ساكنة بعد ضم'],a:0,why:'الهمزة مكسورة، والكسرة أقوى.'},
+  {t:'mcq',q:'الهمزة في (الزِّئْبق):',o:['ساكنة بعد كسر فتكتب على نبرة','ساكنة بعد فتح فتكتب على ألف','مفتوحة فتكتب على ألف','على السطر'],a:0,why:'الكسرة أقوى من السكون.'},
+  {t:'fill',q:'اكتب الكلمة صحيحة: نحتاج إلى ____ الكتب كل يوم.',bank:['قراءة','قرائة','قرأة'],a:0,why:'همزة مفتوحة بعد ألف مد، فتكتب على السطر.'},
+  {t:'fill',q:'اكتب الكلمة صحيحة: من صفات الرجل الكريم ال____.',bank:['مروءة','مروؤة','مروئة'],a:0,why:'همزة مفتوحة بعد واو مد، فتكتب على السطر.'},
+  {t:'mcq',q:'كُتبت الهمزة في (مشيئة) على نبرة لأنها:',o:['مفتوحة قبلها ياء ساكنة قبلها كسرة','مضمومة بعد ضم','ساكنة بعد فتح','في أول الكلمة'],a:0,why:'هكذا وضّح الكتاب في (أعلم أن).'},
+  {t:'tf',q:'(هيأة) كتبت همزتها على الألف حسب قاعدة الأقوى.',a:true,why:'همزة متوسطة مفتوحة قبلها ساكن، والفتحة أقوى من السكون.'},
+  {t:'mcq',q:'الكلمة التي همزتها على واو:',o:['المؤلمة','وظائف','الرئة','كفاءة'],a:0,why:'المؤْلمة: همزة ساكنة بعد ضم، والضمة أقوى.'}
+ ],
+ l3:[
+  {t:'mcq',q:'ظرف الزمان اسم منصوب يدل على:',o:['زمان حدوث الفعل','مكان حدوث الفعل','من قام بالفعل','من وقع عليه الفعل'],a:0,why:'ويتضمن معنى (في).'},
+  {t:'mcq',q:'كل الظرف يتضمن معنى حرف:',o:['في','من','إلى','على'],a:0,why:'ظرفا الزمان والمكان يتضمنان معنى (في).'},
+  {t:'mcq',q:'أي الكلمات ظرف زمان؟',o:['صيفًا','أمام','خلف','شمالًا'],a:0,why:'صيفًا تدل على زمن.'},
+  {t:'mcq',q:'أي الكلمات ظرف مكان؟',o:['وسط','ليلًا','شتاءً','نهارًا'],a:0,why:'وسط تدل على مكان.'},
+  {t:'mcq',q:'(يوضع الجلفانومتر بين قطبي مغناطيس) كلمة (بين):',o:['ظرف مكان','ظرف زمان','فاعل','مبتدأ'],a:0,why:'تدل على مكان حدوث الفعل.'},
+  {t:'mcq',q:'(لا يُستغنى الآن عن رسام القلب) كلمة (الآن):',o:['ظرف زمان','ظرف مكان','فاعل','خبر'],a:0,why:'تدل على زمن حدوث الفعل.'},
+  {t:'mcq',q:'(يصنع الجلفانومتر من خيط رفيع فوقه طبقة من الفضة) كلمة (فوق):',o:['ظرف مكان','ظرف زمان','اسم ليس','مفعول به'],a:0,why:'تدل على المكان.'},
+  {t:'tf',q:'في جملة (اليومُ جميلٌ) كلمة (اليوم) ظرف زمان.',a:false,why:'هنا (اليوم) مبتدأ مرفوع.'},
+  {t:'tf',q:'في جملة (توجد اليومَ أنواع صغيرة من أجهزة رسم القلب) كلمة (اليوم) ظرف زمان.',a:true,why:'تدل على زمن حدوث الفعل، وتتضمن معنى (في).'},
+  {t:'mcq',q:'حالة الظرف الإعرابية:',o:['منصوب','مرفوع','مجرور','مجزوم'],a:0,why:'اسم منصوب على الظرفية.'}
+ ],
+ l4:[
+  {t:'mcq',q:'(ليس) من أخوات:',o:['كان','إنّ','لا النافية للجنس','ما'],a:0,why:'ليس فعل ناسخ من أخوات كان.'},
+  {t:'mcq',q:'(ليس) ترفع المبتدأ وتنصب الخبر. اسمها:',o:['مرفوع','منصوب','مجرور','مجزوم'],a:0,why:'يُسمى المبتدأ اسمها ويكون مرفوعًا.'},
+  {t:'mcq',q:'(هذا التسجيلُ ليسَ دقيقًا) كلمة (دقيقًا):',o:['خبر ليس منصوب','اسم ليس مرفوع','فاعل','ظرف'],a:0,why:'ليس تنصب الخبر.'},
+  {t:'mcq',q:'(لا) النافية للجنس:',o:['تنصب اسمها وترفع خبرها','ترفع اسمها وتنصب خبرها','ترفع الاثنين','لا تعمل'],a:0,why:'كما في: لا مخترعَ خاسرٌ.'},
+  {t:'mcq',q:'(لا مخترعَ خاسرٌ) كلمة (مخترعَ):',o:['اسم لا منصوب','خبر لا مرفوع','فاعل','مبتدأ مرفوع'],a:0,why:'لا النافية للجنس تنصب المبتدأ ويسمى اسمها.'},
+  {t:'mcq',q:'(ما) النافية في الجملة الاسمية:',o:['تعمل عمل ليس','تعمل عمل لا النافية للجنس','لا تعمل أبدًا','تجزم'],a:0,why:'ما نافية وتعمل عمل ليس.'},
+  {t:'mcq',q:'(ما أجملَ التقنية!) نوع (ما):',o:['تعجبية','نافية','استفهامية','موصولة'],a:0,why:'تفيد التعجب.'},
+  {t:'mcq',q:'(ما التلفازُ نهايةً للاكتشافات العلمية) نوع (ما):',o:['نافية','تعجبية','استفهامية','موصولة'],a:0,why:'تنفي أن يكون التلفاز نهاية الاكتشافات.'},
+  {t:'tf',q:'خبر (لا) النافية للجنس منصوب.',a:false,why:'خبرها مرفوع، واسمها هو المنصوب.'},
+  {t:'mcq',q:'أي الأساليب الآتية ليس طلبيًا؟',o:['النفي','التمني','الاستفهام','النداء'],a:0,why:'التمني والاستفهام والأمر والنداء أساليب طلبية، والنفي جملة خبرية.'}
+ ],
+ l5:[
+  {t:'mcq',q:'الفاعل اسم:',o:['مرفوع','منصوب','مجرور','مجزوم'],a:0,why:'اسم مرفوع يأتي بعد الفعل المبني للمعلوم.'},
+  {t:'mcq',q:'(استخدم الإنسانُ عربة الخيل في الانتقال) الفاعل:',o:['الإنسان','استخدم','عربة','الانتقال'],a:0,why:'الإنسان هو من قام بالفعل.'},
+  {t:'mcq',q:'(العلماءُ يكتشفون الخلل) الفاعل:',o:['واو الجماعة','العلماء','الخلل','يكتشف'],a:0,why:'العلماء مبتدأ، والفاعل ضمير متصل (واو الجماعة).'},
+  {t:'mcq',q:'(أحمد نجح) نوع الفاعل:',o:['ضمير مستتر تقديره هو','اسم ظاهر','ضمير متصل','لا يوجد فاعل'],a:0,why:'أحمد مبتدأ، والفاعل مستتر (هو).'},
+  {t:'mcq',q:'(نستذكر الدرس) الفاعل:',o:['ضمير مستتر وجوبًا تقديره نحن','ضمير مستتر جوازًا','اسم ظاهر','الدرس'],a:0,why:'لا يحل محله الاسم الظاهر، فاستتاره واجب.'},
+  {t:'mcq',q:'علامة رفع الفاعل في (نجح الطالبان):',o:['الألف','الواو','الضمة','الياء'],a:0,why:'المثنى يرفع بالألف.'},
+  {t:'mcq',q:'علامة رفع الفاعل في (اكتشف المصريون طريقة صنع العجلة):',o:['الواو','الألف','الضمة','الياء'],a:0,why:'جمع مذكر سالم يرفع بالواو.'},
+  {t:'mcq',q:'علامة رفع الفاعل في (دخلت تحسيناتٌ كثيرة على رسام القلب):',o:['الضمة','الواو','الألف','الفتحة'],a:0,why:'جمع المؤنث السالم يرفع بالضمة.'},
+  {t:'fill',q:'اختر الصحيح: حضرَ ____ مبكرًا.',bank:['أخوك','أخاك','أخيك'],a:0,why:'فاعل من الأسماء الخمسة يرفع بالواو.'},
+  {t:'fill',q:'صوّب: ____ الممرضة من الدورة.',bank:['استفادت','استفاد','تستفيدون'],a:0,why:'الفاعل مؤنث، فتلحق الماضي تاء التأنيث الساكنة.'},
+  {t:'fill',q:'صوّب: ____ الطبُّ قفزات كبيرة.',bank:['قفز','قفزت','قفزوا'],a:0,why:'الفاعل (الطب) مذكر، فلا تلحق الفعل تاء التأنيث.'},
+  {t:'tf',q:'(إنّ التلفازَ مصدرُ الفائدة) كلمة (التلفاز) فاعل.',a:false,why:'لم يسبقها فعل، فهي اسم إنّ.'}
+ ],
+ test:[
+  {t:'mcq',q:'اليوم العالمي للغة العربية يوافق:',o:['١٨ ديسمبر من كل عام','٨ ديسمبر من كل عام','١٨ ديسمبر ١٩٧٣م فقط','١٨ ديسمبر ٢٠١٩م فقط'],a:0,why:'يحتفي العالم في الثامن عشر من ديسمبر من كل عام.'},
+  {t:'mcq',q:'الذكاء الاصطناعي يعني:',o:['صنع أنظمة تحاكي وظائف العقل البشري','استخدام الذكاء في الصناعة','معالجة اللغة آليًا','استخدام الحاسب في تعليم اللغة'],a:0,why:'صنع أنظمة ذكية قادرة على محاكاة الوظائف الذهنية التي يقوم بها الإنسان.'},
+  {t:'mcq',q:'ليس من مبررات إدخال العربية في اللغات الرسمية أنها:',o:['لغة جميع الدول الأعضاء في اليونسكو','لغة القرآن الكريم','يتحدث بها أكثر من مليار ونصف','لها دور في حفظ حضارة الإنسان وثقافته'],a:0,why:'هي لغة ٢٢ دولة من الدول الأعضاء، لا جميعها.'},
+  {t:'mcq',q:'كُتبت همزة (وظائف) على نبرة لأنها:',o:['مكسورة','مضمومة','مفتوحة','ساكنة'],a:0,why:'الهمزة المكسورة تكتب على نبرة.'},
+  {t:'fill',q:'اكتب الكلمة صحيحة: كان يُعرف بالصدق والمـ____.',bank:['روءة','روؤة','روئة'],a:0,why:'مروءة: همزة مفتوحة بعد واو مد تكتب على السطر.'},
+  {t:'mcq',q:'الكلمة التي همزتها على نبرة:',o:['الرئة','مأمونة','المؤلمة','كفاءة'],a:0,why:'مفتوحة بعد كسر، والكسرة أقوى.'},
+  {t:'mcq',q:'(سافرنا ليلًا) كلمة (ليلًا):',o:['ظرف زمان','ظرف مكان','فاعل','خبر'],a:0,why:'تدل على زمن الفعل، بمعنى في الليل.'},
+  {t:'mcq',q:'(جلس الطالب أمام المعلم) كلمة (أمام):',o:['ظرف مكان','ظرف زمان','فاعل','اسم ليس'],a:0,why:'تدل على مكان الفعل.'},
+  {t:'mcq',q:'(الرسالةُ ليستْ مكونةً من كلمات) كلمة (مكونةً):',o:['خبر ليس منصوب','اسم ليس','فاعل','ظرف'],a:0,why:'ليس تنصب خبرها.'},
+  {t:'mcq',q:'(رسامُ القلب لا غنى عنه الآن) أداة النفي:',o:['لا النافية للجنس','ليس','ما','لم'],a:0,why:'(غنى) اسم لا النافية للجنس.'},
+  {t:'tf',q:'(ما) النافية تعمل عمل ليس.',a:true,why:'كما في: ما التلفازُ نهايةً للاكتشافات العلمية.'},
+  {t:'mcq',q:'(طلعَ النورُ) نوع الفاعل:',o:['اسم ظاهر','ضمير متصل','ضمير مستتر','لا يوجد'],a:0,why:'النور اسم ظاهر مرفوع.'},
+  {t:'mcq',q:'(نحن فهمْنا) الفاعل:',o:['نا: ضمير متصل','نحن','فهم','مستتر'],a:0,why:'نحن مبتدأ، والفاعل الضمير المتصل (نا).'},
+  {t:'fill',q:'اختر الصحيح: جاءَ ____ يسأل عنك.',bank:['أبوك','أباك','أبيك'],a:0,why:'فاعل من الأسماء الخمسة يرفع بالواو.'},
+  {t:'mcq',q:'الآلة المستخدمة لإظهار أي تيار كهربائي:',o:['الجلفانومتر','الترمومتر','البارومتر','التلفاز'],a:0,why:'من نص رسّام القلب.'},
+  {t:'mcq',q:'(التقنية) مصطلح معرّب من:',o:['تكنولوجيا','تلفزيون','إلكترونيات','حاسوب'],a:0,why:'من إضاءة قصيدة (تقنيّ).'}
+ ]
+};
+var KEY='a8-u1-v1',S={};try{S=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}upd()}
+function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e}
+function shuffle(a,seed){var b=a.slice(),s=seed||7;for(var i=b.length-1;i>0;i--){s=(s*9301+49297)%233280;var j=Math.floor(s/233280*(i+1));var t=b[i];b[i]=b[j];b[j]=t}return b}
+document.querySelectorAll('[data-flips]').forEach(function(box){
+ VOC[box.dataset.flips].forEach(function(v){var f=el('div','flip',v[0]);f.onclick=function(){var o=f.classList.toggle('open');f.innerHTML=o?'<div><b>'+v[0]+'</b><br>'+v[1]+'</div>':v[0]};box.appendChild(f)});
+});
+function mark(q,box,id,good){box.classList.add('done');S[id]=good?1:0;save()}
+document.querySelectorAll('[data-quiz]').forEach(function(box){
+ var set=box.dataset.quiz;
+ Q[set].forEach(function(q,i){
+  var id=set+'-'+i,d=el('div','q');
+  d.appendChild(el('div','qt','<span class="n">'+AR(i+1)+'</span>'+q.q.replace('____','<span class="blank">؟</span>')));
+  var why=el('div','why','');
+  if(q.t==='tf'||q.t==='mcq'||q.t==='fill'){
+   var opts=q.t==='tf'?['صح','خطأ']:(q.t==='mcq'?q.o:q.bank);
+   var ans=q.t==='tf'?(q.a?0:1):q.a;
+   var order=q.t==='tf'?[0,1]:shuffle(opts.map(function(_,k){return k}),i*13+set.length);
+   var w=el('div','opts');
+   order.forEach(function(k){
+    var b=el('button','',opts[k]);
+    b.onclick=function(){
+     if(d.classList.contains('done'))return;
+     var good=k===ans;
+     b.classList.add(good?'ok':'no');
+     w.children[order.indexOf(ans)].classList.add('ok');
+     if(q.t==='fill')d.querySelector('.blank').textContent=opts[ans];
+     why.innerHTML=(good?'<b style="color:var(--ok)">صح!</b> ':'<b style="color:var(--no)">الإجابة الصحيحة: '+opts[ans]+'.</b> ')+q.why;
+     mark(q,d,id,good);
+    };
+    w.appendChild(b);
+   });
+   d.appendChild(w);
+   if(S[id]!=null){d.classList.add('done');w.children[order.indexOf(ans)].classList.add('ok');if(q.t==='fill')d.querySelector('.blank').textContent=opts[ans];why.innerHTML=q.why}
+  }else if(q.t==='order'){
+   var cur=shuffle(q.items.map(function(_,k){return k}),i*31+5);
+   if(cur.join()===q.items.map(function(_,k){return k}).join())cur.reverse();
+   var o=el('div','ord');
+   function draw(){o.innerHTML='';cur.forEach(function(k,p){var it=el('div','it','<span>'+q.items[k]+'</span>');var up=el('button','','▲'),dn=el('button','','▼');up.onclick=function(){if(p>0){var t=cur[p-1];cur[p-1]=cur[p];cur[p]=t;draw()}};dn.onclick=function(){if(p<cur.length-1){var t=cur[p+1];cur[p+1]=cur[p];cur[p]=t;draw()}};it.appendChild(up);it.appendChild(dn);o.appendChild(it)})}
+   draw();d.appendChild(o);
+   var r=el('div','row'),cb=el('button','btn','تحقّق'),sb=el('button','btn ghost','اعرض الترتيب'),res=el('span','','');
+   cb.onclick=function(){var good=cur.every(function(k,p){return k===p});if(good){o.classList.add('ok');why.innerHTML='<b style="color:var(--ok)">صح!</b> '+q.why;mark(q,d,id,true)}else{var n=cur.filter(function(k,p){return k===p}).length;res.textContent='في مكانه الصحيح: '+AR(n)+' من '+AR(cur.length)+'. حاول مرة ثانية.'}};
+   sb.onclick=function(){cur=q.items.map(function(_,k){return k});draw();o.classList.add('ok');why.innerHTML=q.why;if(S[id]==null)mark(q,d,id,false)};
+   r.appendChild(cb);r.appendChild(sb);r.appendChild(res);d.appendChild(r);
+   if(S[id]!=null){cur=q.items.map(function(_,k){return k});draw();o.classList.add('ok');d.classList.add('done');why.innerHTML=q.why}
+  }
+  d.appendChild(why);box.appendChild(d);
+ });
+});
+var curV='home';
+function upd(){
+ ['l1','l2','l3','l4','l5','test'].forEach(function(s){var n=Q[s].length,a=0;for(var i=0;i<n;i++)if(S[s+'-'+i]!=null)a++;var b=document.getElementById('pb-'+s);if(b)b.style.width=(a/n*100)+'%'});
+ var sc=document.getElementById('score');
+ if(curV==='home'){var t=0,a=0,r=0;['l1','l2','l3','l4','l5','test'].forEach(function(s){Q[s].forEach(function(_,i){t++;if(S[s+'-'+i]!=null){a++;r+=S[s+'-'+i]}})});sc.textContent='الوحدة كلها: أنجزت '+AR(a)+' من '+AR(t)+' · صح '+AR(r);return}
+ var n=Q[curV].length,a2=0,r2=0;for(var i=0;i<n;i++)if(S[curV+'-'+i]!=null){a2++;r2+=S[curV+'-'+i]}
+ sc.textContent='أنجزت '+AR(a2)+' من '+AR(n)+' · صح '+AR(r2);
+}
+function route(){var v=(location.hash||'#home').slice(1);if(!document.getElementById('v-'+v))v='home';curV=v;
+ document.querySelectorAll('.view').forEach(function(x){x.classList.toggle('on',x.id==='v-'+v)});
+ document.querySelectorAll('#tabs a').forEach(function(a){a.classList.toggle('on',a.dataset.v===v)});
+ window.scrollTo(0,0);upd()}
+window.addEventListener('hashchange',route);
+var rb=document.getElementById('reset'),armed=false;rb.onclick=function(){if(!armed){armed=true;rb.textContent='اضغط مرة ثانية للتأكيد';setTimeout(function(){armed=false;rb.textContent='ابدأ من جديد (مسح الإجابات)'},4000);return}S={};save();location.reload()};
+route();
+})();
+</script>
+</body>
+</html>
