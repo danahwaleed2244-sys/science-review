@@ -67,6 +67,35 @@ table.t th{background:var(--soft2)}
 .foot{text-align:center;color:var(--mut);font-size:13px;margin-top:24px}
 .tag{display:inline-block;font-size:13px;background:var(--soft2);color:var(--acc2);border-radius:999px;padding:1px 9px;margin-inline-start:4px}
 </style>
+<style>
+.tk-g{margin:18px 0 6px;font-size:1.05em;color:var(--acc)}
+.tk{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0}
+.tk-b{display:inline-block;font-size:.78em;padding:2px 10px;border-radius:99px;background:var(--soft);color:var(--acc);font-weight:700;margin-left:6px;vertical-align:middle}
+.tk-b.ct{background:var(--acc);color:#fff}
+.tk-q{margin:8px 0;line-height:1.9}
+.tk-a{display:none;background:var(--soft2);border-radius:10px;padding:10px 12px;margin-top:8px;line-height:1.9}
+.tk-a.on{display:block;animation:tkin .35s ease}
+@keyframes tkin{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.tk-k{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.tk-k .btn{padding:6px 14px;font-size:.9em}
+.tk.ok{border-color:#2e9d5b}.tk.no{border-color:#d2554a}
+.dg{margin:14px 0}
+.dg svg{width:100%;max-width:560px;display:block;margin:6px auto;touch-action:manipulation}
+.dg svg text{font-family:inherit;pointer-events:none}
+.dg [data-p]{cursor:pointer;transition:filter .25s,opacity .25s,transform .25s}
+.dg [data-p]:hover{filter:brightness(1.12)}
+.dg [data-p].sel{filter:drop-shadow(0 0 6px #ffc400) drop-shadow(0 0 2px #ffc400);stroke:#ffc400;stroke-width:3}
+.dg.dim [data-p]:not(.sel){opacity:.45}
+.dg-info{background:var(--soft2);border-radius:12px;padding:10px 14px;min-height:64px;line-height:1.9}
+.dg-info b{color:var(--acc)}
+.dg-row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:8px 0}
+.dg-chips{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:6px 0}
+.dg-chips button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:4px 12px;font:inherit;font-size:.85em;cursor:pointer}
+.dg-chips button.sel{background:var(--acc);color:#fff;border-color:var(--acc)}
+@keyframes flow{to{stroke-dashoffset:-40}}
+.flow{stroke-dasharray:8 12;animation:flow 1.2s linear infinite}
+@media (prefers-reduced-motion:reduce){.flow{animation:none}}
+</style>
 </head>
 <body>
 <header><div class="in">
@@ -79,6 +108,8 @@ table.t th{background:var(--soft2)}
  <a href="#l2" data-v="l2">الدرس ٢: التنفس والإخراج</a>
  <a href="#test" data-v="test">اختبار الفصل</a>
  <a href="#unit" data-v="unit">اختبار الوحدة</a>
+ <a href="#think" data-v="think">فكّر وعلّل</a>
+ <a href="#draw" data-v="draw">رسومات تفاعلية</a>
 </nav>
 <main>
 
@@ -98,6 +129,8 @@ table.t th{background:var(--soft2)}
  <a class="card lesson" href="#l2"><h2>الدرس ٢: جهازا التنفس والإخراج</h2><div class="big">التنفس الخلوي، أجزاء الجهاز التنفسي، الشهيق والزفير، الدفع البطني، أمراض التنفس، الجهاز البولي والكلية، غسل الكلى</div><div class="bar"><i id="pb-l2"></i></div></a>
  <a class="card lesson" href="#test"><h2>اختبار الفصل</h2><div class="big">أسئلة مراجعة الفصل ٦ من الكتاب</div><div class="bar"><i id="pb-test"></i></div></a>
  <a class="card lesson" href="#unit"><h2>اختبار الوحدة</h2><div class="big">الاختبار المقنن للوحدة الثالثة (الفصلان ٥ و٦) من الكتاب</div><div class="bar"><i id="pb-unit"></i></div></a>
+ <a class="card lesson" href="#think"><h2>فكّر وعلّل</h2><div class="big">التفكير الناقد، علل، اذكر، عدد، وضّح: من أسئلة الكتاب مع إجابات نموذجية</div></a>
+ <a class="card lesson" href="#draw"><h2>رسومات تفاعلية</h2><div class="big">اضغط على أجزاء الرسم وتعرّف عليها، وشغّل الحركة</div></a>
  <div class="row" style="justify-content:center"><button class="btn ghost" id="reset">ابدأ من جديد (مسح الإجابات)</button></div>
 </div></section>
 
@@ -257,6 +290,64 @@ table.t th{background:var(--soft2)}
  </div>
 </section>
 
+<section class="view" id="v-think">
+ <div class="card"><h2>فكّر وعلّل</h2>
+ <div class="big">أسئلة «اختبر نفسك» و«التفكير الناقد» من كتابك، ومعها أسئلة علل واذكر وعدد. حاول تجاوب في دفترك أول، بعدين اضغط «اعرض الإجابة» وقارن.</div>
+ <div id="tk-box"></div></div>
+</section>
+<section class="view" id="v-draw">
+ <div class="card"><h2>رسومات تفاعلية</h2>
+ <div class="big">اضغط على أي جزء في الرسم عشان تعرف اسمه ووظيفته. وفي بعض الرسومات زر يشغّل الحركة خطوة خطوة.</div>
+<h3>الجهاز الهضمي: رحلة اللقمة</h3>
+<div class="dg" data-dg="dig">
+<svg viewBox="0 0 400 520" role="img" aria-label="رسم مبسط للجهاز الهضمي">
+ <g data-p="mo"><ellipse cx="200" cy="40" rx="48" ry="22" fill="#f6a5a0"/><text x="200" y="46" text-anchor="middle" font-size="14" fill="#5a1410">الفم</text></g>
+ <g data-p="sg"><circle cx="130" cy="55" r="16" fill="#f3d27a"/><circle cx="270" cy="55" r="16" fill="#f3d27a"/><text x="88" y="60" text-anchor="middle" font-size="11" fill="currentColor">الغدد</text><text x="88" y="74" text-anchor="middle" font-size="11" fill="currentColor">اللعابية</text></g>
+ <g data-p="es"><rect x="190" y="62" width="20" height="120" rx="9" fill="#e98b7f"/><text x="232" y="125" font-size="12" fill="currentColor">المريء</text></g>
+ <g data-p="li"><path d="M60 185 Q90 160 200 175 L200 245 Q120 255 70 235 Q50 215 60 185Z" fill="#9b4d3a"/><text x="120" y="215" text-anchor="middle" font-size="14" fill="#fff">الكبد</text></g>
+ <g data-p="gb"><ellipse cx="160" cy="258" rx="16" ry="11" fill="#3f9a4a"/><text x="110" y="276" text-anchor="middle" font-size="11" fill="currentColor">الحويصلة الصفراء</text></g>
+ <g data-p="st"><path d="M205 180 Q300 165 320 215 Q330 275 265 285 Q225 285 215 255 Q235 245 230 220 Q210 210 205 180Z" fill="#f08c6a"/><text x="275" y="235" text-anchor="middle" font-size="14" fill="#4a1500">المعدة</text></g>
+ <g data-p="pa"><path d="M200 292 Q260 280 320 295 Q300 310 210 306Z" fill="#f1c27d"/><text x="335" y="318" text-anchor="middle" font-size="11" fill="currentColor">البنكرياس</text></g>
+ <g data-p="lg"><path d="M90 470 L90 330 Q90 315 105 315 L295 315 Q310 315 310 330 L310 470" fill="none" stroke="#c98a55" stroke-width="26"/><text x="200" y="345" text-anchor="middle" font-size="11" fill="currentColor">الأمعاء الغليظة</text></g>
+ <g data-p="si"><path d="M130 365 q20 -18 40 0 t40 0 t40 0 t20 10 q-10 20 -30 8 t-40 0 t-40 0 t-30 12 q-5 20 20 20 t40 0 t40 0 t40 0" fill="none" stroke="#f2b7a8" stroke-width="14" stroke-linecap="round"/><text x="200" y="455" text-anchor="middle" font-size="12" fill="currentColor">الأمعاء الدقيقة</text></g>
+ <g data-p="re"><rect x="78" y="470" width="24" height="40" rx="8" fill="#a8683a"/><text x="138" y="500" text-anchor="middle" font-size="11" fill="currentColor">المستقيم</text></g>
+</svg>
+<div class="dg-row"><button class="btn dg-play" type="button">شغّل رحلة اللقمة</button><button class="btn ghost dg-clear" type="button">مسح التحديد</button></div>
+<div class="dg-chips"></div>
+<div class="dg-info"></div>
+</div>
+<h3>الجهاز التنفسي: مسار الهواء</h3>
+<div class="dg" data-dg="air">
+<svg viewBox="0 0 400 420" role="img" aria-label="رسم مبسط للجهاز التنفسي">
+ <g data-p="no"><path d="M185 20 Q200 5 215 20 L222 55 L178 55Z" fill="#f2b8a0"/><text x="250" y="42" font-size="12" fill="currentColor">الأنف</text></g>
+ <g data-p="ph"><rect x="188" y="56" width="24" height="40" rx="8" fill="#e99a8a"/><text x="232" y="82" font-size="12" fill="currentColor">البلعوم</text></g>
+ <g data-p="la"><rect x="182" y="96" width="36" height="26" rx="8" fill="#d8746a"/><text x="232" y="114" font-size="12" fill="currentColor">الحنجرة</text></g>
+ <g data-p="lu"><path d="M150 205 Q80 215 70 300 Q68 355 140 350 Q178 345 180 300 L182 230Z M250 205 Q320 215 330 300 Q332 355 260 350 Q222 345 220 300 L218 230Z" fill="#f4a7b9" opacity=".55"/></g>
+ <g data-p="tr"><rect x="190" y="122" width="20" height="90" fill="#9fc3e6"/><path d="M190 132h20M190 144h20M190 156h20M190 168h20M190 180h20M190 192h20M190 204h20" stroke="#4d7fb3" stroke-width="2"/><text x="122" y="170" text-anchor="middle" font-size="12" fill="currentColor">القصبة الهوائية</text></g>
+ <g data-p="br"><path d="M200 212 L150 250 M200 212 L250 250 M150 250 L125 285 M150 250 L160 295 M250 250 L275 285 M250 250 L240 295" stroke="#4d7fb3" stroke-width="9" stroke-linecap="round" fill="none"/></g>
+ <g data-p="al"><circle cx="120" cy="300" r="9" fill="#e5577a"/><circle cx="135" cy="315" r="9" fill="#e5577a"/><circle cx="110" cy="318" r="9" fill="#e5577a"/><circle cx="280" cy="300" r="9" fill="#e5577a"/><circle cx="265" cy="315" r="9" fill="#e5577a"/><circle cx="290" cy="318" r="9" fill="#e5577a"/><text x="200" y="335" text-anchor="middle" font-size="11" fill="currentColor">الحويصلات</text></g>
+ <g data-p="di"><path d="M60 375 Q200 330 340 375" fill="none" stroke="#b5654a" stroke-width="12" stroke-linecap="round"/><text x="200" y="405" text-anchor="middle" font-size="12" fill="currentColor">الحجاب الحاجز</text></g>
+</svg>
+<div class="dg-row"><button class="btn dg-play" type="button">شغّل مسار الهواء</button><button class="btn ghost dg-clear" type="button">مسح التحديد</button></div>
+<div class="dg-chips"></div>
+<div class="dg-info"></div>
+</div>
+<h3>الجهاز البولي</h3>
+<div class="dg" data-dg="uri">
+<svg viewBox="0 0 400 300" role="img" aria-label="رسم مبسط للجهاز البولي">
+ <g data-p="ki"><path d="M110 40 Q70 45 72 95 Q75 140 115 138 Q132 130 122 95 Q132 60 110 40Z" fill="#a94438"/><path d="M290 40 Q330 45 328 95 Q325 140 285 138 Q268 130 278 95 Q268 60 290 40Z" fill="#a94438"/><text x="200" y="70" text-anchor="middle" font-size="13" fill="currentColor">الكليتان</text></g>
+ <g data-p="ur"><path d="M120 115 Q160 160 180 205 M280 115 Q240 160 220 205" stroke="#e7b56a" stroke-width="8" fill="none" stroke-linecap="round"/><text x="300" y="175" text-anchor="middle" font-size="12" fill="currentColor">الحالبان</text></g>
+ <g data-p="bl"><ellipse cx="200" cy="230" rx="38" ry="30" fill="#f2cf70"/><text x="200" y="235" text-anchor="middle" font-size="13" fill="#4a3500">المثانة</text></g>
+ <g data-p="ut"><rect x="194" y="258" width="12" height="36" rx="5" fill="#e7b56a"/><text x="258" y="285" text-anchor="middle" font-size="12" fill="currentColor">الإحليل</text></g>
+</svg>
+<div class="dg-row"><button class="btn dg-play" type="button">شغّل مسار البول</button><button class="btn ghost dg-clear" type="button">مسح التحديد</button></div>
+<div class="dg-chips"></div>
+<div class="dg-info"></div>
+<p class="big" style="font-size:.85em">رسومات مبسطة للتوضيح.</p>
+</div>
+
+ </div>
+</section>
 <div class="score" id="score">أنجزت ٠ من ٠</div>
 <div class="foot">من كتاب العلوم · الصف الثاني المتوسط · الفصل الدراسي الأول</div>
 </main>
@@ -411,7 +502,7 @@ function upd(){
  ['l1','l2','test','unit'].forEach(function(s){var n=Q[s].length,a=0;for(var i=0;i<n;i++)if(S[s+'-'+i]!=null)a++;var b=document.getElementById('pb-'+s);if(b)b.style.width=(a/n*100)+'%'});
  var sc=document.getElementById('score');
  if(curV==='home'){var t=0,a=0,r=0;['l1','l2','test','unit'].forEach(function(s){Q[s].forEach(function(_,i){t++;if(S[s+'-'+i]!=null){a++;r+=S[s+'-'+i]}})});sc.textContent='الفصل كله: أنجزت '+AR(a)+' من '+AR(t)+' · صح '+AR(r);return}
- var n=Q[curV].length,a2=0,r2=0;for(var i=0;i<n;i++)if(S[curV+'-'+i]!=null){a2++;r2+=S[curV+'-'+i]}
+ if(!Q[curV]){sc.textContent='';return}var n=Q[curV].length,a2=0,r2=0;for(var i=0;i<n;i++)if(S[curV+'-'+i]!=null){a2++;r2+=S[curV+'-'+i]}
  sc.textContent='أنجزت '+AR(a2)+' من '+AR(n)+' · صح '+AR(r2);
 }
 function route(){var v=(location.hash||'#home').slice(1);if(!document.getElementById('v-'+v))v='home';curV=v;
@@ -421,6 +512,120 @@ function route(){var v=(location.hash||'#home').slice(1);if(!document.getElement
 window.addEventListener('hashchange',route);
 var rb=document.getElementById('reset'),armed=false;rb.onclick=function(){if(!armed){armed=true;rb.textContent='اضغط مرة ثانية للتأكيد';setTimeout(function(){armed=false;rb.textContent='ابدأ من جديد (مسح الإجابات)'},4000);return}S={};save();location.reload()};
 route();
+})();
+</script>
+<script>
+var THINK=[
+{t:'الدرس ١: الجهاز الهضمي والمواد الغذائية (اختبر نفسك)',q:[
+ {k:'قارن',q:'قارن بين الهضم الكيميائي والهضم الميكانيكي.',a:'الميكانيكي: تقطيع الطعام وخلطه دون تغيير تركيبه، بالمضغ وحركة عضلات المعدة. الكيميائي: تحليل الطعام إلى جزيئات أصغر بتفاعلات كيميائية تساعد عليها الإنزيمات.'},
+ {k:'صف',q:'صف وظيفة كل عضو من أعضاء القناة الهضمية.',a:'الفم: يبدأ الهضم الميكانيكي والكيميائي (اللعاب يحول النشا إلى سكر). المريء: ينقل الطعام بالحركة الدودية ولا يحدث فيه هضم. المعدة: تهضم ميكانيكيًا وكيميائيًا بالإنزيمات وحمض الهيدروكلوريك. الأمعاء الدقيقة: يحدث في الاثني عشر معظم الهضم، وتمتص الخملات المواد إلى الدم. الأمعاء الغليظة: تمتص الماء فتصبح الفضلات صلبة، ثم تخرج من المستقيم وفتحة الشرج.'},
+ {k:'صف',q:'صف كيف تساعد الأعضاء الملحقة في عملية الهضم.',a:'لا يمر بها الطعام لكنها تنتج أو تخزن مواد تساعد على الهضم: الأسنان واللسان للهضم الميكانيكي، والغدد اللعابية تفرز اللعاب، والكبد يصنع العصارة الصفراوية التي تحلل الدهون، والحويصلة الصفراء تخزنها، والبنكرياس يفرز عصارة فيها إنزيمات وأيونات بيكربونات تعادل حموضة الطعام القادم من المعدة.'},
+ {k:'اذكر',q:'اكتب قائمة بمصادر الطعام للمجموعات الغذائية الست.',a:'البروتينات: اللحوم والبيض والأسماك وبعض البقوليات. الكربوهيدرات: سكر المائدة والفواكه والعسل، والنشا في البطاطس والحبوب. الدهون: المنتجات الحيوانية والزيوت النباتية. الفيتامينات والأملاح المعدنية: مثل الحليب والخضراوات الورقية والموز واللحوم الحمراء والأطعمة البحرية. الماء: السوائل والأطعمة مثل التفاح.'},
+ {k:'وضّح',q:'وضّح أهمية الماء في الجسم.',a:'يشكل نحو ٪٧٠ من كتلة الجسم، ويعيش الإنسان أيامًا فقط بلا ماء. نفقد يوميًا نحو ٢٥٠٠ مل بالبول والعرق والزفير والبراز، فيجب تعويضه، والدماغ يرسل الشعور بالعطش حفاظًا على الاتزان الداخلي.'},
+ {k:'التفكير الناقد|علل',q:'البسكويت الخالي من السكر يحتوي على النشا. فسّر لماذا تشعر بالحلاوة إذا تركته في فمك ٥ دقائق دون مضغه؟',a:'لأن اللعاب يحتوي على إنزيمات تهضم النشا وتحوله إلى سكر.'}
+]},
+{t:'الدرس ٢: جهازا التنفس والإخراج (اختبر نفسك)',q:[
+ {k:'اذكر',q:'اذكر الوظائف الرئيسة للجهاز التنفسي.',a:'إدخال الهواء إلى الرئتين لينتقل الأكسجين إلى الدم ثم إلى الخلايا لإتمام التنفس الخلوي، والتخلص من ثاني أكسيد الكربون وبعض الماء مع الزفير.'},
+ {k:'صف',q:'صف تبادل الأكسجين وثاني أكسيد الكربون في الرئتين وفي الأنسجة.',a:'في الرئتين: ينتقل الأكسجين من الحويصلات الهوائية إلى الشعيرات الدموية المحيطة بها ويحمله الهيموجلوبين، وينتقل ثاني أكسيد الكربون من الشعيرات إلى الحويصلات ويخرج مع الزفير. في الأنسجة: ينتقل الأكسجين من الدم إلى الخلايا، وينتقل ثاني أكسيد الكربون والفضلات من الخلايا إلى الدم.'},
+ {k:'وضّح',q:'وضّح كيف يدخل الهواء إلى الرئتين وكيف يخرج.',a:'في الشهيق ينقبض الحجاب الحاجز وينخفض، فيزداد حجم التجويف الصدري ويقل الضغط، فيدخل الهواء. في الزفير ينبسط الحجاب الحاجز ويرتفع، فيقل الحجم ويزداد الضغط، فيخرج الهواء. الهواء يتحرك من الضغط المرتفع إلى المنخفض.'},
+ {k:'صف',q:'صف تأثير التدخين في الجهاز التنفسي والدوران.',a:'النيكوتين والقطران مواد سامة تدمر الخلايا، والقطران مادة مسرطنة. التدخين يرفع خطر سرطان الرئة والتهاب القصبات المزمن وانتفاخ الرئة، ويجعل أمراض القلب أكثر بمرتين، والتدخين السلبي يضر غير المدخنين.'},
+ {k:'اذكر',q:'اذكر وظائف الجهاز البولي.',a:'يخلص الدم من الفضلات الناتجة عن التنفس الخلوي، ويوازن كمية الأملاح والماء في الجسم.'},
+ {k:'وضّح',q:'وضّح كيف تتخلص الكلية من الفضلات وتحافظ على توازن السوائل والأملاح.',a:'في النيفرون يغادر الماء والسكر والأملاح والفضلات الدم إلى التركيب الكأسي وتبقى خلايا الدم والبروتينات. ثم يُعاد معظم الماء والسكر والأملاح إلى الدم في الشعيرات المحيطة بالأنابيب، وما يتبقى هو البول. وتحت المهاد في الدماغ تراقب مستوى الماء، فإذا انخفض أفرزت هرمونًا يزيد امتصاص الماء فيقل البول.'},
+ {k:'قارن',q:'قارن بين الجهاز الإخراجي والجهاز البولي.',a:'الجهاز الإخراجي أشمل: يضم الجهاز البولي والجلد والجهاز التنفسي والجهاز الهضمي، وكلها تتخلص من فضلات. الجهاز البولي جزء منه يتخلص من الماء الزائد وفضلات الأيض والأملاح على شكل بول.'},
+ {k:'التفكير الناقد',q:'ما العلاقة بين عمل جهازي الهضم والدوران وبين جهاز التنفس؟',a:'جهاز الهضم يوفر الجلوكوز، وجهاز التنفس يوفر الأكسجين، وجهاز الدوران ينقلهما إلى الخلايا ليحدث التنفس الخلوي ويطلق الطاقة، ثم ينقل ثاني أكسيد الكربون إلى الرئتين للتخلص منه.'},
+ {k:'التفكير الناقد|علل',q:'وضّح أهمية إعادة امتصاص بعض المواد في الكلية لصحة الجسم.',a:'لأنه لو خرج الماء والسكر والأملاح كلها مع البول لفقدها الجسم وهو يحتاج إليها، فإعادة امتصاصها تحفظ توازن الماء والأملاح (الاتزان الداخلي).'}
+]},
+{t:'مراجعة الفصل ٦: التفكير الناقد',q:[
+ {k:'التفكير الناقد|رتّب',q:'رتّب تسلسل أعضاء القناة الهضمية التي يمر بها الطعام.',a:'الفم ← البلعوم ← المريء ← المعدة ← الأمعاء الدقيقة ← الأمعاء الغليظة ← المستقيم ← فتحة الشرج.'},
+ {k:'التفكير الناقد|قارن',q:'قارن بين أنواع الكربوهيدرات الثلاثة.',a:'السكريات بسيطة (سكر المائدة والفواكه والعسل والحليب). النشويات معقدة (البطاطس والحبوب). الألياف معقدة (السليلوز في جدران الخلايا النباتية) لا يهضمها الجسم لكنها ضرورية لعمل الجهاز الهضمي.'},
+ {k:'التفكير الناقد|صنّف',q:'صنّف مكونات شطيرة (خبز، لحم، جبن، خس، طماطم) حسب المجموعات الغذائية.',a:'الخبز: منتجات الحبوب (كربوهيدرات). اللحم: مجموعة اللحوم (بروتينات). الجبن: مجموعة الحليب. الخس والطماطم: الخضراوات (فيتامينات وأملاح وألياف).'},
+ {k:'التفكير الناقد|علل',q:'ميّز السبب والنتيجة: ما العلاقة بين نقص الأكسجين في الجسم ونقص الطاقة التي يحتاج إليها؟',a:'السبب نقص الأكسجين، والنتيجة نقص الطاقة؛ لأن التنفس الخلوي الذي يطلق الطاقة المخزنة في الجلوكوز لا يحدث في غياب الأكسجين.'},
+ {k:'التفكير الناقد',q:'كوّن فرضية عن عدد مرات التنفس في الدقيقة في أثناء: النوم، التمرين، صعود جبل.',a:'أقل في النوم، ويزداد في التمرين وصعود الجبل؛ لأن الخلايا تحتاج طاقة أكثر فيزداد ثاني أكسيد الكربون في الدم، فيرسل الدماغ إشارات لزيادة معدل التنفس.'},
+ {k:'التفكير الناقد|صف',q:'صف كيف تؤثر الحويصلة الصفراء في عملية الهضم.',a:'تخزن العصارة الصفراوية التي يصنعها الكبد وتطلقها إلى الأمعاء الدقيقة، فتحلل الدهون إلى أجزاء صغيرة يسهل هضمها.'},
+ {k:'علل',q:'ما أهمية البكتيريا الموجودة في الأمعاء الغليظة؟',a:'تتغذى على بقايا الطعام غير المهضوم مثل السليلوز، وتصنع فيتامين (ك) اللازم لتخثر الدم ونوعين من فيتامين (ب).'}
+]}
+];
+var DIAG={
+dig:{hint:'اضغط أي عضو لتتعرف عليه، أو شغّل رحلة اللقمة.',ms:1500,
+ parts:{
+  mo:['الفم','يبدأ فيه الهضم الميكانيكي (الأسنان واللسان) والكيميائي (اللعاب يحول النشا إلى سكر).'],
+  sg:['الغدد اللعابية','عضو ملحق: تفرز نحو ١٫٥ لتر لعاب يوميًا فيه ماء ومخاط وإنزيمات.'],
+  es:['المريء','أنبوب عضلي طوله نحو ٢٥ سم، ينقل الطعام بالحركة الدودية، ولا يحدث فيه هضم.'],
+  st:['المعدة','كيس عضلي يتمدد: هضم ميكانيكي بحركة العضلات، وكيميائي بالإنزيمات وحمض الهيدروكلوريك. يخرج منها الكيموس.'],
+  li:['الكبد','عضو ملحق: يصنع العصارة الصفراوية التي تحلل الدهون إلى أجزاء صغيرة.'],
+  gb:['الحويصلة الصفراء','عضو ملحق: تخزن العصارة الصفراوية وتطلقها إلى الأمعاء الدقيقة.'],
+  pa:['البنكرياس','عضو ملحق: يفرز إنزيمات وأيونات بيكربونات تعادل حموضة الطعام، ويفرز هرمون الأنسولين.'],
+  si:['الأمعاء الدقيقة','طولها ٤ إلى ٧ م. في الاثني عشر يحدث معظم الهضم، والخملات تمتص المواد الغذائية إلى الدم.'],
+  lg:['الأمعاء الغليظة','تمتص الماء من الكيموس فتصبح الفضلات صلبة. فيها بكتيريا تصنع فيتامين (ك).'],
+  re:['المستقيم وفتحة الشرج','تُخزن الفضلات الصلبة في المستقيم ثم تخرج من فتحة الشرج.']
+ },
+ path:['mo','es','st','si','lg','re']},
+air:{hint:'اضغط جزءًا من الجهاز التنفسي، أو شغّل مسار الهواء.',ms:1500,
+ parts:{
+  no:['الأنف','شعيراته تخلص الهواء من الغبار، والتجويف الأنفي يدفئ الهواء ويرطبه.'],
+  ph:['البلعوم','أنبوب يمر فيه الطعام والهواء، وفي آخره لسان المزمار يغلق مجرى التنفس عند البلع.'],
+  la:['الحنجرة','ممر للهواء فيه الأوتار الصوتية؛ اهتزازها يصدر الصوت.'],
+  tr:['القصبة الهوائية','تبقيها حلقات غضروفية على شكل حرف C مفتوحة، ويبطنها مخاط وأهداب تصطاد الغبار والبكتيريا.'],
+  br:['القصيبات الهوائية','أنبوبان يدخل كل منهما رئة، وتتفرع إلى شعيبات.'],
+  lu:['الرئتان','فيهما القصيبات والشعيبات والحويصلات الهوائية، وتتسعان في الشهيق.'],
+  al:['الحويصلات الهوائية','أكياس رقيقة الجدران كعناقيد العنب تحيط بها شعيرات دموية، وفيها يتم تبادل الأكسجين وثاني أكسيد الكربون. نحو ٣٠٠ مليون في كل رئة.'],
+  di:['الحجاب الحاجز','عضلة تحت الرئتين: تنقبض وتنخفض في الشهيق، وتنبسط وترتفع في الزفير.']
+ },
+ path:['no','ph','la','tr','br','al'],
+ on:function(p,w){var d=w.querySelector('[data-p="di"]');if(!d)return;d.style.transform=p==='al'?'translateY(14px)':''}},
+uri:{hint:'اضغط عضوًا من الجهاز البولي، أو شغّل مسار البول.',ms:1500,
+ parts:{
+  ki:['الكليتان','تنقيان الدم، وفي كل كلية نحو مليون نيفرون. يمر الدم كله عبرهما في نحو ٥ دقائق.'],
+  ur:['الحالبان','أنبوبان يصلان كل كلية بالمثانة.'],
+  bl:['المثانة','عضو عضلي مرن يخزن البول، وتتسع من ٤٠٠ إلى ٦٠٠ مل.'],
+  ut:['القناة البولية (الإحليل)','تطرح البول خارج الجسم.']
+ },
+ path:['ki','ur','bl','ut']}
+};
+
+(function(){
+var KK='tk-'+location.pathname;var M={};try{M=JSON.parse(localStorage.getItem(KK)||'{}')}catch(e){}
+function sv(){try{localStorage.setItem(KK,JSON.stringify(M))}catch(e){}}
+var box=document.getElementById('tk-box');
+THINK.forEach(function(g,gi){
+ var h=document.createElement('h3');h.className='tk-g';h.textContent=g.t;box.appendChild(h);
+ g.q.forEach(function(it,i){
+  var id=gi+'-'+i,c=document.createElement('div');c.className='tk';
+  var hd=document.createElement('div');
+  it.k.split('|').forEach(function(k){var b=document.createElement('span');b.className='tk-b'+(k==='التفكير الناقد'?' ct':'');b.textContent=k;hd.appendChild(b)});
+  var q=document.createElement('div');q.className='tk-q';q.textContent=it.q;
+  var a=document.createElement('div');a.className='tk-a';a.innerHTML='<b>الإجابة:</b> '+it.a;
+  var row=document.createElement('div');row.className='tk-k';
+  var sb=document.createElement('button');sb.className='btn ghost';sb.textContent='اعرض الإجابة';
+  var y=document.createElement('button');y.className='btn ghost';y.textContent='عرفتها ✓';y.hidden=true;
+  var n=document.createElement('button');n.className='btn ghost';n.textContent='أحتاج أراجعها';n.hidden=true;
+  sb.onclick=function(){var on=a.classList.toggle('on');sb.textContent=on?'أخفِ الإجابة':'اعرض الإجابة';y.hidden=n.hidden=!on};
+  function mark(v){M[id]=v;sv();c.classList.toggle('ok',v===1);c.classList.toggle('no',v===0)}
+  y.onclick=function(){mark(1)};n.onclick=function(){mark(0)};
+  if(M[id]!=null){c.classList.toggle('ok',M[id]===1);c.classList.toggle('no',M[id]===0)}
+  row.appendChild(sb);row.appendChild(y);row.appendChild(n);
+  c.appendChild(hd);c.appendChild(q);c.appendChild(row);c.appendChild(a);box.appendChild(c);
+ });
+});
+document.querySelectorAll('.dg').forEach(function(w){
+ var info=DIAG[w.getAttribute('data-dg')],out=w.querySelector('.dg-info'),timer=null;
+ var chips=w.querySelector('.dg-chips');
+ function sel(p){
+  w.querySelectorAll('[data-p]').forEach(function(e){e.classList.toggle('sel',e.getAttribute('data-p')===p)});
+  if(chips)chips.querySelectorAll('button').forEach(function(b){b.classList.toggle('sel',b.getAttribute('data-c')===p)});
+  w.classList.toggle('dim',!!p);
+  var d=info.parts[p];out.innerHTML=d?'<b>'+d[0]+'</b>: '+d[1]:info.hint;
+  if(info.on)info.on(p,w);
+ }
+ if(chips)Object.keys(info.parts).forEach(function(p){var b=document.createElement('button');b.type='button';b.setAttribute('data-c',p);b.textContent=info.parts[p][0];b.onclick=function(){stop();sel(p)};chips.appendChild(b)});
+ w.querySelectorAll('[data-p]').forEach(function(e){e.addEventListener('click',function(){stop();sel(e.getAttribute('data-p'))})});
+ function stop(){if(timer){clearTimeout(timer);timer=null}}
+ var pb=w.querySelector('.dg-play');
+ if(pb&&info.path)pb.onclick=function(){stop();var i=0;(function step(){if(i>=info.path.length){timer=null;return}sel(info.path[i]);i++;timer=setTimeout(step,info.ms||1700)})()};
+ var rb=w.querySelector('.dg-clear');if(rb)rb.onclick=function(){stop();sel(null)};
+ out.innerHTML=info.hint;
+ if(info.init)info.init(w);
+});
 })();
 </script>
 </body>
