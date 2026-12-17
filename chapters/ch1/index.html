@@ -87,6 +87,12 @@ table.t th{background:var(--soft2)}
 .dg [data-p].sel{filter:drop-shadow(0 0 6px #ffc400) drop-shadow(0 0 2px #ffc400);stroke:#ffc400;stroke-width:3}
 .dg [data-p].sel text{stroke:none}
 .dg.dim [data-p]:not(.sel){opacity:.45}
+.pic{position:relative;max-width:560px;margin:6px auto}
+.pic img{width:100%;height:auto;display:block;border-radius:12px;box-shadow:0 2px 10px rgba(0,0,0,.15)}
+.pic .hs{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;border:3px solid #fff;background:var(--acc);padding:0;cursor:pointer;box-shadow:0 0 0 2px rgba(0,0,0,.4);animation:hsp 1.8s ease-out infinite;transition:transform .2s,background .2s,opacity .25s}
+.pic .hs.sel{background:#ffc400;transform:scale(1.4);animation:none;box-shadow:0 0 0 3px rgba(0,0,0,.5),0 0 14px 4px #ffc400;z-index:2}
+@keyframes hsp{0%{box-shadow:0 0 0 2px rgba(0,0,0,.4),0 0 0 0 rgba(255,255,255,.9)}70%{box-shadow:0 0 0 2px rgba(0,0,0,.4),0 0 0 12px rgba(255,255,255,0)}100%{box-shadow:0 0 0 2px rgba(0,0,0,.4),0 0 0 0 rgba(255,255,255,0)}}
+.pic-cap{text-align:center;font-size:.8em;color:var(--mut,#777);margin:2px 0 4px}
 .dg-info{background:var(--soft2);border-radius:12px;padding:10px 14px;min-height:64px;line-height:1.9}
 .dg-info b{color:var(--acc)}
 .dg-row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:8px 0}
@@ -241,35 +247,17 @@ table.t th{background:var(--soft2)}
 </section>
 <section class="view" id="v-draw">
  <div class="card"><h2>رسومات تفاعلية</h2>
- <div class="big">اضغط على أي جزء في الرسم عشان تعرف اسمه ووظيفته. وفي بعض الرسومات زر يشغّل الحركة خطوة خطوة.</div>
+ <div class="big">اضغط على النقاط الملونة في صور الكتاب عشان تعرف اسمه ووظيفته. وفي بعض الرسومات زر يشغّل الحركة خطوة خطوة.</div>
 <h3>خطوات الطريقة العلمية</h3>
 <div class="dg" data-dg="sm">
-<svg viewBox="0 0 400 330" role="img" aria-label="خطوات الطريقة العلمية">
- <g font-size="13">
- <g data-p="s1"><rect x="210" y="10" width="170" height="50" rx="14" fill="#e0e7ff"/><text x="295" y="40" text-anchor="middle" fill="#1e3a8a">١ تحديد المشكلة</text></g>
- <g data-p="s2"><rect x="20" y="10" width="170" height="50" rx="14" fill="#dbeafe"/><text x="105" y="40" text-anchor="middle" fill="#1e3a8a">٢ الملاحظة</text></g>
- <g data-p="s3"><rect x="210" y="90" width="170" height="50" rx="14" fill="#fef3c7"/><text x="295" y="120" text-anchor="middle" fill="#78350f">٣ وضع فرضية</text></g>
- <g data-p="s4"><rect x="20" y="90" width="170" height="50" rx="14" fill="#fde68a"/><text x="105" y="120" text-anchor="middle" fill="#78350f">٤ اختبار الفرضية</text></g>
- <g data-p="s5"><rect x="210" y="170" width="170" height="50" rx="14" fill="#dcfce7"/><text x="295" y="200" text-anchor="middle" fill="#14532d">٥ جمع البيانات</text></g>
- <g data-p="s6"><rect x="20" y="170" width="170" height="50" rx="14" fill="#bbf7d0"/><text x="105" y="200" text-anchor="middle" fill="#14532d">٦ تحليل البيانات</text></g>
- <g data-p="s7"><rect x="210" y="250" width="170" height="50" rx="14" fill="#fce7f3"/><text x="295" y="280" text-anchor="middle" fill="#831843">٧ استخلاص النتائج</text></g>
- <g data-p="s8"><rect x="20" y="250" width="170" height="50" rx="14" fill="#fbcfe8"/><text x="105" y="280" text-anchor="middle" fill="#831843">٨ التواصل في النتائج</text></g>
- </g>
-</svg>
+<div class="pic"><img src="img/sm.webp" width="951" height="788" alt="صورة من كتاب العلوم" loading="lazy"><button type="button" class="hs" data-p="s1" style="left:63%;top:11%" aria-label="تحديد المشكلة"></button><button type="button" class="hs" data-p="s2" style="left:64%;top:19%" aria-label="الملاحظة"></button><button type="button" class="hs" data-p="s3" style="left:64%;top:26%" aria-label="وضع فرضية"></button><button type="button" class="hs" data-p="s4" style="left:61%;top:37%" aria-label="اختبار الفرضية"></button><button type="button" class="hs" data-p="s5" style="left:65%;top:56%" aria-label="جمع البيانات"></button><button type="button" class="hs" data-p="s6" style="left:84%;top:62%" aria-label="تحليل البيانات"></button><button type="button" class="hs" data-p="s7" style="left:84%;top:69%" aria-label="استخلاص النتائج"></button><button type="button" class="hs" data-p="s8" style="left:86%;top:78%" aria-label="التواصل في النتائج"></button></div><div class="pic-cap">من الكتاب: الشكل ٥، صفحة ٢٤</div>
 <div class="dg-row"><button class="btn dg-play" type="button">شغّل الخطوات</button><button class="btn ghost dg-clear" type="button">مسح التحديد</button></div>
 <div class="dg-chips"></div>
 <div class="dg-info"></div>
 </div>
 <h3>تجربة النبات: المتغيرات والثوابت</h3>
 <div class="dg" data-dg="pl">
-<svg viewBox="0 0 400 260" role="img" aria-label="تجربة ري النبات">
- <g data-p="a"><path d="M300 120 q-6 -20 -22 -24 M300 120 q8 -14 24 -16" stroke="#a3a35a" stroke-width="4" fill="none"/><line x1="300" y1="150" x2="300" y2="120" stroke="#8a8a40" stroke-width="4"/><path d="M275 150 h50 l-8 45 h-34z" fill="#c2703d"/><text x="300" y="215" text-anchor="middle" font-size="13" fill="currentColor">أ: مرة واحدة</text></g>
- <g data-p="b"><line x1="200" y1="150" x2="200" y2="85" stroke="#6b8f2a" stroke-width="4"/><path d="M200 100 q-14 4 -20 18 M200 95 q14 2 20 16" stroke="#9cae4a" stroke-width="5" fill="none"/><path d="M175 150 h50 l-8 45 h-34z" fill="#c2703d"/><text x="200" y="215" text-anchor="middle" font-size="13" fill="currentColor">ب: يوميًا</text></g>
- <g data-p="c"><line x1="100" y1="150" x2="100" y2="55" stroke="#2f7d32" stroke-width="4"/><ellipse cx="85" cy="75" rx="15" ry="7" fill="#3fa34d"/><ellipse cx="115" cy="90" rx="15" ry="7" fill="#3fa34d"/><ellipse cx="86" cy="110" rx="15" ry="7" fill="#3fa34d"/><ellipse cx="114" cy="62" rx="13" ry="6" fill="#3fa34d"/><path d="M75 150 h50 l-8 45 h-34z" fill="#c2703d"/><text x="100" y="215" text-anchor="middle" font-size="13" fill="currentColor">ج: أسبوعيًا</text></g>
- <g data-p="iv"><rect x="20" y="228" width="110" height="28" rx="8" fill="#e0e7ff"/><text x="75" y="247" text-anchor="middle" font-size="12" fill="#1e3a8a">المتغير المستقل</text></g>
- <g data-p="dv"><rect x="145" y="228" width="110" height="28" rx="8" fill="#dcfce7"/><text x="200" y="247" text-anchor="middle" font-size="12" fill="#14532d">المتغير التابع</text></g>
- <g data-p="cs"><rect x="270" y="228" width="110" height="28" rx="8" fill="#fef3c7"/><text x="325" y="247" text-anchor="middle" font-size="12" fill="#78350f">الثوابت</text></g>
-</svg>
+<div class="pic"><img src="img/pl.webp" width="1026" height="423" alt="صورة من كتاب العلوم" loading="lazy"><button type="button" class="hs" data-p="a" style="left:11%;top:69%" aria-label="النبات (أ): ري مرة واحدة عند البدء"></button><button type="button" class="hs" data-p="b" style="left:21%;top:54%" aria-label="النبات (ب): ري يومي"></button><button type="button" class="hs" data-p="c" style="left:32%;top:50%" aria-label="النبات (ج): ري أسبوعي"></button><button type="button" class="hs" data-p="iv" style="left:42%;top:70%" aria-label="المتغير المستقل"></button><button type="button" class="hs" data-p="dv" style="left:30%;top:17%" aria-label="المتغير التابع"></button><button type="button" class="hs" data-p="cs" style="left:70%;top:56%" aria-label="الثوابت"></button></div><div class="pic-cap">من الكتاب: الشكل ٧، صفحة ٢٦</div>
 <div class="dg-chips"></div>
 <div class="dg-info"></div>
 </div>

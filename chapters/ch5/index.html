@@ -87,6 +87,12 @@ table.t th{background:var(--soft2)}
 .dg [data-p].sel{filter:drop-shadow(0 0 6px #ffc400) drop-shadow(0 0 2px #ffc400);stroke:#ffc400;stroke-width:3}
 .dg [data-p].sel text{stroke:none}
 .dg.dim [data-p]:not(.sel){opacity:.45}
+.pic{position:relative;max-width:560px;margin:6px auto}
+.pic img{width:100%;height:auto;display:block;border-radius:12px;box-shadow:0 2px 10px rgba(0,0,0,.15)}
+.pic .hs{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;border:3px solid #fff;background:var(--acc);padding:0;cursor:pointer;box-shadow:0 0 0 2px rgba(0,0,0,.4);animation:hsp 1.8s ease-out infinite;transition:transform .2s,background .2s,opacity .25s}
+.pic .hs.sel{background:#ffc400;transform:scale(1.4);animation:none;box-shadow:0 0 0 3px rgba(0,0,0,.5),0 0 14px 4px #ffc400;z-index:2}
+@keyframes hsp{0%{box-shadow:0 0 0 2px rgba(0,0,0,.4),0 0 0 0 rgba(255,255,255,.9)}70%{box-shadow:0 0 0 2px rgba(0,0,0,.4),0 0 0 12px rgba(255,255,255,0)}100%{box-shadow:0 0 0 2px rgba(0,0,0,.4),0 0 0 0 rgba(255,255,255,0)}}
+.pic-cap{text-align:center;font-size:.8em;color:var(--mut,#777);margin:2px 0 4px}
 .dg-info{background:var(--soft2);border-radius:12px;padding:10px 14px;min-height:64px;line-height:1.9}
 .dg-info b{color:var(--acc)}
 .dg-row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:8px 0}
@@ -325,42 +331,18 @@ table.t th{background:var(--soft2)}
 </section>
 <section class="view" id="v-draw">
  <div class="card"><h2>رسومات تفاعلية</h2>
- <div class="big">اضغط على أي جزء في الرسم عشان تعرف اسمه ووظيفته. وفي بعض الرسومات زر يشغّل الحركة خطوة خطوة.</div>
+ <div class="big">اضغط على النقاط الملونة في صور الكتاب عشان تعرف اسمه ووظيفته. وفي بعض الرسومات زر يشغّل الحركة خطوة خطوة.</div>
 <h3>القلب والدورتان الرئوية والجسمية</h3>
 <div class="dg" data-dg="heart">
-<svg viewBox="0 0 400 470" role="img" aria-label="رسم مبسط للقلب">
- <g data-p="lu"><ellipse cx="200" cy="40" rx="150" ry="30" fill="#f4a7b9"/><text x="200" y="46" text-anchor="middle" font-size="16" fill="#5a1020">الرئتان</text></g>
- <g data-p="pa"><path d="M150 230 L150 120 Q150 85 175 70" fill="none" stroke="#3b6fd8" stroke-width="16"/><text x="104" y="128" font-size="12" fill="currentColor" text-anchor="middle">الشريان</text><text x="104" y="143" font-size="12" fill="currentColor" text-anchor="middle">الرئوي</text></g>
- <g data-p="pv"><path d="M230 70 Q255 85 255 120 L255 150" fill="none" stroke="#d8353b" stroke-width="16"/><text x="292" y="112" font-size="12" fill="currentColor" text-anchor="middle">الوريد الرئوي</text></g>
- <g data-p="vc"><path d="M40 450 L40 150 Q40 140 70 150" fill="none" stroke="#3b6fd8" stroke-width="18"/><text x="40" y="128" font-size="12" fill="currentColor" text-anchor="middle">الوريد الأجوف</text></g>
- <g data-p="ao"><path d="M300 260 L300 175 Q300 150 340 150 L360 150 L360 450" fill="none" stroke="#d8353b" stroke-width="18"/><text x="372" y="140" font-size="12" fill="currentColor" text-anchor="middle">الأبهر</text></g>
- <g data-p="ra"><rect x="62" y="150" width="125" height="95" rx="26" fill="#6f9cf0"/><text x="124" y="203" text-anchor="middle" font-size="14" fill="#0b1f4a">الأذين الأيمن</text></g>
- <g data-p="rv"><path d="M62 255 H187 V340 Q187 400 124 425 Q62 400 62 340 Z" fill="#4a7ee6"/><text x="124" y="330" text-anchor="middle" font-size="14" fill="#fff">البطين الأيمن</text></g>
- <g data-p="la"><rect x="213" y="150" width="125" height="95" rx="26" fill="#f07a7f"/><text x="275" y="203" text-anchor="middle" font-size="14" fill="#4a0b10">الأذين الأيسر</text></g>
- <g data-p="lv"><path d="M213 255 H338 V340 Q338 400 275 435 Q213 400 213 340 Z" fill="#e2474e"/><text x="275" y="335" text-anchor="middle" font-size="14" fill="#fff">البطين الأيسر</text></g>
- <g data-p="sp"><rect x="192" y="150" width="16" height="280" rx="6" fill="#b88a5a"/></g>
- <g data-p="bd"><rect x="60" y="440" width="300" height="26" rx="10" fill="#f2c46b"/><text x="210" y="458" text-anchor="middle" font-size="13" fill="#4a3200">خلايا الجسم (الدورة الجسمية)</text></g>
- <path class="flow" d="M124 245 L124 262" stroke="#fff" stroke-width="3" fill="none"/>
- <path class="flow" d="M275 245 L275 262" stroke="#fff" stroke-width="3" fill="none"/>
-</svg>
+<div class="pic"><img src="img/heart.webp" width="1051" height="733" alt="صورة من كتاب العلوم" loading="lazy"><button type="button" class="hs" data-p="vc" style="left:43%;top:70%" aria-label="الوريد الأجوف"></button><button type="button" class="hs" data-p="ra" style="left:43%;top:50%" aria-label="الأذين الأيمن"></button><button type="button" class="hs" data-p="rv" style="left:46%;top:64%" aria-label="البطين الأيمن"></button><button type="button" class="hs" data-p="pa" style="left:57%;top:35%" aria-label="الشريان الرئوي"></button><button type="button" class="hs" data-p="lu" style="left:80%;top:58%" aria-label="الرئتان"></button><button type="button" class="hs" data-p="pv" style="left:63%;top:42%" aria-label="الوريد الرئوي"></button><button type="button" class="hs" data-p="la" style="left:55%;top:46%" aria-label="الأذين الأيسر"></button><button type="button" class="hs" data-p="lv" style="left:60%;top:64%" aria-label="البطين الأيسر"></button><button type="button" class="hs" data-p="ao" style="left:50%;top:22%" aria-label="الأبهر"></button><button type="button" class="hs" data-p="bd" style="left:52%;top:78%" aria-label="خلايا الجسم"></button><button type="button" class="hs" data-p="sp" style="left:53%;top:57%" aria-label="الجدار الفاصل"></button></div><div class="pic-cap">من الكتاب: الشكل ٦، صفحة ١٣٩</div>
 <div class="dg-row"><button class="btn dg-play" type="button">شغّل مسار الدم</button><button class="btn ghost dg-clear" type="button">مسح التحديد</button></div>
 <div class="dg-chips"></div>
 <div class="dg-info"></div>
-<p class="big" style="font-size:.85em">الأزرق: دم قليل الأكسجين. الأحمر: دم غني بالأكسجين. رسم مبسط للتوضيح.</p>
+<p class="big" style="font-size:.85em">الأزرق: دم قليل الأكسجين. الأحمر: دم غني بالأكسجين.</p>
 </div>
 <h3>مكوّنات الدم</h3>
 <div class="dg" data-dg="blood">
-<svg viewBox="0 0 400 230" role="img" aria-label="مكونات الدم">
- <g data-p="pl"><rect x="10" y="10" width="380" height="210" rx="20" fill="#f7dc8a"/><text x="200" y="35" text-anchor="middle" font-size="14" fill="#5a4300">البلازما</text></g>
- <g data-p="rb">
-  <ellipse cx="80" cy="90" rx="30" ry="20" fill="#d8353b"/><ellipse cx="80" cy="90" rx="12" ry="7" fill="#b02028"/>
-  <ellipse cx="150" cy="150" rx="30" ry="20" fill="#d8353b"/><ellipse cx="150" cy="150" rx="12" ry="7" fill="#b02028"/>
-  <ellipse cx="320" cy="170" rx="30" ry="20" fill="#d8353b"/><ellipse cx="320" cy="170" rx="12" ry="7" fill="#b02028"/>
-  <ellipse cx="250" cy="80" rx="30" ry="20" fill="#d8353b"/><ellipse cx="250" cy="80" rx="12" ry="7" fill="#b02028"/>
- </g>
- <g data-p="wb"><circle cx="200" cy="130" r="34" fill="#e9ecf5" stroke="#8a93b8" stroke-width="2"/><path d="M185 120 q15 -12 30 0 q-5 20 -15 22 q-10 -2 -15 -22z" fill="#7d5fb8"/><text x="200" y="185" text-anchor="middle" font-size="12" fill="#3a2f5a">خلية بيضاء</text></g>
- <g data-p="pt"><polygon points="70,170 80,162 88,172 78,178" fill="#9b6bd6"/><polygon points="300,105 310,98 318,108 306,113" fill="#9b6bd6"/><polygon points="100,195 108,188 116,197 106,201" fill="#9b6bd6"/><text x="300" y="130" font-size="11" text-anchor="middle" fill="#3a2f5a">صفيحة</text></g>
-</svg>
+<div class="pic"><img src="img/blood.webp" width="1004" height="586" alt="صورة من كتاب العلوم" loading="lazy"><button type="button" class="hs" data-p="pl" style="left:63.5%;top:43.3%" aria-label="البلازما (٥٥٪)"></button><button type="button" class="hs" data-p="rb" style="left:61.4%;top:32.1%" aria-label="خلايا الدم الحمراء"></button><button type="button" class="hs" data-p="wb" style="left:45.8%;top:27.9%" aria-label="خلايا الدم البيضاء"></button><button type="button" class="hs" data-p="pt" style="left:61.7%;top:18.7%" aria-label="الصفائح الدموية"></button></div><div class="pic-cap">من الكتاب: الشكل ٢، صفحة ١٣٥</div>
 <div class="dg-chips"></div>
 <div class="dg-info"></div>
 </div>

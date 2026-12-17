@@ -87,6 +87,12 @@ table.t th{background:var(--soft2)}
 .dg [data-p].sel{filter:drop-shadow(0 0 6px #ffc400) drop-shadow(0 0 2px #ffc400);stroke:#ffc400;stroke-width:3}
 .dg [data-p].sel text{stroke:none}
 .dg.dim [data-p]:not(.sel){opacity:.45}
+.pic{position:relative;max-width:560px;margin:6px auto}
+.pic img{width:100%;height:auto;display:block;border-radius:12px;box-shadow:0 2px 10px rgba(0,0,0,.15)}
+.pic .hs{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;border:3px solid #fff;background:var(--acc);padding:0;cursor:pointer;box-shadow:0 0 0 2px rgba(0,0,0,.4);animation:hsp 1.8s ease-out infinite;transition:transform .2s,background .2s,opacity .25s}
+.pic .hs.sel{background:#ffc400;transform:scale(1.4);animation:none;box-shadow:0 0 0 3px rgba(0,0,0,.5),0 0 14px 4px #ffc400;z-index:2}
+@keyframes hsp{0%{box-shadow:0 0 0 2px rgba(0,0,0,.4),0 0 0 0 rgba(255,255,255,.9)}70%{box-shadow:0 0 0 2px rgba(0,0,0,.4),0 0 0 12px rgba(255,255,255,0)}100%{box-shadow:0 0 0 2px rgba(0,0,0,.4),0 0 0 0 rgba(255,255,255,0)}}
+.pic-cap{text-align:center;font-size:.8em;color:var(--mut,#777);margin:2px 0 4px}
 .dg-info{background:var(--soft2);border-radius:12px;padding:10px 14px;min-height:64px;line-height:1.9}
 .dg-info b{color:var(--acc)}
 .dg-row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:8px 0}
@@ -276,30 +282,17 @@ table.t th{background:var(--soft2)}
 </section>
 <section class="view" id="v-draw">
  <div class="card"><h2>رسومات تفاعلية</h2>
- <div class="big">اضغط على أي جزء في الرسم عشان تعرف اسمه ووظيفته. وفي بعض الرسومات زر يشغّل الحركة خطوة خطوة.</div>
+ <div class="big">اضغط على النقاط الملونة في صور الكتاب عشان تعرف اسمه ووظيفته. وفي بعض الرسومات زر يشغّل الحركة خطوة خطوة.</div>
 <h3>مقياس الرقم الهيدروجيني pH</h3>
 <div class="dg" data-dg="ph">
-<svg viewBox="0 0 420 170" role="img" aria-label="مقياس الرقم الهيدروجيني">
- <g data-p="sa"><rect x="10" y="40" width="90" height="50" fill="#dc2626"/><text x="55" y="70" text-anchor="middle" font-size="12" fill="#fff">حمض قوي</text></g>
- <g data-p="wa"><rect x="100" y="40" width="95" height="50" fill="#fb923c"/><text x="147" y="70" text-anchor="middle" font-size="12" fill="#4a1d00">حمض ضعيف</text></g>
- <g data-p="ne"><rect x="195" y="40" width="30" height="50" fill="#22c55e"/><text x="210" y="70" text-anchor="middle" font-size="12" fill="#fff">٧</text></g>
- <g data-p="wb"><rect x="225" y="40" width="95" height="50" fill="#3b82f6"/><text x="272" y="70" text-anchor="middle" font-size="12" fill="#fff">قاعدة ضعيفة</text></g>
- <g data-p="sb"><rect x="320" y="40" width="90" height="50" fill="#6d28d9"/><text x="365" y="70" text-anchor="middle" font-size="12" fill="#fff">قاعدة قوية</text></g>
- <text x="12" y="30" font-size="12" fill="currentColor">صفر</text><text x="395" y="30" font-size="12" fill="currentColor">١٤</text>
- <g data-p="x10"><rect x="110" y="115" width="200" height="34" rx="10" fill="#fef3c7"/><text x="210" y="137" text-anchor="middle" font-size="12" fill="#78350f">كل درجة = ١٠ أضعاف</text></g>
-</svg>
+<div class="pic"><img src="img/ph.webp" width="1100" height="358" alt="صورة من كتاب العلوم" loading="lazy"><button type="button" class="hs" data-p="sa" style="left:89%;top:56%" aria-label="حمض قوي (قريب من صفر)"></button><button type="button" class="hs" data-p="wa" style="left:62.6%;top:56%" aria-label="حمض ضعيف (أقل من ٧)"></button><button type="button" class="hs" data-p="ne" style="left:50.7%;top:56%" aria-label="متعادل (٧)"></button><button type="button" class="hs" data-p="wb" style="left:32.8%;top:56%" aria-label="قاعدة ضعيفة (أكثر من ٧)"></button><button type="button" class="hs" data-p="sb" style="left:11.9%;top:56%" aria-label="قاعدة قوية (قريب من ١٤)"></button><button type="button" class="hs" data-p="x10" style="left:77%;top:56%" aria-label="كل درجة = ١٠ أضعاف"></button></div><div class="pic-cap">من الكتاب: الشكل ١٧، صفحة ٥٤</div>
 <div class="dg-chips"></div>
 <div class="dg-info"></div>
 <p class="big" style="font-size:.85em">في المقياس كما في الكتاب: الحمضي على جهة الصفر والقاعدي على جهة ١٤.</p>
 </div>
 <h3>لماذا الماء مذيب عام؟</h3>
 <div class="dg" data-dg="wt">
-<svg viewBox="0 0 400 200" role="img" aria-label="جزيء الماء القطبي وذوبان الملح">
- <g data-p="o"><circle cx="110" cy="100" r="36" fill="#ef4444"/><text x="110" y="106" text-anchor="middle" font-size="16" fill="#fff">O</text><text x="110" y="50" text-anchor="middle" font-size="14" fill="currentColor">−</text></g>
- <g data-p="h"><circle cx="70" cy="140" r="22" fill="#e5e7eb" stroke="#9ca3af"/><text x="70" y="146" text-anchor="middle" font-size="14" fill="#111">H</text><circle cx="150" cy="140" r="22" fill="#e5e7eb" stroke="#9ca3af"/><text x="150" y="146" text-anchor="middle" font-size="14" fill="#111">H</text><text x="110" y="190" text-anchor="middle" font-size="14" fill="currentColor">+</text></g>
- <g data-p="na"><circle cx="270" cy="70" r="22" fill="#a855f7"/><text x="270" y="76" text-anchor="middle" font-size="13" fill="#fff">Na⁺</text></g>
- <g data-p="cl"><circle cx="330" cy="130" r="28" fill="#22c55e"/><text x="330" y="136" text-anchor="middle" font-size="13" fill="#fff">Cl⁻</text></g>
-</svg>
+<div class="pic"><img src="img/wt.webp" width="941" height="383" alt="صورة من كتاب العلوم" loading="lazy"><button type="button" class="hs" data-p="o" style="left:88.8%;top:29.7%" aria-label="ذرة الأكسجين (طرف سالب)"></button><button type="button" class="hs" data-p="h" style="left:74.5%;top:21.8%" aria-label="ذرتا الهيدروجين (طرف موجب)"></button><button type="button" class="hs" data-p="na" style="left:82%;top:82.8%" aria-label="أيون الصوديوم الموجب"></button><button type="button" class="hs" data-p="cl" style="left:79%;top:62.3%" aria-label="أيون الكلوريد السالب"></button></div><div class="pic-cap">من الكتاب: الشكل ٧، صفحة ٤٥</div>
 <div class="dg-chips"></div>
 <div class="dg-info"></div>
 </div>
