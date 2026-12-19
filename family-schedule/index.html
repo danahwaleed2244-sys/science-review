@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>جدول مذاكرة الأولاد</title>
+<meta name="claude:search" content="جدول مذاكرة لأسبوعين لثلاثة طلاب قبل الاختبارات النهائية: طالب في الثاني المتوسط وطالبة في السادس وطالبة في الثالث الابتدائي. فيه عرض يومي مجمّع بالأوقات، وعرض لكل طالب، وخانات متابعة تُعلَّم عند الإنجاز، وقائمة بالملخصات والاختبارات الجاهزة والنواقص. تصميم عربي من اليمين بألوان مختلفة لكل طالب.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1622);--ink:light-dark(#16202c,#e8eef5);--mut:light-dark(#5b6878,#9fb0c3);--line:light-dark(#e3e8ee,#243244);--card:light-dark(#f5f7fa,#152131);--band:#10355e;--son:#2f6fd0;--g6:#d9534f;--g3:#d99a12;--ok:#1f8a5b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
+a{color:inherit}
+header{background:var(--band);color:#fff;padding:22px 16px 18px}
+.w{max-width:900px;margin:0 auto;padding:0 16px}
+header .w{padding:0}
+h1{font-size:clamp(28px,7vw,42px);line-height:1.1;margin:0 0 6px}
+header p{margin:0;color:#cfe0f5;font-size:15px}
+.bars{display:grid;gap:8px;margin-top:16px}
+.bar{display:grid;grid-template-columns:5.5em minmax(0,1fr) 3.5em;align-items:center;gap:8px;font-size:14px}
+.bar i{display:block;height:12px;border-radius:6px;background:rgba(255,255,255,.18);overflow:hidden}
+.bar i b{display:block;height:100%;border-radius:6px;transition:width .3s}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .w{display:flex;gap:6px;overflow-x:auto;padding-block:8px}
+nav button{flex:none;font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+nav button[aria-pressed=true]{background:var(--band);color:#fff;border-color:var(--band)}
+:root[data-theme=dark] nav button[aria-pressed=true]{background:#2f6fd0}
+section{display:none;padding-block:16px 40px}
+section.on{display:block}
+h2{font-size:22px;margin:8px 0 12px}
+h3{font-size:17px;margin:0}
+.days{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+.days button{flex:none;scroll-snap-align:center;font:inherit;min-width:62px;min-height:60px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;line-height:1.25;font-size:13px}
+.days button b{display:block;font-size:18px}
+.days button.we{border-style:dashed}
+.days button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.dh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;margin:14px 0 8px}
+.tag{font-size:13px;color:var(--mut)}
+.slot{display:grid;grid-template-columns:4.6em minmax(0,1fr) 48px;gap:10px;align-items:start;padding:12px;border-radius:12px;background:var(--card);margin-bottom:8px;border-inline-start:6px solid var(--c)}
+.slot .t{font-size:14px;color:var(--mut);padding-top:2px}
+.slot .who{font-size:13px;font-weight:700;color:var(--c)}
+.slot .s{font-weight:700}
+.slot p{margin:2px 0 0}
+.slot.done{opacity:.6}
+.slot.done .s{text-decoration:line-through}
+.mats{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.mats a,.mats span{font-size:13px;padding:3px 10px;border-radius:14px;border:1px solid var(--line);text-decoration:none;background:var(--bg)}
+.mats a{color:var(--c);border-color:var(--c)}
+.mats span.gap{border-style:dashed;color:var(--mut)}
+.mats a.redo{border-style:dashed}
+.st{font-size:12px;font-weight:600;padding:1px 8px;border-radius:10px;margin-inline-start:6px}
+.st.r{background:light-dark(#e3f4ea,#173a2a);color:light-dark(#1f6b45,#8fd9b0)}
+.st.b{background:light-dark(#fdf0d8,#3d2f12);color:light-dark(#8a5a00,#f2c86b)}
+ol.bl{padding-inline-start:22px}ol.bl li{margin-bottom:6px}
+.ck{width:44px;height:44px;border-radius:12px;border:2px solid var(--c);background:var(--bg);cursor:pointer;display:grid;place-items:center;font-size:22px;color:#fff}
+.ck[aria-pressed=true]{background:var(--ok);border-color:var(--ok)}
+.ck:focus-visible,nav button:focus-visible,.days button:focus-visible{outline:3px solid #f2b632;outline-offset:2px}
+.son{--c:var(--son)}.g6{--c:var(--g6)}.g3{--c:var(--g3)}.her{--c:#7a5bd1}
+.note{background:var(--card);border-radius:12px;padding:12px 14px;margin:12px 0;font-size:15px}
+.note h3{margin-bottom:4px}
+.note ul{margin:4px 0 0;padding-inline-start:20px}
+.kid{margin:18px 0 6px;padding-bottom:6px;border-bottom:3px solid var(--c)}
+.dg{margin:16px 0 6px;font-weight:700}
+.sync{font-size:13px;color:var(--mut);margin-top:10px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="w">
+<h1>جدول مذاكرة الأولاد</h1>
+<p>من الأحد ٢٠ ديسمبر إلى السبت ٢ يناير، والاختبارات بعدها</p>
+<div class="bars" id="bars"></div>
+</div></header>
+<nav><div class="w" id="tabs">
+<button data-v="today">جدول اليوم</button>
+<button data-v="son">الولد · ثاني متوسط</button>
+<button data-v="g6">بنت السادس</button>
+<button data-v="g3">بنت الثالث</button>
+<button data-v="mats">المواد والنواقص</button>
+</div></nav>
+<main class="w">
+<section id="today">
+<div class="days" id="days"></div>
+<div id="dayview"></div>
+<div class="note">
+<h3>كيف يمشي اليوم</h3>
+<ul>
+<li>أيام الدوام: الولد من ٤ العصر بعد الراحة، ومتابعة البنات بعد المغرب، واختبار قصير للولد معك ٨:٣٠.</li>
+<li>الجمعة والسبت: جلستين للولد الصبح وجلسة العصر، ونموذج اختبار للبنات.</li>
+<li>البنات يذاكرن مع المعلمة، ووقتك لهن متابعة وأسئلة قصيرة فقط.</li>
+<li>كل غلطة تنكتب في دفتر الأخطاء، وآخر يومين مراجعة من الدفتر بس.</li>
+</ul>
+</div>
+</section>
+<section id="son"></section>
+<section id="g6"></section>
+<section id="g3"></section>
+<section id="mats"></section>
+<p class="sync" id="sync">العلامات تنحفظ على هذا الجهاز. روابط GitHub تفتح لأي أحد، وروابط Claude تفتح لك أنتِ بس.</p>
+</main>
+<script>
+{
+const D=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+const ar=s=>String(s).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const A='https://claude.ai/artifact/';
+// materials: u = link, c = chat name where the file is; st: r ready, b to build, x to redo
+const M={
+esc1:{n:'غرفة الهروب ف١',u:A+'Bmzi8v17U91Kgy1xSo95f6'},
+esc2:{n:'غرفة الهروب ف٢',u:A+'B158nyGtPVV8FJgGKUnBxz'},
+esc3:{n:'غرفة الهروب ف٣',u:A+'ACfR8eyEk4qSJtwLu3JiMt'},
+esc4:{n:'غرفة الهروب ف٤',u:A+'XEHUxQqFCGSbPeaNM72mKf'},
+esc5:{n:'غرفة الهروب ف٥',u:A+'CNaaWuMzzuRaj7oizePMxL'},
+pct:{n:'مراجعة النسبة المئوية التفاعلية',u:A+'Mebk6gdLQkBeii9MjeHr88'},
+pctm:{n:'نموذجا مراجعة ف٤',u:A+'DWRpTc9a1nXKtT2Wjua5Eq'},
+pctl:{n:'مسائل النسبة المئوية من الحياة',u:A+'R8yCTCaQLxVtNYE7F7fQJW'},
+mt3:{n:'اختبار الفصل ٣',u:A+'L39X5YLpvB1CDyq6yaAEJp'},
+mper:{n:'ملخص ف٢–٤ والاختبارات الفترية',c:'Escape room لمراجعة الرياضيات'},
+msum:{n:'دفتر الأخطاء (ورقي عندكم)'},
+s1:{n:'صفحة الوحدة الأولى الحالية',u:A+'XsG2DE5yaCUnvL3hwqWcUF',st:'x'},
+sk1:{n:'ملخص تفاعلي: علوم الفصل ١ طبيعة العلم',u:'../chapters/ch1/'},
+sk2:{n:'ملخص تفاعلي: علوم الفصل ٢ المخاليط والمحاليل',u:'../chapters/ch2/'},
+sk3:{n:'ملخص تفاعلي: علوم الفصل ٣ حالات المادة',u:'../chapters/ch3/'},
+sk4:{n:'ملخص تفاعلي: علوم الفصل ٤ الطاقة وتحولاتها',u:'../chapters/ch4/'},
+sk5:{n:'ملخص تفاعلي: علوم الفصل ٥ جهازا الدوران والمناعة',u:'../chapters/ch5/'},
+sk6:{n:'ملخص تفاعلي: علوم الفصل ٦ الهضم والتنفس والإخراج مع اختبار الوحدة الثالثة',u:'../chapters/ch6/'},
+ssum:{n:'ملخص العلوم',u:A+'NQYogHYPGLhQZaSNh5Fg8s'},
+ssum1:{n:'ملخص العلوم للفصل الدراسي',u:A+'FVSEmxJGCf1E1gHcnWjgt9'},
+srev:{n:'مراجعة الوحدتين ٢ و٣',u:A+'DjwN7mQHdLWKrpiUeE3A7P'},
+smock:{n:'نموذجا الاختبار المحاكي للعلوم',c:'ملخص كتاب علوم'},
+esum:{n:'ملخص الإنجليزي',u:A+'R8Qa6bFLebgBnQoWoyv2J2'},
+evid:{n:'فيديوهات القواعد',c:'ملخص الإنجليزي للصف الثاني المتوسط'},
+evoc:{n:'مفردات الوحدات ١–٥',u:A+'8G6pMNodiTyWxrEssPYnAi'},
+e12:{n:'اختبار الوحدتين ١ و٢',u:A+'K9HdhUz7vKtcGuD9fKm6aL'},
+e35:{n:'اختبار الوحدات ٣–٥',u:A+'6pWTybWo6VyzgTLTpxuxFs'},
+e15:{n:'اختبارات الوحدات ١–٥',u:A+'Y8j8ThSQgd95dhhTMweq9K'},
+asum:{n:'ملخص لغتي ونموذجا الاختبار',u:A+'DwbWDEm6tqA7LPzdmud7Ca'},
+au1:{n:'ملخص تفاعلي: لغتي الوحدة ١',u:'../lughati/u1/'},
+x6m:{n:'٣ نماذج محاكية وملخص رياضيات سادس',c:'Escape room لمراجعة الرياضيات'},
+x6c:{n:'اختبارا الفصلين ١ و٢',c:'اختبارات الفصلين الأول والثاني'},
+x6a:{n:'نص أبي بكر وأسئلته',u:'../g6/lughati/u1/#l0'},
+x6u:{n:'الاختبار الشامل التفاعلي (والورقي عندك)',u:'../g6/lughati/u1/#test'},
+x6s:{n:'الدوران والتنفس',u:A+'7J9Txw7BDW4LAhN73G38xt'},
+x6s1:{n:'ملخص تفاعلي: علوم سادس، الجزء ١',st:'b',bk:'كتاب العلوم سادس'},
+x6s2:{n:'ملخص تفاعلي: علوم سادس، الجزء ٢',st:'b',bk:'كتاب العلوم سادس'},
+x6e:{n:'مراجعة تفاعلية: إنجليزي سادس',st:'b',bk:'كتاب الإنجليزي سادس'},
+x6a2:{n:'لغتي سادس: الوحدة كاملة وأسئلتها',u:'../g6/lughati/u1/'},
+x3pv:{n:'اختبار القيمة المنزلية أ وب',c:'اختبار القيمة المنزلية الصف الثالث'},
+x3q:{n:'رحلة جزر الضرب',u:'https://danahwaleed2244-sys.github.io/multiplication-quest/'},
+x3t:{n:'اختبارات الفصول حتى الضرب',c:'اختبارات PDF متعددة الدروس'},
+x3ms:{n:'ملخص تفاعلي: رياضيات ثالث',u:'../g3/math/'},
+x3u3:{n:'اختبارات الوحدة الثالثة',u:A+'Vg11fdNh63nYoub4649STY'},
+x3ex:{n:'تمارين الوحدة الثالثة',u:A+'KSEc6NDyeXU28MRH3Mxe6h'},
+x3ith:{n:'الإيثار',u:'../g3/lughati/u3/#l2'},
+x3ph:{n:'الهاتف المحمول',u:'../g3/lughati/u4/#l1'},
+x3a1:{n:'لغتي ثالث: الوحدة ١',u:'../g3/lughati/u1/'},
+x3a2:{n:'لغتي ثالث: الوحدة ٢',u:'../g3/lughati/u2/'}
+};
+const WD={son1:'٤:٠٠–٥:٠٠',son2:'٥:١٥–٦:٠٠',son3:'٦:١٥–٧:٠٠',g6:'٧:٣٠–٧:٥٠',g3:'٧:٥٠–٨:٠٥',quiz:'٨:٣٠–٩:٠٠'};
+const WE={son1:'١٠:٠٠–١١:٠٠',son2:'١١:١٥–١٢:٠٠',son3:'٤:٠٠–٥:٠٠',g6:'٥:٣٠–٦:٠٠',g3:'٦:٠٠–٦:٢٠',quiz:'٨:٣٠–٩:٠٠'};
+// each day: son sessions [subject, task, mats], quiz, g6 [subject, check, mats], g3 [...]
+const P=[
+{son:[['رياضيات معك','الفصل ١ الأعداد النسبية: ٥ أسئلة تشخيصية أول ١٠ دقايق، واشرحي اللي ما فهمه، وبعدها غرفة الهروب.',['esc1']],['إنجليزي','الوحدتان ١ و٢ من الملخص: المفردات والقواعد، وفيديو القاعدة.',['esum','evid']]],quiz:'٥ أسئلة أعداد نسبية و٥ كلمات إنجليزي.',g6:['رياضيات','اسأليها وش أخذت مع المعلمة، وحلّي معها ٣ أسئلة من اختبار الفصل ١.',['x6c']],g3:['رياضيات','القيمة المنزلية: ٥ أعداد تقرأها وتحدد منزلة كل رقم.',['x3pv']]},
+{son:[['رياضيات معك','الفصل ٢ الأعداد الحقيقية ونظرية فيثاغورس، وبعدها غرفة الهروب.',['esc2']],['لغتي','الوحدة الثانية من الملخص.',['asum']],['إنجليزي','الوحدة ٣ من الملخص.',['esum','evid']]],quiz:'مسألتين فيثاغورس وسؤالين قواعد لغتي.',g6:['لغتي','نموذج نص أبي بكر الأول: فهم المقروء والإعراب، وصححيه معها.',['x6a']],g3:['لغتي','الوحدة الثالثة: التمارين التفاعلية، وقراءة جهرية ٥ دقايق.',['x3ex']]},
+{son:[['رياضيات معك','الفصل ٣ التناسب والتشابه، وبعدها غرفة الهروب.',['esc3']],['لغتي','الوحدة الثالثة من الملخص.',['asum']],['إنجليزي','الوحدتان ٤ و٥ من الملخص.',['esum','evid']]],quiz:'سؤالين تناسب وتشابه و٥ كلمات إنجليزي.',g6:['علوم','صفحة الدوران والتنفس، واسأليها ٥ أسئلة شفهية.',['x6s']],g3:['رياضيات','نموذج القيمة المنزلية أ كامل، وصححيه بالمفتاح.',['x3pv']]},
+{son:[['علوم','الفصل ١: الملخص التفاعلي وأسئلة كل درس.',['sk1']],['رياضيات معك','الفصل ٤ النسبة المئوية، والمراجعة التفاعلية، وبعدها غرفة الهروب.',['pct','esc4']]],quiz:'٥ أسئلة علوم ف١ و٣ مسائل نسبة مئوية.',g6:['رياضيات','حلّي معها ٣ أسئلة من اختبار الفصل ٢.',['x6c']],g3:['لغتي','اختبار الوحدة الثالثة: النصف الأول.',['x3u3']]},
+{son:[['علوم','الفصل ٢: الملخص التفاعلي وأسئلة كل درس.',['sk2']],['لغتي','الوحدة الأولى: الملخص التفاعلي.',['au1']]],quiz:'٥ أسئلة علوم ف٢ وسؤالين قواعد.',g6:['لغتي','اختبار نهاية الوحدة الأولى: النموذج الأول.',['x6u']],g3:['رياضيات','جدول الضرب: رحلة جزر الضرب ١٠ دقايق.',['x3q']]},
+{son:[['علوم','الفصل ٣: الملخص التفاعلي وأسئلة كل درس.',['sk3','srev']],['رياضيات معك','الفصل ٥ الهندسة والاستدلال المكاني، وبعدها غرفة الهروب.',['esc5']]],quiz:'٥ أسئلة علوم ف٣ وسؤالين زوايا.',g6:['علوم','الملخص التفاعلي الجزء ١، وأسئلته.',['x6s1']],g3:['لغتي','اختبار الوحدة الثالثة: النصف الثاني.',['x3u3']]},
+{son:[['علوم','الفصل ٤: الملخص التفاعلي وأسئلة كل درس.',['sk4','srev']],['إنجليزي','اختبار الوحدتين ١ و٢ بوقت، وصححيه.',['e12']]],quiz:'٥ أسئلة علوم ف٤.',g6:['رياضيات','النموذج المحاكي الأول: نصفه، وصححيه معها.',['x6m']],g3:['رياضيات','مسائل ضرب لفظية من اختبارات الفصول، ٣ مسائل.',['x3t']]},
+{son:[['علوم','الفصل ٥: الملخص التفاعلي وأسئلة كل درس.',['sk5','srev']],['رياضيات معك','دفتر الأخطاء: أعيدي الفصل اللي غلط فيه أكثر هذا الأسبوع.',['msum']]],quiz:'٥ أسئلة علوم ف٥ و٣ من دفتر الأخطاء.',g6:['إنجليزي','المراجعة التفاعلية، واسمعي منها المفردات.',['x6e']],g3:['لغتي','قصة الإيثار: قراءة وأسئلة فهم.',['x3ith']]},
+{son:[['علوم','الفصل ٦: الملخص التفاعلي وأسئلة كل درس.',['sk6','srev']],['رياضيات معك','اختبار الفصل ٣ ونموذجا مراجعة الفصل ٤.',['mt3','pctm']],['لغتي','نموذج الاختبار الأول من ملف الملخص.',['asum']]],quiz:'٥ أسئلة علوم ف٦.',g6:['لغتي','الوحدة الثانية: الملخص وأسئلته.',['x6a2']],g3:['رياضيات','نموذج القيمة المنزلية ب كامل، وصححيه.',['x3pv']]},
+{son:[['علوم','النموذج المحاكي الأول بوقت ساعة، وبعدها التصحيح.',['smock']],['رياضيات معك','الاختبارات الفترية من الملخص بوقت.',['mper']],['إنجليزي','اختبار الوحدات ٣ إلى ٥، وصححيه.',['e35']]],quiz:'راجعي معه أغلاط النموذج المحاكي.',g6:['رياضيات','النموذج المحاكي الثاني كامل، وصححيه.',['x6m']],g3:['لغتي','الوحدة الأولى: الملخص وأسئلته.',['x3a1']]},
+{son:[['علوم','النموذج المحاكي الثاني بوقت، وبعدها التصحيح.',['smock']],['لغتي','نموذج الاختبار الثاني من ملف الملخص.',['asum']]],quiz:'أغلاط النموذج المحاكي الثاني.',g6:['علوم','الملخص التفاعلي الجزء ٢، وأسئلته.',['x6s2']],g3:['رياضيات','اختبار فصل الضرب من اختبارات الفصول.',['x3t']]},
+{son:[['رياضيات معك','غرف الهروب للفصلين اللي غلط فيهم أكثر.',['esc1','esc2','esc3','esc4','esc5']],['إنجليزي','اختبارات الوحدات ١–٥ وصفحة المفردات.',['e15','evoc']]],quiz:'١٠ كلمات إنجليزي و٣ أسئلة رياضيات.',g6:['رياضيات','النموذج المحاكي الثالث كامل، وصححيه.',['x6m']],g3:['لغتي','الوحدة الثانية: الملخص وأسئلته.',['x3a2']]},
+{light:1,son:[['رياضيات وعلوم','دفتر الأخطاء بس: نص ساعة لكل مادة، بدون شي جديد.',['msum']]],quiz:'سؤالين من كل مادة.',g6:['لغتي','اختبار نهاية الوحدة الأولى: النموذج الثاني.',['x6u']],g3:['رياضيات','الملخص التفاعلي كامل بسرعة.',['x3ms']]},
+{light:1,son:[['لغتي وإنجليزي','مراجعة سريعة للقواعد والمفردات، ونوم بدري.',['asum','evoc']]],quiz:'كلمة تشجيع ونوم بدري.',g6:['كل المواد','الأغلاط اللي تكررت بس، ونوم بدري.',[]],g3:['كل المواد','أسئلة خفيفة، ونوم بدري.',[]]}
+];
+const start=new Date(2026,11,20);
+const MON=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+P.forEach((p,i)=>{const d=new Date(start);d.setDate(start.getDate()+i);p.dt=d;p.dw=d.getDay();p.we=p.dw===5||p.dw===6});
+const lbl=p=>D[p.dw]+' '+ar(p.dt.getDate())+' '+MON[p.dt.getMonth()];
+// slots per day
+function slots(p,i){
+  const T=p.we?WE:WD,out=[];
+  p.son.forEach((s,k)=>out.push({id:`son-${i}-${k}`,k:'son',who:'الولد',t:T['son'+(k+1)],s:s[0],x:s[1],m:s[2]}));
+  out.push({id:`g6-${i}`,k:'g6',who:'بنت السادس · متابعة',t:T.g6,s:p.g6[0],x:p.g6[1],m:p.g6[2]});
+  out.push({id:`g3-${i}`,k:'g3',who:'بنت الثالث · متابعة',t:T.g3,s:p.g3[0],x:p.g3[1],m:p.g3[2]});
+  out.push({id:`quiz-${i}`,k:'son',who:'الولد · اختبار قصير معك',t:T.quiz,s:'أسئلة سريعة',x:p.quiz,m:[]});
+  return out.sort((a,b)=>tm(a.t)-tm(b.t));
+}
+const tm=t=>{const n=+t.split('–')[0].replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(':','.');return n<9?n+12:n};
+let done={};
+try{done=JSON.parse(localStorage.getItem('kidsplan-ticks')||'{}')}catch(e){}
+const need={};P.forEach((p,i)=>[...p.son.map(s=>s[2]),p.g6[2],p.g3[2]].flat().forEach(k=>{if(M[k]&&M[k].st&&need[k]===undefined)need[k]=i}));
+const byLbl=i=>{const p=P[Math.max(i-1,0)];return lbl(p)};
+const chip=k=>{const x=M[k];if(!x)return'';
+  if(x.st==='b')return`<span class="gap">${esc(x.n)} · أجهزه قبل ${byLbl(need[k])}</span>`;
+  if(x.st==='x')return`<a class="redo" href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.n)} · أعيد تجهيزها</a>`;
+  if(x.u)return`<a href="${esc(x.u)}"${x.u.startsWith('http')?' target="_blank" rel="noopener"':''}>${esc(x.n)}</a>`;
+  if(x.c)return`<span>${esc(x.n)}: في محادثة «${esc(x.c)}» عندك في Claude</span>`;
+  return`<span>${esc(x.n)}</span>`};
+const mats=m=>m.length?'<div class="mats">'+m.map(chip).join('')+'</div>':'';
+const stat=m=>m.some(k=>M[k]&&M[k].st)?'<span class="st b">يحتاج تجهيز</span>':(m.length?'<span class="st r">جاهز</span>':'');
+const slotH=s=>`<div class="slot ${s.k}${done[s.id]?' done':''}" data-id="${s.id}"><div class="t">${s.t}</div><div><div class="who">${esc(s.who)} ${stat(s.m)}</div><div class="s">${esc(s.s)}</div><p>${esc(s.x)}</p>${mats(s.m)}</div><button class="ck" data-id="${s.id}" aria-pressed="${!!done[s.id]}" aria-label="تم">${done[s.id]?'✓':''}</button></div>`;
+let cur=0;
+function today(){
+  const n=new Date();const i=Math.round((new Date(n.getFullYear(),n.getMonth(),n.getDate())-start)/864e5);
+  return Math.min(Math.max(i,0),P.length-1);
+}
+function drawDays(){
+  document.getElementById('days').innerHTML=P.map((p,i)=>`<button class="${p.we?'we':''}" data-d="${i}" aria-pressed="${i===cur}">${D[p.dw]}<b>${ar(p.dt.getDate())}</b></button>`).join('');
+  const p=P[cur];
+  document.getElementById('dayview').innerHTML=`<div class="dh"><h2>${lbl(p)}</h2><span class="tag">${p.we?'إجازة نهاية الأسبوع':p.light?'يوم مراجعة خفيفة':'يوم دوام'} · اليوم ${ar(cur+1)} من ${ar(P.length)}</span></div>`+slots(p,cur).map(slotH).join('');
+}
+function drawKid(k){
+  const el=document.getElementById(k);
+  const title={son:'الولد · ثاني متوسط',g6:'بنت السادس · متابعة',g3:'بنت الثالث · متابعة'}[k];
+  const intro={son:'أربع مواد، والتركيز على الرياضيات والعلوم ولغتي لأنها مركزية. الرياضيات معك لأنه فيه دروس ما فهمها، وكل فصل يبدأ بأسئلة تشخيصية قصيرة.',g6:'تذاكر مع المعلمة. وقتك لها ٢٠ دقيقة يوميًا، والجمعة والسبت نص ساعة لنموذج اختبار.',g3:'تذاكر مع المعلمة. وقتك لها ١٥ دقيقة يوميًا، رياضيات يوم ولغتي يوم.'}[k];
+  el.innerHTML=`<h2 class="kid ${k}">${title}</h2><p>${intro}</p>`+P.map((p,i)=>{const s=slots(p,i).filter(x=>x.id.startsWith(k+'-')||(k==='son'&&x.id.startsWith('quiz-')));return`<div class="dg">${lbl(p)}${p.we?' · إجازة':''}</div>`+s.map(slotH).join('')}).join('');
+}
+function drawMats(){
+  const g=(t,c,rows)=>`<h2 class="kid ${c}">${t}</h2>`+rows.map(([s,m])=>`<div class="slot ${c}" style="grid-template-columns:minmax(0,1fr)"><div><div class="s">${s}</div>${mats(m)}</div></div>`).join('');
+  const bl=Object.keys(need).sort((a,b)=>need[a]-need[b]);
+  document.getElementById('mats').innerHTML=`<div class="note"><h3>ترتيب التجهيز</h3><p>كل يوم مادته جاهزة قبله بيوم. أبدأ بأقرب واحد أول ما توصلني صفحات كتابه.</p><ol class="bl">${bl.map(k=>`<li><b>${esc(M[k].n)}</b> · قبل ${byLbl(need[k])}${M[k].bk?' · يحتاج '+esc(M[k].bk):''}${M[k].st==='x'?' · إعادة تجهيز':''}</li>`).join('')}</ol>
+<p>طريقة ملخصات العلوم: لكل درس بطاقات قصيرة بالأفكار المهمة بس، وتحتها أسئلة سريعة تغطي التفاصيل اللي يجي منها المركزي، فما يضيع شي والصفحة ما تكون مليانة.</p></div>
+<div class="note"><h3>اللي افترضته</h3><ul>
+<li>الاختبارات تبدأ بعد السبت ٢ يناير. إذا وصلك جدول الاختبارات أرسليه لي وأرتب الأيام عليه.</li>
+<li>الولد: الرياضيات الفصول ١ إلى ٥، والعلوم الوحدات ١ إلى ٣ بفصولها الستة، والإنجليزي الوحدات ١ إلى ٥، ولغتي الوحدات ١ إلى ٣.</li>
+<li>البنات: ما عرفت الوحدات المقررة بالضبط، فوزعت على المواد الجاهزة وعلى اللي تأخذه مع المعلمة، وأضبطها من الكتب.</li>
+<li>الجدول يبدأ الأحد ٢٠ ديسمبر، وأول ثلاث أيام على مواد جاهزة.</li>
+<li>الروابط اللي باسم محادثة: الملف داخل محادثتك في Claude بنفس الاسم.</li>
+</ul></div>`+
+  g('الولد · ثاني متوسط','son',[['رياضيات',['esc1','esc2','esc3','esc4','esc5','pct','pctm','pctl','mt3','mper']],['علوم',['sk1','sk2','sk3','sk4','sk5','sk6','s1','ssum','ssum1','srev','smock']],['إنجليزي',['esum','evid','evoc','e12','e35','e15']],['لغتي',['asum','au1']]])+
+  g('بنت السادس','g6',[['رياضيات',['x6m','x6c']],['لغتي',['x6a','x6u','x6a2']],['علوم',['x6s','x6s1','x6s2']],['إنجليزي',['x6e']]])+
+  g('بنت الثالث','g3',[['رياضيات',['x3pv','x3q','x3t','x3ms']],['لغتي',['x3u3','x3ex','x3ith','x3ph','x3a1','x3a2']]]);
+}
+function bars(){
+  const all=P.flatMap((p,i)=>slots(p,i));
+  const row=(k,n,c)=>{const xs=all.filter(s=>k==='son'?s.k==='son':s.k===k),d=xs.filter(s=>done[s.id]).length,p=Math.round(d*100/xs.length);return`<div class="bar"><span>${n}</span><i><b style="width:${p}%;background:${c}"></b></i><span>${ar(d)}/${ar(xs.length)}</span></div>`};
+  document.getElementById('bars').innerHTML=row('son','الولد','#6fa8ff')+row('g6','السادس','#ff8a86')+row('g3','الثالث','#f2c14e');
+}
+function drawAll(){drawDays();['son','g6','g3'].forEach(drawKid);bars()}
+function show(v){
+  if(!['today','son','g6','g3','mats'].includes(v))v='today';
+  document.querySelectorAll('main section').forEach(s=>s.classList.toggle('on',s.id===v));
+  document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));
+}
+let db=null;
+function save(id,val){
+  if(val)done[id]=1;else delete done[id];
+  try{localStorage.setItem('kidsplan-ticks',JSON.stringify(done))}catch(e){}
+  if(db)db.doc('ticks/'+id).set({done:!!val,at:Date.now()}).catch(()=>{document.getElementById('sync').textContent='ما انحفظت العلامة على السيرفر، بس محفوظة على هذا الجهاز.'});
+  drawAll();
+}
+document.addEventListener('click',e=>{
+  const c=e.target.closest('.ck');if(c){save(c.dataset.id,!done[c.dataset.id]);return}
+  const d=e.target.closest('#days button');if(d){cur=+d.dataset.d;drawDays();return}
+  const t=e.target.closest('#tabs button');if(t){location.hash=t.dataset.v;show(t.dataset.v)}
+});
+addEventListener('hashchange',()=>show(location.hash.slice(1)));
+cur=today();drawMats();drawAll();show(location.hash.slice(1));
+setTimeout(()=>{const b=document.querySelector('#days button[aria-pressed=true]');b&&b.scrollIntoView({inline:'center',block:'nearest'})},50);
+window.claude?.use?.('db').then(x=>{
+  if(!x)return;db=x;
+  db.collection('ticks').onSnapshot(snap=>{
+    if(snap.metadata?.fromCache&&!snap.docs.length)return;
+    const n={};snap.docs.forEach(s=>{const v=s.data();if(v&&v.done)n[s.id]=1});
+    done=n;try{localStorage.setItem('kidsplan-ticks',JSON.stringify(done))}catch(e){}
+    document.getElementById('sync').textContent='العلامات محفوظة وتظهر لك على أي جهاز.';
+    drawAll();
+  },()=>{});
+}).catch(()=>{});
+}
+</script>
+</body>
+</html>
