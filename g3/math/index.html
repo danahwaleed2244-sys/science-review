@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>رياضيات ثالث ابتدائي · ملخص الفصول ١ إلى ٥</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+ --bg:light-dark(#f8f6fc,#17141d);--card:light-dark(#ffffff,#211d29);--ink:light-dark(#2a2236,#ece6f5);--mut:light-dark(#655a75,#b3a8c4);
+ --line:light-dark(#e4ddef,#3a3347);--acc:light-dark(#6b3fa0,#c3a2f0);--acc2:light-dark(#4d7c0f,#a8d86a);--soft:light-dark(#efe6fa,#2b2140);--soft2:light-dark(#eaf5dc,#1c2a12);
+ --ok:light-dark(#2f7a4a,#6fd197);--okbg:light-dark(#e6f4eb,#1d3326);--no:light-dark(#b23b33,#ff8b80);--nobg:light-dark(#fbeceb,#3a1f1d)}
+*{box-sizing:border-box}
+body{margin:0;font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:17px;line-height:1.75}
+header{background:linear-gradient(135deg,#6b3fa0,#4d7c0f);color:#fff;padding:22px 16px 18px}
+header .in,main{max-width:860px;margin:0 auto}
+header h1{margin:0;font-size:24px}
+header p{margin:4px 0 0;opacity:.92;font-size:15px}
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:6px;padding:8px 12px;overflow-x:auto;justify-content:center}
+.tabs a{white-space:nowrap;text-decoration:none;color:var(--ink);border:1.5px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:500;font-size:15px}
+.tabs a.on{background:var(--acc);border-color:var(--acc);color:#fff}
+main{padding:14px 12px 60px}
+.view{display:none}.view.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:12px 0}
+h2{margin:0 0 6px;font-size:21px;color:var(--acc)}
+h3{margin:10px 0 6px;font-size:18px;color:var(--acc2)}
+.big{font-size:15px;color:var(--mut)}
+.pts{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin:8px 0}
+.pt{border:1px solid var(--line);border-inline-start:5px solid var(--acc2);border-radius:12px;padding:10px 12px;background:var(--card)}
+.pt b.k{color:var(--acc)}
+.trap{background:var(--soft);border:1px dashed var(--acc);border-radius:12px;padding:10px 14px}
+.trap li{margin:3px 0}
+.steps{counter-reset:s;list-style:none;padding:0;margin:6px 0;display:flex;flex-wrap:wrap;gap:6px}
+.steps li{counter-increment:s;background:var(--soft2);border-radius:999px;padding:4px 12px 4px 10px;font-size:15px}
+.steps li::before{content:counter(s,arabic-indic) ") ";font-weight:700;color:var(--acc2)}
+table.t{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0}
+table.t th,table.t td{border:1px solid var(--line);padding:6px 8px;text-align:right;vertical-align:top}
+table.t th{background:var(--soft2)}
+.flips{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px}
+.flip{border:1.5px solid var(--line);border-radius:12px;padding:10px;min-height:86px;cursor:pointer;background:var(--card);display:flex;align-items:center;justify-content:center;text-align:center;font-weight:700;color:var(--acc);user-select:none}
+.flip.open{font-weight:400;color:var(--ink);background:var(--soft2);font-size:15px}
+.q{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0;background:var(--card)}
+.q .qt{font-weight:500}
+.q .n{display:inline-block;min-width:26px;height:26px;border-radius:50%;background:var(--acc);color:#fff;text-align:center;font-size:14px;line-height:26px;margin-inline-end:6px}
+.opts{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.opts button{font:inherit;font-size:15px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:6px 12px;cursor:pointer}
+.opts button:hover{border-color:var(--acc2)}
+.opts button.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok);font-weight:700}
+.opts button.no{background:var(--nobg);border-color:var(--no);color:var(--no);text-decoration:line-through}
+.why{display:none;margin-top:6px;font-size:15px;color:var(--mut);border-top:1px dashed var(--line);padding-top:6px}
+.q.done .why{display:block}
+.blank{display:inline-block;min-width:90px;border-bottom:2px solid var(--acc);text-align:center;color:var(--acc2);font-weight:700}
+.ord{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.ord .it{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:10px;padding:6px 10px;background:var(--bg)}
+.ord .it span{flex:1}
+.ord .it button{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;width:34px;height:30px;cursor:pointer}
+.ord.ok .it{border-color:var(--ok);background:var(--okbg)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.btn{font:inherit;font-size:15px;border:none;border-radius:10px;padding:7px 14px;cursor:pointer;background:var(--acc2);color:#fff}
+.btn.ghost{background:transparent;color:var(--acc2);border:1.5px solid var(--acc2)}
+.score{position:sticky;bottom:10px;margin:16px auto 0;max-width:420px;background:var(--card);border:1.5px solid var(--acc2);border-radius:999px;padding:6px 14px;text-align:center;font-weight:700;box-shadow:0 4px 14px #0002}
+.bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:4px}
+.bar i{display:block;height:100%;background:var(--acc2);width:0;transition:width .3s}
+.home .lesson{display:block;text-decoration:none;color:inherit}
+.home .lesson:hover{border-color:var(--acc)}
+.foot{text-align:center;color:var(--mut);font-size:13px;margin-top:24px}
+.tag{display:inline-block;font-size:13px;background:var(--soft2);color:var(--acc2);border-radius:999px;padding:1px 9px;margin-inline-start:4px}
+</style>
+</head>
+<body>
+<header><div class="in">
+ <h1>رياضيات ثالث ابتدائي · ملخص الفصول ١ إلى ٥</h1>
+ <p>أهم القواعد بأمثلة صغيرة، وبعد كل فصل أسئلة سريعة. من كتاب الرياضيات، الجزء الأول.</p>
+</div></header>
+<nav class="tabs" id="tabs">
+ <a href="#home" data-v="home">البداية</a>
+ <a href="#l1" data-v="l1">١ القيمة المنزلية</a>
+ <a href="#l2" data-v="l2">٢ الجمع</a>
+ <a href="#l3" data-v="l3">٣ الطرح</a>
+ <a href="#l4" data-v="l4">٤ الضرب (١)</a>
+ <a href="#l5" data-v="l5">٥ الضرب (٢)</a>
+ <a href="#test" data-v="test">اختبار شامل</a>
+</nav>
+<main>
+
+<section class="view" id="v-home"><div class="home">
+ <div class="card">
+  <h2>كيف نذاكر؟</h2>
+  <ol>
+   <li>نقرأ بطاقة الفصل مع ماما، ونحل الأمثلة الصغيرة على ورقة.</li>
+   <li>نقلب بطاقات الكلمات ونقولها بصوت عالٍ.</li>
+   <li>نحل «أسئلة سريعة». الخطأ نرجع له ونعيده.</li>
+   <li>في آخر يوم نحل «الاختبار الشامل».</li>
+  </ol>
+  <p class="big">فصل واحد في الجلسة، ٢٠ إلى ٣٠ دقيقة.</p>
+ </div>
+ <a class="card lesson" href="#l1"><h2>الفصل ١: القيمة المنزلية</h2><div class="big">الأنماط، المنازل حتى عشرات الألوف، الصيغ الثلاث، المقارنة والترتيب، التقريب</div><div class="bar"><i id="pb-l1"></i></div></a>
+ <a class="card lesson" href="#l2"><h2>الفصل ٢: الجمع</h2><div class="big">خصائص الجمع، تقدير الناتج، الجمع مع إعادة التجميع</div><div class="bar"><i id="pb-l2"></i></div></a>
+ <a class="card lesson" href="#l3"><h2>الفصل ٣: الطرح</h2><div class="big">تقدير الناتج، الطرح مع إعادة التجميع، الطرح مع وجود الأصفار، اختيار العملية</div><div class="bar"><i id="pb-l3"></i></div></a>
+ <a class="card lesson" href="#l4"><h2>الفصل ٤: الضرب (١)</h2><div class="big">معنى الضرب، الشبكات، الضرب في ٢ و٤ و٥ و١٠، الضرب في الصفر والواحد</div><div class="bar"><i id="pb-l4"></i></div></a>
+ <a class="card lesson" href="#l5"><h2>الفصل ٥: الضرب (٢)</h2><div class="big">جدول الضرب، الضرب في ٣ و٦ و٧ و٨ و٩، الخاصية التجميعية</div><div class="bar"><i id="pb-l5"></i></div></a>
+ <a class="card lesson" href="#test"><h2>اختبار شامل</h2><div class="big">أسئلة من اختبارات الفصول في الكتاب</div><div class="bar"><i id="pb-test"></i></div></a>
+ <div class="row" style="justify-content:center"><button class="btn ghost" id="reset">ابدئي من جديد (مسح الإجابات)</button></div>
+</div></section>
+
+<section class="view" id="v-l1">
+ <div class="card">
+  <h2>الفصل ١: القيمة المنزلية</h2>
+  <div class="big">القيمة المنزلية: قيمة الرقم حسب مكانه في العدد.</div>
+  <table class="t">
+   <tr><th>عشرات الألوف</th><th>الألوف</th><th>المئات</th><th>العشرات</th><th>الآحاد</th></tr>
+   <tr><td>١</td><td>٩</td><td>٨</td><td>٠</td><td>٤</td></tr>
+  </table>
+  <div class="pts">
+   <div class="pt"><b class="k">مثال:</b> في العدد ١٩٨٠٤ الرقم ٩ في منزلة <b>الألوف</b>، وقيمته ٩٠٠٠.</div>
+   <div class="pt"><b class="k">الصيغة القياسية:</b> ١٣٧٢</div>
+   <div class="pt"><b class="k">الصيغة التحليلية:</b> ١٣٧٢ = ٢ + ٧٠ + ٣٠٠ + ١٠٠٠</div>
+   <div class="pt"><b class="k">الصيغة اللفظية:</b> ألف وثلاث مئة واثنان وسبعون.</div>
+   <div class="pt"><b class="k">الأنماط:</b> نبحث عن القاعدة: ١٠، ٢٠، ٣٠، ... نضيف ١٠ كل مرة، فالتالي ٤٠.</div>
+  </div>
+  <h3>المقارنة والترتيب</h3>
+  <div class="pts">
+   <div class="pt"><b class="k">نبدأ من اليسار:</b> نقارن أكبر منزلة أولًا. ٨٥٤١ ‏&gt;‏ ٨٤١٥ لأن ٥ مئات أكبر من ٤ مئات.</div>
+   <div class="pt"><b class="k">الرموز:</b> أكبر من، أصغر من، يساوي (=). فتحة الرمز تكون دائمًا جهة العدد الأكبر.</div>
+   <div class="pt"><b class="k">الترتيب:</b> من الأصغر إلى الأكبر: ٤٤٠٨، ٤٨٠٤، ٨٤٤٠.</div>
+  </div>
+  <h3>التقريب</h3>
+  <div class="pts">
+   <div class="pt"><b class="k">إلى أقرب عشرة:</b> ٦٢ بين ٦٠ و٧٠، وأقرب إلى ٦٠. أما ١١٦ فأقرب إلى ١٢٠.</div>
+   <div class="pt"><b class="k">القاعدة:</b> ننظر للرقم الذي على يمين المنزلة: إذا كان <b>٥ أو أكثر</b> نقرب للأعلى، وإذا كان أقل من ٥ نبقيها.</div>
+   <div class="pt"><b class="k">إلى أقرب مئة:</b> ٢٩٤٢ ← ٢٩٠٠. <b class="k">إلى أقرب ألف:</b> ٩٢٦٧ ← ٩٠٠٠.</div>
+  </div>
+ </div>
+ <div class="card"><h3>كلمات الفصل (اضغطي البطاقة)</h3><div class="flips" data-flips="l1"></div></div>
+ <div class="card"><h3>أسئلة سريعة</h3><div data-quiz="l1"></div></div>
+</section>
+
+<section class="view" id="v-l2">
+ <div class="card">
+  <h2>الفصل ٢: الجمع</h2>
+  <h3>خصائص الجمع</h3>
+  <table class="t">
+   <tr><th>الخاصية</th><th>معناها</th><th>مثال</th></tr>
+   <tr><td><b>الإبدال</b></td><td>تغيير الترتيب لا يغير الناتج</td><td>٢ + ٣ = ٣ + ٢</td></tr>
+   <tr><td><b>العنصر المحايد</b></td><td>العدد + صفر = العدد نفسه</td><td>٣ + ٠ = ٣</td></tr>
+   <tr><td><b>التجميع</b></td><td>طريقة تجميع الأعداد لا تغير الناتج</td><td>(٣ + ٢) + ٤ = ٣ + (٢ + ٤)</td></tr>
+  </table>
+  <h3>تقدير ناتج الجمع</h3>
+  <div class="pts">
+   <div class="pt"><b class="k">نقرب ثم نجمع:</b> ٥٤ + ٢٩ ← ٥٠ + ٣٠ = ٨٠ تقريبًا.</div>
+   <div class="pt"><b class="k">تقديري أم دقيق؟</b> إذا كان السؤال «هل يكفي؟» أو «تقريبًا» نكتفي بالتقدير. إذا سُئلنا «كم بالضبط؟» نحسب الجواب الدقيق.</div>
+  </div>
+  <h3>الجمع مع إعادة التجميع</h3>
+  <div class="pts">
+   <div class="pt"><b class="k">الخطوات:</b> نجمع الآحاد أولًا. إذا صار المجموع ١٠ أو أكثر نُعيد التجميع: نكتب الآحاد ونحمل ١ إلى العشرات. ثم العشرات ثم المئات.</div>
+   <div class="pt"><b class="k">مثال:</b> ٦٧٤ + ٢٨١ = ٩٥٥</div>
+   <div class="pt"><b class="k">نتحقق:</b> نقارن الجواب بالتقدير: ٧٠٠ + ٣٠٠ = ١٠٠٠، و٩٥٥ قريب منه، إذن الجواب معقول.</div>
+  </div>
+ </div>
+ <div class="card"><h3>كلمات الفصل (اضغطي البطاقة)</h3><div class="flips" data-flips="l2"></div></div>
+ <div class="card"><h3>أسئلة سريعة</h3><div data-quiz="l2"></div></div>
+</section>
+
+<section class="view" id="v-l3">
+ <div class="card">
+  <h2>الفصل ٣: الطرح</h2>
+  <div class="pts">
+   <div class="pt"><b class="k">نبدأ دائمًا بالآحاد:</b> ثم العشرات ثم المئات.</div>
+   <div class="pt"><b class="k">إعادة التجميع:</b> إذا كان رقم الآحاد في الأعلى أصغر، نأخذ عشرة من العشرات. مثال: ٣٩٤ − ٢٧١ = ١٢٣ (بدون إعادة تجميع)، و٨٢٠ − ٦٧٤ = ١٤٦ (مع إعادة تجميع).</div>
+   <div class="pt"><b class="k">الطرح مع وجود الأصفار:</b> ٣٠٠ − ١٣٤: لا توجد عشرات، فنعيد تجميع ١ مئة إلى ١٠ عشرات، ثم عشرة إلى ١٠ آحاد. الناتج ١٦٦.</div>
+   <div class="pt"><b class="k">تقدير ناتج الطرح:</b> نقرب ثم نطرح: ٦٣٢ − ١٥١ ← ٦٠٠ − ٢٠٠ = ٤٠٠ تقريبًا.</div>
+   <div class="pt"><b class="k">نتحقق بالجمع:</b> ١٢٣ + ٢٧١ = ٣٩٤، إذن الطرح صحيح.</div>
+  </div>
+  <h3>جمع أم طرح؟</h3>
+  <div class="pts">
+   <div class="pt"><b class="k">جمع:</b> «معًا»، «المجموع»، «الكل».</div>
+   <div class="pt"><b class="k">طرح:</b> «بقي»، «الفرق»، «كم يزيد»، «كم يحتاج بعد».</div>
+  </div>
+ </div>
+ <div class="card"><h3>كلمات الفصل (اضغطي البطاقة)</h3><div class="flips" data-flips="l3"></div></div>
+ <div class="card"><h3>أسئلة سريعة</h3><div data-quiz="l3"></div></div>
+</section>
+
+<section class="view" id="v-l4">
+ <div class="card">
+  <h2>الفصل ٤: الضرب (١)</h2>
+  <div class="pts">
+   <div class="pt"><b class="k">معنى الضرب:</b> جمع متكرر لمجموعات متساوية. ٤ × ٣ تعني ٣ + ٣ + ٣ + ٣ = ١٢.</div>
+   <div class="pt"><b class="k">الشبكة:</b> صفوف وأعمدة. ٣ صفوف في كل صف ٥ = ٣ × ٥ = ١٥.</div>
+   <div class="pt"><b class="k">الضرب في ٢:</b> ضعف العدد. ٦ × ٢ = ١٢</div>
+   <div class="pt"><b class="k">الضرب في ٤:</b> ضعف الضعف. ٤ × ٨ = ٣٢</div>
+   <div class="pt"><b class="k">الضرب في ٥:</b> الآحاد في الناتج دائمًا <b>٠ أو ٥</b>. ٧ × ٥ = ٣٥</div>
+   <div class="pt"><b class="k">الضرب في ١٠:</b> نضع صفرًا على يمين العدد. ٩ × ١٠ = ٩٠، والآحاد دائمًا ٠.</div>
+   <div class="pt"><b class="k">الضرب في الصفر:</b> أي عدد × ٠ = ٠. <b class="k">الضرب في الواحد:</b> أي عدد × ١ = العدد نفسه.</div>
+   <div class="pt"><b class="k">خاصية الإبدال:</b> تغيير ترتيب الأعداد المضروبة لا يغير الناتج: ٥ × ٣ = ٣ × ٥.</div>
+  </div>
+ </div>
+ <div class="card"><h3>كلمات الفصل (اضغطي البطاقة)</h3><div class="flips" data-flips="l4"></div></div>
+ <div class="card"><h3>أسئلة سريعة</h3><div data-quiz="l4"></div></div>
+</section>
+
+<section class="view" id="v-l5">
+ <div class="card">
+  <h2>الفصل ٥: الضرب (٢)</h2>
+  <div class="pts">
+   <div class="pt"><b class="k">الضرب في ٣:</b> ضعف العدد ثم نضيف العدد. ٦ × ٣ = ١٢ + ٦ = ١٨</div>
+   <div class="pt"><b class="k">الضرب في ٦:</b> ضعف ناتج الضرب في ٣. ٤ × ٦ = ٢٤</div>
+   <div class="pt"><b class="k">الضرب في ٧:</b> ٧ × ٧ = ٤٩، ٧ × ٨ = ٥٦</div>
+   <div class="pt"><b class="k">الضرب في ٨:</b> ضعف ناتج الضرب في ٤. ٨ × ٨ = ٦٤</div>
+   <div class="pt"><b class="k">الضرب في ٩:</b> ٩ × ٤ = ٣٦، ومجموع رقمي الناتج ٩ (٣ + ٦).</div>
+   <div class="pt"><b class="k">جدول الضرب:</b> نقرأ الصف والعمود، والخلية التي يلتقيان فيها هي الناتج.</div>
+   <div class="pt"><b class="k">الخاصية التجميعية للضرب:</b> طريقة تجميع الأعداد لا تغير الناتج: (٢ × ٧) × ٤ = ٢ × (٧ × ٤) = ٥٦.</div>
+   <div class="pt"><b class="k">العلاقة مع القسمة:</b> ٤٥ مصليًا في ٩ صفوف متساوية، في كل صف ٥ لأن ٩ × ٥ = ٤٥.</div>
+  </div>
+ </div>
+ <div class="card"><h3>كلمات الفصل (اضغطي البطاقة)</h3><div class="flips" data-flips="l5"></div></div>
+ <div class="card"><h3>أسئلة سريعة</h3><div data-quiz="l5"></div></div>
+</section>
+
+<section class="view" id="v-test">
+ <div class="card">
+  <h2>اختبار شامل <span class="tag">من اختبارات الفصول في الكتاب</span></h2>
+  <div class="big">حلي بدون ما ترجعي للبطاقات. بعد كل إجابة يظهر التوضيح.</div>
+  <div data-quiz="test"></div>
+ </div>
+</section>
+
+<div class="score" id="score">أنجزت ٠ من ٠</div>
+<div class="foot">من كتاب الرياضيات · الصف الثالث الابتدائي · الجزء الأول</div>
+</main>
+
+<script>
+(function(){
+var AR=function(s){return String(s).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]})};
+var VOC={
+ l1:[['النمط','أعداد أو أشكال تتكرر حسب قاعدة، مثل ٥، ١٠، ١٥، ٢٠ (نضيف ٥ كل مرة).'],['القيمة المنزلية','قيمة الرقم حسب منزلته في العدد: في ٣٤٠ قيمة ٣ هي ٣٠٠.'],['الصيغة القياسية','كتابة العدد بالأرقام: ٢٥٠٦'],['الصيغة التحليلية','كتابة العدد مجموع قيم أرقامه: ٢٠٠٠ + ٥٠٠ + ٦'],['الصيغة اللفظية','كتابة العدد بالكلمات: ألفان وخمس مئة وستة'],['التقريب','تحويل العدد إلى عدد قريب منه يسهل التعامل معه: ٦٢ تقريبًا ٦٠.']],
+ l2:[['خاصية الإبدال','تغيير ترتيب الأعداد لا يغير ناتج الجمع: ٢ + ٣ = ٣ + ٢'],['خاصية العنصر المحايد','جمع الصفر إلى عدد يعطي العدد نفسه: ٣ + ٠ = ٣'],['خاصية التجميع','طريقة تجميع الأعداد لا تغير ناتج الجمع: (٣ + ٢) + ٤ = ٣ + (٢ + ٤)'],['التقدير','إيجاد جواب قريب من الجواب الدقيق بالتقريب ثم الجمع.'],['إعادة التجميع','إذا صار مجموع الآحاد ١٠ أو أكثر نحوّل كل ١٠ آحاد إلى عشرة واحدة.']],
+ l3:[['الطرح','إيجاد الباقي أو الفرق بين عددين.'],['إعادة التجميع في الطرح','إذا كان الرقم في الأعلى أصغر نأخذ ١ من المنزلة التي على يساره: عشرة واحدة = ١٠ آحاد.'],['الطرح مع وجود الأصفار','٣٠٠ = ٢ مئة و١٠ عشرات = ٢ مئة و٩ عشرات و١٠ آحاد.'],['التحقق','نتحقق من ناتج الطرح بالجمع: الناتج + العدد المطروح = العدد الأول.']],
+ l4:[['الضرب','جمع متكرر لمجموعات متساوية: ٣ × ٥ = ٥ + ٥ + ٥ = ١٥'],['الشبكة','ترتيب أشياء في صفوف وأعمدة متساوية.'],['الضرب في الصفر','أي عدد × ٠ = ٠'],['الضرب في الواحد','أي عدد × ١ = العدد نفسه'],['خاصية الإبدال في الضرب','٥ × ٣ = ٣ × ٥']],
+ l5:[['جدول الضرب','جدول نقرأ فيه الصف والعمود فنجد ناتج الضرب في خلية التقائهما.'],['الخاصية التجميعية','طريقة تجميع الأعداد لا تغير ناتج الضرب: (٢ × ٧) × ٤ = ٢ × (٧ × ٤)'],['البحث عن نمط','خطة لحل المسألة: نلاحظ كيف تتغير الأعداد ثم نكمل.']]
+};
+var Q={
+ l1:[
+  {t:'mcq',q:'ما قيمة الرقم ٧ في العدد ٢٧٤٥؟',o:['٧٠٠','٧٠','٧٠٠٠','٧'],a:0,why:'٧ في منزلة المئات، فقيمته ٧٠٠.'},
+  {t:'mcq',q:'٤ آلاف و٣ مئات و٢١ بالصيغة القياسية هو:',o:['٤٣٢١','٤٣٠٢١','٤٣١٢','٤٠٣٢١'],a:0,why:'٤٠٠٠ + ٣٠٠ + ٢١ = ٤٣٢١'},
+  {t:'mcq',q:'الصيغة التحليلية للعدد ٥٠٦٨ هي:',o:['٥٠٠٠ + ٦٠ + ٨','٥٠٠ + ٦٠ + ٨','٥٠٠٠ + ٦٠٠ + ٨','٥٠٠٠ + ٦ + ٨'],a:0,why:'لا توجد مئات (صفر)، و٦ في منزلة العشرات فقيمته ٦٠.'},
+  {t:'mcq',q:'الصيغة اللفظية للعدد ٧٠٤٥ هي:',o:['سبعة آلاف وخمسة وأربعون','سبع مئة وخمسة وأربعون','سبعة آلاف وأربع مئة وخمسة','سبعون ألفًا وخمسة وأربعون'],a:0,why:'٧٠٠٠ + ٤٠ + ٥'},
+  {t:'fill',q:'العدد ٣٤٥٦ ____ العدد ٣٥٤٦',bank:['أصغر من','أكبر من','يساوي'],a:0,why:'الألوف متساوية (٣)، نقارن المئات: ٤ أصغر من ٥.'},
+  {t:'tf',q:'الرقم ٣ في العدد ٤٣٢١٥ في منزلة الألوف.',a:true,why:'٤ عشرات ألوف، ٣ ألوف، ٢ مئات، ١ عشرات، ٥ آحاد.'},
+  {t:'mcq',q:'رتّب من الأصغر إلى الأكبر: ٢٣٥، ٥٣٢، ٣٢٥',o:['٢٣٥، ٣٢٥، ٥٣٢','٥٣٢، ٣٢٥، ٢٣٥','٣٢٥، ٢٣٥، ٥٣٢','٢٣٥، ٥٣٢، ٣٢٥'],a:0,why:'نقارن المئات: ٢ ثم ٣ ثم ٥.'},
+  {t:'mcq',q:'ما العدد التالي في النمط: ٥، ١٠، ١٥، ٢٠، ...؟',o:['٢٥','٢١','٣٠','٤٠'],a:0,why:'القاعدة: نضيف ٥ كل مرة.'},
+  {t:'mcq',q:'تقريب ٦٢ إلى أقرب عشرة:',o:['٦٠','٧٠','٦٠٠','٦٥'],a:0,why:'رقم الآحاد ٢ أقل من ٥، فنبقي العشرات ٦٠.'},
+  {t:'mcq',q:'تقريب ٢٩٤٢ إلى أقرب مئة:',o:['٢٩٠٠','٣٠٠٠','٢٩٤٠','٢٠٠٠'],a:0,why:'ننظر إلى العشرات: ٤ أقل من ٥، فنبقي المئات ٩.'},
+  {t:'mcq',q:'تقريب ٩٥٦٧ إلى أقرب ألف:',o:['١٠٠٠٠','٩٠٠٠','٩٦٠٠','٩٥٠٠'],a:0,why:'ننظر إلى المئات: ٥، فنقرب للأعلى من ٩٠٠٠ إلى ١٠٠٠٠.'}
+ ],
+ l2:[
+  {t:'fill',q:'٥ + ٣ = ____ + ٥',bank:['٣','٥','٨'],a:0,why:'خاصية الإبدال: الترتيب لا يغير الناتج.'},
+  {t:'fill',q:'____ + ٢ = ٢',bank:['٠','٢','١'],a:0,why:'خاصية العنصر المحايد: الصفر لا يغير العدد.'},
+  {t:'fill',q:'(١ + ٢) + ٣ = ١ + (____ + ٣)',bank:['٢','١','٣'],a:0,why:'خاصية التجميع: نفس الأعداد بتجميع مختلف.'},
+  {t:'mcq',q:'٤ + ٩ = ٩ + ٤ تمثل خاصية:',o:['الإبدال','العنصر المحايد','التجميع','الطرح'],a:0,why:'تبادلت الأعداد أماكنها والناتج ١٣ في الحالتين.'},
+  {t:'mcq',q:'٦٤ + ٢٩ =',o:['٩٣','٨٣','٨٥','٩٥'],a:0,why:'٤ + ٩ = ١٣، نكتب ٣ ونحمل ١. ثم ٦ + ٢ + ١ = ٩. الناتج ٩٣.'},
+  {t:'mcq',q:'قدّر ٥٤ + ٢٩ بالتقريب إلى أقرب عشرة:',o:['٥٠ + ٣٠ = ٨٠','٥٠ + ٢٠ = ٧٠','٦٠ + ٣٠ = ٩٠','٥٤ + ٣٠ = ٨٤'],a:0,why:'٥٤ تقريبًا ٥٠، و٢٩ تقريبًا ٣٠.'},
+  {t:'mcq',q:'٦٧٤ + ٢٨١ =',o:['٩٥٥','٨٥٥','٩٤٥','٩٦٥'],a:0,why:'الآحاد ٥، العشرات ٧ + ٨ = ١٥ (نكتب ٥ ونحمل ١)، المئات ٦ + ٢ + ١ = ٩.'},
+  {t:'mcq',q:'٣٥٨ + ٤٦٧ =',o:['٨٢٥','٧١٥','٨١٥','٧٢٥'],a:0,why:'٨ + ٧ = ١٥ (نحمل ١)، ٥ + ٦ + ١ = ١٢ (نحمل ١)، ٣ + ٤ + ١ = ٨.'},
+  {t:'mcq',q:'في مكتبة ٢٤٥ قصة و١٣٨ كتابًا علميًا. كم كتابًا فيها كلها؟',o:['٣٨٣','٣٧٣','١٠٧','٢٨٣'],a:0,why:'«كلها» تعني جمع: ٢٤٥ + ١٣٨ = ٣٨٣.'},
+  {t:'tf',q:'إذا كان السؤال «هل يكفي المبلغ تقريبًا؟» فيكفيني الجواب التقديري.',a:true,why:'الجواب الدقيق نحتاجه عندما يُسأل «كم بالضبط؟».'}
+ ],
+ l3:[
+  {t:'mcq',q:'١٠٨ − ٩١ =',o:['١٧','٢٧','١٣','١٩٩'],a:0,why:'٨ − ١ = ٧. ثم ١٠ عشرات − ٩ عشرات = ١ عشرة. الناتج ١٧.'},
+  {t:'mcq',q:'٣٠٠ − ١٣٤ =',o:['١٦٦','٢٣٤','١٧٦','٢٦٦'],a:0,why:'نعيد تجميع ٣٠٠ إلى ٢ مئة و٩ عشرات و١٠ آحاد: ١٠ − ٤ = ٦، ٩ − ٣ = ٦، ٢ − ١ = ١.'},
+  {t:'mcq',q:'٨٢٠ − ٦٧٤ =',o:['١٤٦','٢٥٤','١٥٦','٢٤٦'],a:0,why:'تحقق: ١٤٦ + ٦٧٤ = ٨٢٠'},
+  {t:'mcq',q:'٥٠٣ − ٢٦٨ =',o:['٢٣٥','٣٤٥','٢٤٥','٣٣٥'],a:0,why:'تحقق: ٢٣٥ + ٢٦٨ = ٥٠٣'},
+  {t:'mcq',q:'قدّر ٦٣٢ − ١٥١ بالتقريب إلى أقرب مئة:',o:['٦٠٠ − ٢٠٠ = ٤٠٠','٦٠٠ − ١٠٠ = ٥٠٠','٧٠٠ − ٢٠٠ = ٥٠٠','٦٣٠ − ١٥٠ = ٤٨٠'],a:0,why:'٦٣٢ تقريبًا ٦٠٠، و١٥١ تقريبًا ٢٠٠ (لأن العشرات ٥).'},
+  {t:'mcq',q:'كيف نتحقق أن ٤٥٢ − ١٢٨ = ٣٢٤ صحيح؟',o:['نجمع ٣٢٤ + ١٢٨','نطرح ٣٢٤ − ١٢٨','نجمع ٤٥٢ + ١٢٨','نضرب ٣٢٤ × ١٢٨'],a:0,why:'٣٢٤ + ١٢٨ = ٤٥٢، إذن الطرح صحيح.'},
+  {t:'mcq',q:'مع سارة ٢٨٥ ريالًا، اشترت ٣ أشياء أثمانها ٢٤ و٣٧ و٤١ ريالًا. كم بقي معها؟',o:['١٨٣','١٠٢','١٩٣','٢٦١'],a:0,why:'نجمع الأثمان: ٢٤ + ٣٧ + ٤١ = ١٠٢، ثم نطرح: ٢٨٥ − ١٠٢ = ١٨٣.'},
+  {t:'mcq',q:'كان في الحديقة ٦٥ عصفورًا، طار منها ٢٠. ما العملية المناسبة؟',o:['الطرح','الجمع','الضرب','لا نحتاج عملية'],a:0,why:'«طار» و«بقي» تعني طرح: ٦٥ − ٢٠ = ٤٥.'},
+  {t:'tf',q:'٧٠٠ − ٣٥٦ = ٤٥٦',a:false,why:'الصحيح ٣٤٤، وتحقق: ٣٤٤ + ٣٥٦ = ٧٠٠.'},
+  {t:'fill',q:'في ٤٠٠ − ١٧٥ نعيد تجميع مئة واحدة إلى ١٠ ____',bank:['عشرات','آحاد','ألوف'],a:0,why:'المئة = ١٠ عشرات، ثم نحول عشرة إلى ١٠ آحاد.'}
+ ],
+ l4:[
+  {t:'mcq',q:'٤ مجموعات في كل مجموعة ٣. أي جمع متكرر يمثلها؟',o:['٣ + ٣ + ٣ + ٣','٤ + ٣','٤ + ٤','٣ + ٣ + ٣'],a:0,why:'نجمع ٣ أربع مرات: ٤ × ٣ = ١٢.'},
+  {t:'mcq',q:'شبكة فيها ٣ صفوف، في كل صف ٦ نجوم. كم نجمة؟',o:['١٨','٩','١٢','٢٤'],a:0,why:'٣ × ٦ = ١٨'},
+  {t:'fill',q:'____ × ٧ = ٣٥',bank:['٥','٦','٤'],a:0,why:'٥ × ٧ = ٣٥'},
+  {t:'fill',q:'٤٠ = ٥ × ____',bank:['٨','٩','٤'],a:0,why:'٥ × ٨ = ٤٠'},
+  {t:'mcq',q:'٧ أشخاص، لكل شخص ١٠ أصابع. كم إصبعًا لهم كلهم؟',o:['٧٠','١٧','٧٧','١٠٠'],a:0,why:'١٠ × ٧ = ٧٠، الضرب في ١٠ نضع صفرًا.'},
+  {t:'mcq',q:'اشترت منى ١٢ كتابًا، ثمن الكتاب ٢ ريال. كم دفعت؟',o:['٢٤','١٤','٢٢','١٢'],a:0,why:'١٢ × ٢ = ٢٤، ضعف العدد.'},
+  {t:'mcq',q:'في القاعة ٦ صفوف، في كل صف ١٠ مقاعد. كم مقعدًا؟',o:['٦٠','١٦','٦','١٠٠'],a:0,why:'٦ × ١٠ = ٦٠'},
+  {t:'fill',q:'____ × ٩٢٥ = ٩٢٥',bank:['١','٠','٩٢٥'],a:0,why:'أي عدد × ١ = العدد نفسه.'},
+  {t:'mcq',q:'٨٧ × ٠ =',o:['٠','٨٧','١','٨٧٠'],a:0,why:'أي عدد × ٠ = ٠'},
+  {t:'tf',q:'عند الضرب في ٥ يكون رقم الآحاد في الناتج دائمًا ٠ أو ٥.',a:true,why:'مثل ٥، ١٠، ١٥، ٢٠، ٢٥، ...'},
+  {t:'tf',q:'٣ × ٤ = ٤ × ٣',a:true,why:'خاصية الإبدال: الناتج ١٢ في الحالتين.'}
+ ],
+ l5:[
+  {t:'mcq',q:'٤٥ مصليًا في ٩ صفوف متساوية. كم مصليًا في كل صف؟',o:['٥','٦','٤','٩'],a:0,why:'٩ × ٥ = ٤٥'},
+  {t:'fill',q:'٨ × ____ = ٣٢',bank:['٤','٣','٦'],a:0,why:'٨ × ٤ = ٣٢'},
+  {t:'fill',q:'____ × ٩ = ٥٤',bank:['٦','٧','٥'],a:0,why:'٦ × ٩ = ٥٤'},
+  {t:'fill',q:'____ × ٣ = ٢٤',bank:['٨','٧','٩'],a:0,why:'٨ × ٣ = ٢٤'},
+  {t:'mcq',q:'٧ × ٨ =',o:['٥٦','٥٤','٦٣','٤٨'],a:0,why:'٧ × ٨ = ٥٦'},
+  {t:'mcq',q:'٦ × ٦ =',o:['٣٦','١٢','٣٠','٤٢'],a:0,why:'٦ × ٦ = ٣٦'},
+  {t:'mcq',q:'٣ × ٩ =',o:['٢٧','٢٤','١٢','٣٦'],a:0,why:'٣ × ٩ = ٢٧، ومجموع رقمي الناتج ٢ + ٧ = ٩.'},
+  {t:'mcq',q:'إذا كان ٢ × ٧ × ٤ = ٥٦، فإن ٧ × ٤ × ٢ =',o:['٥٦','٢٨','١٤','٦٥'],a:0,why:'تغيير ترتيب الأعداد أو تجميعها لا يغير ناتج الضرب.'},
+  {t:'mcq',q:'٤ صناديق، في كل صندوق ٨ علب. كم علبة؟',o:['٣٢','١٢','٢٤','٣٦'],a:0,why:'٤ × ٨ = ٣٢'},
+  {t:'mcq',q:'أكمل النمط: ٩، ١٨، ٢٧، ٣٦، ...',o:['٤٥','٤٠','٥٤','٤٦'],a:0,why:'نضيف ٩ كل مرة.'},
+  {t:'tf',q:'٩ × ٧ = ٦٣',a:true,why:'ومجموع رقمي الناتج ٦ + ٣ = ٩.'}
+ ],
+ test:[
+  {t:'mcq',q:'(١) قيمة الرقم ٥ في العدد ٥٢٣٠٨:',o:['٥٠٠٠٠','٥٠٠٠','٥٠٠','٥'],a:0,why:'٥ في منزلة عشرات الألوف.'},
+  {t:'mcq',q:'(٢) تقريب ٤٧٣ إلى أقرب مئة:',o:['٥٠٠','٤٠٠','٤٧٠','٤٨٠'],a:0,why:'العشرات ٧، فنقرب للأعلى.'},
+  {t:'tf',q:'(٣) العدد ٢٣٤٥ أكبر من العدد ٢٤٣٥.',a:false,why:'المئات: ٣ أصغر من ٤، إذن ٢٣٤٥ أصغر.'},
+  {t:'mcq',q:'(٤) أكمل النمط: ١٠٠، ٢٠٠، ٣٠٠، ...',o:['٤٠٠','٣١٠','٥٠٠','٣٠١'],a:0,why:'نضيف ١٠٠ كل مرة.'},
+  {t:'fill',q:'(٥) ٩ + ٦ = ٦ + ____',bank:['٩','٦','١٥'],a:0,why:'خاصية الإبدال.'},
+  {t:'mcq',q:'(٦) ٢٥٦ + ٣٧٨ =',o:['٦٣٤','٥٢٤','٦٢٤','٥٣٤'],a:0,why:'٦ + ٨ = ١٤، ٥ + ٧ + ١ = ١٣، ٢ + ٣ + ١ = ٦.'},
+  {t:'mcq',q:'(٧) قدّر ٤٩٨ + ٣٠٢ بالتقريب إلى أقرب مئة:',o:['٨٠٠','٧٠٠','٩٠٠','٧٩٠'],a:0,why:'٥٠٠ + ٣٠٠ = ٨٠٠'},
+  {t:'mcq',q:'(٨) ٩٠٠ − ٤٥٧ =',o:['٤٤٣','٥٥٣','٤٥٣','٥٤٣'],a:0,why:'تحقق: ٤٤٣ + ٤٥٧ = ٩٠٠'},
+  {t:'mcq',q:'(٩) في الصف ٢٨ طالبة، غابت ٩ طالبات. كم طالبة حضرت؟',o:['١٩','٣٧','٢١','١٨'],a:0,why:'٢٨ − ٩ = ١٩'},
+  {t:'mcq',q:'(١٠) ٦ × ٧ =',o:['٤٢','٣٦','٤٨','١٣'],a:0,why:'٦ × ٧ = ٤٢'},
+  {t:'mcq',q:'(١١) ٨ × ٩ =',o:['٧٢','٦٣','٨١','١٧'],a:0,why:'٨ × ٩ = ٧٢'},
+  {t:'mcq',q:'(١٢) ١٠ × ٤ =',o:['٤٠','١٤','٤','٤٠٠'],a:0,why:'نضع صفرًا على يمين ٤.'},
+  {t:'fill',q:'(١٣) ٧ × ____ = ٠',bank:['٠','١','٧'],a:0,why:'أي عدد × ٠ = ٠'},
+  {t:'mcq',q:'(١٤) ٥ أكياس، في كل كيس ٦ تفاحات. كم تفاحة؟',o:['٣٠','١١','٢٥','٣٦'],a:0,why:'٥ × ٦ = ٣٠'},
+  {t:'mcq',q:'(١٥) ٣ × ٢ × ٥ =',o:['٣٠','١٠','١٥','٢٥'],a:0,why:'(٣ × ٢) × ٥ = ٦ × ٥ = ٣٠'}
+ ]
+};
+var KEY='m3-sum-v1',S={};try{S=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}upd()}
+function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e}
+function shuffle(a,seed){var b=a.slice(),s=seed||7;for(var i=b.length-1;i>0;i--){s=(s*9301+49297)%233280;var j=Math.floor(s/233280*(i+1));var t=b[i];b[i]=b[j];b[j]=t}return b}
+document.querySelectorAll('[data-flips]').forEach(function(box){
+ VOC[box.dataset.flips].forEach(function(v){var f=el('div','flip',v[0]);f.onclick=function(){var o=f.classList.toggle('open');f.innerHTML=o?'<div><b>'+v[0]+'</b><br>'+v[1]+'</div>':v[0]};box.appendChild(f)});
+});
+function mark(q,box,id,good){box.classList.add('done');S[id]=good?1:0;save()}
+document.querySelectorAll('[data-quiz]').forEach(function(box){
+ var set=box.dataset.quiz;
+ Q[set].forEach(function(q,i){
+  var id=set+'-'+i,d=el('div','q');
+  d.appendChild(el('div','qt','<span class="n">'+AR(i+1)+'</span>'+q.q.replace('____','<span class="blank">؟</span>')));
+  var why=el('div','why','');
+  if(q.t==='tf'||q.t==='mcq'||q.t==='fill'){
+   var opts=q.t==='tf'?['صح','خطأ']:(q.t==='mcq'?q.o:q.bank);
+   var ans=q.t==='tf'?(q.a?0:1):q.a;
+   var order=q.t==='tf'?[0,1]:shuffle(opts.map(function(_,k){return k}),i*13+set.length);
+   var w=el('div','opts');
+   order.forEach(function(k){
+    var b=el('button','',opts[k]);
+    b.onclick=function(){
+     if(d.classList.contains('done'))return;
+     var good=k===ans;
+     b.classList.add(good?'ok':'no');
+     w.children[order.indexOf(ans)].classList.add('ok');
+     if(q.t==='fill')d.querySelector('.blank').textContent=opts[ans];
+     why.innerHTML=(good?'<b style="color:var(--ok)">صح!</b> ':'<b style="color:var(--no)">الإجابة الصحيحة: '+opts[ans]+'.</b> ')+q.why;
+     mark(q,d,id,good);
+    };
+    w.appendChild(b);
+   });
+   d.appendChild(w);
+   if(S[id]!=null){d.classList.add('done');w.children[order.indexOf(ans)].classList.add('ok');if(q.t==='fill')d.querySelector('.blank').textContent=opts[ans];why.innerHTML=q.why}
+  }else if(q.t==='order'){
+   var cur=shuffle(q.items.map(function(_,k){return k}),i*31+5);
+   if(cur.join()===q.items.map(function(_,k){return k}).join())cur.reverse();
+   var o=el('div','ord');
+   function draw(){o.innerHTML='';cur.forEach(function(k,p){var it=el('div','it','<span>'+q.items[k]+'</span>');var up=el('button','','▲'),dn=el('button','','▼');up.onclick=function(){if(p>0){var t=cur[p-1];cur[p-1]=cur[p];cur[p]=t;draw()}};dn.onclick=function(){if(p<cur.length-1){var t=cur[p+1];cur[p+1]=cur[p];cur[p]=t;draw()}};it.appendChild(up);it.appendChild(dn);o.appendChild(it)})}
+   draw();d.appendChild(o);
+   var r=el('div','row'),cb=el('button','btn','تحقّق'),sb=el('button','btn ghost','اعرض الترتيب'),res=el('span','','');
+   cb.onclick=function(){var good=cur.every(function(k,p){return k===p});if(good){o.classList.add('ok');why.innerHTML='<b style="color:var(--ok)">صح!</b> '+q.why;mark(q,d,id,true)}else{var n=cur.filter(function(k,p){return k===p}).length;res.textContent='في مكانه الصحيح: '+AR(n)+' من '+AR(cur.length)+'. حاولي مرة ثانية.'}};
+   sb.onclick=function(){cur=q.items.map(function(_,k){return k});draw();o.classList.add('ok');why.innerHTML=q.why;if(S[id]==null)mark(q,d,id,false)};
+   r.appendChild(cb);r.appendChild(sb);r.appendChild(res);d.appendChild(r);
+   if(S[id]!=null){cur=q.items.map(function(_,k){return k});draw();o.classList.add('ok');d.classList.add('done');why.innerHTML=q.why}
+  }
+  d.appendChild(why);box.appendChild(d);
+ });
+});
+var curV='home';
+function upd(){
+ ['l1','l2','l3','l4','l5','test'].forEach(function(s){var n=Q[s].length,a=0;for(var i=0;i<n;i++)if(S[s+'-'+i]!=null)a++;var b=document.getElementById('pb-'+s);if(b)b.style.width=(a/n*100)+'%'});
+ var sc=document.getElementById('score');
+ if(curV==='home'){var t=0,a=0,r=0;['l1','l2','l3','l4','l5','test'].forEach(function(s){Q[s].forEach(function(_,i){t++;if(S[s+'-'+i]!=null){a++;r+=S[s+'-'+i]}})});sc.textContent='كل الفصول: أنجزت '+AR(a)+' من '+AR(t)+' · صح '+AR(r);return}
+ var n=Q[curV].length,a2=0,r2=0;for(var i=0;i<n;i++)if(S[curV+'-'+i]!=null){a2++;r2+=S[curV+'-'+i]}
+ sc.textContent='أنجزت '+AR(a2)+' من '+AR(n)+' · صح '+AR(r2);
+}
+function route(){var v=(location.hash||'#home').slice(1);if(!document.getElementById('v-'+v))v='home';curV=v;
+ document.querySelectorAll('.view').forEach(function(x){x.classList.toggle('on',x.id==='v-'+v)});
+ document.querySelectorAll('#tabs a').forEach(function(a){a.classList.toggle('on',a.dataset.v===v)});
+ window.scrollTo(0,0);upd()}
+window.addEventListener('hashchange',route);
+var rb=document.getElementById('reset'),armed=false;rb.onclick=function(){if(!armed){armed=true;rb.textContent='اضغطي مرة ثانية للتأكيد';setTimeout(function(){armed=false;rb.textContent='ابدئي من جديد (مسح الإجابات)'},4000);return}S={};save();location.reload()};
+route();
+})();
+</script>
+</body>
+</html>

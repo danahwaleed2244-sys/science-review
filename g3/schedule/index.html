@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>جدول مذاكرتي · ثالث ابتدائي</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f7fb,#0f1520);--ink:light-dark(#18212d,#e8eef5);--mut:light-dark(#5d6a7a,#9fb0c3);--line:light-dark(#e1e6ee,#243244);--card:light-dark(#fff,#162232);--band:#123a66;--ok:#1f8a5b;
+--m:#7a5bd1;--s:#1f7a8c;--a:#2f7a4f;--e:#c2410c;--q:#a16207}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,"Segoe UI",Tahoma,sans-serif;background:var(--bg);color:var(--ink);line-height:1.7}
+header{background:linear-gradient(135deg,var(--band),#2f6fd0);color:#fff;padding:18px 16px 14px}
+header h1{margin:0;font-size:1.3rem}header p{margin:2px 0 0;opacity:.9;font-size:.92rem}
+main{max-width:760px;margin:auto;padding:12px 14px 40px}
+.prog{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin:8px 0 14px}
+.prog i{display:block;height:10px;border-radius:9px;background:var(--line);overflow:hidden;margin-top:6px}
+.prog b{display:block;height:100%;background:var(--ok);width:0;transition:width .3s}
+.nav{display:flex;gap:8px;margin:0 0 12px}
+.nav button{flex:1;font:inherit;padding:9px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.nav button.on{background:var(--band);color:#fff;border-color:var(--band)}
+.day{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin:0 0 12px}
+.day.today{border:2px solid #2f6fd0;box-shadow:0 2px 12px #2f6fd033}
+.day h2{margin:0 0 6px;font-size:1.05rem;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.tag{font-size:.75rem;font-weight:500;padding:1px 9px;border-radius:99px;background:#2f6fd0;color:#fff}
+.tag.lt{background:var(--ok)}.tag.we{background:var(--mut)}
+.slot{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-top:1px dashed var(--line)}
+.slot:first-of-type{border-top:0}
+.ck{flex:none;width:28px;height:28px;border-radius:8px;border:2px solid var(--c);background:transparent;cursor:pointer;color:#fff;font-size:1rem;line-height:1;margin-top:2px}
+.slot.done .ck{background:var(--c)}
+.slot.done .x{opacity:.55;text-decoration:line-through}
+.bd{flex:1;min-width:0}
+.sub{font-weight:700;color:var(--c)}.tm{color:var(--mut);font-size:.82rem;margin-inline-start:6px}
+.x{margin:1px 0 4px}
+.lk{display:flex;flex-wrap:wrap;gap:6px}
+.lk a{font-size:.85rem;text-decoration:none;color:var(--c);border:1px solid var(--c);border-radius:99px;padding:2px 11px}
+.lk a:hover{background:var(--c);color:#fff}
+.m{--c:var(--m)}.s{--c:var(--s)}.a{--c:var(--a)}.e{--c:var(--e)}.q{--c:var(--q)}
+.hubs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:18px}
+.hubs a{display:block;text-align:center;text-decoration:none;color:#fff;border-radius:12px;padding:10px;font-weight:700}
+footer{text-align:center;color:var(--mut);font-size:.82rem;padding:0 0 24px}
+</style>
+</head>
+<body>
+<header><h1>جدول مذاكرتي · ثالث ابتدائي</h1><p>من الأحد ٢٠ ديسمبر إلى السبت ٢ يناير. علّمي ✓ على كل جلسة تخلّصينها. الرياضيات ولغتي اختبارها مركزي، فلها أكثر الوقت.</p></header>
+<main>
+<div class="prog"><span id="pt"></span><i><b id="pb"></b></i></div>
+<div class="nav"><button data-v="today" class="on">اليوم</button><button data-v="all">الأسبوعين كاملة</button></div>
+<div id="days"></div>
+<div class="hubs">
+<a href="../math/" style="background:var(--m)">الرياضيات</a>
+<a href="../lughati/" style="background:var(--a)">لغتي</a>
+</div>
+</main>
+<footer>علاماتك تُحفظ على هذا الجهاز فقط</footer>
+<script>
+{
+const ar=s=>String(s).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const D=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+const WD=['٤:٠٠–٤:٣٠','٤:٤٥–٥:١٥','٥:٣٠–٥:٤٥'],WE=['١٠:٠٠–١٠:٣٠','١٠:٤٥–١١:١٥','٤:٠٠–٤:١٥'],QT='٧:٣٠–٧:٤٥';
+const L={m1:['القيمة المنزلية','../math/#l1'],m2:['الجمع','../math/#l2'],m3:['الطرح','../math/#l3'],m4:['الضرب (١)','../math/#l4'],m5:['الضرب (٢)','../math/#l5'],mt:['اختبار الرياضيات الشامل','../math/#test'],mq:['رحلة جزر الضرب','https://danahwaleed2244-sys.github.io/multiplication-quest/'],
+a11:['عادل في الطائرة','../lughati/u1/#l1'],a12:['عام دراسي جديد','../lughati/u1/#l2'],a1t:['نموذج اختبار ١','../lughati/u1/#test'],a21:['الرياض والملك الشجاع','../lughati/u2/#l1'],a22:['مصايفنا','../lughati/u2/#l2'],a2t:['نموذج اختبار ٢','../lughati/u2/#test'],a31:['التعاون','../lughati/u3/#l1'],a32:['الإيثار','../lughati/u3/#l2'],a41:['الهاتف المحمول','../lughati/u4/#l1'],a42:['الأقمار الصناعية','../lughati/u4/#l2']};
+const M='رياضيات',A='لغتي',SC='علوم (مراجعة خفيفة)',EN='إنجليزي (مراجعة خفيفة)',W='صفحتها تنضاف هنا لما يوصل الكتاب، وقبلها راجعي دفترك مع ماما.';
+const P=[
+[['m',M,'الفصل ١ القيمة المنزلية: اقرئي الملخص وحلي الأسئلة.',['m1']],['a',A,'الوحدة الأولى: اقرئي نص (عادل في الطائرة) بصوت واضح، وحلي أسئلته.',['a11']]],
+[['m',M,'الفصل ٢ الجمع: الملخص والأسئلة.',['m2']],['a',A,'نص (عام دراسي جديد) وأسئلته، ثم نموذج اختبار ١.',['a12','a1t']]],
+[['m',M,'الفصل ٣ الطرح: الملخص والأسئلة.',['m3']],['a',A,'الوحدة الثانية: نص (الرياض والملك الشجاع) وأسئلته.',['a21']],['s',SC,W,[]]],
+[['m',M,'الفصل ٤ الضرب (١): الملخص والأسئلة.',['m4']],['a',A,'نص (مصايفنا) وأسئلته، ثم نموذج اختبار ٢.',['a22','a2t']],['e',EN,W,[]]],
+[['m',M,'الفصل ٥ الضرب (٢): الملخص والأسئلة.',['m5']],['a',A,'الوحدة الثالثة: نص (التعاون) وأسئلته.',['a31']]],
+[['m',M,'رحلة جزر الضرب ١٠ دقايق، وبعدها أسئلة الضرب مرة ثانية.',['mq','m4']],['a',A,'نص (الإيثار) وأسئلته.',['a32']],['s',SC,W,[]]],
+[['m',M,'اختبار الرياضيات الشامل، وبعده صححي أغلاطك.',['mt']],['a',A,'الوحدة الرابعة: نص (الهاتف المحمول) وأسئلته.',['a41']],['e',EN,W,[]]],
+[['a',A,'نص (الأقمار الصناعية) وأسئلته.',['a42']],['m',M,'الفصلان ١ و٢: أعيدي الأسئلة اللي غلطتِ فيها.',['m1','m2']]],
+[['m',M,'الفصل ٣ الطرح: أعيدي الأسئلة.',['m3']],['a',A,'نموذج اختبار ١ مرة ثانية بدون ما ترجعي للنص.',['a1t']],['s',SC,W,[]]],
+[['m',M,'الفصلان ٤ و٥ الضرب: أعيدي الأسئلة.',['m4','m5']],['a',A,'نموذج اختبار ٢ مرة ثانية.',['a2t']],['e',EN,W,[]]],
+[['m',M,'اختبار الرياضيات الشامل مرة ثانية.',['mt']],['a',A,'الوحدة الثالثة: اقرئي النصين وأعيدي أسئلتهما.',['a31','a32']],['s',SC,W,[]]],
+[['a',A,'الوحدة الرابعة: اقرئي النصين وأعيدي أسئلتهما.',['a41','a42']],['m',M,'رحلة جزر الضرب، وجدول الضرب شفهيًا مع ماما.',['mq']],['e',EN,W,[]]],
+[['m','رياضيات ولغتي','الأغلاط بس: ربع ساعة لكل مادة، بدون شي جديد.',['mt']]],
+[['a','مراجعة خفيفة','قراءة نص واحد تحبينه، ونوم بدري.',['a11','a42']]]
+];
+const Q=['٥ أعداد تقرئينها وتحددين منزلة كل رقم.','٣ مسائل جمع وكلمتين من النص.','٣ مسائل طرح وسؤالين عن النص.','جدول الضرب شفهيًا وكلمتين جديدة.','مسألتين ضرب وسؤال عن التعاون.','جدول الضرب وسؤال عن الإيثار.','أغلاط الاختبار الشامل.','سؤالين عن الأقمار الصناعية.','٣ مسائل طرح.','٣ مسائل ضرب.','أغلاط الاختبار الشامل الثاني.','جدول الضرب سريع.','سؤالين من كل مادة.','كلمة تشجيع ونوم بدري 🌙'];
+const KEY='g3-plan-ticks-v1';let done={};try{done=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+const start=new Date(2026,11,20),MON=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+const now=new Date();now.setHours(0,0,0,0);
+let ti=Math.round((now-start)/864e5);const inR=ti>=0&&ti<P.length;
+let view='today';
+function dayH(i){const d=new Date(start);d.setDate(start.getDate()+i);const w=d.getDay(),we=w===5||w===6,T=we?WE:WD;
+ const ss=P[i].map((s,k)=>({id:i+'-'+k,c:s[0],n:s[1],x:s[2],l:s[3],t:T[k]}));ss.push({id:i+'-q',c:'q',n:'سؤال وجواب مع ماما',x:Q[i],l:[],t:QT});
+ return`<section class="day${i===ti?' today':''}"><h2>${D[w]} ${ar(d.getDate())} ${MON[d.getMonth()]}${i===ti?'<span class="tag">اليوم</span>':''}${i>=12?'<span class="tag lt">يوم خفيف</span>':we?'<span class="tag we">إجازة</span>':''}</h2>`+
+ ss.map(s=>`<div class="slot ${s.c}${done[s.id]?' done':''}" data-id="${s.id}"><button class="ck" aria-label="تم">${done[s.id]?'✓':''}</button><div class="bd"><span class="sub">${s.n}</span><span class="tm">${s.t}</span><p class="x">${s.x}</p>${s.l.length?'<div class="lk">'+s.l.map(k=>`<a href="${L[k][1]}"${L[k][1].startsWith('http')?' target="_blank" rel="noopener"':''}>${L[k][0]}</a>`).join('')+'</div>':''}</div></div>`).join('')+'</section>'}
+function draw(){const el=document.getElementById('days');
+ if(view==='today'){if(inR)el.innerHTML=dayH(ti);else el.innerHTML=`<section class="day"><h2>${ti<0?'الجدول يبدأ الأحد ٢٠ ديسمبر':'خلص الجدول، بالتوفيق في الاختبارات يا بطلة 🌟'}</h2><p class="x">${ti<0?'هذا أول يوم:':''}</p></section>`+(ti<0?dayH(0):'')}
+ else el.innerHTML=P.map((_,i)=>dayH(i)).join('');
+ const all=P.reduce((n,p)=>n+p.length+1,0),d=Object.keys(done).filter(k=>done[k]).length;
+ document.getElementById('pt').textContent=`خلّصتِ ${ar(d)} من ${ar(all)} جلسة`;document.getElementById('pb').style.width=Math.round(d*100/all)+'%'}
+document.getElementById('days').addEventListener('click',e=>{const b=e.target.closest('.ck');if(!b)return;const id=b.closest('.slot').dataset.id;done[id]=!done[id];try{localStorage.setItem(KEY,JSON.stringify(done))}catch(_){}draw()});
+document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>{view=b.dataset.v;document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('on',x===b));draw();if(view==='all'){const t=document.querySelector('.today');t&&t.scrollIntoView({block:'start'})}});
+draw();
+}
+</script>
+</body>
+</html>
