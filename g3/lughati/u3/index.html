@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>لغتي ثالث ابتدائي · الوحدة الثالثة: أخلاق المسلم</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+ --bg:light-dark(#fbf7f3,#1b1713);--card:light-dark(#ffffff,#241e18);--ink:light-dark(#2e2318,#efe5da);--mut:light-dark(#6f5c4a,#b8a693);
+ --line:light-dark(#eadfd3,#3d3328);--acc:light-dark(#2e7d4f,#8fc7ea);--acc2:light-dark(#b8860b,#f2b27a);--soft:light-dark(#e3f3e8,#16263a);--soft2:light-dark(#fbf1d6,#3a2a1a);
+ --ok:light-dark(#2f7a4a,#6fd197);--okbg:light-dark(#e6f4eb,#1d3326);--no:light-dark(#b23b33,#ff8b80);--nobg:light-dark(#fbeceb,#3a1f1d)}
+*{box-sizing:border-box}
+body{margin:0;font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:17px;line-height:1.75}
+header{background:linear-gradient(135deg,#2e7d4f,#b8860b);color:#fff;padding:22px 16px 18px}
+header .in,main{max-width:860px;margin:0 auto}
+header h1{margin:0;font-size:24px}
+header p{margin:4px 0 0;opacity:.92;font-size:15px}
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:6px;padding:8px 12px;overflow-x:auto;justify-content:center}
+.tabs a{white-space:nowrap;text-decoration:none;color:var(--ink);border:1.5px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:500;font-size:15px}
+.tabs a.on{background:var(--acc);border-color:var(--acc);color:#fff}
+main{padding:14px 12px 60px}
+.view{display:none}.view.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:12px 0}
+h2{margin:0 0 6px;font-size:21px;color:var(--acc)}
+h3{margin:10px 0 6px;font-size:18px;color:var(--acc2)}
+.big{font-size:15px;color:var(--mut)}
+.pts{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin:8px 0}
+.pt{border:1px solid var(--line);border-inline-start:5px solid var(--acc2);border-radius:12px;padding:10px 12px;background:var(--card)}
+.pt b.k{color:var(--acc)}
+.trap{background:var(--soft);border:1px dashed var(--acc);border-radius:12px;padding:10px 14px}
+.trap li{margin:3px 0}
+.steps{counter-reset:s;list-style:none;padding:0;margin:6px 0;display:flex;flex-wrap:wrap;gap:6px}
+.steps li{counter-increment:s;background:var(--soft2);border-radius:999px;padding:4px 12px 4px 10px;font-size:15px}
+.steps li::before{content:counter(s,arabic-indic) ") ";font-weight:700;color:var(--acc2)}
+table.t{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0}
+table.t th,table.t td{border:1px solid var(--line);padding:6px 8px;text-align:right;vertical-align:top}
+table.t th{background:var(--soft2)}
+.flips{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px}
+.flip{border:1.5px solid var(--line);border-radius:12px;padding:10px;min-height:86px;cursor:pointer;background:var(--card);display:flex;align-items:center;justify-content:center;text-align:center;font-weight:700;color:var(--acc);user-select:none}
+.flip.open{font-weight:400;color:var(--ink);background:var(--soft2);font-size:15px}
+.q{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0;background:var(--card)}
+.q .qt{font-weight:500}
+.q .n{display:inline-block;min-width:26px;height:26px;border-radius:50%;background:var(--acc);color:#fff;text-align:center;font-size:14px;line-height:26px;margin-inline-end:6px}
+.opts{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.opts button{font:inherit;font-size:15px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:6px 12px;cursor:pointer}
+.opts button:hover{border-color:var(--acc2)}
+.opts button.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok);font-weight:700}
+.opts button.no{background:var(--nobg);border-color:var(--no);color:var(--no);text-decoration:line-through}
+.why{display:none;margin-top:6px;font-size:15px;color:var(--mut);border-top:1px dashed var(--line);padding-top:6px}
+.q.done .why{display:block}
+.blank{display:inline-block;min-width:90px;border-bottom:2px solid var(--acc);text-align:center;color:var(--acc2);font-weight:700}
+.ord{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.ord .it{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:10px;padding:6px 10px;background:var(--bg)}
+.ord .it span{flex:1}
+.ord .it button{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;width:34px;height:30px;cursor:pointer}
+.ord.ok .it{border-color:var(--ok);background:var(--okbg)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.btn{font:inherit;font-size:15px;border:none;border-radius:10px;padding:7px 14px;cursor:pointer;background:var(--acc2);color:#fff}
+.btn.ghost{background:transparent;color:var(--acc2);border:1.5px solid var(--acc2)}
+.score{position:sticky;bottom:10px;margin:16px auto 0;max-width:420px;background:var(--card);border:1.5px solid var(--acc2);border-radius:999px;padding:6px 14px;text-align:center;font-weight:700;box-shadow:0 4px 14px #0002}
+.bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:4px}
+.bar i{display:block;height:100%;background:var(--acc2);width:0;transition:width .3s}
+.home .lesson{display:block;text-decoration:none;color:inherit}
+.home .lesson:hover{border-color:var(--acc)}
+.foot{text-align:center;color:var(--mut);font-size:13px;margin-top:24px}
+.tag{display:inline-block;font-size:13px;background:var(--soft2);color:var(--acc2);border-radius:999px;padding:1px 9px;margin-inline-start:4px}
+</style>
+<style>.passage{background:var(--soft);border-radius:14px;padding:12px 14px;margin:10px 0;line-height:2.1;font-size:1.12rem}.passage p{margin:0 0 8px;text-align:justify}.pt-title{text-align:center;margin:0 0 6px}</style>
+</head>
+<body>
+<header><div class="in">
+ <h1>لغتي ثالث ابتدائي · الوحدة الثالثة: أخلاق المسلم</h1>
+ <p>كل درس: النص كاملًا من الكتاب، والأهم منه، والقواعد، وأسئلة تصحح نفسها.</p>
+</div></header>
+<nav class="tabs" id="tabs">
+ <a href="#home" data-v="home">البداية</a>
+ <a href="#l1" data-v="l1">التعاون</a>
+ <a href="#l2" data-v="l2">الإيثار</a>
+</nav>
+<main>
+<section class="view" id="v-home"><div class="home">
+ <div class="card"><h2>كيف نذاكر؟</h2><ol><li>نقرأ النص كاملًا بصوت واضح.</li><li>نقرأ الأفكار والقواعد، ثم نقلب البطاقات.</li><li>نحل الأسئلة، والخطأ نرجع للنص ونعيده.</li></ol></div>
+ <a class="card lesson" href="#l1"><h2>الدرس الأول: التعاون</h2><div class="big">التعاون خُلق المسلم، وبه نجتاز الصعوبات ونحقق الغايات.</div><div class="bar"><i id="pb-l1"></i></div></a>
+ <a class="card lesson" href="#l2"><h2>الدرس الثاني: الإيثار</h2><div class="big">الإيثار: أن يقدّم المسلم غيره على نفسه، فيجوع ليشبع أخوه.</div><div class="bar"><i id="pb-l2"></i></div></a>
+ <div class="row" style="justify-content:center"><button class="btn ghost" id="reset">ابدئي من جديد (مسح الإجابات)</button></div>
+</div></section>
+<section class="view" id="v-l1">
+ <div class="card">
+  <h2>الدرس الأول: التعاون</h2><div class="big">اقرئي النص كاملًا، ثم أجيبي عن الأسئلة تحت.</div><div class="passage"><h3 class="pt-title">التعاون</h3><p>في يوم البيئة العالمي، طلب المعلم من تلاميذه المشاركة باقتراحات يحافظون بها على بيئة المدرسة.</p><p>أخذ التلاميذ يفكرون، ويتشاورون فيما بينهم، فقال فواز: في المدرسة ساحة واسعة، لمَ لا نزرعها لتصبح حديقة؟</p><p>ردّ حازم: الساحة واسعة، ونحن صغار، فكيف يمكننا أن نزرعها؟</p><p>أجاب فواز: لا تقلق يا حازم، فبالتعاون نجتاز الصعوبات، ونحقق الغايات.</p><p>قال المعلم: أحسنت يا فواز، فالتعاون خُلق المسلم، وقد أمرنا الله تعالى به في قوله تعالى: ﴿وَتَعَاوَنُوا عَلَى الْبِرِّ وَالتَّقْوَى وَلَا تَعَاوَنُوا عَلَى الْإِثْمِ وَالْعُدْوَانِ﴾.</p><p>وفي اليوم التالي قسّم المعلم التلاميذ مجموعات، وخصّ كل مجموعة بعمل يتعاون أفرادها على إنجازه؛ مجموعة تنظف الساحة، وثانية تحفر الحفر، وثالثة تغرس الشتلات، ورابعة تسقيها بالماء.</p><p>أحضر المعلم الشتلات، ووفّر للمجموعات أدوات الزراعة، فأخذت المجموعات تعمل بجد ونشاط، وما إن شارف اليوم الدراسي على الانتهاء حتى كانت الساحة حديقة خضراء.</p><p>دهش فواز من جمال الحديقة، وقال: ما أجمل الحديقة! استطعنا أن نحوّل ساحة المدرسة إلى حديقة غنّاء في وقت قصير، وبجهد قليل.</p><p>قال المعلم: إن التعاون ثمرة من ثمرات الإيمان، يزيد الترابط في المجتمع، ويشيع المحبة والمودة بين الناس.</p></div>
+  <h3>الفكرة</h3><div class="big">التعاون خُلق المسلم، وبه نجتاز الصعوبات ونحقق الغايات.</div>
+  <div class="pts"><div class="pt"><b class="k">اقتراح فواز:</b> أن يزرعوا ساحة المدرسة لتصبح حديقة في يوم البيئة العالمي.</div><div class="pt"><b class="k">حجة حازم:</b> الساحة واسعة وهم صغار.</div><div class="pt"><b class="k">ردّ فواز:</b> بالتعاون نجتاز الصعوبات، ونحقق الغايات.</div><div class="pt"><b class="k">تقسيم العمل:</b> مجموعة تنظف الساحة، وثانية تحفر الحفر، وثالثة تغرس الشتلات، ورابعة تسقيها بالماء.</div><div class="pt"><b class="k">النتيجة:</b> صارت الساحة حديقة خضراء في وقت قصير وبجهد قليل.</div><div class="pt"><b class="k">ثمرة التعاون:</b> يزيد الترابط في المجتمع، ويشيع المحبة والمودة بين الناس.</div></div>
+  <h3>قواعد الدرس</h3>
+  <div class="pts"><div class="pt"><b class="k">المد:</b> بالألف (ساحة)، بالواو (يفكّرون، يتشاورون)، بالياء (صغير، حديقة).</div><div class="pt"><b class="k">التنوين:</b> تنوين ضم (ساحةٌ، صغارٌ)، تنوين كسر (بعملٍ)، تنوين فتح (كثيرًا).</div><div class="pt"><b class="k">همزة الوصل:</b> تُكتب ولا تُنطق في وسط الكلام: اقتراحات، استطعنا.</div><div class="pt"><b class="k">همزة القطع:</b> تُكتب وتُنطق دائمًا: أمر، أحضر، أجاب.</div><div class="pt"><b class="k">التعجب:</b> ما أجملَ الحديقةَ! ما أنظفَ الحديقةَ! (ونضع علامة التعجب في آخر الجملة).</div><div class="pt"><b class="k">أحوّل النكرة إلى معرفة:</b> ساحة ← الساحة، يوم ← اليوم، معلم ← المعلم.</div></div>
+ </div>
+ <div class="card"><h3>كلمات الدرس (اضغطي البطاقة)</h3><div class="flips" data-flips="l1"></div></div>
+ <div class="card"><h3>أسئلة على النص والقواعد</h3><div data-quiz="l1"></div></div>
+</section>
+<section class="view" id="v-l2">
+ <div class="card">
+  <h2>الدرس الثاني: الإيثار</h2><div class="big">اقرئي النص كاملًا، ثم أجيبي عن الأسئلة تحت.</div><div class="passage"><h3 class="pt-title">الإيثار</h3><p>قرر فواز شراء كتاب مفيد مستثمرًا نقودًا كان قد جمعها في حصالته الصغيرة.</p><p>طلب فواز من والده أن يصطحبه إلى المكتبة؛ لشراء الكتاب، وبعد فراغه من الواجبات المنزلية ذهب مع والده إلى المكتبة، وأخذا يتجولان فيها ويطالعان أبرز عناوين محتوياتها من كتب وقصص.</p><p>توقف فواز عند قصة عنوانها (الإيثار)، فسأل والده: ما معنى الإيثار يا أبي؟</p><p>ردّ الوالد: اشترِ القصة، واقرأها؛ لتتعرف معنى الإيثار.</p><p>اشترى فواز القصة، وعاد إلى البيت مشتاقًا لقراءتها.</p><p>وفي القصة قرأ كيف آثرت أم المؤمنين عائشة رضي الله عنها المرأة الفقيرة وابنتيها على نفسها، وكيف آثرت الأم ابنتيها على نفسها.</p><p>وفي المساء قدم الوالد من عمله وسأل فوازًا: هل قرأت القصة، وعرفت معنى الإيثار؟</p><p>قال فواز: نعم يا أبي، والقصة هي التي عرّفتني إياه.</p><p>سمعت أم المؤمنين عائشة رضي الله عنها طرقات على الباب، فلما نظرت، وجدت امرأة مسكينة، ومعها ابنتاها الصغيرتان، وطلبت المرأة منها طعامًا، ولم يكن في بيت أم المؤمنين عائشة رضي الله عنها في هذا اليوم إلا ثلاث تمرات، فأحضرتها، وأعطتها المرأة.</p><p>أخذت المرأة التمرات، وأعطت كل بنت تمرة، وأخذت هي التمرة الثالثة.</p><p>فأكلت البنتان التمرتين، ثم نظرتا إلى التمرة التي في يد أمهما، فلم تتردد الأم، وشقّت التمرة نصفين، وأعطت كل بنت منهما نصفًا، وآثرت الأم أن تطعم ابنتيها وتبقى جائعة.</p><p>أعجبت أم المؤمنين عائشة رضي الله عنها بما فعلته هذه المرأة، ولما جاء رسول الله صلى الله عليه وسلم حكت ذلك الموقف الذي يدل على إيثار الأم، فقال لها الرسول صلى الله عليه وسلم: «إن الله قد أوجب لها الجنة».</p><p>الوالد: ما أجمل الإيثار يا بني! فالمسلم الحق يؤثر غيره على نفسه، فيجوع؛ ليشبع أخوه، ويظمأ؛ ليرتوي أخوه. قال تعالى: ﴿وَيُؤْثِرُونَ عَلَى أَنفُسِهِمْ وَلَوْ كَانَ بِهِمْ خَصَاصَةٌ وَمَن يُوقَ شُحَّ نَفْسِهِ فَأُولَئِكَ هُمُ الْمُفْلِحُونَ﴾.</p></div>
+  <h3>الفكرة</h3><div class="big">الإيثار: أن يقدّم المسلم غيره على نفسه، فيجوع ليشبع أخوه.</div>
+  <div class="pts"><div class="pt"><b class="k">ماذا قرر فواز؟</b> شراء كتاب مفيد بنقود جمعها في حصالته.</div><div class="pt"><b class="k">القصة التي اختارها:</b> قصة عنوانها (الإيثار).</div><div class="pt"><b class="k">إيثار أم المؤمنين عائشة رضي الله عنها:</b> أعطت المرأة المسكينة التمرات الثلاث، وهي كل ما في بيتها.</div><div class="pt"><b class="k">إيثار الأم:</b> شقّت تمرتها نصفين وأعطتهما ابنتيها، وبقيت جائعة.</div><div class="pt"><b class="k">قول الرسول ﷺ:</b> «إن الله قد أوجب لها الجنة».</div></div>
+  <h3>قواعد الدرس</h3>
+  <div class="pts"><div class="pt"><b class="k">الألف اللينة (ى):</b> كلمات تنتهي بألف على صورة ياء بلا نقط: حتى، على، تبقى.</div><div class="pt"><b class="k">همزة الوصل:</b> الإيثار، اشترِ (لا تُنطق في وسط الكلام).</div><div class="pt"><b class="k">همزة القطع:</b> أراد، أعطت، أخذت.</div><div class="pt"><b class="k">ال التعريف:</b> الكتاب، القصة، المكتبة.</div><div class="pt"><b class="k">التعجب:</b> ما أجملَ الإيثارَ! ما أطيبَ خُلقَ المسلمِ!</div><div class="pt"><b class="k">أحوّل المعرفة إلى نكرة:</b> المكتبة ← مكتبة، النقود ← نقود، الماء ← ماء.</div></div>
+ </div>
+ <div class="card"><h3>كلمات الدرس (اضغطي البطاقة)</h3><div class="flips" data-flips="l2"></div></div>
+ <div class="card"><h3>أسئلة على النص والقواعد</h3><div data-quiz="l2"></div></div>
+</section>
+<div class="score" id="score">أنجزت ٠ من ٠</div>
+<div class="foot">من كتاب لغتي · الصف الثالث الابتدائي · الفصل الدراسي الأول · الوحدة الثالثة: أخلاق المسلم</div>
+</main>
+
+<script>
+(function(){
+var AR=function(s){return String(s).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]})};
+var VOC={
+ l1:[['خصّ × عمّ','عكس بعض: خصّ مجموعة، وعمّ الجميع'],['كثير','ضدها: قليل'],['صعوبات','مفردها: صعوبة'],['حديقة','جمعها: حدائق'],['واسعة','مذكرها: واسع'],['مسلم','مؤنثها: مسلمة'],['الشتلات','النباتات الصغيرة التي تُغرس'],['غنّاء','كثيرة الأشجار والخضرة']],
+ l2:[['يؤثر','يقدّم غيره على نفسه'],['يظمأ','يعطش'],['مستثمرًا','مستفيدًا من'],['حصالة','صندوق صغير نجمع فيه النقود'],['خصاصة','فقر وحاجة'],['الإيثار','الفعل المضارع منه: يؤثر']]
+};
+var Q={
+ l1:[
+  {t:'mcq',q:'ماذا طلب المعلم من تلاميذه في يوم البيئة العالمي؟',o:['المشاركة باقتراحات يحافظون بها على بيئة المدرسة','رسم لوحة','كتابة قصة','زيارة حديقة'],a:0,why:'هكذا بدأ النص.'},
+  {t:'mcq',q:'اقترح فواز أن:',o:['يزرعوا ساحة المدرسة لتصبح حديقة','يلعبوا في الساحة','ينظفوا الفصل','يشتروا كتبًا'],a:0,why:'قال: لمَ لا نزرعها لتصبح حديقة؟'},
+  {t:'mcq',q:'حجة حازم في رفض الاقتراح:',o:['الساحة واسعة وهم صغار','لا يحب الزراعة','الجو حار','لا يوجد ماء'],a:0,why:'قال: الساحة واسعة، ونحن صغار.'},
+  {t:'fill',q:'بالتعاون نجتاز الصعوبات، ونحقق ____.',bank:['الغايات','الألعاب','الحدائق'],a:0,why:'من قول فواز.'},
+  {t:'mcq',q:'المجموعة الثالثة كان عملها:',o:['تغرس الشتلات','تنظف الساحة','تحفر الحفر','تسقيها بالماء'],a:0,why:'الأولى تنظف، والثانية تحفر، والثالثة تغرس، والرابعة تسقي.'},
+  {t:'tf',q:'استطاع التلاميذ تحويل الساحة إلى حديقة في وقت طويل وبجهد كبير.',a:false,why:'في وقت قصير، وبجهد قليل.'},
+  {t:'mcq',q:'من ثمرات التعاون:',o:['يشيع المحبة والمودة بين الناس','يسبب الخصام','يضيع الوقت','يتعب الجسم'],a:0,why:'قال المعلم: يزيد الترابط ويشيع المحبة والمودة.'},
+  {t:'mcq',q:'ضد كلمة (كثير):',o:['قليل','كبير','واسع','جميل'],a:0,why:'كثير × قليل.'},
+  {t:'mcq',q:'مفرد كلمة (صعوبات):',o:['صعوبة','صعب','صعاب','أصعب'],a:0,why:'صعوبات جمع صعوبة.'},
+  {t:'mcq',q:'جمع كلمة (حديقة):',o:['حدائق','حديقات','حدق','حديقتان'],a:0,why:'حديقة ← حدائق.'},
+  {t:'mcq',q:'الكلمة التي فيها همزة وصل:',o:['اقتراحات','أمر','أحضر','أجاب'],a:0,why:'همزة اقتراحات لا تُنطق في وسط الكلام.'},
+  {t:'mcq',q:'الكلمة التي فيها مد بالواو:',o:['يفكرون','ساحة','صغير','حديقة'],a:0,why:'يفكّرون: الواو ممدودة.'},
+  {t:'mcq',q:'جملة التعجب الصحيحة:',o:['ما أجملَ الحديقةَ!','ما الحديقة؟','الحديقة جميلة.','هل الحديقة جميلة؟'],a:0,why:'ما أفعلَ...! ونضع علامة التعجب.'},
+  {t:'mcq',q:'أحوّل (ساحة) إلى معرفة:',o:['الساحة','ساحات','ساحتان','ساحتي'],a:0,why:'نضيف ال التعريف.'}
+ ],
+ l2:[
+  {t:'mcq',q:'من أين جمع فواز النقود؟',o:['من حصالته الصغيرة','من والده','من أصدقائه','من المكتبة'],a:0,why:'كان قد جمعها في حصالته الصغيرة.'},
+  {t:'mcq',q:'عنوان القصة التي توقف عندها فواز:',o:['الإيثار','التعاون','الأمانة','الصدق'],a:0,why:'قصة عنوانها (الإيثار).'},
+  {t:'mcq',q:'كم تمرة كان في بيت أم المؤمنين عائشة رضي الله عنها؟',o:['ثلاث تمرات','تمرتان','تمرة واحدة','خمس تمرات'],a:0,why:'لم يكن في بيتها إلا ثلاث تمرات.'},
+  {t:'mcq',q:'ماذا فعلت الأم بالتمرة الثالثة؟',o:['شقتها نصفين وأعطتها ابنتيها','أكلتها','أعادتها','خبأتها'],a:0,why:'آثرت ابنتيها وبقيت جائعة.'},
+  {t:'tf',q:'قال الرسول ﷺ عن المرأة: «إن الله قد أوجب لها الجنة».',a:true,why:'هكذا جاء في القصة.'},
+  {t:'fill',q:'المسلم الحق يؤثر غيره على نفسه، فيجوع؛ ليشبع ____.',bank:['أخوه','هو','الطعام'],a:0,why:'ويظمأ؛ ليرتوي أخوه.'},
+  {t:'mcq',q:'معنى (الإيثار):',o:['أن يقدّم الإنسان غيره على نفسه','أن يأخذ لنفسه','أن يغضب','أن يسافر'],a:0,why:'كما فعلت الأم وأم المؤمنين.'},
+  {t:'mcq',q:'معنى (يظمأ):',o:['يعطش','يجوع','ينام','يفرح'],a:0,why:'يظمأ؛ ليرتوي أخوه.'},
+  {t:'mcq',q:'الكلمة التي تنتهي بألف لينة (ى):',o:['حتى','قال','سما','دعا'],a:0,why:'حتى: ألف على صورة ياء.'},
+  {t:'mcq',q:'الكلمة التي فيها همزة قطع:',o:['أعطت','الإيثار','اشترِ','استمع'],a:0,why:'أعطت: الهمزة تُكتب وتُنطق.'},
+  {t:'mcq',q:'أحوّل (المكتبة) إلى نكرة:',o:['مكتبة','المكتبات','مكتب','كتاب'],a:0,why:'نحذف ال التعريف.'},
+  {t:'mcq',q:'جملة تعجب:',o:['ما أجملَ الإيثارَ!','ما الإيثار؟','الإيثار جميل.','لا تؤثر'],a:0,why:'ما أفعلَ ...!'}
+ ]
+};
+var KEY='a3-u3-v1',S={};try{S=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}upd()}
+function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e}
+function shuffle(a,seed){var b=a.slice(),s=seed||7;for(var i=b.length-1;i>0;i--){s=(s*9301+49297)%233280;var j=Math.floor(s/233280*(i+1));var t=b[i];b[i]=b[j];b[j]=t}return b}
+document.querySelectorAll('[data-flips]').forEach(function(box){
+ VOC[box.dataset.flips].forEach(function(v){var f=el('div','flip',v[0]);f.onclick=function(){var o=f.classList.toggle('open');f.innerHTML=o?'<div><b>'+v[0]+'</b><br>'+v[1]+'</div>':v[0]};box.appendChild(f)});
+});
+function mark(q,box,id,good){box.classList.add('done');S[id]=good?1:0;save()}
+document.querySelectorAll('[data-quiz]').forEach(function(box){
+ var set=box.dataset.quiz;
+ Q[set].forEach(function(q,i){
+  var id=set+'-'+i,d=el('div','q');
+  d.appendChild(el('div','qt','<span class="n">'+AR(i+1)+'</span>'+q.q.replace('____','<span class="blank">؟</span>')));
+  var why=el('div','why','');
+  if(q.t==='tf'||q.t==='mcq'||q.t==='fill'){
+   var opts=q.t==='tf'?['صح','خطأ']:(q.t==='mcq'?q.o:q.bank);
+   var ans=q.t==='tf'?(q.a?0:1):q.a;
+   var order=q.t==='tf'?[0,1]:shuffle(opts.map(function(_,k){return k}),i*13+set.length);
+   var w=el('div','opts');
+   order.forEach(function(k){
+    var b=el('button','',opts[k]);
+    b.onclick=function(){
+     if(d.classList.contains('done'))return;
+     var good=k===ans;
+     b.classList.add(good?'ok':'no');
+     w.children[order.indexOf(ans)].classList.add('ok');
+     if(q.t==='fill')d.querySelector('.blank').textContent=opts[ans];
+     why.innerHTML=(good?'<b style="color:var(--ok)">صح!</b> ':'<b style="color:var(--no)">الإجابة الصحيحة: '+opts[ans]+'.</b> ')+q.why;
+     mark(q,d,id,good);
+    };
+    w.appendChild(b);
+   });
+   d.appendChild(w);
+   if(S[id]!=null){d.classList.add('done');w.children[order.indexOf(ans)].classList.add('ok');if(q.t==='fill')d.querySelector('.blank').textContent=opts[ans];why.innerHTML=q.why}
+  }else if(q.t==='order'){
+   var cur=shuffle(q.items.map(function(_,k){return k}),i*31+5);
+   if(cur.join()===q.items.map(function(_,k){return k}).join())cur.reverse();
+   var o=el('div','ord');
+   function draw(){o.innerHTML='';cur.forEach(function(k,p){var it=el('div','it','<span>'+q.items[k]+'</span>');var up=el('button','','▲'),dn=el('button','','▼');up.onclick=function(){if(p>0){var t=cur[p-1];cur[p-1]=cur[p];cur[p]=t;draw()}};dn.onclick=function(){if(p<cur.length-1){var t=cur[p+1];cur[p+1]=cur[p];cur[p]=t;draw()}};it.appendChild(up);it.appendChild(dn);o.appendChild(it)})}
+   draw();d.appendChild(o);
+   var r=el('div','row'),cb=el('button','btn','تحقّق'),sb=el('button','btn ghost','اعرض الترتيب'),res=el('span','','');
+   cb.onclick=function(){var good=cur.every(function(k,p){return k===p});if(good){o.classList.add('ok');why.innerHTML='<b style="color:var(--ok)">صح!</b> '+q.why;mark(q,d,id,true)}else{var n=cur.filter(function(k,p){return k===p}).length;res.textContent='في مكانه الصحيح: '+AR(n)+' من '+AR(cur.length)+'. حاول مرة ثانية.'}};
+   sb.onclick=function(){cur=q.items.map(function(_,k){return k});draw();o.classList.add('ok');why.innerHTML=q.why;if(S[id]==null)mark(q,d,id,false)};
+   r.appendChild(cb);r.appendChild(sb);r.appendChild(res);d.appendChild(r);
+   if(S[id]!=null){cur=q.items.map(function(_,k){return k});draw();o.classList.add('ok');d.classList.add('done');why.innerHTML=q.why}
+  }
+  d.appendChild(why);box.appendChild(d);
+ });
+});
+var curV='home';
+function upd(){
+ ['l1','l2'].forEach(function(s){var n=Q[s].length,a=0;for(var i=0;i<n;i++)if(S[s+'-'+i]!=null)a++;var b=document.getElementById('pb-'+s);if(b)b.style.width=(a/n*100)+'%'});
+ var sc=document.getElementById('score');
+ if(curV==='home'){var t=0,a=0,r=0;['l1','l2'].forEach(function(s){Q[s].forEach(function(_,i){t++;if(S[s+'-'+i]!=null){a++;r+=S[s+'-'+i]}})});sc.textContent='الوحدة كلها: أنجزت '+AR(a)+' من '+AR(t)+' · صح '+AR(r);return}
+ var n=Q[curV].length,a2=0,r2=0;for(var i=0;i<n;i++)if(S[curV+'-'+i]!=null){a2++;r2+=S[curV+'-'+i]}
+ sc.textContent='أنجزت '+AR(a2)+' من '+AR(n)+' · صح '+AR(r2);
+}
+function route(){var v=(location.hash||'#home').slice(1);if(!document.getElementById('v-'+v))v='home';curV=v;
+ document.querySelectorAll('.view').forEach(function(x){x.classList.toggle('on',x.id==='v-'+v)});
+ document.querySelectorAll('#tabs a').forEach(function(a){a.classList.toggle('on',a.dataset.v===v)});
+ window.scrollTo(0,0);upd()}
+window.addEventListener('hashchange',route);
+var rb=document.getElementById('reset'),armed=false;rb.onclick=function(){if(!armed){armed=true;rb.textContent='اضغط مرة ثانية للتأكيد';setTimeout(function(){armed=false;rb.textContent='ابدأ من جديد (مسح الإجابات)'},4000);return}S={};save();location.reload()};
+route();
+})();
+</script>
+</body>
+</html>

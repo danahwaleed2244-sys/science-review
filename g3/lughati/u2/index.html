@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>لغتي ثالث ابتدائي · الوحدة الثانية: ربوع من بلادي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+ --bg:light-dark(#fbf7f3,#1b1713);--card:light-dark(#ffffff,#241e18);--ink:light-dark(#2e2318,#efe5da);--mut:light-dark(#6f5c4a,#b8a693);
+ --line:light-dark(#eadfd3,#3d3328);--acc:light-dark(#0e7490,#67c7dc);--acc2:light-dark(#a86a12,#e9b65c);--soft:light-dark(#dff3f7,#12303a);--soft2:light-dark(#f8ecd8,#33260f);
+ --ok:light-dark(#2f7a4a,#6fd197);--okbg:light-dark(#e6f4eb,#1d3326);--no:light-dark(#b23b33,#ff8b80);--nobg:light-dark(#fbeceb,#3a1f1d)}
+*{box-sizing:border-box}
+body{margin:0;font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:17px;line-height:1.75}
+header{background:linear-gradient(135deg,#0e7490,#a86a12);color:#fff;padding:22px 16px 18px}
+header .in,main{max-width:860px;margin:0 auto}
+header h1{margin:0;font-size:24px}
+header p{margin:4px 0 0;opacity:.92;font-size:15px}
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:6px;padding:8px 12px;overflow-x:auto;justify-content:center}
+.tabs a{white-space:nowrap;text-decoration:none;color:var(--ink);border:1.5px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:500;font-size:15px}
+.tabs a.on{background:var(--acc);border-color:var(--acc);color:#fff}
+main{padding:14px 12px 60px}
+.view{display:none}.view.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:12px 0}
+h2{margin:0 0 6px;font-size:21px;color:var(--acc)}
+h3{margin:10px 0 6px;font-size:18px;color:var(--acc2)}
+.big{font-size:15px;color:var(--mut)}
+.pts{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin:8px 0}
+.pt{border:1px solid var(--line);border-inline-start:5px solid var(--acc2);border-radius:12px;padding:10px 12px;background:var(--card)}
+.pt b.k{color:var(--acc)}
+.trap{background:var(--soft);border:1px dashed var(--acc);border-radius:12px;padding:10px 14px}
+.trap li{margin:3px 0}
+.steps{counter-reset:s;list-style:none;padding:0;margin:6px 0;display:flex;flex-wrap:wrap;gap:6px}
+.steps li{counter-increment:s;background:var(--soft2);border-radius:999px;padding:4px 12px 4px 10px;font-size:15px}
+.steps li::before{content:counter(s,arabic-indic) ") ";font-weight:700;color:var(--acc2)}
+table.t{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0}
+table.t th,table.t td{border:1px solid var(--line);padding:6px 8px;text-align:right;vertical-align:top}
+table.t th{background:var(--soft2)}
+.flips{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px}
+.flip{border:1.5px solid var(--line);border-radius:12px;padding:10px;min-height:86px;cursor:pointer;background:var(--card);display:flex;align-items:center;justify-content:center;text-align:center;font-weight:700;color:var(--acc);user-select:none}
+.flip.open{font-weight:400;color:var(--ink);background:var(--soft2);font-size:15px}
+.q{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0;background:var(--card)}
+.q .qt{font-weight:500}
+.q .n{display:inline-block;min-width:26px;height:26px;border-radius:50%;background:var(--acc);color:#fff;text-align:center;font-size:14px;line-height:26px;margin-inline-end:6px}
+.opts{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.opts button{font:inherit;font-size:15px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:6px 12px;cursor:pointer}
+.opts button:hover{border-color:var(--acc2)}
+.opts button.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok);font-weight:700}
+.opts button.no{background:var(--nobg);border-color:var(--no);color:var(--no);text-decoration:line-through}
+.why{display:none;margin-top:6px;font-size:15px;color:var(--mut);border-top:1px dashed var(--line);padding-top:6px}
+.q.done .why{display:block}
+.blank{display:inline-block;min-width:90px;border-bottom:2px solid var(--acc);text-align:center;color:var(--acc2);font-weight:700}
+.ord{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.ord .it{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:10px;padding:6px 10px;background:var(--bg)}
+.ord .it span{flex:1}
+.ord .it button{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;width:34px;height:30px;cursor:pointer}
+.ord.ok .it{border-color:var(--ok);background:var(--okbg)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.btn{font:inherit;font-size:15px;border:none;border-radius:10px;padding:7px 14px;cursor:pointer;background:var(--acc2);color:#fff}
+.btn.ghost{background:transparent;color:var(--acc2);border:1.5px solid var(--acc2)}
+.score{position:sticky;bottom:10px;margin:16px auto 0;max-width:420px;background:var(--card);border:1.5px solid var(--acc2);border-radius:999px;padding:6px 14px;text-align:center;font-weight:700;box-shadow:0 4px 14px #0002}
+.bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:4px}
+.bar i{display:block;height:100%;background:var(--acc2);width:0;transition:width .3s}
+.home .lesson{display:block;text-decoration:none;color:inherit}
+.home .lesson:hover{border-color:var(--acc)}
+.foot{text-align:center;color:var(--mut);font-size:13px;margin-top:24px}
+.tag{display:inline-block;font-size:13px;background:var(--soft2);color:var(--acc2);border-radius:999px;padding:1px 9px;margin-inline-start:4px}
+</style>
+<style>.passage{background:var(--soft);border-radius:14px;padding:12px 14px;margin:10px 0;line-height:2.1;font-size:1.12rem}.passage p{margin:0 0 8px;text-align:justify}.pt-title{text-align:center;margin:0 0 6px}</style>
+</head>
+<body>
+<header><div class="in">
+ <h1>لغتي ثالث ابتدائي · الوحدة الثانية: ربوع من بلادي</h1>
+ <p>الدرسان: الرياض والملك الشجاع، مصايفنا. أهم الكلمات والقواعد، وأسئلة سريعة، ونموذج الاختبار.</p>
+</div></header>
+<nav class="tabs" id="tabs">
+ <a href="#home" data-v="home">البداية</a>
+ <a href="#l1" data-v="l1">الرياض والملك الشجاع</a>
+ <a href="#l2" data-v="l2">مصايفنا</a>
+ <a href="#test" data-v="test">نموذج اختبار ٢</a>
+</nav>
+<main>
+
+<section class="view" id="v-home"><div class="home">
+ <div class="card">
+  <h2>كيف نذاكر؟</h2>
+  <ol>
+   <li>نقرأ نص الدرس من الكتاب بصوت واضح.</li>
+   <li>نقرأ البطاقة هنا: الفكرة، الكلمات، القاعدة.</li>
+   <li>نقلب بطاقات الكلمات، ثم نحل الأسئلة السريعة.</li>
+   <li>آخر شيء: نقرأ نص «الإسفنج» ونجيب.</li>
+  </ol>
+ </div>
+ <a class="card lesson" href="#l1"><h2>الدرس الأول: الرياض والملك الشجاع</h2><div class="big">الملك عبدالعزيز ومدينة الرياض، ال والتنوين، الألف في آخر الكلمة، أطول وأوسع، الماضي والمضارع</div><div class="bar"><i id="pb-l1"></i></div></a>
+ <a class="card lesson" href="#l2"><h2>الدرس الثاني: مصايفنا</h2><div class="big">مصايف المملكة الجبلية، الألف القائمة والألف على صورة الياء، تنوين الفتح، أشهر وأجمل وأقدم، الماضي والمضارع والأمر</div><div class="bar"><i id="pb-l2"></i></div></a>
+ <a class="card lesson" href="#test"><h2>نموذج اختبار (٢): الإسفنج</h2><div class="big">فهم المقروء كما في الكتاب</div><div class="bar"><i id="pb-test"></i></div></a>
+ <div class="row" style="justify-content:center"><button class="btn ghost" id="reset">ابدأ من جديد (مسح الإجابات)</button></div>
+</div></section>
+
+<section class="view" id="v-l1">
+ <div class="card">
+  <h2>الدرس الأول: الرياض والملك الشجاع</h2><div class="big">اقرئي النص كاملًا، ثم أجيبي عن الأسئلة تحت.</div><div class="passage"><h3 class="pt-title">الرياض والملك الشجاع</h3><p>زارت نورة مع أسرتها مدينة الرياض، وفي الطريق قالت الأم: سأحدثكم عن موحّد مملكتنا الحبيبة المملكة العربية السعودية، وبطل الرياض الذي استردها، ووحّد البلاد تحت راية التوحيد، إنه الملك عبدالعزيز آل سعود رحمه الله الملك الشجاع والقائد الذكي الذي كافح حتى استرد مُلك آبائه وأجداده، وكان همه رفعة المملكة ونشر الرخاء والأمن في ربوعها. لقد كان فرح الناس عظيمًا عندما استرد الأمير الشاب الرياض، وسمعوا أحد رجال الملك يقول: الحكم لله، ثم لعبدالعزيز بن عبدالرحمن.</p><p>قال فواز: إنه الملك العادل، الذي أحب شعبه وأحبوه.</p><p>قالت نورة: أنا سعيدة؛ لأنني سأزور مدينة الملك الشجاع، ثم سألت نورة أباها: لماذا سميت الرياض بهذا الاسم يا أبي؟</p><p>قال الأب: سميت الرياض بهذا الاسم؛ لأنها كانت رياضًا خضراء، كثيرة البساتين والحدائق الغناء، وسط الصحراء القاحلة، وما زالت الرياض رياضًا خضراء بحدائقها التي تنتشر في كل مكان.</p><p>والرياض عاصمة مملكتنا الغالية المملكة العربية السعودية، وأكبر مدنها، ففيها مقر الحكم والوزارات والسفارات، ويوجد فيها بنايات شاهقة، أحياؤها متعددة وشوارعها واسعة، وفيها شبكة من الجسور والأنفاق، وفي الرياض كثير من المعالم التاريخية، كحصن المصمك وآثار الدرعية التاريخية والمتحف الوطني، وجبل أبي غارب، وهو المكان الذي حط الملك عبدالعزيز رحاله فيه ليلة استرداد الرياض، وقد أقيمت عليه حديقة المناخ.</p></div>
+  <div class="big">الفكرة: الملك عبدالعزيز وحّد البلاد، والرياض عاصمة المملكة وأكبر مدنها.</div>
+  <div class="pts">
+   <div class="pt"><b class="k">موحّد المملكة:</b> الملك عبدالعزيز آل سعود، كافح حتى استرد ملك آبائه وأجداده، وكان همه رفعة المملكة ونشر الرخاء والأمن.</div>
+   <div class="pt"><b class="k">عند استرداد الرياض:</b> قال أحد رجال الملك: «الحكم لله، ثم لعبدالعزيز بن عبدالرحمن».</div>
+   <div class="pt"><b class="k">لماذا سميت الرياض؟</b> لأنها كانت رياضًا خضراء كثيرة البساتين والحدائق الغناء وسط الصحراء القاحلة.</div>
+   <div class="pt"><b class="k">الرياض اليوم:</b> عاصمة المملكة وأكبر مدنها، فيها مقر الحكم والوزارات والسفارات، وبنايات شاهقة، وجسور وأنفاق.</div>
+   <div class="pt"><b class="k">معالمها التاريخية:</b> حصن المصمك، آثار الدرعية التاريخية، المتحف الوطني، جبل أبي غارب (أقيمت عليه حديقة المناخ).</div>
+  </div>
+  <h3>قواعد الدرس</h3>
+  <div class="pts">
+   <div class="pt"><b class="k">ال القمرية:</b> اللام تُكتب وتُنطق (القاحلة، المملكة). <b class="k">ال الشمسية:</b> اللام تُكتب ولا تُنطق، والحرف بعدها مشدد (الرّياض، الصّحراء).</div>
+   <div class="pt"><b class="k">انتبهي:</b> الاسم المبدوء بـ (ال) لا يقبل التنوين: رياضًا ← الرياض.</div>
+   <div class="pt"><b class="k">ألف على صورة الياء (ى):</b> مضى. <b class="k">ألف ممدودة (اء):</b> غناء، صحراء، الرخاء.</div>
+   <div class="pt"><b class="k">أحاكي:</b> هذه نخلة طويلة، وهذه نخلة <b>أطول</b> · هذا طريق واسع، وهذا طريق <b>أوسع</b> · هذه سيارة سريعة، وهذه سيارة <b>أسرع</b>.</div>
+   <div class="pt"><b class="k">من المضارع إلى الماضي:</b> تزور ← زارت · يزور ← زار · تقع ← وقعت · يقع ← وقع · تفتح ← فتحت · يفتح ← فتح.</div>
+  </div>
+ </div>
+ <div class="card"><h3>كلمات الدرس (اضغطي البطاقة)</h3><div class="flips" data-flips="l1"></div></div>
+ <div class="card"><h3>أسئلة سريعة</h3><div data-quiz="l1"></div></div>
+</section>
+
+<section class="view" id="v-l2">
+ <div class="card">
+  <h2>الدرس الثاني: مصايفنا</h2><div class="big">اقرئي النص كاملًا، ثم أجيبي عن الأسئلة تحت.</div><div class="passage"><h3 class="pt-title">مصايفنا</h3><p>طلب المعلم من التلاميذ التحدث إلى زملائهم عن المصايف الجبلية في المملكة العربية السعودية.</p><p>بدأ مهند الحديث قائلًا: من المدن التي زرتها وأعجبتني محافظة الطائف، إحدى أشهر المصايف السعودية وتسمى (عروس المصايف)، وهي مصيف جبلي يتميز بكثرة المتنزهات والحدائق.</p><p>ومن أشهر المتنزهات في الطائف: الشفا والهدا. كما يقصد السائحون المعالم الأثرية مثل قصر شبرا وسد وادي عكرمة. وتشتهر الطائف بزراعة العنب، والرمان، والتوت، والتين الشوكي (البرشومي).</p><p>كما تحدث عن منطقة الباحة التي يرتادها المصطافون؛ لجمال طبيعتها، حيث تكثر فيها المدرجات الزراعية والغابات ومن أشهرها غابة رغدان، كما تضم العديد من الأسواق والمواقع التاريخية والآثار كالقلاع والحصون القديمة والقرى الأثرية كقرية (ذي عين).</p><p>ثم تحدث حامد عن منطقة عسير التي فيها كثير من المصايف، من أهمها مدينة أبها، وهي من أجمل مصايف المملكة، وتسمى (عروس الجبل)، حيث ينعم السائحون فيها بالنسيم العليل والمناظر الخلابة والخضرة الكثيفة، ومن أهم المتنزهات السياحية فيها: متنزه عسير الوطني، ويتكون من عدة مواقع، منها: السودة، ودلغان، والحبلة.</p><p>ومن المصايف الجميلة في بلادنا، منطقة جازان التي تمتاز بالتنوع البيئي والمناخي، وتعد البوابة الرئيسة لجزر فرسان.</p><p>أيضًا مدينة نجران وهي من أقدم المناطق التاريخية، حيث تشتهر جبالها بالنقوش المتنوعة وتوجد فيها الآثار كالأخدود.</p><p>ولأن هذه المصايف ذات طبيعة جبلية، فقد أنشأت الحكومة شبكة من الطرق والجسور والأنفاق التي تربطها بمناطق المملكة؛ لتسهيل التنقل لأغراض التعليم والتجارة والسياحة.</p></div>
+  <div class="big">الفكرة: في بلادنا مصايف جبلية جميلة، وأنشأت الحكومة الطرق والجسور والأنفاق لتسهيل التنقل.</div>
+  <table class="t">
+   <tr><th>المكان</th><th>أهم ما فيه</th></tr>
+   <tr><td><b>الطائف</b> (عروس المصايف)</td><td>متنزها الشفا والهدا، قصر شبرا، سد وادي عكرمة، العنب والرمان والتوت والتين الشوكي (البرشومي)</td></tr>
+   <tr><td><b>الباحة</b></td><td>المدرجات الزراعية والغابات، أشهرها غابة رغدان، وقرية ذي عين الأثرية</td></tr>
+   <tr><td><b>أبها</b> في عسير (عروس الجبل)</td><td>النسيم العليل والخضرة الكثيفة، متنزه عسير الوطني، السودة ودلغان والحبلة</td></tr>
+   <tr><td><b>جازان</b></td><td>التنوع البيئي والمناخي، البوابة الرئيسة لجزر فرسان</td></tr>
+   <tr><td><b>نجران</b></td><td>من أقدم المناطق التاريخية، جبالها بالنقوش، آثار الأخدود</td></tr>
+  </table>
+  <h3>قواعد الدرس</h3>
+  <div class="pts">
+   <div class="pt"><b class="k">ألف قائمة (ا):</b> دعا، الشفا. <b class="k">ألف على صورة الياء (ى):</b> بكى، الهدى.</div>
+   <div class="pt"><b class="k">تنوين الفتح:</b> نزيد ألفًا: جميلًا. لكن الاسم المختوم بتاء مربوطة لا نزيد عليه الألف: جميلةً.</div>
+   <div class="pt"><b class="k">التنوين:</b> ضم (مصيفٌ)، فتح (قائلًا)، كسر (جبليٍّ).</div>
+   <div class="pt"><b class="k">أستخدم:</b> غابة رغدان من <b>أشهر</b> الغابات · الطائف إحدى <b>أجمل</b> مصايف المملكة · نجران من <b>أقدم</b> المدن التاريخية.</div>
+   <div class="pt"><b class="k">أحوّل:</b> الماضي سافرَ · المضارع يسافرُ · الأمر سافِرْ.</div>
+  </div>
+ </div>
+ <div class="card"><h3>كلمات الدرس (اضغطي البطاقة)</h3><div class="flips" data-flips="l2"></div></div>
+ <div class="card"><h3>أسئلة سريعة</h3><div data-quiz="l2"></div></div>
+</section>
+
+<section class="view" id="v-test">
+ <div class="card">
+  <h2>نموذج اختبار (٢): الإسفنج</h2>
+  <div class="big">اقرئي النص بفهم، ثم أجيبي.</div>
+  <div class="pts">
+   <div class="pt">الإسفنج كائن حي يعيش في قاع المحيطات، وغيرها من المسطحات المائية، وليس للإسفنج رؤوس أو أذرع أو أعضاء داخلية، ويعيش ملتصقًا بالصخور والنباتات، وغيرها من الأشياء الموجودة تحت سطح الماء، والإسفنج مكتمل النمو لا يتحرك من مكان لآخر؛ لذا فهو يشبه النباتات، ومن ثَمّ ظن الناس في السابق أن الإسفنج نوع من النبات، ويصنفه العلماء اليوم من الحيوانات، فهو يأكل غذاء لا يصنعه بنفسه كما تفعل النباتات.</div>
+   <div class="pt">يوجد من الإسفنج ما يقرب من (٥٠٠٠) نوع يعيش معظمها في المحيطات، إلا أن القليل منها يعيش في البحيرات والأنهار وغيرها من مناطق المياه العذبة، كما أن بإمكانه العيش في المياه العميقة والضحلة على السواء، وتعيش معظم أنواع الإسفنج البحري في البحار الدافئة أو المدارية.</div>
+   <div class="pt">يعد الإسفنج واحدًا من أقدم أنواع الحيوانات، إذ وجدت أحافير لإسفنج بحري كان يعيش قبل (٥٠٠) مليون عام. استخدم الإنسان الإسفنج للنظافة والاستحمام منذ قرون عديدة، وتعد هياكل بعض أنواع الإسفنج أدوات جيدة للتنظيف؛ نظرًا لكونها ناعمة وتمتص قدرًا كبيرًا من الماء. ويصطاد أصحاب الصيد التجاري الإسفنج الخاص بالاستحمام من البحر الكاريبي والبحر الأبيض المتوسط، إلا أن معظم الإسفنج المستخدم في النظافة ينتج صناعيًا.</div>
+  </div>
+  <div data-quiz="test"></div>
+ </div>
+</section>
+
+<div class="score" id="score">أنجزت ٠ من ٠</div>
+<div class="foot">من كتاب لغتي · الصف الثالث الابتدائي · الفصل الدراسي الأول · الوحدة الثانية</div>
+</main>
+
+<script>
+(function(){
+var AR=function(s){return String(s).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]})};
+var VOC={
+ l1:[['الغنّاء','كثيرة الشجر والطيور'],['التراثية','القديمة'],['الرخاء','سعة العيش'],['القاحلة','التي لا ماء فيها'],['شاهقة','عالية جدًّا'],['استردّ','أعاد ما كان له']],
+ l2:[['المصيف','مكان يقصده الناس في الصيف'],['المعالم الأثرية','المواقع القديمة المشهورة'],['النسيم العليل','الهواء اللطيف'],['الخلّابة','الجميلة المحببة'],['عروس المصايف','الطائف'],['عروس الجبل','أبها']]
+};
+var Q={
+ l1:[
+  {t:'mcq',q:'من موحّد المملكة العربية السعودية؟',o:['الملك عبدالعزيز آل سعود','الأمير فواز','أبو نورة','الملك فيصل'],a:0,why:'وحّد البلاد تحت راية التوحيد.'},
+  {t:'mcq',q:'ماذا قال أحد رجال الملك عبدالعزيز عندما استرد الرياض؟',o:['الحكم لله، ثم لعبدالعزيز بن عبدالرحمن','الرياض عاصمة المملكة','نحن قويات باتحادنا','الطائرة وسيلة للسفر'],a:0,why:'كما في النص.'},
+  {t:'mcq',q:'لماذا سُميت الرياض بهذا الاسم؟',o:['لأنها كانت رياضًا خضراء كثيرة البساتين','لأنها صحراء','لأن فيها بنايات شاهقة','لأن فيها جسورًا'],a:0,why:'كانت رياضًا خضراء وسط الصحراء القاحلة.'},
+  {t:'mcq',q:'من المعالم الأثرية في الرياض:',o:['قصر المصمك','قصر شبرا','الأخدود','سد وادي عكرمة'],a:0,why:'قصر شبرا وسد وادي عكرمة في الطائف، والأخدود في نجران.'},
+  {t:'mcq',q:'الرياض مدينة من:',o:['أكبر مدن المملكة','أصغر مدن المملكة','مدن جزر فرسان','مصايف الجنوب'],a:0,why:'الرياض عاصمة المملكة وأكبر مدنها.'},
+  {t:'mcq',q:'الرياض عاصمة المملكة لأن فيها:',o:['مقر الحكم والوزارات والسفارات','البساتين والحدائق الغناء','الغابات','البحر'],a:0,why:'العاصمة فيها مقر الحكم.'},
+  {t:'mcq',q:'جبل أبي غارب أقيمت عليه حديقة:',o:['المناخ','الوطن','الحيوان','الملك'],a:0,why:'وهو المكان الذي حط فيه الملك عبدالعزيز رحاله ليلة استرداد الرياض.'},
+  {t:'mcq',q:'معنى «الصحراء القاحلة»:',o:['التي لا ماء فيها','كثيرة الشجر','القديمة','الواسعة'],a:0,why:'القاحلة: التي لا ماء فيها.'},
+  {t:'mcq',q:'معنى «الحدائق الغنّاء»:',o:['كثيرة الشجر والطيور','القديمة','الصغيرة','التي لا ماء فيها'],a:0,why:'الغناء: كثيرة الشجر والطيور.'},
+  {t:'tf',q:'الاسم المبدوء بـ (ال) لا يقبل التنوين.',a:true,why:'نقول: رياضًا، لكن: الرياض.'},
+  {t:'mcq',q:'اللام في (ال) الشمسية:',o:['تُكتب ولا تُنطق','تُكتب وتُنطق','لا تُكتب','تُنطق ولا تُكتب'],a:0,why:'والحرف بعدها يكون مشددًا: الرّياض.'},
+  {t:'fill',q:'هذه نخلة طويلة، وهذه نخلة ____.',bank:['أطول','طويل','طويلة'],a:0,why:'نستعمل «أطول» عند المقارنة.'},
+  {t:'mcq',q:'الماضي من «يقع»:',o:['وقع','يقعون','قع','واقع'],a:0,why:'مثل: يزور ← زار.'},
+  {t:'mcq',q:'أي كلمة تنتهي بألف ممدودة (اء)؟',o:['صحراء','مضى','دعا','الهدى'],a:0,why:'صحراء وغناء والرخاء تنتهي بـ (اء).'}
+ ],
+ l2:[
+  {t:'mcq',q:'ماذا طلب المعلم من التلاميذ؟',o:['الحديث عن المصايف الجبلية','كتابة ثلاثة أسطر عن المصايف','وصف مصيف قاموا بزيارته','رسم خريطة'],a:0,why:'طلب منهم التحدث إلى زملائهم عن المصايف الجبلية في المملكة.'},
+  {t:'mcq',q:'أي مدينة تسمى «عروس المصايف»؟',o:['الطائف','أبها','نجران','جازان'],a:0,why:'وأبها تسمى «عروس الجبل».'},
+  {t:'mcq',q:'من أشهر متنزهات الطائف:',o:['الشفا والهدا','السودة ودلغان','غابة رغدان','جزر فرسان'],a:0,why:'السودة ودلغان في عسير، ورغدان في الباحة.'},
+  {t:'mcq',q:'أي فاكهة لم يذكرها النص من فواكه الطائف؟',o:['الموز','العنب','التوت','التين الشوكي'],a:0,why:'ذكر النص: العنب والرمان والتوت والتين الشوكي.'},
+  {t:'mcq',q:'أي متنزه ليس في عسير؟',o:['الشفا','السودة','دلغان','الحبلة'],a:0,why:'الشفا في الطائف.'},
+  {t:'mcq',q:'غابة رغدان في منطقة:',o:['الباحة','الطائف','جازان','الرياض'],a:0,why:'تكثر في الباحة المدرجات الزراعية والغابات.'},
+  {t:'mcq',q:'البوابة الرئيسة لجزر فرسان هي:',o:['جازان','نجران','أبها','الطائف'],a:0,why:'منطقة جازان تمتاز بالتنوع البيئي والمناخي.'},
+  {t:'mcq',q:'من آثار نجران:',o:['الأخدود','قصر شبرا','حصن المصمك','قرية ذي عين'],a:0,why:'نجران من أقدم المناطق التاريخية.'},
+  {t:'mcq',q:'لماذا أنشأت الحكومة الطرق والجسور والأنفاق؟',o:['لتسهيل التنقل للتعليم والتجارة والسياحة','لزراعة العنب','لبناء الغابات','لصيد الأسماك'],a:0,why:'لأن هذه المصايف ذات طبيعة جبلية.'},
+  {t:'mcq',q:'معنى «النسيم العليل»:',o:['الهواء اللطيف','المطر الغزير','الحر الشديد','الرياح القوية'],a:0,why:'النسيم العليل: الهواء اللطيف.'},
+  {t:'mcq',q:'معنى «المناظر الخلّابة»:',o:['الجميلة المحببة','القديمة','المخيفة','البعيدة'],a:0,why:'الخلابة: الجميلة المحببة.'},
+  {t:'tf',q:'الاسم المختوم بتاء مربوطة لا نزيد عليه ألف تنوين الفتح.',a:true,why:'نكتب: جميلًا، لكن: جميلةً.'},
+  {t:'mcq',q:'أي كلمة مختومة بألف قائمة؟',o:['دعا','بكى','الهدى','مضى'],a:0,why:'دعا: ألف قائمة. بكى والهدى ومضى: ألف على صورة الياء.'},
+  {t:'fill',q:'مدينة نجران من ____ المدن التاريخية في المملكة.',bank:['أقدم','أشهر','أجمل'],a:0,why:'نجران من أقدم المناطق التاريخية.'},
+  {t:'mcq',q:'الأمر من «يسافر»:',o:['سافِرْ','سافَرَ','مسافر','يسافرون'],a:0,why:'الماضي سافر، المضارع يسافر، الأمر سافِرْ.'}
+ ],
+ test:[
+  {t:'mcq',q:'(١) يصنف العلماء الإسفنج اليوم من:',o:['الحيوانات','النباتات','الصخور','الأسماك'],a:0,why:'لأنه يأكل غذاء لا يصنعه بنفسه كما تفعل النباتات.'},
+  {t:'mcq',q:'(٢) لماذا ظن الناس في السابق أن الإسفنج نبات؟',o:['لأنه لا يتحرك من مكان لآخر','لأن له أوراقًا','لأنه أخضر','لأنه يعيش في البر'],a:0,why:'الإسفنج مكتمل النمو لا يتحرك، فهو يشبه النباتات.'},
+  {t:'tf',q:'(٣) للإسفنج رأس وأذرع وأعضاء داخلية.',a:false,why:'«ليس للإسفنج رؤوس أو أذرع أو أعضاء داخلية».'},
+  {t:'mcq',q:'(٤) يعيش معظم أنواع الإسفنج في:',o:['المحيطات','الأنهار','البحيرات','الصحراء'],a:0,why:'والقليل منها يعيش في البحيرات والأنهار.'},
+  {t:'mcq',q:'(٥) عدد أنواع الإسفنج تقريبًا:',o:['٥٠٠٠ نوع','٥٠٠ نوع','٥٠ نوعًا','٥ أنواع'],a:0,why:'«ما يقرب من (٥٠٠٠) نوع».'},
+  {t:'mcq',q:'(٦) الرقم (٥٠٠ مليون) في النص يدل على:',o:['أن الإسفنج من أقدم الحيوانات','عدد أنواع الإسفنج','عمق البحر','عدد الصيادين'],a:0,why:'وجدت أحافير لإسفنج عاش قبل ٥٠٠ مليون عام.'},
+  {t:'mcq',q:'(٧) «بعض أنواع الإسفنج أدوات جيدة للتنظيف»، وذلك لـ:',o:['ملمسها الناعم','رائحتها الجيدة','ألوانها الجذابة','حجمها المناسب'],a:0,why:'لأنها ناعمة وتمتص قدرًا كبيرًا من الماء.'},
+  {t:'mcq',q:'(٨) من البحار التي لم تذكر في النص:',o:['البحر الأحمر','البحر الكاريبي','البحر الأبيض المتوسط','البحار المدارية'],a:0,why:'ذكر النص البحر الكاريبي والبحر الأبيض المتوسط والبحار الدافئة أو المدارية.'},
+  {t:'mcq',q:'(٩) معظم الإسفنج المستخدم في النظافة اليوم:',o:['يُنتج صناعيًا','يُصطاد من البحر','يُزرع في البر','يُجمع من الأنهار'],a:0,why:'«إلا أن معظم الإسفنج المستخدم في النظافة ينتج صناعيًا».'},
+  {t:'tf',q:'(١٠) يستطيع الإسفنج العيش في المياه العميقة والضحلة.',a:true,why:'«على السواء».'}
+ ]
+};
+var KEY='a3-u2-v1',S={};try{S=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}upd()}
+function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e}
+function shuffle(a,seed){var b=a.slice(),s=seed||7;for(var i=b.length-1;i>0;i--){s=(s*9301+49297)%233280;var j=Math.floor(s/233280*(i+1));var t=b[i];b[i]=b[j];b[j]=t}return b}
+document.querySelectorAll('[data-flips]').forEach(function(box){
+ VOC[box.dataset.flips].forEach(function(v){var f=el('div','flip',v[0]);f.onclick=function(){var o=f.classList.toggle('open');f.innerHTML=o?'<div><b>'+v[0]+'</b><br>'+v[1]+'</div>':v[0]};box.appendChild(f)});
+});
+function mark(q,box,id,good){box.classList.add('done');S[id]=good?1:0;save()}
+document.querySelectorAll('[data-quiz]').forEach(function(box){
+ var set=box.dataset.quiz;
+ Q[set].forEach(function(q,i){
+  var id=set+'-'+i,d=el('div','q');
+  d.appendChild(el('div','qt','<span class="n">'+AR(i+1)+'</span>'+q.q.replace('____','<span class="blank">؟</span>')));
+  var why=el('div','why','');
+  if(q.t==='tf'||q.t==='mcq'||q.t==='fill'){
+   var opts=q.t==='tf'?['صح','خطأ']:(q.t==='mcq'?q.o:q.bank);
+   var ans=q.t==='tf'?(q.a?0:1):q.a;
+   var order=q.t==='tf'?[0,1]:shuffle(opts.map(function(_,k){return k}),i*13+set.length);
+   var w=el('div','opts');
+   order.forEach(function(k){
+    var b=el('button','',opts[k]);
+    b.onclick=function(){
+     if(d.classList.contains('done'))return;
+     var good=k===ans;
+     b.classList.add(good?'ok':'no');
+     w.children[order.indexOf(ans)].classList.add('ok');
+     if(q.t==='fill')d.querySelector('.blank').textContent=opts[ans];
+     why.innerHTML=(good?'<b style="color:var(--ok)">صح!</b> ':'<b style="color:var(--no)">الإجابة الصحيحة: '+opts[ans]+'.</b> ')+q.why;
+     mark(q,d,id,good);
+    };
+    w.appendChild(b);
+   });
+   d.appendChild(w);
+   if(S[id]!=null){d.classList.add('done');w.children[order.indexOf(ans)].classList.add('ok');if(q.t==='fill')d.querySelector('.blank').textContent=opts[ans];why.innerHTML=q.why}
+  }else if(q.t==='order'){
+   var cur=shuffle(q.items.map(function(_,k){return k}),i*31+5);
+   if(cur.join()===q.items.map(function(_,k){return k}).join())cur.reverse();
+   var o=el('div','ord');
+   function draw(){o.innerHTML='';cur.forEach(function(k,p){var it=el('div','it','<span>'+q.items[k]+'</span>');var up=el('button','','▲'),dn=el('button','','▼');up.onclick=function(){if(p>0){var t=cur[p-1];cur[p-1]=cur[p];cur[p]=t;draw()}};dn.onclick=function(){if(p<cur.length-1){var t=cur[p+1];cur[p+1]=cur[p];cur[p]=t;draw()}};it.appendChild(up);it.appendChild(dn);o.appendChild(it)})}
+   draw();d.appendChild(o);
+   var r=el('div','row'),cb=el('button','btn','تحقّق'),sb=el('button','btn ghost','اعرض الترتيب'),res=el('span','','');
+   cb.onclick=function(){var good=cur.every(function(k,p){return k===p});if(good){o.classList.add('ok');why.innerHTML='<b style="color:var(--ok)">صح!</b> '+q.why;mark(q,d,id,true)}else{var n=cur.filter(function(k,p){return k===p}).length;res.textContent='في مكانه الصحيح: '+AR(n)+' من '+AR(cur.length)+'. حاول مرة ثانية.'}};
+   sb.onclick=function(){cur=q.items.map(function(_,k){return k});draw();o.classList.add('ok');why.innerHTML=q.why;if(S[id]==null)mark(q,d,id,false)};
+   r.appendChild(cb);r.appendChild(sb);r.appendChild(res);d.appendChild(r);
+   if(S[id]!=null){cur=q.items.map(function(_,k){return k});draw();o.classList.add('ok');d.classList.add('done');why.innerHTML=q.why}
+  }
+  d.appendChild(why);box.appendChild(d);
+ });
+});
+var curV='home';
+function upd(){
+ ['l1','l2','test'].forEach(function(s){var n=Q[s].length,a=0;for(var i=0;i<n;i++)if(S[s+'-'+i]!=null)a++;var b=document.getElementById('pb-'+s);if(b)b.style.width=(a/n*100)+'%'});
+ var sc=document.getElementById('score');
+ if(curV==='home'){var t=0,a=0,r=0;['l1','l2','test'].forEach(function(s){Q[s].forEach(function(_,i){t++;if(S[s+'-'+i]!=null){a++;r+=S[s+'-'+i]}})});sc.textContent='الوحدة كلها: أنجزت '+AR(a)+' من '+AR(t)+' · صح '+AR(r);return}
+ var n=Q[curV].length,a2=0,r2=0;for(var i=0;i<n;i++)if(S[curV+'-'+i]!=null){a2++;r2+=S[curV+'-'+i]}
+ sc.textContent='أنجزت '+AR(a2)+' من '+AR(n)+' · صح '+AR(r2);
+}
+function route(){var v=(location.hash||'#home').slice(1);if(!document.getElementById('v-'+v))v='home';curV=v;
+ document.querySelectorAll('.view').forEach(function(x){x.classList.toggle('on',x.id==='v-'+v)});
+ document.querySelectorAll('#tabs a').forEach(function(a){a.classList.toggle('on',a.dataset.v===v)});
+ window.scrollTo(0,0);upd()}
+window.addEventListener('hashchange',route);
+var rb=document.getElementById('reset'),armed=false;rb.onclick=function(){if(!armed){armed=true;rb.textContent='اضغط مرة ثانية للتأكيد';setTimeout(function(){armed=false;rb.textContent='ابدأ من جديد (مسح الإجابات)'},4000);return}S={};save();location.reload()};
+route();
+})();
+</script>
+</body>
+</html>

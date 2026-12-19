@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>لغتي ثالث ابتدائي · الوحدة الرابعة: وسائل الاتصالات</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+ --bg:light-dark(#fbf7f3,#1b1713);--card:light-dark(#ffffff,#241e18);--ink:light-dark(#2e2318,#efe5da);--mut:light-dark(#6f5c4a,#b8a693);
+ --line:light-dark(#eadfd3,#3d3328);--acc:light-dark(#1f5f9b,#8fc7ea);--acc2:light-dark(#c2410c,#f2b27a);--soft:light-dark(#e2eefa,#16263a);--soft2:light-dark(#fde8dc,#3a2a1a);
+ --ok:light-dark(#2f7a4a,#6fd197);--okbg:light-dark(#e6f4eb,#1d3326);--no:light-dark(#b23b33,#ff8b80);--nobg:light-dark(#fbeceb,#3a1f1d)}
+*{box-sizing:border-box}
+body{margin:0;font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:17px;line-height:1.75}
+header{background:linear-gradient(135deg,#1f5f9b,#c2410c);color:#fff;padding:22px 16px 18px}
+header .in,main{max-width:860px;margin:0 auto}
+header h1{margin:0;font-size:24px}
+header p{margin:4px 0 0;opacity:.92;font-size:15px}
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:6px;padding:8px 12px;overflow-x:auto;justify-content:center}
+.tabs a{white-space:nowrap;text-decoration:none;color:var(--ink);border:1.5px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:500;font-size:15px}
+.tabs a.on{background:var(--acc);border-color:var(--acc);color:#fff}
+main{padding:14px 12px 60px}
+.view{display:none}.view.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:12px 0}
+h2{margin:0 0 6px;font-size:21px;color:var(--acc)}
+h3{margin:10px 0 6px;font-size:18px;color:var(--acc2)}
+.big{font-size:15px;color:var(--mut)}
+.pts{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin:8px 0}
+.pt{border:1px solid var(--line);border-inline-start:5px solid var(--acc2);border-radius:12px;padding:10px 12px;background:var(--card)}
+.pt b.k{color:var(--acc)}
+.trap{background:var(--soft);border:1px dashed var(--acc);border-radius:12px;padding:10px 14px}
+.trap li{margin:3px 0}
+.steps{counter-reset:s;list-style:none;padding:0;margin:6px 0;display:flex;flex-wrap:wrap;gap:6px}
+.steps li{counter-increment:s;background:var(--soft2);border-radius:999px;padding:4px 12px 4px 10px;font-size:15px}
+.steps li::before{content:counter(s,arabic-indic) ") ";font-weight:700;color:var(--acc2)}
+table.t{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0}
+table.t th,table.t td{border:1px solid var(--line);padding:6px 8px;text-align:right;vertical-align:top}
+table.t th{background:var(--soft2)}
+.flips{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px}
+.flip{border:1.5px solid var(--line);border-radius:12px;padding:10px;min-height:86px;cursor:pointer;background:var(--card);display:flex;align-items:center;justify-content:center;text-align:center;font-weight:700;color:var(--acc);user-select:none}
+.flip.open{font-weight:400;color:var(--ink);background:var(--soft2);font-size:15px}
+.q{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0;background:var(--card)}
+.q .qt{font-weight:500}
+.q .n{display:inline-block;min-width:26px;height:26px;border-radius:50%;background:var(--acc);color:#fff;text-align:center;font-size:14px;line-height:26px;margin-inline-end:6px}
+.opts{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.opts button{font:inherit;font-size:15px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:6px 12px;cursor:pointer}
+.opts button:hover{border-color:var(--acc2)}
+.opts button.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok);font-weight:700}
+.opts button.no{background:var(--nobg);border-color:var(--no);color:var(--no);text-decoration:line-through}
+.why{display:none;margin-top:6px;font-size:15px;color:var(--mut);border-top:1px dashed var(--line);padding-top:6px}
+.q.done .why{display:block}
+.blank{display:inline-block;min-width:90px;border-bottom:2px solid var(--acc);text-align:center;color:var(--acc2);font-weight:700}
+.ord{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.ord .it{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:10px;padding:6px 10px;background:var(--bg)}
+.ord .it span{flex:1}
+.ord .it button{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;width:34px;height:30px;cursor:pointer}
+.ord.ok .it{border-color:var(--ok);background:var(--okbg)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.btn{font:inherit;font-size:15px;border:none;border-radius:10px;padding:7px 14px;cursor:pointer;background:var(--acc2);color:#fff}
+.btn.ghost{background:transparent;color:var(--acc2);border:1.5px solid var(--acc2)}
+.score{position:sticky;bottom:10px;margin:16px auto 0;max-width:420px;background:var(--card);border:1.5px solid var(--acc2);border-radius:999px;padding:6px 14px;text-align:center;font-weight:700;box-shadow:0 4px 14px #0002}
+.bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:4px}
+.bar i{display:block;height:100%;background:var(--acc2);width:0;transition:width .3s}
+.home .lesson{display:block;text-decoration:none;color:inherit}
+.home .lesson:hover{border-color:var(--acc)}
+.foot{text-align:center;color:var(--mut);font-size:13px;margin-top:24px}
+.tag{display:inline-block;font-size:13px;background:var(--soft2);color:var(--acc2);border-radius:999px;padding:1px 9px;margin-inline-start:4px}
+</style>
+<style>.passage{background:var(--soft);border-radius:14px;padding:12px 14px;margin:10px 0;line-height:2.1;font-size:1.12rem}.passage p{margin:0 0 8px;text-align:justify}.pt-title{text-align:center;margin:0 0 6px}</style>
+</head>
+<body>
+<header><div class="in">
+ <h1>لغتي ثالث ابتدائي · الوحدة الرابعة: وسائل الاتصالات</h1>
+ <p>كل درس: النص كاملًا من الكتاب، والأهم منه، والقواعد، وأسئلة تصحح نفسها.</p>
+</div></header>
+<nav class="tabs" id="tabs">
+ <a href="#home" data-v="home">البداية</a>
+ <a href="#l1" data-v="l1">الهاتف المحمول</a>
+ <a href="#l2" data-v="l2">الأقمار الصناعية</a>
+</nav>
+<main>
+<section class="view" id="v-home"><div class="home">
+ <div class="card"><h2>كيف نذاكر؟</h2><ol><li>نقرأ النص كاملًا بصوت واضح.</li><li>نقرأ الأفكار والقواعد، ثم نقلب البطاقات.</li><li>نحل الأسئلة، والخطأ نرجع للنص ونعيده.</li></ol></div>
+ <a class="card lesson" href="#l1"><h2>الدرس الأول: الهاتف المحمول</h2><div class="big">الهاتف المحمول نعمة من الله، ونستخدمه بأدب، ونغلقه في الأماكن التي يُمنع فيها.</div><div class="bar"><i id="pb-l1"></i></div></a>
+ <a class="card lesson" href="#l2"><h2>الدرس الثاني: الأقمار الصناعية</h2><div class="big">الأقمار الصناعية أجسام صنعها الإنسان تدور حول الأرض لأداء مهمات كثيرة.</div><div class="bar"><i id="pb-l2"></i></div></a>
+ <div class="row" style="justify-content:center"><button class="btn ghost" id="reset">ابدئي من جديد (مسح الإجابات)</button></div>
+</div></section>
+<section class="view" id="v-l1">
+ <div class="card">
+  <h2>الدرس الأول: الهاتف المحمول</h2><div class="big">اقرئي النص كاملًا، ثم أجيبي عن الأسئلة تحت.</div><div class="passage"><h3 class="pt-title">الهاتف المحمول</h3><p>اصطحب الوالد ابنه فوازًا؛ لزيارة جارهم في المستشفى، وعند ولوجهما المستشفى رأى فواز لوحة تشير إلى منع استخدام الهاتف المحمول، مكتوبًا عليها: (يمنع استخدام الهاتف المحمول).</p><p>سأل فواز والده: لماذا يمنع استخدام الهاتف المحمول في المستشفى يا أبي؟</p><p>الوالد وهو يغلق جهازه: الهاتف المحمول قد يؤثر على بعض الأجهزة الطبية في المستشفى يا بني.</p><p>فواز: حقًّا يا أبي؟!</p><p>الوالد: ليس هذا فحسب يا بني، فهناك أماكن يحظر فيها استخدام الهاتف المحمول.</p><p>فواز: مثل ماذا يا أبي؟</p><p>الوالد: مثل الطائرات، فإن علينا أن نغلق الهواتف المحمولة عند صعودنا إليها.</p><p>وأهم هذه الأماكن المساجد (بيوت الله)، فرنين الهاتف المحمول يزعج المصلين ويقطع خشوعهم.</p><p>إن الهاتف المحمول يا بني نعمة من الله عز وجل منّ بها علينا، وبعضنا يسيء استخدامه، غير مقدّر لهذه النعمة.</p></div>
+  <h3>الفكرة</h3><div class="big">الهاتف المحمول نعمة من الله، ونستخدمه بأدب، ونغلقه في الأماكن التي يُمنع فيها.</div>
+  <div class="pts"><div class="pt"><b class="k">أين ذهب فواز مع والده؟</b> إلى المستشفى لزيارة جارهم.</div><div class="pt"><b class="k">لماذا يُمنع في المستشفى؟</b> لأنه قد يؤثر على بعض الأجهزة الطبية.</div><div class="pt"><b class="k">أماكن يُحظر فيها:</b> المستشفى، والطائرات (نغلقه عند صعودنا)، وأهمها المساجد.</div><div class="pt"><b class="k">في المسجد:</b> رنين الهاتف يزعج المصلين ويقطع خشوعهم.</div><div class="pt"><b class="k">الخلاصة:</b> الهاتف نعمة، وبعضنا يسيء استخدامه.</div></div>
+  <h3>قواعد الدرس</h3>
+  <div class="pts"><div class="pt"><b class="k">التاء المربوطة:</b> في آخر الاسم (ة، ـة): لوحة، نعمة، الطبية.</div><div class="pt"><b class="k">التاء المفتوحة:</b> المستشفيات، الطائرات، الهواتف... (ت).</div><div class="pt"><b class="k">ال الشمسية والقمرية:</b> الشمسية لا تُنطق لامها: الطائرات، النعمة. القمرية تُنطق: المستشفى، المحمول.</div><div class="pt"><b class="k">همزة الوصل:</b> اصطحب، استخدام.</div><div class="pt"><b class="k">اسم التفضيل:</b> المساجد أطهرُ الأماكن، الطائرة أسرعُ من السيارة.</div><div class="pt"><b class="k">اسم الفاعل واسم المفعول:</b> طلب ← طالب، مطلوب · صنع ← صانع، مصنوع · علم ← عالم، معلوم · منع ← مانع، ممنوع.</div></div>
+ </div>
+ <div class="card"><h3>كلمات الدرس (اضغطي البطاقة)</h3><div class="flips" data-flips="l1"></div></div>
+ <div class="card"><h3>أسئلة على النص والقواعد</h3><div data-quiz="l1"></div></div>
+</section>
+<section class="view" id="v-l2">
+ <div class="card">
+  <h2>الدرس الثاني: الأقمار الصناعية</h2><div class="big">اقرئي النص كاملًا، ثم أجيبي عن الأسئلة تحت.</div><div class="passage"><h3 class="pt-title">الأقمار الصناعية</h3><p>اجتمعت الأسرة؛ لتشاهد بثًّا مباشرًا ليوم عرفة، فسألت دانية والدها قائلة: يا أبي، كيف تنقل صور التلفاز من مكان إلى آخر؟</p><p>الوالد: تنقل عن طريق الأقمار الصناعية، يا بنتي.</p><p>دانية: وما الأقمار الصناعية؟</p><p>الوالد: الأقمار الصناعية هي أجسام تدور في الفضاء الخارجي حول الأرض، وقد صنعها الإنسان؛ لأداء مهمات كثيرة.</p><p>دانية: وما هذه المهمات يا أبي؟</p><p>الوالد: هناك كثير من المهمات لهذه الأقمار يا بنتي؛ فبعضها يستخدم لمعرفة حالة الطقس، وبعضها يستخدم للاتصالات كالهواتف المحمولة، وبعضها يستخدم لنقل البث التلفازي المباشر.</p><p>دانية: ولماذا سميت بالأقمار يا أبي؟</p><p>الوالد: سميت بالأقمار؛ لأنها تشبه القمر في دورانه حول الأرض.</p><p>دانية: شكرًا يا أبي، فقد تعلمت اليوم شيئًا جديدًا، وسأبحث في مكتبة المدرسة عن مزيد من المعلومات حول الأقمار الصناعية.</p><p>الوالد: ويمكنك الرجوع إلى موقع مدينة الملك عبدالعزيز للعلوم والتقنية؛ لمعرفة إنجازات المملكة العربية السعودية في مجال الأقمار الصناعية.</p></div>
+  <h3>الفكرة</h3><div class="big">الأقمار الصناعية أجسام صنعها الإنسان تدور حول الأرض لأداء مهمات كثيرة.</div>
+  <div class="pts"><div class="pt"><b class="k">لماذا اجتمعت الأسرة؟</b> لتشاهد بثًّا مباشرًا ليوم عرفة.</div><div class="pt"><b class="k">كيف تُنقل صور التلفاز؟</b> عن طريق الأقمار الصناعية.</div><div class="pt"><b class="k">تعريفها:</b> أجسام تدور في الفضاء الخارجي حول الأرض، صنعها الإنسان لأداء مهمات كثيرة.</div><div class="pt"><b class="k">مهماتها:</b> معرفة حالة الطقس، والاتصالات كالهواتف المحمولة، ونقل البث التلفازي المباشر.</div><div class="pt"><b class="k">سبب التسمية:</b> لأنها تشبه القمر في دورانه حول الأرض.</div><div class="pt"><b class="k">للمزيد:</b> موقع مدينة الملك عبدالعزيز للعلوم والتقنية.</div></div>
+  <h3>قواعد الدرس</h3>
+  <div class="pts"><div class="pt"><b class="k">أستخدم إلّا:</b> اجتمعت الأسرة إلّا دانية.</div><div class="pt"><b class="k">التنوين:</b> تنوين فتح (بثًّا، جديدًا)، تنوين كسر (مهماتٍ).</div><div class="pt"><b class="k">اسم الفاعل المذكر والمؤنث:</b> قال ← قائل، قائلة · نام ← نائم، نائمة · عام ← عائم، عائمة · خاف ← خائف، خائفة.</div><div class="pt"><b class="k">التاء المربوطة:</b> الأسرة، الصناعية، دانية.</div><div class="pt"><b class="k">المد:</b> بالألف (الأقمار)، بالواو (يدور)، بالياء (جديد).</div></div>
+ </div>
+ <div class="card"><h3>كلمات الدرس (اضغطي البطاقة)</h3><div class="flips" data-flips="l2"></div></div>
+ <div class="card"><h3>أسئلة على النص والقواعد</h3><div data-quiz="l2"></div></div>
+</section>
+<div class="score" id="score">أنجزت ٠ من ٠</div>
+<div class="foot">من كتاب لغتي · الصف الثالث الابتدائي · الفصل الدراسي الأول · الوحدة الرابعة: وسائل الاتصالات</div>
+</main>
+
+<script>
+(function(){
+var AR=function(s){return String(s).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]})};
+var VOC={
+ l1:[['ولوجهما','دخولهما'],['يُحظر','يُمنع'],['فحسب','فقط'],['منّ بها','أنعم بها'],['نزول','ضدها: صعود'],['أجهزة','مفردها: جهاز'],['يغلق','ضدها: يفتح']],
+ l2:[['بثًّا','نقلًا مباشرًا'],['الطقس','حالة الجو'],['مهمات','أعمال'],['اتصال','جمعها: اتصالات'],['الأسر','مفردها: أسرة'],['كثيرة','مذكرها: كثير'],['قديم','ضدها: جديد'],['يرى','معناها: يبصر']]
+};
+var Q={
+ l1:[
+  {t:'mcq',q:'لماذا ذهب فواز ووالده إلى المستشفى؟',o:['لزيارة جارهم','للعلاج','لشراء دواء','للعمل'],a:0,why:'اصطحبه لزيارة جارهم.'},
+  {t:'mcq',q:'ماذا كُتب على اللوحة؟',o:['يمنع استخدام الهاتف المحمول','ممنوع التدخين','ممنوع الدخول','الهدوء'],a:0,why:'لوحة تشير إلى منع استخدام الهاتف.'},
+  {t:'mcq',q:'لماذا يمنع الهاتف المحمول في المستشفى؟',o:['قد يؤثر على بعض الأجهزة الطبية','لأنه غالٍ','لأنه ثقيل','لأنه يضيع'],a:0,why:'قول الوالد.'},
+  {t:'mcq',q:'أهم الأماكن التي يُحظر فيها استخدام الهاتف:',o:['المساجد','الحدائق','الأسواق','البيوت'],a:0,why:'وأهم هذه الأماكن المساجد (بيوت الله).'},
+  {t:'tf',q:'رنين الهاتف في المسجد يزعج المصلين ويقطع خشوعهم.',a:true,why:'هكذا قال الوالد.'},
+  {t:'tf',q:'يجوز استخدام الهاتف المحمول داخل الطائرة عند صعودنا إليها.',a:false,why:'علينا أن نغلق الهواتف المحمولة عند صعودنا إليها.'},
+  {t:'mcq',q:'معنى (يُحظر):',o:['يُمنع','يُسمح','يُباع','يُصنع'],a:0,why:'يحظر = يمنع.'},
+  {t:'mcq',q:'معنى (ولوجهما):',o:['دخولهما','خروجهما','نومهما','سفرهما'],a:0,why:'الولوج: الدخول.'},
+  {t:'mcq',q:'ضد كلمة (صعود):',o:['نزول','دخول','وقوف','جلوس'],a:0,why:'صعود × نزول.'},
+  {t:'mcq',q:'الكلمة المنتهية بتاء مربوطة:',o:['لوحة','المستشفيات','الطائرات','بيوت'],a:0,why:'لوحة: ة في آخر الاسم.'},
+  {t:'mcq',q:'اسم الفاعل من (صنع):',o:['صانع','مصنوع','صناعة','مصنع'],a:0,why:'على وزن فاعل.'},
+  {t:'mcq',q:'اسم المفعول من (منع):',o:['ممنوع','مانع','منع','منّاع'],a:0,why:'على وزن مفعول.'},
+  {t:'mcq',q:'أكملي باسم التفضيل: الطائرة ...... من السيارة.',o:['أسرع','سريع','سرعة','مسرع'],a:0,why:'اسم التفضيل على وزن أفعل.'}
+ ],
+ l2:[
+  {t:'mcq',q:'لماذا اجتمعت الأسرة؟',o:['لتشاهد بثًّا مباشرًا ليوم عرفة','لتتناول الطعام','لتسافر','لتقرأ القرآن'],a:0,why:'أول جملة في النص.'},
+  {t:'mcq',q:'كيف تُنقل صور التلفاز من مكان إلى آخر؟',o:['عن طريق الأقمار الصناعية','عن طريق البريد','عن طريق السيارات','عن طريق الطائرات'],a:0,why:'قول الوالد.'},
+  {t:'mcq',q:'الأقمار الصناعية:',o:['أجسام صنعها الإنسان تدور حول الأرض','نجوم في السماء','كواكب','غيوم'],a:0,why:'تعريف الوالد في النص.'},
+  {t:'mcq',q:'من مهمات الأقمار الصناعية:',o:['معرفة حالة الطقس','زراعة الأرض','بناء البيوت','صناعة السيارات'],a:0,why:'والاتصالات، ونقل البث المباشر.'},
+  {t:'mcq',q:'سُميت بالأقمار لأنها:',o:['تشبه القمر في دورانه حول الأرض','تضيء في الليل','كبيرة جدًّا','صنعها الإنسان'],a:0,why:'قول الوالد.'},
+  {t:'tf',q:'قالت دانية إنها ستبحث في مكتبة المدرسة عن مزيد من المعلومات.',a:true,why:'هكذا قالت.'},
+  {t:'mcq',q:'معنى (الطقس):',o:['حالة الجو','الطعام','الملابس','الطريق'],a:0,why:'من الدرس.'},
+  {t:'mcq',q:'مفرد كلمة (الأسر):',o:['أسرة','أسير','أسرار','آسر'],a:0,why:'الأسر جمع أسرة.'},
+  {t:'mcq',q:'ضد كلمة (قديم):',o:['جديد','كبير','قليل','بعيد'],a:0,why:'قديم × جديد.'},
+  {t:'mcq',q:'اسم الفاعل المؤنث من (نام):',o:['نائمة','نائم','منام','نوم'],a:0,why:'قال ← قائلة، نام ← نائمة.'},
+  {t:'fill',q:'اجتمعت الأسرة ____ دانية.',bank:['إلّا','على','في'],a:0,why:'نستخدم إلّا للاستثناء.'},
+  {t:'mcq',q:'الكلمة التي فيها تنوين فتح:',o:['جديدًا','الأقمار','الأرض','دانية'],a:0,why:'جديدًا: ـًا.'}
+ ]
+};
+var KEY='a3-u4-v1',S={};try{S=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}upd()}
+function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e}
+function shuffle(a,seed){var b=a.slice(),s=seed||7;for(var i=b.length-1;i>0;i--){s=(s*9301+49297)%233280;var j=Math.floor(s/233280*(i+1));var t=b[i];b[i]=b[j];b[j]=t}return b}
+document.querySelectorAll('[data-flips]').forEach(function(box){
+ VOC[box.dataset.flips].forEach(function(v){var f=el('div','flip',v[0]);f.onclick=function(){var o=f.classList.toggle('open');f.innerHTML=o?'<div><b>'+v[0]+'</b><br>'+v[1]+'</div>':v[0]};box.appendChild(f)});
+});
+function mark(q,box,id,good){box.classList.add('done');S[id]=good?1:0;save()}
+document.querySelectorAll('[data-quiz]').forEach(function(box){
+ var set=box.dataset.quiz;
+ Q[set].forEach(function(q,i){
+  var id=set+'-'+i,d=el('div','q');
+  d.appendChild(el('div','qt','<span class="n">'+AR(i+1)+'</span>'+q.q.replace('____','<span class="blank">؟</span>')));
+  var why=el('div','why','');
+  if(q.t==='tf'||q.t==='mcq'||q.t==='fill'){
+   var opts=q.t==='tf'?['صح','خطأ']:(q.t==='mcq'?q.o:q.bank);
+   var ans=q.t==='tf'?(q.a?0:1):q.a;
+   var order=q.t==='tf'?[0,1]:shuffle(opts.map(function(_,k){return k}),i*13+set.length);
+   var w=el('div','opts');
+   order.forEach(function(k){
+    var b=el('button','',opts[k]);
+    b.onclick=function(){
+     if(d.classList.contains('done'))return;
+     var good=k===ans;
+     b.classList.add(good?'ok':'no');
+     w.children[order.indexOf(ans)].classList.add('ok');
+     if(q.t==='fill')d.querySelector('.blank').textContent=opts[ans];
+     why.innerHTML=(good?'<b style="color:var(--ok)">صح!</b> ':'<b style="color:var(--no)">الإجابة الصحيحة: '+opts[ans]+'.</b> ')+q.why;
+     mark(q,d,id,good);
+    };
+    w.appendChild(b);
+   });
+   d.appendChild(w);
+   if(S[id]!=null){d.classList.add('done');w.children[order.indexOf(ans)].classList.add('ok');if(q.t==='fill')d.querySelector('.blank').textContent=opts[ans];why.innerHTML=q.why}
+  }else if(q.t==='order'){
+   var cur=shuffle(q.items.map(function(_,k){return k}),i*31+5);
+   if(cur.join()===q.items.map(function(_,k){return k}).join())cur.reverse();
+   var o=el('div','ord');
+   function draw(){o.innerHTML='';cur.forEach(function(k,p){var it=el('div','it','<span>'+q.items[k]+'</span>');var up=el('button','','▲'),dn=el('button','','▼');up.onclick=function(){if(p>0){var t=cur[p-1];cur[p-1]=cur[p];cur[p]=t;draw()}};dn.onclick=function(){if(p<cur.length-1){var t=cur[p+1];cur[p+1]=cur[p];cur[p]=t;draw()}};it.appendChild(up);it.appendChild(dn);o.appendChild(it)})}
+   draw();d.appendChild(o);
+   var r=el('div','row'),cb=el('button','btn','تحقّق'),sb=el('button','btn ghost','اعرض الترتيب'),res=el('span','','');
+   cb.onclick=function(){var good=cur.every(function(k,p){return k===p});if(good){o.classList.add('ok');why.innerHTML='<b style="color:var(--ok)">صح!</b> '+q.why;mark(q,d,id,true)}else{var n=cur.filter(function(k,p){return k===p}).length;res.textContent='في مكانه الصحيح: '+AR(n)+' من '+AR(cur.length)+'. حاول مرة ثانية.'}};
+   sb.onclick=function(){cur=q.items.map(function(_,k){return k});draw();o.classList.add('ok');why.innerHTML=q.why;if(S[id]==null)mark(q,d,id,false)};
+   r.appendChild(cb);r.appendChild(sb);r.appendChild(res);d.appendChild(r);
+   if(S[id]!=null){cur=q.items.map(function(_,k){return k});draw();o.classList.add('ok');d.classList.add('done');why.innerHTML=q.why}
+  }
+  d.appendChild(why);box.appendChild(d);
+ });
+});
+var curV='home';
+function upd(){
+ ['l1','l2'].forEach(function(s){var n=Q[s].length,a=0;for(var i=0;i<n;i++)if(S[s+'-'+i]!=null)a++;var b=document.getElementById('pb-'+s);if(b)b.style.width=(a/n*100)+'%'});
+ var sc=document.getElementById('score');
+ if(curV==='home'){var t=0,a=0,r=0;['l1','l2'].forEach(function(s){Q[s].forEach(function(_,i){t++;if(S[s+'-'+i]!=null){a++;r+=S[s+'-'+i]}})});sc.textContent='الوحدة كلها: أنجزت '+AR(a)+' من '+AR(t)+' · صح '+AR(r);return}
+ var n=Q[curV].length,a2=0,r2=0;for(var i=0;i<n;i++)if(S[curV+'-'+i]!=null){a2++;r2+=S[curV+'-'+i]}
+ sc.textContent='أنجزت '+AR(a2)+' من '+AR(n)+' · صح '+AR(r2);
+}
+function route(){var v=(location.hash||'#home').slice(1);if(!document.getElementById('v-'+v))v='home';curV=v;
+ document.querySelectorAll('.view').forEach(function(x){x.classList.toggle('on',x.id==='v-'+v)});
+ document.querySelectorAll('#tabs a').forEach(function(a){a.classList.toggle('on',a.dataset.v===v)});
+ window.scrollTo(0,0);upd()}
+window.addEventListener('hashchange',route);
+var rb=document.getElementById('reset'),armed=false;rb.onclick=function(){if(!armed){armed=true;rb.textContent='اضغط مرة ثانية للتأكيد';setTimeout(function(){armed=false;rb.textContent='ابدأ من جديد (مسح الإجابات)'},4000);return}S={};save();location.reload()};
+route();
+})();
+</script>
+</body>
+</html>

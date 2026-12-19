@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>لغتي ثالث ابتدائي · الوحدة الأولى: التعامل مع الآخرين</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+ --bg:light-dark(#fbf7f3,#1b1713);--card:light-dark(#ffffff,#241e18);--ink:light-dark(#2e2318,#efe5da);--mut:light-dark(#6f5c4a,#b8a693);
+ --line:light-dark(#eadfd3,#3d3328);--acc:light-dark(#1f6fb2,#7fb8ea);--acc2:light-dark(#c2473f,#f19a92);--soft:light-dark(#e3effa,#16263a);--soft2:light-dark(#fbe7e5,#3a1c1a);
+ --ok:light-dark(#2f7a4a,#6fd197);--okbg:light-dark(#e6f4eb,#1d3326);--no:light-dark(#b23b33,#ff8b80);--nobg:light-dark(#fbeceb,#3a1f1d)}
+*{box-sizing:border-box}
+body{margin:0;font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:17px;line-height:1.75}
+header{background:linear-gradient(135deg,#1f6fb2,#c2473f);color:#fff;padding:22px 16px 18px}
+header .in,main{max-width:860px;margin:0 auto}
+header h1{margin:0;font-size:24px}
+header p{margin:4px 0 0;opacity:.92;font-size:15px}
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:6px;padding:8px 12px;overflow-x:auto;justify-content:center}
+.tabs a{white-space:nowrap;text-decoration:none;color:var(--ink);border:1.5px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:500;font-size:15px}
+.tabs a.on{background:var(--acc);border-color:var(--acc);color:#fff}
+main{padding:14px 12px 60px}
+.view{display:none}.view.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:12px 0}
+h2{margin:0 0 6px;font-size:21px;color:var(--acc)}
+h3{margin:10px 0 6px;font-size:18px;color:var(--acc2)}
+.big{font-size:15px;color:var(--mut)}
+.pts{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin:8px 0}
+.pt{border:1px solid var(--line);border-inline-start:5px solid var(--acc2);border-radius:12px;padding:10px 12px;background:var(--card)}
+.pt b.k{color:var(--acc)}
+.trap{background:var(--soft);border:1px dashed var(--acc);border-radius:12px;padding:10px 14px}
+.trap li{margin:3px 0}
+.steps{counter-reset:s;list-style:none;padding:0;margin:6px 0;display:flex;flex-wrap:wrap;gap:6px}
+.steps li{counter-increment:s;background:var(--soft2);border-radius:999px;padding:4px 12px 4px 10px;font-size:15px}
+.steps li::before{content:counter(s,arabic-indic) ") ";font-weight:700;color:var(--acc2)}
+table.t{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0}
+table.t th,table.t td{border:1px solid var(--line);padding:6px 8px;text-align:right;vertical-align:top}
+table.t th{background:var(--soft2)}
+.flips{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px}
+.flip{border:1.5px solid var(--line);border-radius:12px;padding:10px;min-height:86px;cursor:pointer;background:var(--card);display:flex;align-items:center;justify-content:center;text-align:center;font-weight:700;color:var(--acc);user-select:none}
+.flip.open{font-weight:400;color:var(--ink);background:var(--soft2);font-size:15px}
+.q{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0;background:var(--card)}
+.q .qt{font-weight:500}
+.q .n{display:inline-block;min-width:26px;height:26px;border-radius:50%;background:var(--acc);color:#fff;text-align:center;font-size:14px;line-height:26px;margin-inline-end:6px}
+.opts{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.opts button{font:inherit;font-size:15px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:6px 12px;cursor:pointer}
+.opts button:hover{border-color:var(--acc2)}
+.opts button.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok);font-weight:700}
+.opts button.no{background:var(--nobg);border-color:var(--no);color:var(--no);text-decoration:line-through}
+.why{display:none;margin-top:6px;font-size:15px;color:var(--mut);border-top:1px dashed var(--line);padding-top:6px}
+.q.done .why{display:block}
+.blank{display:inline-block;min-width:90px;border-bottom:2px solid var(--acc);text-align:center;color:var(--acc2);font-weight:700}
+.ord{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.ord .it{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:10px;padding:6px 10px;background:var(--bg)}
+.ord .it span{flex:1}
+.ord .it button{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;width:34px;height:30px;cursor:pointer}
+.ord.ok .it{border-color:var(--ok);background:var(--okbg)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.btn{font:inherit;font-size:15px;border:none;border-radius:10px;padding:7px 14px;cursor:pointer;background:var(--acc2);color:#fff}
+.btn.ghost{background:transparent;color:var(--acc2);border:1.5px solid var(--acc2)}
+.score{position:sticky;bottom:10px;margin:16px auto 0;max-width:420px;background:var(--card);border:1.5px solid var(--acc2);border-radius:999px;padding:6px 14px;text-align:center;font-weight:700;box-shadow:0 4px 14px #0002}
+.bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:4px}
+.bar i{display:block;height:100%;background:var(--acc2);width:0;transition:width .3s}
+.home .lesson{display:block;text-decoration:none;color:inherit}
+.home .lesson:hover{border-color:var(--acc)}
+.foot{text-align:center;color:var(--mut);font-size:13px;margin-top:24px}
+.tag{display:inline-block;font-size:13px;background:var(--soft2);color:var(--acc2);border-radius:999px;padding:1px 9px;margin-inline-start:4px}
+</style>
+<style>.passage{background:var(--soft);border-radius:14px;padding:12px 14px;margin:10px 0;line-height:2.1;font-size:1.12rem}.passage p{margin:0 0 8px;text-align:justify}.pt-title{text-align:center;margin:0 0 6px}</style>
+</head>
+<body>
+<header><div class="in">
+ <h1>لغتي ثالث ابتدائي · الوحدة الأولى: التعامل مع الآخرين</h1>
+ <p>الدرسان: عادل في الطائرة، عام دراسي جديد. أهم الكلمات والقواعد، وأسئلة سريعة، ونموذج الاختبار.</p>
+</div></header>
+<nav class="tabs" id="tabs">
+ <a href="#home" data-v="home">البداية</a>
+ <a href="#l1" data-v="l1">عادل في الطائرة</a>
+ <a href="#l2" data-v="l2">عام دراسي جديد</a>
+ <a href="#test" data-v="test">نموذج اختبار ١</a>
+</nav>
+<main>
+
+<section class="view" id="v-home"><div class="home">
+ <div class="card">
+  <h2>كيف نذاكر؟</h2>
+  <ol>
+   <li>نقرأ نص الدرس من الكتاب بصوت واضح.</li>
+   <li>نقرأ البطاقة هنا: الفكرة، الكلمات، القاعدة.</li>
+   <li>نقلب بطاقات الكلمات، ثم نحل الأسئلة السريعة.</li>
+   <li>آخر شيء: نقرأ نص «النحل والنسر» ونجيب.</li>
+  </ol>
+ </div>
+ <a class="card lesson" href="#l1"><h2>الدرس الأول: عادل في الطائرة</h2><div class="big">حسن الأدب مع الآخرين، ال الشمسية والقمرية، المد، التاء المفتوحة والمربوطة، إلّا</div><div class="bar"><i id="pb-l1"></i></div></a>
+ <a class="card lesson" href="#l2"><h2>الدرس الثاني: عام دراسي جديد</h2><div class="big">طريق التفوق والمحبة، همزة الوصل والقطع، الحرف المشدد، ة ت ه، غير</div><div class="bar"><i id="pb-l2"></i></div></a>
+ <a class="card lesson" href="#test"><h2>نموذج اختبار (١): النحل والنسر</h2><div class="big">فهم المقروء كما في الكتاب</div><div class="bar"><i id="pb-test"></i></div></a>
+ <div class="row" style="justify-content:center"><button class="btn ghost" id="reset">ابدأ من جديد (مسح الإجابات)</button></div>
+</div></section>
+
+<section class="view" id="v-l1">
+ <div class="card">
+  <h2>الدرس الأول: عادل في الطائرة</h2><div class="big">اقرئي النص كاملًا، ثم أجيبي عن الأسئلة تحت.</div><div class="passage"><h3 class="pt-title">عادل في الطائرة</h3><p>دخل الوالد حاملًا في يده تذاكر السفر، فاستقبلته الأسرة بفرح، وأسرع الجميع لتجهيز حقائبهم الكبيرة استعدادًا للرحلة إلا عادلًا، اكتفى بحقيبة يدوية صغيرة.</p><p>وقبل موعد الرحلة وصلت الأسرة إلى المطار، واستقر أفرادها على المقاعد في صالة الانتظار كغيرهم من المسافرين، غير امرأة كانت تحمل طفلًا لم تجد مكانًا تجلس فيه.</p><p>رآها عادل فقام عن مقعده وأجلسها، ووقف يتأمل المسافرين ويستمتع بحركتهم حتى سمع النداء لصعود الطائرة.</p><p>صعد عادل إلى الطائرة بهدوء، ووجد المضيف في استقباله فأرشده إلى المقعد المخصص له، جلس عادل على مقعده، وربط حزام الأمان استعدادًا لإقلاع الطائرة، وأثناء ذلك استمع إلى تعليمات السلامة، وردد مع قائد الطائرة دعاء السفر.</p><p>أخذ عادل يطالع مجلة للأطفال، وبينما هو يقلّب صفحات المجلة سمع ضجيجًا، فالتفت يمينًا وشمالًا فإذا أطفال يركضون في ممرات الطائرة، ويعبثون بمحتوياتها.</p><p>دهش عادل من تصرفهم، وقال: الطائرة ليست مكانًا للعب يا أبي!</p><p>ردّ الأب: أحسنت يا عادل، فالطائرة وسيلة للسفر، فهي تحمل ركابًا من أجناس متنوعة وأديان مختلفة، ولا بد أن نريهم صورة مشرّفة للمسلم الذي يتحلى بأخلاق الإسلام ويتمسك بآدابه، فقد قال الرسول ﷺ: "أكملُ المؤمنين إيمانًا أحسنُهم خُلُقًا".</p></div>
+  <div class="big">الفكرة: المسلم يتحلى بالأخلاق الحسنة في كل مكان، حتى في الطائرة.</div>
+  <div class="pts">
+   <div class="pt"><b class="k">في صالة الانتظار:</b> رأى عادل امرأة تحمل طفلًا ولم تجد مكانًا، فقام عن مقعده وأجلسها.</div>
+   <div class="pt"><b class="k">في الطائرة:</b> أرشده المضيف إلى مقعده، فربط حزام الأمان واستمع إلى تعليمات السلامة، وردد دعاء السفر.</div>
+   <div class="pt"><b class="k">الأطفال المزعجون:</b> ركضوا في ممرات الطائرة وعبثوا بمحتوياتها. قال الأب: الطائرة وسيلة للسفر وليست مكانًا للعب.</div>
+   <div class="pt"><b class="k">الحديث:</b> «أكملُ المؤمنين إيمانًا أحسنُهم خُلقًا».</div>
+  </div>
+  <h3>التصرف ودلالته</h3>
+  <table class="t">
+   <tr><th>التصرف</th><th>يدل على</th></tr>
+   <tr><td>قام عادل عن مقعده لتجلس المرأة</td><td>حسن الأدب</td></tr>
+   <tr><td>نفّذ تعليمات السلامة</td><td>التزام النظام</td></tr>
+   <tr><td>طالع المجلة</td><td>الثقافة وحب القراءة</td></tr>
+   <tr><td>ركض الأطفال في ممرات الطائرة</td><td>سوء التصرف</td></tr>
+  </table>
+  <h3>أضداد</h3>
+  <div class="pts">
+   <div class="pt">أرشد × أضلّ · حافظ × أهمل · استقبل × ودّع · إقلاع × هبوط</div>
+  </div>
+  <h3>قواعد الدرس</h3>
+  <div class="pts">
+   <div class="pt"><b class="k">ال الشمسية:</b> تُكتب اللام ولا تُنطق، والحرف بعدها مشدد: الطّائرة، السّفر، الصّالة.</div>
+   <div class="pt"><b class="k">ال القمرية:</b> تُكتب اللام وتُنطق: المطار، الأمان، القائد.</div>
+   <div class="pt"><b class="k">المد:</b> بالألف (عادل)، بالواو (صعود)، بالياء (كبيرة).</div>
+   <div class="pt"><b class="k">التاء:</b> مربوطة في آخر الاسم (طائرة، مجلة)، ومفتوحة (صفحات، تعليمات، ممرات).</div>
+   <div class="pt"><b class="k">أستخدم إلّا:</b> جهّز أفراد الأسرة حقائبهم الكبيرة <b>إلّا</b> عادلًا.</div>
+   <div class="pt"><b class="k">أحوّل:</b> يقف فواز يمين المدرسة · تقف الحافلة شمال المدرسة.</div>
+  </div>
+ </div>
+ <div class="card"><h3>كلمات الدرس (اضغطي البطاقة)</h3><div class="flips" data-flips="l1"></div></div>
+ <div class="card"><h3>أسئلة سريعة</h3><div data-quiz="l1"></div></div>
+</section>
+
+<section class="view" id="v-l2">
+ <div class="card">
+  <h2>الدرس الثاني: عام دراسي جديد</h2><div class="big">اقرئي النص كاملًا، ثم أجيبي عن الأسئلة تحت.</div><div class="passage"><h3 class="pt-title">عام دراسي جديد</h3><p>مع بداية العام الدراسي الجديد، وبعد أن اكتمل تلاميذ الصف الثالث الابتدائي في فصلهم؛ طلب المعلم منهم أن يعرّفوا بأنفسهم؛ كي يعرف كل واحد زميله.</p><p>ثم قال لهم: ماذا يتمنى كل واحد منكم مع بداية العام الدراسي؟</p><p>قال أحمد: أتمنى أن أكون من المتفوقين في مدرستي، وأن أُسعد والديّ بتفوقي.</p><p>المعلم: لتكون متفوقًا بين زملائك لا بد أن تقرأ الدرس في اليوم السابق؛ لتتابع شرح المعلم بيسر، وتوجه إليه الأسئلة التي تحتاج إلى إجابات عنها، وتراجع دروسك دائمًا، عندها ستكون محط أنظار زملائك وإعجابهم، ويسعد بذلك والداك.</p><p>قال عادل ضاحكًا: كنت أتمنى أن أنام اليوم؛ فأنا ما زلت متعبًا.</p><p>المعلم: من المشكلات التي تواجه التلاميذ الاستيقاظ صباحًا للذهاب إلى المدرسة، حيث يتمنون أن يناموا مدة أطول، وحل هذه المشكلة سهل للغاية؛ وهو أن تنام مساء في وقت مبكر؛ لتستيقظ لصلاة الفجر، قبل موعد الدراسة بوقت كافٍ.</p><p>قال فواز: أتمنى أن تسود روح المحبة بيني وبين زملائي؛ لتصبح المدرسة عامرة بالحب والتعاون.</p><p>المعلم: أحسنت يا فواز، علينا أن نتجنب المشاحنات والخصام والخطأ على الآخرين؛ لتسود المحبة بين الجميع.</p><p>يا أبنائي، ما أجمل حسن الخلق، واحترام الآخرين في المدرسة والشارع وفي كل مكان! قال الرسول ﷺ: "إنّ من خيارِكم أحسنَكم أخلاقًا".</p></div>
+  <div class="big">الفكرة: التفوق بالمذاكرة والنوم المبكر، والمحبة بحسن الخلق بين الزملاء.</div>
+  <div class="pts">
+   <div class="pt"><b class="k">طلب المعلم:</b> أن يعرّف التلاميذ بأنفسهم كي يعرف كل واحد زميله، ثم أن يذكر كل واحد أمنيته في العام الدراسي الجديد.</div>
+   <div class="pt"><b class="k">أحمد يتمنى التفوق:</b> طريقه أن يقرأ الدرس في اليوم السابق، ويتابع شرح المعلم بيسر، ويسأل عما يحتاج، ويراجع دروسه دائمًا.</div>
+   <div class="pt"><b class="k">عادل يريد أن ينام:</b> المشكلة صعوبة الاستيقاظ صباحًا. الحل: أن ينام مساءً في وقت مبكر.</div>
+   <div class="pt"><b class="k">فواز يتمنى المحبة:</b> علينا أن نتجنب المشاحنات والخصام والخطأ على الآخرين.</div>
+   <div class="pt"><b class="k">الحديث:</b> «إنّ من خيارِكم أحسنَكم أخلاقًا».</div>
+  </div>
+  <h3>قواعد الدرس</h3>
+  <div class="pts">
+   <div class="pt"><b class="k">همزة الوصل:</b> لا تُكتب ولا تُنطق عند وصل الكلام: اكتمل، الابتدائي، استيقاظ.</div>
+   <div class="pt"><b class="k">همزة القطع:</b> تُكتب وتُنطق دائمًا: أحمد، أتمنى، أنفسهم.</div>
+   <div class="pt"><b class="k">الحرف المشدد:</b> حرفان أولهما ساكن والثاني متحرك: المعلّم، كلّ.</div>
+   <div class="pt"><b class="k">التاء المربوطة عند الوقف:</b> إذا وقفنا عليها بالسكون ننطقها هاء: المدرسةْ ← المدرسه.</div>
+   <div class="pt"><b class="k">ة أم ت أم ه:</b> المحبة، المدرسة (مربوطة) · المشاحنات (مفتوحة) · زميله (هاء).</div>
+   <div class="pt"><b class="k">أستخدم غير:</b> لوّن الرسام الغزال <b>غيرَ</b> الرأس.</div>
+   <div class="pt"><b class="k">أحوّل الزمن:</b> أستيقظ للحاق بالمدرسة صباحًا · أخلد إلى النوم مساءً.</div>
+  </div>
+ </div>
+ <div class="card"><h3>كلمات الدرس (اضغطي البطاقة)</h3><div class="flips" data-flips="l2"></div></div>
+ <div class="card"><h3>أسئلة سريعة</h3><div data-quiz="l2"></div></div>
+</section>
+
+<section class="view" id="v-test">
+ <div class="card">
+  <h2>نموذج اختبار (١): النحل والنسر</h2>
+  <div class="big">اقرئي النص بفهم، ثم أجيبي.</div>
+  <div class="pts">
+   <div class="pt">في صباح يوم ربيعي، كانت النحلتان جميلة وزينة تتنقلان بين الزهور البيضاء والحمراء والصفراء؛ لجمع الرحيق منها لتصنعا منه العسل، وعندما اقتربتا من شجرة سدر سمعتا صوتًا مخيفًا يقول: ما هذا الطنين المزعج؟</div>
+   <div class="pt">ابتعدتا قليلًا، فإذا نسر كبير ينظر إليهما بحدة ويتوعد: إياكما أن تعودا إلى هذه الشجرة، فهي لي، وأتربص فيها بفرائسي؛ لأنقض عليها بمخالبي.</div>
+   <div class="pt">عادت النحلتان إلى خليتهما خائفتين، وأخبرتا الملكة بما حدث، صمتت الملكة وأخذت تفكر، وجمعت النحل لمناقشة هذه القضية، وإيجاد حل لها. رأى بعض النحل أن تأذن للجميع بترك الخلية والانتقال إلى غابة أخرى، وقلن: النسر قوي، وحجمنا صغير، ويصعب علينا مقاومته. أما الفريق الآخر من النحل فقد رفض ترك الخلية ومغادرة الغابة، وقلن: نحن قويات باتحادنا وتعاوننا، ونستطيع تلقين النسر درسًا، والغابة ملك للجميع، وعلينا أن نحافظ على خليتنا.</div>
+   <div class="pt">وبعد مناقشات طويلة اتفقن على أن ينتظمن في صفوف متراصة، وينطلقن نحو الغابة؛ لمواجهة النسر.</div>
+  </div>
+  <div data-quiz="test"></div>
+ </div>
+</section>
+
+<div class="score" id="score">أنجزت ٠ من ٠</div>
+<div class="foot">من كتاب لغتي · الصف الثالث الابتدائي · الفصل الدراسي الأول · الوحدة الأولى</div>
+</main>
+
+<script>
+(function(){
+var AR=function(s){return String(s).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]})};
+var VOC={
+ l1:[['يتأمل','يطيل النظر'],['ضجيجًا','صوتًا عاليًا مزعجًا'],['مشرقة','حسنة وجميلة'],['إقلاع الطائرة','انطلاق الطائرة وارتفاعها'],['المضيف','الذي يستقبل الركاب في الطائرة ويرشدهم إلى مقاعدهم'],['أقلعت','ضدها: هبطت']],
+ l2:[['يُسر','سهولة'],['تسود','تكثر وتعمّ'],['المشاحنات','العداوات'],['خياركم','أفاضلكم'],['محطّ أنظار','موضع اهتمام']]
+};
+var Q={
+ l1:[
+  {t:'mcq',q:'ماذا فعل عادل عندما رأى امرأة تحمل طفلًا لم تجد مكانًا؟',o:['قام عن مقعده وأجلسها','أخبر المضيف','ذهب إلى أبيه','طالع المجلة'],a:0,why:'وهذا يدل على حسن الأدب.'},
+  {t:'mcq',q:'الذي أرشد عادلًا إلى مقعده هو:',o:['المضيف','المهندس','قائد الطائرة','أبوه'],a:0,why:'وجد المضيف في استقباله فأرشده إلى المقعد المخصص له.'},
+  {t:'mcq',q:'عندما استقر عادل في مقعده ربط:',o:['حزام الأمان','خيط الحذاء','الحقيبة','المجلة'],a:0,why:'ربط حزام الأمان استعدادًا لإقلاع الطائرة.'},
+  {t:'mcq',q:'قال الأب لابنه عادل:',o:['الطائرة وسيلة للسفر','الطائرة مكان للعب','اركض مع الأطفال','لا تقرأ المجلة'],a:0,why:'«الطائرة وسيلة للسفر، فهي تحمل ركابًا من أجناس متنوعة».'},
+  {t:'mcq',q:'نفّذ عادل تعليمات السلامة. هذا يدل على:',o:['التزام النظام','سوء التصرف','الثقافة وحب القراءة','الخوف'],a:0,why:'تنفيذ التعليمات التزام بالنظام.'},
+  {t:'mcq',q:'ركض الأطفال في ممرات الطائرة يدل على:',o:['سوء التصرف','حسن الأدب','التزام النظام','حب القراءة'],a:0,why:'لذلك دهش عادل من تصرفهم.'},
+  {t:'mcq',q:'معنى «سمع عادل ضجيجًا»:',o:['صوتًا عاليًا مزعجًا','صوتًا هادئًا','كلامًا جميلًا','دعاء السفر'],a:0,why:'الضجيج: الصوت العالي المزعج.'},
+  {t:'mcq',q:'معنى «وقف يتأمل المسافرين»:',o:['يطيل النظر','يتكلم','يساعد','يبتعد'],a:0,why:'يتأمل: يطيل النظر.'},
+  {t:'mcq',q:'ضد «أرشد»:',o:['أضلّ','اهتمّ','حافظ','استقبل'],a:0,why:'أرشد × أضلّ، حافظ × أهمل، استقبل × ودّع.'},
+  {t:'mcq',q:'ضد «إقلاع»:',o:['هبوط','انطلاق','ارتفاع','سفر'],a:0,why:'الطائرة تقلع ثم تهبط.'},
+  {t:'mcq',q:'أي كلمة فيها (ال) الشمسية؟',o:['الطائرة','المطار','الأمان','القائد'],a:0,why:'في «الطّائرة» لا ننطق اللام، والطاء مشددة.'},
+  {t:'mcq',q:'أي كلمة فيها مد بالواو؟',o:['صُعود','عادل','كبيرة','طفل'],a:0,why:'صعود: مد بالواو. عادل: مد بالألف. كبيرة: مد بالياء.'},
+  {t:'mcq',q:'أي كلمة تنتهي بتاء مفتوحة؟',o:['صفحات','طائرة','مجلة','رحلة'],a:0,why:'صفحات جمع، تاؤها مفتوحة. والبقية تاء مربوطة.'},
+  {t:'fill',q:'جهّز أفراد الأسرة حقائبهم الكبيرة ____ عادلًا.',bank:['إلّا','غير','مع'],a:0,why:'استعملنا «إلّا» لنستثني عادلًا.'}
+ ],
+ l2:[
+  {t:'mcq',q:'لماذا طلب المعلم من التلاميذ أن يعرّفوا بأنفسهم؟',o:['كي يعرف كل واحد زميله','كي يسجل أسماءهم','كي يفتحوا كتبهم','كي يناموا مبكرًا'],a:0,why:'كما في بداية النص.'},
+  {t:'mcq',q:'ما طريق التفوق في الدراسة كما قال المعلم؟',o:['قراءة الدرس في اليوم السابق ومتابعة الشرح والمراجعة','النوم في الفصل','اللعب كثيرًا','حفظ الأسماء'],a:0,why:'تقرأ الدرس قبله، وتتابع شرح المعلم، وتسأل، وتراجع دروسك دائمًا.'},
+  {t:'mcq',q:'ما مشكلة عادل؟',o:['صعوبة الاستيقاظ صباحًا','لا يحب القراءة','لا يعرف زملاءه','يتشاجر مع زملائه'],a:0,why:'قال: كنت أتمنى أن أنام اليوم، فأنا مازلت متعبًا.'},
+  {t:'mcq',q:'ما الحل الذي قدمه المعلم لعادل؟',o:['أن ينام مساءً في وقت مبكر','أن يغيب عن المدرسة','أن ينام في الفصل','أن يشرب القهوة'],a:0,why:'ليستيقظ لصلاة الفجر قبل موعد الدراسة بوقت كافٍ.'},
+  {t:'mcq',q:'ماذا تمنى فواز؟',o:['أن تسود روح المحبة بينه وبين زملائه','أن يكون الأول','أن ينام طويلًا','أن يسافر'],a:0,why:'لتصبح المدرسة عامرة بالحب والتعاون.'},
+  {t:'mcq',q:'كيف تسود المحبة بين الجميع؟',o:['نتجنب المشاحنات والخصام والخطأ على الآخرين','نكثر الكلام','نلعب وحدنا','نغضب كثيرًا'],a:0,why:'كما قال المعلم لفواز.'},
+  {t:'mcq',q:'من خيار الناس في الحديث الشريف؟',o:['أحسنهم أخلاقًا','أكثرهم مالًا','أطولهم','أكبرهم سنًّا'],a:0,why:'«إنّ من خياركم أحسنكم أخلاقًا».'},
+  {t:'mcq',q:'معنى «تسود المحبة»:',o:['تكثر وتعمّ','تقل','تختفي','تغضب'],a:0,why:'تسود: تكثر وتعمّ.'},
+  {t:'mcq',q:'معنى «المشاحنات»:',o:['العداوات','الأصدقاء','السهولة','الأفاضل'],a:0,why:'المشاحنات: العداوات.'},
+  {t:'mcq',q:'أي كلمة فيها همزة قطع؟',o:['أتمنى','اكتمل','الابتدائي','استيقاظ'],a:0,why:'همزة القطع تُكتب وتُنطق دائمًا.'},
+  {t:'mcq',q:'أي كلمة فيها حرف مشدد؟',o:['المعلّم','الصف','العام','زميله'],a:0,why:'اللام في «المعلّم» مشددة.'},
+  {t:'tf',q:'إذا وقفنا على التاء المربوطة بالسكون ننطقها هاء.',a:true,why:'المدرسةْ تُنطق عند الوقف: المدرسه.'},
+  {t:'mcq',q:'أي كلمة تنتهي بهاء؟',o:['زميله','المحبة','المدرسة','المشاحنات'],a:0,why:'زميله: هاء. المحبة والمدرسة: تاء مربوطة. المشاحنات: تاء مفتوحة.'},
+  {t:'fill',q:'حضر التلاميذ ____ تلميذ.',bank:['غيرَ','إلى','في'],a:0,why:'نستثني بـ «غير».'},
+  {t:'fill',q:'تخرج الطيور من أعشاشها ____، وتعود إليها مساءً.',bank:['صباحًا','ليلًا','ظهرًا'],a:0,why:'صباحًا × مساءً.'}
+ ],
+ test:[
+  {t:'mcq',q:'(١) أحداث القصة كانت في:',o:['صباح يوم من أيام الربيع','مساء يوم من أيام الصيف','مساء يوم من أيام الربيع','صباح يوم من أيام الشتاء'],a:0,why:'«في صباح يوم ربيعي».'},
+  {t:'mcq',q:'(٢) اسم صوت طيران النحل هو:',o:['طنين','أزيز','غوغاء','صرير'],a:0,why:'قال النسر: ما هذا الطنين المزعج؟'},
+  {t:'mcq',q:'(٣) لون ورود لم يذكر في النص:',o:['أخضر','أحمر','أصفر','أبيض'],a:0,why:'الزهور في النص: البيضاء والحمراء والصفراء.'},
+  {t:'mcq',q:'(٤) الشجرة المذكورة في النص:',o:['السدر','الطلح','الأثل','السرو'],a:0,why:'«عندما اقتربتا من شجرة سدر».'},
+  {t:'mcq',q:'(٥) لماذا تجمع النحلتان الرحيق؟',o:['لتصنعا منه العسل','لتطعما النسر','لتلعبا','لتبنيا الشجرة'],a:0,why:'«لجمع الرحيق منها لتصنعا منه العسل».'},
+  {t:'mcq',q:'(٦) «صمتت الملكة وأخذت تفكر»، حال الملكة هو:',o:['الحيرة','الغضب','الدهشة','الحزن'],a:0,why:'تفكر لأنها لا تعرف الحل بعد.'},
+  {t:'mcq',q:'(٧) ماذا رأى الفريق الأول من النحل؟',o:['ترك الخلية والانتقال إلى غابة أخرى','مواجهة النسر','البقاء والسكوت','بناء خلية فوق السدر'],a:0,why:'قلن: النسر قوي وحجمنا صغير.'},
+  {t:'mcq',q:'(٨) خروج جميع النحل إلى الغابة بعد المناقشة يدل على أنهن اتفقن على:',o:['التعاون ومواجهة النسر','مغادرة الغابة','البقاء وعدم المواجهة','الخروج لجمع الرحيق'],a:0,why:'انتظمن في صفوف متراصة لمواجهة النسر.'},
+  {t:'tf',q:'(٩) قال الفريق الثاني: نحن قويات باتحادنا وتعاوننا.',a:true,why:'ورأين أن الغابة ملك للجميع.'},
+  {t:'mcq',q:'(١٠) الدرس الذي نتعلمه من القصة:',o:['في الاتحاد قوة','الهروب أفضل دائمًا','النسر صديق النحل','لا نخبر أحدًا بالمشكلة'],a:0,why:'«نحن قويات باتحادنا وتعاوننا».'}
+ ]
+};
+var KEY='a3-u1-v1',S={};try{S=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}upd()}
+function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e}
+function shuffle(a,seed){var b=a.slice(),s=seed||7;for(var i=b.length-1;i>0;i--){s=(s*9301+49297)%233280;var j=Math.floor(s/233280*(i+1));var t=b[i];b[i]=b[j];b[j]=t}return b}
+document.querySelectorAll('[data-flips]').forEach(function(box){
+ VOC[box.dataset.flips].forEach(function(v){var f=el('div','flip',v[0]);f.onclick=function(){var o=f.classList.toggle('open');f.innerHTML=o?'<div><b>'+v[0]+'</b><br>'+v[1]+'</div>':v[0]};box.appendChild(f)});
+});
+function mark(q,box,id,good){box.classList.add('done');S[id]=good?1:0;save()}
+document.querySelectorAll('[data-quiz]').forEach(function(box){
+ var set=box.dataset.quiz;
+ Q[set].forEach(function(q,i){
+  var id=set+'-'+i,d=el('div','q');
+  d.appendChild(el('div','qt','<span class="n">'+AR(i+1)+'</span>'+q.q.replace('____','<span class="blank">؟</span>')));
+  var why=el('div','why','');
+  if(q.t==='tf'||q.t==='mcq'||q.t==='fill'){
+   var opts=q.t==='tf'?['صح','خطأ']:(q.t==='mcq'?q.o:q.bank);
+   var ans=q.t==='tf'?(q.a?0:1):q.a;
+   var order=q.t==='tf'?[0,1]:shuffle(opts.map(function(_,k){return k}),i*13+set.length);
+   var w=el('div','opts');
+   order.forEach(function(k){
+    var b=el('button','',opts[k]);
+    b.onclick=function(){
+     if(d.classList.contains('done'))return;
+     var good=k===ans;
+     b.classList.add(good?'ok':'no');
+     w.children[order.indexOf(ans)].classList.add('ok');
+     if(q.t==='fill')d.querySelector('.blank').textContent=opts[ans];
+     why.innerHTML=(good?'<b style="color:var(--ok)">صح!</b> ':'<b style="color:var(--no)">الإجابة الصحيحة: '+opts[ans]+'.</b> ')+q.why;
+     mark(q,d,id,good);
+    };
+    w.appendChild(b);
+   });
+   d.appendChild(w);
+   if(S[id]!=null){d.classList.add('done');w.children[order.indexOf(ans)].classList.add('ok');if(q.t==='fill')d.querySelector('.blank').textContent=opts[ans];why.innerHTML=q.why}
+  }else if(q.t==='order'){
+   var cur=shuffle(q.items.map(function(_,k){return k}),i*31+5);
+   if(cur.join()===q.items.map(function(_,k){return k}).join())cur.reverse();
+   var o=el('div','ord');
+   function draw(){o.innerHTML='';cur.forEach(function(k,p){var it=el('div','it','<span>'+q.items[k]+'</span>');var up=el('button','','▲'),dn=el('button','','▼');up.onclick=function(){if(p>0){var t=cur[p-1];cur[p-1]=cur[p];cur[p]=t;draw()}};dn.onclick=function(){if(p<cur.length-1){var t=cur[p+1];cur[p+1]=cur[p];cur[p]=t;draw()}};it.appendChild(up);it.appendChild(dn);o.appendChild(it)})}
+   draw();d.appendChild(o);
+   var r=el('div','row'),cb=el('button','btn','تحقّق'),sb=el('button','btn ghost','اعرض الترتيب'),res=el('span','','');
+   cb.onclick=function(){var good=cur.every(function(k,p){return k===p});if(good){o.classList.add('ok');why.innerHTML='<b style="color:var(--ok)">صح!</b> '+q.why;mark(q,d,id,true)}else{var n=cur.filter(function(k,p){return k===p}).length;res.textContent='في مكانه الصحيح: '+AR(n)+' من '+AR(cur.length)+'. حاول مرة ثانية.'}};
+   sb.onclick=function(){cur=q.items.map(function(_,k){return k});draw();o.classList.add('ok');why.innerHTML=q.why;if(S[id]==null)mark(q,d,id,false)};
+   r.appendChild(cb);r.appendChild(sb);r.appendChild(res);d.appendChild(r);
+   if(S[id]!=null){cur=q.items.map(function(_,k){return k});draw();o.classList.add('ok');d.classList.add('done');why.innerHTML=q.why}
+  }
+  d.appendChild(why);box.appendChild(d);
+ });
+});
+var curV='home';
+function upd(){
+ ['l1','l2','test'].forEach(function(s){var n=Q[s].length,a=0;for(var i=0;i<n;i++)if(S[s+'-'+i]!=null)a++;var b=document.getElementById('pb-'+s);if(b)b.style.width=(a/n*100)+'%'});
+ var sc=document.getElementById('score');
+ if(curV==='home'){var t=0,a=0,r=0;['l1','l2','test'].forEach(function(s){Q[s].forEach(function(_,i){t++;if(S[s+'-'+i]!=null){a++;r+=S[s+'-'+i]}})});sc.textContent='الوحدة كلها: أنجزت '+AR(a)+' من '+AR(t)+' · صح '+AR(r);return}
+ var n=Q[curV].length,a2=0,r2=0;for(var i=0;i<n;i++)if(S[curV+'-'+i]!=null){a2++;r2+=S[curV+'-'+i]}
+ sc.textContent='أنجزت '+AR(a2)+' من '+AR(n)+' · صح '+AR(r2);
+}
+function route(){var v=(location.hash||'#home').slice(1);if(!document.getElementById('v-'+v))v='home';curV=v;
+ document.querySelectorAll('.view').forEach(function(x){x.classList.toggle('on',x.id==='v-'+v)});
+ document.querySelectorAll('#tabs a').forEach(function(a){a.classList.toggle('on',a.dataset.v===v)});
+ window.scrollTo(0,0);upd()}
+window.addEventListener('hashchange',route);
+var rb=document.getElementById('reset'),armed=false;rb.onclick=function(){if(!armed){armed=true;rb.textContent='اضغط مرة ثانية للتأكيد';setTimeout(function(){armed=false;rb.textContent='ابدأ من جديد (مسح الإجابات)'},4000);return}S={};save();location.reload()};
+route();
+})();
+</script>
+</body>
+</html>
