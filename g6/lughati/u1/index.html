@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>لغتي سادس · الوحدة الأولى: قدوات ومثل عليا</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+ --bg:light-dark(#fbf7f3,#1b1713);--card:light-dark(#ffffff,#241e18);--ink:light-dark(#2e2318,#efe5da);--mut:light-dark(#6f5c4a,#b8a693);
+ --line:light-dark(#eadfd3,#3d3328);--acc:light-dark(#2f6b4f,#7cc9a2);--acc2:light-dark(#b03a6a,#f08bb4);--soft:light-dark(#e2f1e8,#15281e);--soft2:light-dark(#f9e3ec,#3a1726);
+ --ok:light-dark(#2f7a4a,#6fd197);--okbg:light-dark(#e6f4eb,#1d3326);--no:light-dark(#b23b33,#ff8b80);--nobg:light-dark(#fbeceb,#3a1f1d)}
+*{box-sizing:border-box}
+body{margin:0;font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:17px;line-height:1.75}
+header{background:linear-gradient(135deg,#2f6b4f,#b03a6a);color:#fff;padding:22px 16px 18px}
+header .in,main{max-width:860px;margin:0 auto}
+header h1{margin:0;font-size:24px}
+header p{margin:4px 0 0;opacity:.92;font-size:15px}
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:6px;padding:8px 12px;overflow-x:auto;justify-content:center}
+.tabs a{white-space:nowrap;text-decoration:none;color:var(--ink);border:1.5px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:500;font-size:15px}
+.tabs a.on{background:var(--acc);border-color:var(--acc);color:#fff}
+main{padding:14px 12px 60px}
+.view{display:none}.view.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:12px 0}
+h2{margin:0 0 6px;font-size:21px;color:var(--acc)}
+h3{margin:10px 0 6px;font-size:18px;color:var(--acc2)}
+.big{font-size:15px;color:var(--mut)}
+.pts{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin:8px 0}
+.pt{border:1px solid var(--line);border-inline-start:5px solid var(--acc2);border-radius:12px;padding:10px 12px;background:var(--card)}
+.pt b.k{color:var(--acc)}
+.trap{background:var(--soft);border:1px dashed var(--acc);border-radius:12px;padding:10px 14px}
+.trap li{margin:3px 0}
+.steps{counter-reset:s;list-style:none;padding:0;margin:6px 0;display:flex;flex-wrap:wrap;gap:6px}
+.steps li{counter-increment:s;background:var(--soft2);border-radius:999px;padding:4px 12px 4px 10px;font-size:15px}
+.steps li::before{content:counter(s,arabic-indic) ") ";font-weight:700;color:var(--acc2)}
+table.t{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0}
+table.t th,table.t td{border:1px solid var(--line);padding:6px 8px;text-align:right;vertical-align:top}
+table.t th{background:var(--soft2)}
+.flips{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px}
+.flip{border:1.5px solid var(--line);border-radius:12px;padding:10px;min-height:86px;cursor:pointer;background:var(--card);display:flex;align-items:center;justify-content:center;text-align:center;font-weight:700;color:var(--acc);user-select:none}
+.flip.open{font-weight:400;color:var(--ink);background:var(--soft2);font-size:15px}
+.q{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0;background:var(--card)}
+.q .qt{font-weight:500}
+.q .n{display:inline-block;min-width:26px;height:26px;border-radius:50%;background:var(--acc);color:#fff;text-align:center;font-size:14px;line-height:26px;margin-inline-end:6px}
+.opts{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.opts button{font:inherit;font-size:15px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:6px 12px;cursor:pointer}
+.opts button:hover{border-color:var(--acc2)}
+.opts button.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok);font-weight:700}
+.opts button.no{background:var(--nobg);border-color:var(--no);color:var(--no);text-decoration:line-through}
+.why{display:none;margin-top:6px;font-size:15px;color:var(--mut);border-top:1px dashed var(--line);padding-top:6px}
+.q.done .why{display:block}
+.blank{display:inline-block;min-width:90px;border-bottom:2px solid var(--acc);text-align:center;color:var(--acc2);font-weight:700}
+.ord{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.ord .it{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:10px;padding:6px 10px;background:var(--bg)}
+.ord .it span{flex:1}
+.ord .it button{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;width:34px;height:30px;cursor:pointer}
+.ord.ok .it{border-color:var(--ok);background:var(--okbg)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.btn{font:inherit;font-size:15px;border:none;border-radius:10px;padding:7px 14px;cursor:pointer;background:var(--acc2);color:#fff}
+.btn.ghost{background:transparent;color:var(--acc2);border:1.5px solid var(--acc2)}
+.score{position:sticky;bottom:10px;margin:16px auto 0;max-width:420px;background:var(--card);border:1.5px solid var(--acc2);border-radius:999px;padding:6px 14px;text-align:center;font-weight:700;box-shadow:0 4px 14px #0002}
+.bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:4px}
+.bar i{display:block;height:100%;background:var(--acc2);width:0;transition:width .3s}
+.home .lesson{display:block;text-decoration:none;color:inherit}
+.home .lesson:hover{border-color:var(--acc)}
+.foot{text-align:center;color:var(--mut);font-size:13px;margin-top:24px}
+.tag{display:inline-block;font-size:13px;background:var(--soft2);color:var(--acc2);border-radius:999px;padding:1px 9px;margin-inline-start:4px}
+</style>
+</head>
+<body>
+<header><div class="in">
+ <h1>لغتي سادس · الوحدة الأولى: قدوات ومثل عليا</h1>
+ <p>النصوص والإملاء والنحو والصنف اللغوي كما في الكتاب، وبعد كل جزء أسئلة سريعة.</p>
+</div></header>
+<nav class="tabs" id="tabs">
+ <a href="#home" data-v="home">البداية</a>
+ <a href="#l0" data-v="l0">النصوص</a>
+ <a href="#l1" data-v="l1">الظاهرة الإملائية</a>
+ <a href="#l2" data-v="l2">الوظيفة النحوية</a>
+ <a href="#l3" data-v="l3">الصنف اللغوي</a>
+ <a href="#test" data-v="test">اختبار شامل</a>
+</nav>
+<main>
+
+<section class="view" id="v-home"><div class="home">
+ <div class="card">
+  <h2>كيف نذاكر؟</h2>
+  <ol>
+   <li>نقرأ القاعدة ومثالها، ثم نغطيها ونحاول نقولها بكلامنا.</li>
+   <li>نقلب البطاقات، ثم نحل الأسئلة السريعة.</li>
+   <li>الخطأ نرجع للقاعدة ونعيد السؤال.</li>
+   <li>في آخر يوم نحل الاختبار الشامل.</li>
+  </ol>
+  
+ </div>
+ <a class="card lesson" href="#l0"><h2>النصوص</h2><div class="big">أبو بكر الصديق، عمر بن الخطاب ورسول كسرى، المدح والذم، مدخل الوحدة ووصف شخصية</div><div class="bar"><i id="pb-l0"></i></div></a>
+ <a class="card lesson" href="#l1"><h2>الظاهرة الإملائية</h2><div class="big">همزتا الوصل والقطع، همزة (ابن، ابنة)، الهمزة المتوسطة، الهمزة المتطرفة</div><div class="bar"><i id="pb-l1"></i></div></a>
+ <a class="card lesson" href="#l2"><h2>الوظيفة النحوية</h2><div class="big">الأفعال الناسخة (كان وأخواتها)، الحروف الناسخة (إن وأخواتها)</div><div class="bar"><i id="pb-l2"></i></div></a>
+ <a class="card lesson" href="#l3"><h2>الصنف اللغوي</h2><div class="big">الميزان الصرفي، اسم الفاعل، اسم المفعول، اسم الآلة</div><div class="bar"><i id="pb-l3"></i></div></a>
+ <a class="card lesson" href="#test"><h2>اختبار شامل</h2><div class="big">أسئلة من الأجزاء الثلاثة</div><div class="bar"><i id="pb-test"></i></div></a>
+ <div class="row" style="justify-content:center"><button class="btn ghost" id="reset">ابدئي من جديد (مسح الإجابات)</button></div>
+</div></section>
+
+<section class="view" id="v-l0">
+ <div class="card">
+  <h2>نص الفهم القرائي: أبو بكر الصديق رضي الله عنه</h2>
+  <div class="pts">
+   <div class="pt"><b class="k">اسمه ونسبه:</b> عبدالله بن أبي قحافة بن عامر، وكنيته أبو بكر، ولقبه الصديق؛ لأنه اشتهر بالصدق، ولأنه صدّق النبي ﷺ في البعثة وفي حادثة الإسراء. وُلد بمكة بعد عام الفيل بعامين.</div>
+   <div class="pt"><b class="k">صفاته الخَلْقية (الشكل):</b> نحيف، أبيض الوجه، خفيف العارضين، كثيف الشعر.</div>
+   <div class="pt"><b class="k">صفاته الخُلُقية (الأخلاق):</b> عالم بأنساب العرب وتاريخهم، محبوب يألفه الناس ويحبونه، أسيف رقيق القلب، وكان تاجرًا للقماش.</div>
+   <div class="pt"><b class="k">نصرته للإسلام:</b> بلغ رأس ماله أربعين ألف درهم أنفقها كلها في نصرة الإسلام، ولما قيل له: ماذا أبقيت لعيالك؟ قال: أبقيت لهم الله ورسوله. وأسلم على يديه كثيرون منهم عثمان بن عفان والزبير بن العوام وسعد بن أبي وقاص.</div>
+   <div class="pt"><b class="k">الهجرة:</b> اشترى راحلتين واعتنى بهما يعلفهما صباح مساء ليكونا أقوى على المسير. ثم أُذن للرسول ﷺ بالهجرة فخرجا ليلًا من بيت أبي بكر.</div>
+   <div class="pt"><b class="k">ثاني اثنين:</b> كان في الغار رفيقًا وحارسًا للنبي ﷺ، وكانت ابنته أسماء تأتيهما بالطعام. وفي الطريق حلب شاة وقدّم اللبن للنبي ﷺ وقال: «فشرب حتى رضيت»، وهذا يدل على حبه الشديد للنبي ﷺ.</div>
+   <div class="pt"><b class="k">في المدينة:</b> أسهم في بناء مسجد قباء والمسجد النبوي، ودافع عن الرسول ﷺ في غزوة بدر وكان قائدًا شجاعًا في الغزوات بعدها، وتزوج النبي ﷺ ابنته عائشة رضي الله عنها.</div>
+   <div class="pt"><b class="k">أول الخلفاء الراشدين:</b> قال في خطبته: «أيها الناس، إني قد وُلّيت عليكم ولست بخيركم، فإن أحسنت فأعينوني، وإن أسأت فقوّموني، الصدق أمانة والكذب خيانة». (قوله «ولست بخيركم» دليل تواضعه). خلافته سنتان وثلاثة أشهر تقريبًا، وتوفي في جمادى الآخرة سنة ١٣هـ وعمره ٦٣ عامًا، ودُفن بجوار رسول الله ﷺ.</div>
+   <div class="pt"><b class="k">من تأبين علي رضي الله عنه له:</b> «كنتَ والله للإسلام حصنًا»؛ أي كان يحمي الإسلام ويدافع عنه.</div>
+  </div>
+  <h3>الأسلوب اللغوي: المدح والذم</h3>
+  <div class="pts">
+   <div class="pt"><b class="k">نِعْمَ</b> للمدح، و<b class="k">بِئْسَ</b> للذم، وهما فعلان ماضيان جامدان لا يأتي منهما المضارع ولا الأمر.</div>
+   <div class="pt"><b class="k">عناصر الأسلوب:</b> نِعْمَ الطالبُ عليٌّ: (نعم) فعل المدح، (الطالب) الفاعل، (علي) المخصوص بالمدح.</div>
+   <div class="pt">«نعم القائد الشجاع أبو بكر» أبلغ من «أبو بكر قائد شجاع»؛ لأن فيها أسلوب مدح يؤكد المعنى ويلفت الانتباه.</div>
+  </div>
+ </div>
+ <div class="card">
+  <h2>النص الشعري: عمر بن الخطاب رضي الله عنه ورسول كسرى</h2>
+  <div class="pts">
+   <div class="pt"><b class="k">الشاعر:</b> حافظ إبراهيم، شاعر مصري لُقّب بشاعر النيل، وُلد عام ١٢٨٨هـ وتوفي عام ١٣٥١هـ، وله ديوان من جزأين.</div>
+   <div class="pt"><b class="k">الفكرة:</b> رأى رسولُ كسرى أميرَ المؤمنين عمرَ نائمًا تحت ظل شجرة بين الرعية بلا حرس ولا سلاح، فأدهشه ذلك؛ لأن ملوك الفرس يحيطون أنفسهم وقصورهم بالجند والحرس خوفًا.</div>
+   <div class="pt"><b class="k">سبب أمن عمر:</b> عدله بين الناس، فقال رسول كسرى قولته المشهورة: «عدلتَ فأمنتَ فنمتَ يا عمر»، وهي في البيتين الأخيرين: «وقال قولة حق أصبحت مثلًا...»، «أمنتَ لما أقمتَ العدل بينهمُ ... فنمتَ نومَ قرير العين هانيها».</div>
+   <div class="pt"><b class="k">دلالات:</b> «بين الرعية عُطْلًا» تدل على التواضع، و«فوق الثرى» تدل على التواضع، و«كاد» بمعنى أوشك.</div>
+  </div>
+  <h3>المعجم المساعد</h3>
+  <table class="t">
+   <tr><th>الكلمة</th><th>معناها</th></tr>
+   <tr><td>راع</td><td>أدهش</td></tr>
+   <tr><td>عُطْلًا</td><td>خاليًا من المال والسلاح والحرس</td></tr>
+   <tr><td>الجلالة</td><td>المهابة</td></tr>
+   <tr><td>الثرى</td><td>التراب</td></tr>
+   <tr><td>الدوح</td><td>الشجر العظيم</td></tr>
+   <tr><td>مشتملًا ببردة</td><td>ملتفًّا بكساء</td></tr>
+   <tr><td>هان</td><td>صَغُر</td></tr>
+   <tr><td>قرير العين</td><td>مرتاح البال</td></tr>
+   <tr><td>هانيها</td><td>مسرورها</td></tr>
+  </table>
+ </div>
+ <div class="card">
+  <h2>مدخل الوحدة وبنية النص</h2>
+  <div class="pts">
+   <div class="pt"><b class="k">للحفظ:</b> الآية (١٠٠) من سورة التوبة: ﴿وَالسَّابِقُونَ الْأَوَّلُونَ مِنَ الْمُهَاجِرِينَ وَالْأَنصَارِ...﴾. السابقون: الصحابة الذين سبقوا إلى الهجرة والنصرة، اتبعوهم بإحسان: سلكوا طريقهم في الإخلاص والطاعة، الفوز العظيم: رضوان الله ودخول الجنة.</div>
+   <div class="pt">وفي آيتي الأحزاب (٢٣–٢٤): <b class="k">قضى نحبه</b>: مات أو قُتل في سبيل الله، <b class="k">ما بدّلوا تبديلًا</b>: ما غيّروا عهدهم الذي عاهدوا عليه ربهم.</div>
+   <div class="pt"><b class="k">وصف شخصية (أكمل الناس خَلقًا وخُلقًا):</b> القدوة المطلقة هو محمد ﷺ. الواصف يذكر الصفات الجسمية والخلقية، ويتبع اتجاهًا معينًا في الوصف (مثل من الأعلى إلى الأسفل)، ويستخدم التشبيه ليزيد الوصف وضوحًا، مثل: «يتلألأ وجهه تلألؤ القمر ليلة البدر».</div>
+   <div class="pt">الهدف من ذكر صفاته ﷺ الخلقية أن نقتدي بها.</div>
+  </div>
+ </div>
+ <div class="card"><h3>بطاقات (اضغطي البطاقة)</h3><div class="flips" data-flips="l0"></div></div>
+ <div class="card"><h3>أسئلة سريعة</h3><div data-quiz="l0"></div></div>
+</section>
+
+<section class="view" id="v-l1">
+ <div class="card">
+  <h2>همزتا الوصل والقطع</h2>
+  <div class="pts">
+   <div class="pt"><b class="k">همزة القطع:</b> تُكتب فوق الألف إذا كانت مفتوحة أو مضمومة (أ)، وتحت الألف إذا كانت مكسورة (إ)، وتُنطق دائمًا: إطار، أصول، أشخاص، إكرام.</div>
+   <div class="pt"><b class="k">همزة الوصل:</b> لا تُكتب، وتُنطق في أول الكلام فقط: الإحساس، الالتزام، احترام.</div>
+   <div class="pt"><b class="k">أيسر طريقة للتمييز:</b> نسبق الكلمة بحرف الواو: إن نطقنا الهمزة فهي قطع، وإن لم ننطقها فهي وصل. (وأصول: قطع · واحترام: وصل)</div>
+  </div>
+  <h3>همزة (ابن)</h3>
+  <table class="t">
+   <tr><th>تُحذف</th><th>تثبت</th></tr>
+   <tr><td>إذا وقعت بين علمين ثانيهما أب للأول، ولم تكن في أول السطر: عمر بن عبدالعزيز، عبادة بن الصامت</td><td>إذا لم تقع بين علمين ثانيهما أب للأول: ابن تيمية</td></tr>
+   <tr><td>إذا وقعت بعد (ياء) النداء: يا بن زيد</td><td>إذا وقعت بين علمين لكن جاءت في أول السطر</td></tr>
+  </table>
+  <div class="pts"><div class="pt">وما ينطبق على همزة (ابن) ينطبق على همزة (ابنة).</div></div>
+  <h3>الهمزة المتوسطة</h3>
+  <div class="pts">
+   <div class="pt"><b class="k">القاعدة:</b> ننظر إلى حركة الهمزة وحركة ما قبلها، ونكتبها على الحرف الذي يناسب الحركة الأقوى.</div>
+   <div class="pt"><b class="k">ترتيب القوة:</b> الكسرة (ياء) ← الضمة (واو) ← الفتحة (ألف) ← السكون (على السطر).</div>
+   <div class="pt"><b class="k">أمثلة:</b> يُخطِئون (الكسرة أقوى ← ياء) · مُؤْمن (الضمة ← واو) · يأْكل (الفتحة ← ألف).</div>
+   <div class="pt"><b class="k">انتبهي:</b> الهمزة المفتوحة بعد واو أو ألف ممدودتين تكتب على السطر: قراءة، مروءة.</div>
+  </div>
+  <h3>الهمزة المتطرفة (في آخر الكلمة)</h3>
+  <table class="t">
+   <tr><th>ما قبلها</th><th>تُرسم</th><th>مثال</th></tr>
+   <tr><td>مكسور</td><td>على ياء</td><td>خاطئ، بارئ</td></tr>
+   <tr><td>مضموم</td><td>على واو</td><td>يجرؤ، تباطؤ</td></tr>
+   <tr><td>مفتوح</td><td>على ألف</td><td>مبتدأ، نشأ</td></tr>
+   <tr><td>ساكن أو حرف مد</td><td>مفردة على السطر</td><td>بطء، جريء، لواء، وضوء</td></tr>
+  </table>
+ </div>
+ <div class="card"><h3>بطاقات (اضغطي البطاقة)</h3><div class="flips" data-flips="l1"></div></div>
+ <div class="card"><h3>أسئلة سريعة</h3><div data-quiz="l1"></div></div>
+</section>
+
+<section class="view" id="v-l2">
+ <div class="card">
+  <h2>الأفعال الناسخة: كان، صار، ليس</h2>
+  <div class="pts">
+   <div class="pt"><b class="k">عملها:</b> تدخل على الجملة الاسمية، فترفع المبتدأ ويسمى <b>اسمها</b>، وتنصب الخبر ويسمى <b>خبرها</b>.</div>
+   <div class="pt"><b class="k">كان:</b> تفيد اتصاف المبتدأ بالخبر في الزمن الماضي. <b class="k">صار:</b> تفيد التحول. <b class="k">ليس:</b> تفيد النفي.</div>
+   <div class="pt"><b class="k">مثال:</b> كانَ الرسولُ ﷺ أحسنَ الناسِ أخلاقًا. (الرسولُ: اسم كان مرفوع بالضمة، أحسنَ: خبرها منصوب بالفتحة)</div>
+   <div class="pt"><b class="k">مثال:</b> صارَ المتميزونَ من الطلاب قادةً مبدعين. (المتميزون: اسم صار مرفوع بالواو)</div>
+   <div class="pt"><b class="k">مثال:</b> كانت خلافةُ أبي بكر رضي الله عنه سنتينِ وثلاثة أشهر. (سنتين: خبر كان منصوب بالياء)</div>
+   <div class="pt"><b class="k">مثال:</b> ليسَ الغشُّ مقبولًا.</div>
+  </div>
+  <h2>الحروف الناسخة: إنّ، كأنّ، لعلّ، ليت</h2>
+  <div class="pts">
+   <div class="pt"><b class="k">عملها:</b> تدخل على الجملة الاسمية، فتنصب المبتدأ ويسمى <b>اسمها</b>، وترفع الخبر ويسمى <b>خبرها</b>.</div>
+  </div>
+  <table class="t">
+   <tr><th>الحرف</th><th>معناه</th><th>مثال من الكتاب</th></tr>
+   <tr><td>إنّ</td><td>التأكيد</td><td>إنّ الكتابَ مفيدٌ</td></tr>
+   <tr><td>كأنّ</td><td>التشبيه</td><td>كأنّ القراءةَ سفرٌ عبر الصفحات</td></tr>
+   <tr><td>ليت</td><td>التمني</td><td>ليت الزائرينَ مدركونَ قيمةَ القراءة</td></tr>
+   <tr><td>لعلّ</td><td>الترجي</td><td>لعلّ المكتبتينِ قريبتانِ من المنزل</td></tr>
+  </table>
+  <h3>الفرق بينهما بسرعة</h3>
+  <div class="pts">
+   <div class="pt"><b class="k">كان وأخواتها:</b> اسمها مرفوع، خبرها منصوب.</div>
+   <div class="pt"><b class="k">إنّ وأخواتها:</b> اسمها منصوب، خبرها مرفوع.</div>
+   <div class="pt"><b class="k">علامات أخرى:</b> جمع المذكر السالم يرفع بالواو وينصب بالياء (المتميزون، الزائرين)، والمثنى يرفع بالألف وينصب بالياء (قريبتان، المكتبتين).</div>
+  </div>
+ </div>
+ <div class="card"><h3>بطاقات (اضغطي البطاقة)</h3><div class="flips" data-flips="l2"></div></div>
+ <div class="card"><h3>أسئلة سريعة</h3><div data-quiz="l2"></div></div>
+</section>
+
+<section class="view" id="v-l3">
+ <div class="card">
+  <h2>الميزان الصرفي</h2>
+  <div class="pts">
+   <div class="pt"><b class="k">الميزان الصرفي:</b> طريقة لوزن الكلمات، اختار العلماء له كلمة (فعل): الفاء تقابل الحرف الأول، والعين الثاني، واللام الثالث، وما زاد على الكلمة يزيد في الميزان.</div>
+   <div class="pt"><b class="k">أمثلة:</b> حَمَلَ ← فَعَلَ · حامِل ← فاعِل · محمول ← مفعول</div>
+   <div class="pt"><b class="k">النحو</b> يهتم بالحرف الأخير الذي تظهر عليه العلامة الإعرابية، أما <b class="k">الصرف</b> فيهتم ببنية الكلمة ومعناها من حيث الاشتقاق.</div>
+  </div>
+  <h2>اسم الفاعل واسم المفعول</h2>
+  <table class="t">
+   <tr><th></th><th>تعريفه</th><th>وزنه من الثلاثي</th><th>مثال</th></tr>
+   <tr><td><b>اسم الفاعل</b></td><td>مشتق يدل على من وقع منه الفعل أو اتصف به</td><td>فاعِل</td><td>كتب ← كاتب، درس ← دارس</td></tr>
+   <tr><td><b>اسم المفعول</b></td><td>مشتق يدل على من وقع عليه الفعل</td><td>مفعول</td><td>كتب ← مكتوب، درس ← مدروس</td></tr>
+  </table>
+  <h2>اسم الآلة</h2>
+  <div class="pts">
+   <div class="pt"><b class="k">تعريفه:</b> اسم مشتق من الفعل الثلاثي للدلالة على الأداة التي يؤدى بها هذا الفعل.</div>
+   <div class="pt"><b class="k">أوزانه:</b> مِفعال (منشار) · مِفعَل (مِبرد) · مِفعَلة (مِكنسة) · فاعِلة · فعّال · فعّالة (حصّادة) · فاعول (طاحون).</div>
+   <div class="pt"><b class="k">نوعاه:</b> مشتق من حروف فعل ثلاثي (نشر ← منشار، حصد ← حصادة) · جامد سُمع عن العرب ليس لها أفعال (سكين، قلم، فأس، رمح).</div>
+  </div>
+ </div>
+ <div class="card"><h3>بطاقات (اضغطي البطاقة)</h3><div class="flips" data-flips="l3"></div></div>
+ <div class="card"><h3>أسئلة سريعة</h3><div data-quiz="l3"></div></div>
+</section>
+
+<section class="view" id="v-test">
+ <div class="card">
+  <h2>اختبار شامل</h2>
+  <div class="big">حلي بدون ما ترجعي للبطاقات. بعد كل إجابة يظهر التوضيح.</div>
+  <div data-quiz="test"></div>
+ </div>
+</section>
+
+<div class="score" id="score">أنجزت ٠ من ٠</div>
+<div class="foot">من كتاب لغتي الجميلة · الصف السادس الابتدائي · الفصل الدراسي الأول · الوحدة الأولى</div>
+</main>
+
+<script>
+(function(){
+var AR=function(s){return String(s).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]})};
+var VOC={
+ l1:[['همزة القطع','تكتب وتنطق دائمًا: أصول، إكرام'],['همزة الوصل','لا تكتب، وتنطق في أول الكلام فقط: احترام'],['اختبار الواو','نسبق الكلمة بالواو: إن نطقنا الهمزة فهي قطع'],['ابن بين علمين','تحذف همزتها إذا كان الثاني أبًا للأول ولم تكن في أول السطر'],['الهمزة المتوسطة','على الحرف المناسب لأقوى الحركتين: كسرة ثم ضمة ثم فتحة ثم سكون'],['الهمزة المتطرفة','على حرف يناسب حركة ما قبلها، وعلى السطر بعد ساكن أو حرف مد']],
+ l2:[['كان','اتصاف المبتدأ بالخبر في الزمن الماضي'],['صار','التحول'],['ليس','النفي'],['إنّ','التأكيد'],['كأنّ','التشبيه'],['ليت','التمني'],['لعلّ','الترجي'],['النسخ','إزالة حكم المبتدأ والخبر وتغييره لفظًا ومعنى']],
+ l3:[['الميزان الصرفي','(فعل): الفاء للحرف الأول، والعين للثاني، واللام للثالث'],['اسم الفاعل','من وقع منه الفعل، وزنه فاعِل: كاتب'],['اسم المفعول','من وقع عليه الفعل، وزنه مفعول: مكتوب'],['اسم الآلة','الأداة التي يؤدى بها الفعل: منشار، مكنسة'],['اسم آلة جامد','سمع عن العرب وليس له فعل: سكين، قلم، فأس، رمح']]
+};
+var Q={
+ l1:[
+  {t:'mcq',q:'أي كلمة تبدأ بهمزة قطع؟',o:['إكرام','احترام','الالتزام','استماع'],a:0,why:'نقول: وإكرام، فننطق الهمزة.'},
+  {t:'mcq',q:'أي كلمة تبدأ بهمزة وصل؟',o:['احترام','أصول','أشخاص','إطار'],a:0,why:'نقول: واحترام، فلا ننطق الهمزة.'},
+  {t:'mcq',q:'أيسر طريقة للتمييز بين همزتي الوصل والقطع:',o:['نسبق الكلمة بحرف الواو','نعد حروف الكلمة','نجمع الكلمة','نبحث عنها في المعجم'],a:0,why:'إن نطقت الهمزة فهي قطع، وإن لم تنطق فهي وصل.'},
+  {t:'fill',q:'عمر ____ عبدالعزيز رحمه الله خامس الخلفاء الراشدين.',bank:['بن','ابن'],a:0,why:'وقعت بين علمين ثانيهما أب للأول، ولم تكن في أول السطر.'},
+  {t:'fill',q:'____ تيمية علامة استفاد من علمه الكثير.',bank:['ابن','بن'],a:0,why:'لم تقع بين علمين، فتثبت الهمزة.'},
+  {t:'mcq',q:'تثبت همزة (ابن) بين علمين ثانيهما أب للأول إذا:',o:['جاءت في أول السطر','جاءت في آخر الجملة','كان الاسم طويلًا','كتبت بالأحمر'],a:0,why:'وتحذف إذا لم تكن في أول السطر.'},
+  {t:'mcq',q:'كُتبت الهمزة في (يُخطِئون) على ياء لأن:',o:['الكسرة أقوى الحركات','الضمة أقوى','الفتحة أقوى','الهمزة ساكنة'],a:0,why:'تنافست الضمة (حركة الهمزة) مع الكسرة (حركة ما قبلها)، ففازت الكسرة.'},
+  {t:'mcq',q:'كُتبت الهمزة في (مُؤْمن) على واو لأن:',o:['الضمة أقوى من السكون','الكسرة أقوى','الفتحة أقوى','بعدها ميم'],a:0,why:'الهمزة ساكنة وما قبلها مضموم، والضمة تناسبها الواو.'},
+  {t:'mcq',q:'الهمزة في (قراءة) كتبت على السطر لأنها:',o:['مفتوحة بعد ألف ممدودة','مكسورة','بعد ضمة','في أول الكلمة'],a:0,why:'المفتوحة بعد واو أو ألف ممدودتين تجلس على السطر.'},
+  {t:'mcq',q:'الهمزة المتطرفة بعد حرف مكسور تُرسم:',o:['على ياء','على واو','على ألف','على السطر'],a:0,why:'مثل: خاطئ، بارئ.'},
+  {t:'mcq',q:'أي كلمة همزتها المتطرفة على السطر؟',o:['وضوء','مبتدأ','يجرؤ','خاطئ'],a:0,why:'ما قبلها حرف مد (الواو)، فتكتب مفردة على السطر.'},
+  {t:'mcq',q:'الصواب في كتابة الهمزة: (بئس ما يتصف به البا... الغش)',o:['البائع','البايع','البائئ','البأع'],a:0,why:'الهمزة مكسورة بعد ألف، والكسرة تناسبها الياء.'}
+ ],
+ l2:[
+  {t:'mcq',q:'كان وأخواتها:',o:['ترفع المبتدأ وتنصب الخبر','تنصب المبتدأ وترفع الخبر','ترفع الاثنين','تنصب الاثنين'],a:0,why:'ويسمى المرفوع اسمها، والمنصوب خبرها.'},
+  {t:'mcq',q:'إنّ وأخواتها:',o:['تنصب المبتدأ وترفع الخبر','ترفع المبتدأ وتنصب الخبر','ترفع الاثنين','تنصب الاثنين'],a:0,why:'عكس كان وأخواتها.'},
+  {t:'mcq',q:'الفعل الناسخ الذي يفيد التحول:',o:['صار','كان','ليس','ليت'],a:0,why:'كان: الماضي، صار: التحول، ليس: النفي.'},
+  {t:'mcq',q:'(ليس الغش مقبولًا) يفيد الفعل الناسخ:',o:['النفي','التحول','التأكيد','التمني'],a:0,why:'ليس تفيد النفي.'},
+  {t:'mcq',q:'(كان الرسولُ ﷺ أحسنَ الناس أخلاقًا) خبر كان هو:',o:['أحسنَ','الرسولُ','الناس','أخلاقًا'],a:0,why:'خبر كان منصوب وعلامة نصبه الفتحة.'},
+  {t:'mcq',q:'(صار المتميزون من الطلاب قادةً مبدعين) علامة رفع اسم صار:',o:['الواو','الضمة','الألف','الياء'],a:0,why:'المتميزون جمع مذكر سالم يرفع بالواو.'},
+  {t:'mcq',q:'الحرف الناسخ الذي يفيد التشبيه:',o:['كأنّ','إنّ','لعلّ','ليت'],a:0,why:'كأنّ القراءة سفر عبر الصفحات.'},
+  {t:'mcq',q:'الحرف الناسخ الذي يفيد التمني:',o:['ليت','لعلّ','كأنّ','إنّ'],a:0,why:'ليت للتمني، ولعل للترجي.'},
+  {t:'fill',q:'إنّ ____ مفيدٌ.',bank:['الكتابَ','الكتابُ','الكتابِ'],a:0,why:'اسم إنّ منصوب.'},
+  {t:'fill',q:'كان الجوُّ ____.',bank:['جميلًا','جميلٌ','جميلٍ'],a:0,why:'خبر كان منصوب.'},
+  {t:'mcq',q:'(لعلّ المكتبتينِ قريبتانِ من المنزل) علامة رفع الخبر:',o:['الألف','الواو','الضمة','الياء'],a:0,why:'قريبتان مثنى يرفع بالألف، واسم لعل (المكتبتين) منصوب بالياء.'},
+  {t:'mcq',q:'معنى النسخ:',o:['إزالة حكم المبتدأ والخبر وتغييره لفظًا ومعنى','حذف الجملة','كتابة الجملة مرتين','تحويل الفعل إلى ماضٍ'],a:0,why:'كما في فائدة الكتاب.'}
+ ],
+ l3:[
+  {t:'mcq',q:'كلمة الميزان الصرفي هي:',o:['فعل','كتب','عمل','مفعول'],a:0,why:'الفاء والعين واللام.'},
+  {t:'mcq',q:'وزن (حامِل):',o:['فاعِل','مفعول','فَعَل','مِفعال'],a:0,why:'ح ا م ل ← ف ا ع ل'},
+  {t:'mcq',q:'وزن (محمول):',o:['مفعول','فاعِل','مِفعَل','فعّال'],a:0,why:'م ح م و ل ← م ف ع و ل'},
+  {t:'mcq',q:'اسم الفاعل من (درس):',o:['دارس','مدروس','مِدرس','دراسة'],a:0,why:'على وزن فاعِل.'},
+  {t:'mcq',q:'اسم المفعول من (كتب):',o:['مكتوب','كاتب','مكتب','كتابة'],a:0,why:'على وزن مفعول، ويدل على من وقع عليه الفعل.'},
+  {t:'tf',q:'اسم الفاعل يدل على من وقع عليه الفعل.',a:false,why:'اسم الفاعل: من وقع منه الفعل. اسم المفعول: من وقع عليه الفعل.'},
+  {t:'mcq',q:'اسم الآلة من (نشر):',o:['منشار','ناشر','منشور','نشرة'],a:0,why:'على وزن مِفعال.'},
+  {t:'mcq',q:'اسم الآلة من (حرث):',o:['محراث','حارث','محروث','حراثة'],a:0,why:'على وزن مِفعال.'},
+  {t:'mcq',q:'أي اسم آلة جامد؟',o:['سكين','منشار','مكنسة','غسالة'],a:0,why:'الجامد سُمع عن العرب وليس له فعل: سكين، قلم، فأس، رمح.'},
+  {t:'mcq',q:'وزن (مِكنسة):',o:['مِفعَلة','مِفعال','فعّالة','فاعول'],a:0,why:'م ك ن س ة ← م ف ع ل ة'},
+  {t:'mcq',q:'وزن (غسّالة):',o:['فعّالة','فاعِلة','مِفعَلة','مفعول'],a:0,why:'غ س ّ ا ل ة ← ف ع ّ ا ل ة'}
+ ],
+ test:[
+  {t:'mcq',q:'(١) الهمزة في (أشخاص):',o:['همزة قطع','همزة وصل','همزة متوسطة','همزة متطرفة'],a:0,why:'نقول: وأشخاص، فننطقها.'},
+  {t:'fill',q:'(٢) عبادة ____ الصامت رضي الله عنه أحد فرسان بني عوف.',bank:['بن','ابن'],a:0,why:'بين علمين ثانيهما أب للأول.'},
+  {t:'mcq',q:'(٣) الصواب:',o:['التفاؤل خير من التشاؤم','التفائل خير من التشاأم','التفاأل خير من التشائم','التفاءل خير من التشاوم'],a:0,why:'الهمزة مضمومة بعد ألف، والضمة تناسبها الواو.'},
+  {t:'mcq',q:'(٤) الصواب: (يشتغل أحمد في الزراعة ويساعده ...)',o:['أبناؤه','أبنائه','أبناءه','أبناأه'],a:0,why:'(أبناؤه) فاعل مرفوع، فالهمزة مضمومة تكتب على واو.'},
+  {t:'mcq',q:'(٥) الهمزة المتطرفة في (نشأ) على ألف لأن ما قبلها:',o:['مفتوح','مكسور','مضموم','ساكن'],a:0,why:'الفتحة تناسبها الألف.'},
+  {t:'mcq',q:'(٦) (كان حسانُ بن ثابت رضي الله عنه شاعرَ الرسول ﷺ) اسم كان:',o:['حسانُ','شاعرَ','ثابت','الرسول'],a:0,why:'اسم كان مرفوع، وخبرها (شاعرَ) منصوب.'},
+  {t:'mcq',q:'(٧) عند إدخال (إنّ) على (الكتبُ خزائنُ العلم) تصبح:',o:['إنّ الكتبَ خزائنُ العلم','إنّ الكتبُ خزائنَ العلم','إنّ الكتبَ خزائنَ العلم','إنّ الكتبُ خزائنُ العلم'],a:0,why:'اسم إن منصوب، وخبرها مرفوع.'},
+  {t:'mcq',q:'(٨) عند إدخال (كان) على (المثقفون مشاعلُ) تصبح:',o:['كان المثقفون مشاعلَ','كان المثقفين مشاعلُ','كان المثقفون مشاعلُ','كان المثقفين مشاعلَ'],a:0,why:'اسم كان مرفوع بالواو، وخبرها منصوب.'},
+  {t:'mcq',q:'(٩) (لعلّ) تفيد:',o:['الترجي','التمني','التشبيه','النفي'],a:0,why:'لعل للترجي، وليت للتمني.'},
+  {t:'mcq',q:'(١٠) اسم الفاعل من (حمل):',o:['حامل','محمول','مِحمل','حمولة'],a:0,why:'فاعِل.'},
+  {t:'mcq',q:'(١١) اسم الآلة من (نظر):',o:['منظار','ناظر','منظور','نظرة'],a:0,why:'مِفعال.'},
+  {t:'tf',q:'(١٢) (قلم) اسم آلة مشتق من فعل ثلاثي.',a:false,why:'قلم اسم آلة جامد سُمع عن العرب.'}
+ ]
+};
+VOC.l0=[['الصدّيق','لقب أبي بكر؛ لأنه اشتهر بالصدق وصدّق النبي ﷺ في البعثة والإسراء'],['أسيفًا','سريع البكاء'],['ابتاع','اشترى'],['يعلفهما','يطعمهما العلف'],['القِفار','جمع قفر، وهي الصحراء الكبيرة'],['قائظة','شديدة الحرارة'],['قوّموني','صحّحوا'],['يذود','يدافع'],['قرير العين','مسرور مرتاح البال'],['نِعْمَ وبِئْسَ','فعلا المدح والذم، ماضيان جامدان'],['راع','أدهش'],['عُطْلًا','خاليًا من المال والسلاح والحرس'],['الثرى','التراب'],['الدوح','الشجر العظيم']];
+Q.l0=[
+ {t:'mcq',q:'لُقّب أبو بكر بالصديق لأنه:',o:['اشتهر بالصدق وصدّق النبي ﷺ في البعثة والإسراء','كان تاجرًا','كان عالمًا بالأنساب','كان أول الخلفاء'],a:0,why:'هكذا جاء في النص.'},
+ {t:'mcq',q:'وُلد أبو بكر رضي الله عنه:',o:['بعد عام الفيل بعامين','قبل عام الفيل بعامين','في عام الفيل','بعد عام الفيل بعام واحد'],a:0,why:'وُلد بمكة بعد عام الفيل بعامين.'},
+ {t:'mcq',q:'بلغ رأس مال أبي بكر:',o:['أربعين ألف درهم','أربعة دراهم','أربعة عشر درهمًا','أربعة وعشرين درهمًا'],a:0,why:'وأنفقها كلها في نصرة الإسلام.'},
+ {t:'tf',q:'أسلم على يدي أبي بكر كثيرون منهم عثمان بن عفان.',a:true,why:'ومنهم أيضًا الزبير بن العوام وسعد بن أبي وقاص.'},
+ {t:'mcq',q:'من صفات أبي بكر الخَلْقية (الشكل):',o:['أبيض الوجه نحيف','رقيق القلب','عالم بالأنساب','محبوب'],a:0,why:'الخَلقية صفات الجسم، والخُلقية صفات الأخلاق.'},
+ {t:'mcq',q:'من صفات أبي بكر الخُلُقية:',o:['رقيق القلب محبوب','كثيف الشعر','خفيف العارضين','نحيف'],a:0,why:'الخُلقية صفات الأخلاق.'},
+ {t:'mcq',q:'قوله «فشرب حتى رضيت» يدل على:',o:['حبه الشديد للنبي ﷺ','جوعه','تعبه من السفر','خوفه'],a:0,why:'فرح ورضي لما شرب النبي ﷺ.'},
+ {t:'mcq',q:'الدليل على تواضع أبي بكر في خطبته:',o:['«ولست بخيركم»','«الصدق أمانة»','«فأعينوني»','«أيها الناس»'],a:0,why:'قال وهو الخليفة: لست بخيركم.'},
+ {t:'mcq',q:'معنى (أسيفًا):',o:['سريع البكاء','شجاعًا','غنيًّا','كثير الكلام'],a:0,why:'من المعجم المساعد.'},
+ {t:'mcq',q:'معنى (يذود) في: كان قائدًا شجاعًا يذود عن النبي ﷺ:',o:['يدافع','يبتعد','يسأل','ينام'],a:0,why:'يذود: يدافع ويحمي.'},
+ {t:'mcq',q:'(عثمان بن عفان) حُذفت همزة (ابن) لأنها:',o:['بين علمين ثانيهما أب للأول','في أول السطر','بعد ياء النداء','في آخر الجملة'],a:0,why:'ولم تقع في أول السطر.'},
+ {t:'mcq',q:'كانت خلافة أبي بكر رضي الله عنه:',o:['سنتين وثلاثة أشهر تقريبًا','عشر سنوات','ستة أشهر','ثلاث عشرة سنة'],a:0,why:'وتوفي سنة ١٣هـ وعمره ٦٣ عامًا.'},
+ {t:'mcq',q:'في (نِعْمَ الطالبُ عليٌّ) المخصوص بالمدح هو:',o:['علي','الطالب','نعم','لا يوجد'],a:0,why:'نعم: فعل المدح، الطالب: الفاعل، علي: المخصوص.'},
+ {t:'tf',q:'نِعْمَ وبِئْسَ يأتي منهما المضارع والأمر.',a:false,why:'هما فعلان ماضيان جامدان.'},
+ {t:'mcq',q:'أي الجملتين أبلغ؟',o:['نعم القائد الشجاع أبو بكر','أبو بكر قائد شجاع'],a:0,why:'أسلوب المدح يؤكد المعنى ويلفت الانتباه.'},
+ {t:'mcq',q:'شاعر قصيدة «عمر بن الخطاب ورسول كسرى»:',o:['حافظ إبراهيم','حسان بن ثابت','أحمد شوقي','المتنبي'],a:0,why:'حافظ إبراهيم شاعر مصري لُقّب بشاعر النيل.'},
+ {t:'mcq',q:'ما الذي راع (أدهش) رسول كسرى؟',o:['رأى عمر نائمًا تحت شجرة بلا حرس','رأى قصرًا عظيمًا','رأى جيشًا كبيرًا','رأى مالًا كثيرًا'],a:0,why:'وملوك الفرس يحيطون أنفسهم بالجند والحرس.'},
+ {t:'mcq',q:'المعنى الذي يدل عليه قول الشاعر (بين الرعية عُطْلًا):',o:['التواضع','العدل','الأمن','الكبر'],a:0,why:'كان بين الناس بلا حرس ولا سلاح.'},
+ {t:'mcq',q:'معنى (كاد) في: ببردة كاد طول العهد يبليها:',o:['أوشك','بعد','بدأ','أخذ'],a:0,why:'كاد: أوشك.'},
+ {t:'mcq',q:'المعنى الذي يدل عليه قول الشاعر (فوق الثرى):',o:['التواضع','الفقر','الزهد','الضعف'],a:0,why:'نام على التراب متواضعًا.'},
+ {t:'fill',q:'عدلتَ فـ ____ فنمتَ يا عمر.',bank:['أمنتَ','غضبتَ','سافرتَ'],a:0,why:'العدل سبب الأمن.'},
+ {t:'mcq',q:'معنى (الدوح):',o:['الشجر العظيم','التراب','الكساء','المهابة'],a:0,why:'من المعجم المساعد.'},
+ {t:'mcq',q:'السابقون الأولون في الآية هم:',o:['الصحابة الذين سبقوا إلى الهجرة والنصرة','الأنبياء','الملائكة','التابعون'],a:0,why:'من المعجم المساعد لآية التوبة (١٠٠).'},
+ {t:'mcq',q:'في وصف شخصية يستخدم الواصف التشبيه:',o:['ليزيد الوصف وضوحًا وجمالًا','ليطيل الكلام','ليغير الموضوع','ليصعّب الفهم'],a:0,why:'مثل: يتلألأ وجهه تلألؤ القمر ليلة البدر.'}
+];
+
+var KEY='a6-u1-v2',S={};try{S=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}upd()}
+function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e}
+function shuffle(a,seed){var b=a.slice(),s=seed||7;for(var i=b.length-1;i>0;i--){s=(s*9301+49297)%233280;var j=Math.floor(s/233280*(i+1));var t=b[i];b[i]=b[j];b[j]=t}return b}
+document.querySelectorAll('[data-flips]').forEach(function(box){
+ VOC[box.dataset.flips].forEach(function(v){var f=el('div','flip',v[0]);f.onclick=function(){var o=f.classList.toggle('open');f.innerHTML=o?'<div><b>'+v[0]+'</b><br>'+v[1]+'</div>':v[0]};box.appendChild(f)});
+});
+function mark(q,box,id,good){box.classList.add('done');S[id]=good?1:0;save()}
+document.querySelectorAll('[data-quiz]').forEach(function(box){
+ var set=box.dataset.quiz;
+ Q[set].forEach(function(q,i){
+  var id=set+'-'+i,d=el('div','q');
+  d.appendChild(el('div','qt','<span class="n">'+AR(i+1)+'</span>'+q.q.replace('____','<span class="blank">؟</span>')));
+  var why=el('div','why','');
+  if(q.t==='tf'||q.t==='mcq'||q.t==='fill'){
+   var opts=q.t==='tf'?['صح','خطأ']:(q.t==='mcq'?q.o:q.bank);
+   var ans=q.t==='tf'?(q.a?0:1):q.a;
+   var order=q.t==='tf'?[0,1]:shuffle(opts.map(function(_,k){return k}),i*13+set.length);
+   var w=el('div','opts');
+   order.forEach(function(k){
+    var b=el('button','',opts[k]);
+    b.onclick=function(){
+     if(d.classList.contains('done'))return;
+     var good=k===ans;
+     b.classList.add(good?'ok':'no');
+     w.children[order.indexOf(ans)].classList.add('ok');
+     if(q.t==='fill')d.querySelector('.blank').textContent=opts[ans];
+     why.innerHTML=(good?'<b style="color:var(--ok)">صح!</b> ':'<b style="color:var(--no)">الإجابة الصحيحة: '+opts[ans]+'.</b> ')+q.why;
+     mark(q,d,id,good);
+    };
+    w.appendChild(b);
+   });
+   d.appendChild(w);
+   if(S[id]!=null){d.classList.add('done');w.children[order.indexOf(ans)].classList.add('ok');if(q.t==='fill')d.querySelector('.blank').textContent=opts[ans];why.innerHTML=q.why}
+  }else if(q.t==='order'){
+   var cur=shuffle(q.items.map(function(_,k){return k}),i*31+5);
+   if(cur.join()===q.items.map(function(_,k){return k}).join())cur.reverse();
+   var o=el('div','ord');
+   function draw(){o.innerHTML='';cur.forEach(function(k,p){var it=el('div','it','<span>'+q.items[k]+'</span>');var up=el('button','','▲'),dn=el('button','','▼');up.onclick=function(){if(p>0){var t=cur[p-1];cur[p-1]=cur[p];cur[p]=t;draw()}};dn.onclick=function(){if(p<cur.length-1){var t=cur[p+1];cur[p+1]=cur[p];cur[p]=t;draw()}};it.appendChild(up);it.appendChild(dn);o.appendChild(it)})}
+   draw();d.appendChild(o);
+   var r=el('div','row'),cb=el('button','btn','تحقّق'),sb=el('button','btn ghost','اعرض الترتيب'),res=el('span','','');
+   cb.onclick=function(){var good=cur.every(function(k,p){return k===p});if(good){o.classList.add('ok');why.innerHTML='<b style="color:var(--ok)">صح!</b> '+q.why;mark(q,d,id,true)}else{var n=cur.filter(function(k,p){return k===p}).length;res.textContent='في مكانه الصحيح: '+AR(n)+' من '+AR(cur.length)+'. حاولي مرة ثانية.'}};
+   sb.onclick=function(){cur=q.items.map(function(_,k){return k});draw();o.classList.add('ok');why.innerHTML=q.why;if(S[id]==null)mark(q,d,id,false)};
+   r.appendChild(cb);r.appendChild(sb);r.appendChild(res);d.appendChild(r);
+   if(S[id]!=null){cur=q.items.map(function(_,k){return k});draw();o.classList.add('ok');d.classList.add('done');why.innerHTML=q.why}
+  }
+  d.appendChild(why);box.appendChild(d);
+ });
+});
+var curV='home';
+function upd(){
+ ['l0','l1','l2','l3','test'].forEach(function(s){var n=Q[s].length,a=0;for(var i=0;i<n;i++)if(S[s+'-'+i]!=null)a++;var b=document.getElementById('pb-'+s);if(b)b.style.width=(a/n*100)+'%'});
+ var sc=document.getElementById('score');
+ if(curV==='home'){var t=0,a=0,r=0;['l0','l1','l2','l3','test'].forEach(function(s){Q[s].forEach(function(_,i){t++;if(S[s+'-'+i]!=null){a++;r+=S[s+'-'+i]}})});sc.textContent='الوحدة كلها: أنجزت '+AR(a)+' من '+AR(t)+' · صح '+AR(r);return}
+ var n=Q[curV].length,a2=0,r2=0;for(var i=0;i<n;i++)if(S[curV+'-'+i]!=null){a2++;r2+=S[curV+'-'+i]}
+ sc.textContent='أنجزت '+AR(a2)+' من '+AR(n)+' · صح '+AR(r2);
+}
+function route(){var v=(location.hash||'#home').slice(1);if(!document.getElementById('v-'+v))v='home';curV=v;
+ document.querySelectorAll('.view').forEach(function(x){x.classList.toggle('on',x.id==='v-'+v)});
+ document.querySelectorAll('#tabs a').forEach(function(a){a.classList.toggle('on',a.dataset.v===v)});
+ window.scrollTo(0,0);upd()}
+window.addEventListener('hashchange',route);
+var rb=document.getElementById('reset'),armed=false;rb.onclick=function(){if(!armed){armed=true;rb.textContent='اضغطي مرة ثانية للتأكيد';setTimeout(function(){armed=false;rb.textContent='ابدئي من جديد (مسح الإجابات)'},4000);return}S={};save();location.reload()};
+route();
+})();
+</script>
+</body>
+</html>
