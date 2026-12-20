@@ -41,7 +41,7 @@ footer{text-align:center;color:var(--mut);font-size:.82rem;padding:0 0 24px}
 </style>
 </head>
 <body>
-<header><h1>جدول مذاكرتي · ثالث ابتدائي</h1><p>من الأحد ٢٠ ديسمبر إلى السبت ٢ يناير. علّمي ✓ على كل جلسة تخلّصينها. الرياضيات ولغتي اختبارها مركزي، فلها أكثر الوقت.</p></header>
+<header><h1>جدول مذاكرتي · ثالث ابتدائي</h1><p>من الاثنين ٢١ ديسمبر إلى السبت ٢ يناير. علّمي ✓ على كل جلسة تخلّصينها. الرياضيات ولغتي اختبارها مركزي، فلها أكثر الوقت.</p></header>
 <main>
 <div class="prog"><span id="pt"></span><i><b id="pb"></b></i></div>
 <div class="nav"><button data-v="today" class="on">اليوم</button><button data-v="all">الأسبوعين كاملة</button></div>
@@ -73,12 +73,11 @@ const P=[
 [['m',M,'الفصلان ٤ و٥ الضرب: أعيدي الأسئلة.',['m4','m5']],['a',A,'نموذج اختبار ٢ مرة ثانية.',['a2t']],['e',EN,W,[]]],
 [['m',M,'اختبار الرياضيات الشامل مرة ثانية.',['mt']],['a',A,'الوحدة الثالثة: اقرئي النصين وأعيدي أسئلتهما.',['a31','a32']],['s',SC,W,[]]],
 [['a',A,'الوحدة الرابعة: اقرئي النصين وأعيدي أسئلتهما.',['a41','a42']],['m',M,'رحلة جزر الضرب، وجدول الضرب شفهيًا مع ماما.',['mq']],['e',EN,W,[]]],
-[['m','رياضيات ولغتي','الأغلاط بس: ربع ساعة لكل مادة، بدون شي جديد.',['mt']]],
-[['a','مراجعة خفيفة','قراءة نص واحد تحبينه، ونوم بدري.',['a11','a42']]]
+[['m','رياضيات ولغتي','الأغلاط بس: ربع ساعة لكل مادة، بدون شي جديد.',['mt']],['a','مراجعة خفيفة','قراءة نص واحد تحبينه، ونوم بدري.',['a11','a42']]]
 ];
-const Q=['٥ أعداد تقرئينها وتحددين منزلة كل رقم.','٣ مسائل جمع وكلمتين من النص.','٣ مسائل طرح وسؤالين عن النص.','جدول الضرب شفهيًا وكلمتين جديدة.','مسألتين ضرب وسؤال عن التعاون.','جدول الضرب وسؤال عن الإيثار.','أغلاط الاختبار الشامل.','سؤالين عن الأقمار الصناعية.','٣ مسائل طرح.','٣ مسائل ضرب.','أغلاط الاختبار الشامل الثاني.','جدول الضرب سريع.','سؤالين من كل مادة.','كلمة تشجيع ونوم بدري 🌙'];
+const Q=['٥ أعداد تقرئينها وتحددين منزلة كل رقم.','٣ مسائل جمع وكلمتين من النص.','٣ مسائل طرح وسؤالين عن النص.','جدول الضرب شفهيًا وكلمتين جديدة.','مسألتين ضرب وسؤال عن التعاون.','جدول الضرب وسؤال عن الإيثار.','أغلاط الاختبار الشامل.','سؤالين عن الأقمار الصناعية.','٣ مسائل طرح.','٣ مسائل ضرب.','أغلاط الاختبار الشامل الثاني.','جدول الضرب سريع.','سؤالين من كل مادة، وبعدها نوم بدري 🌙'];
 const KEY='g3-plan-ticks-v1';let done={};try{done=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
-const start=new Date(2026,11,20),MON=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+const start=new Date(2026,11,21),MON=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
 const now=new Date();now.setHours(0,0,0,0);
 let ti=Math.round((now-start)/864e5);const inR=ti>=0&&ti<P.length;
 let view='today';
@@ -87,7 +86,7 @@ function dayH(i){const d=new Date(start);d.setDate(start.getDate()+i);const w=d.
  return`<section class="day${i===ti?' today':''}"><h2>${D[w]} ${ar(d.getDate())} ${MON[d.getMonth()]}${i===ti?'<span class="tag">اليوم</span>':''}${i>=12?'<span class="tag lt">يوم خفيف</span>':we?'<span class="tag we">إجازة</span>':''}</h2>`+
  ss.map(s=>`<div class="slot ${s.c}${done[s.id]?' done':''}" data-id="${s.id}"><button class="ck" aria-label="تم">${done[s.id]?'✓':''}</button><div class="bd"><span class="sub">${s.n}</span><span class="tm">${s.t}</span><p class="x">${s.x}</p>${s.l.length?'<div class="lk">'+s.l.map(k=>`<a href="${L[k][1]}"${L[k][1].startsWith('http')?' target="_blank" rel="noopener"':''}>${L[k][0]}</a>`).join('')+'</div>':''}</div></div>`).join('')+'</section>'}
 function draw(){const el=document.getElementById('days');
- if(view==='today'){if(inR)el.innerHTML=dayH(ti);else el.innerHTML=`<section class="day"><h2>${ti<0?'الجدول يبدأ الأحد ٢٠ ديسمبر':'خلص الجدول، بالتوفيق في الاختبارات يا بطلة 🌟'}</h2><p class="x">${ti<0?'هذا أول يوم:':''}</p></section>`+(ti<0?dayH(0):'')}
+ if(view==='today'){if(inR)el.innerHTML=dayH(ti);else el.innerHTML=`<section class="day"><h2>${ti<0?'الجدول يبدأ الاثنين ٢١ ديسمبر':'خلص الجدول، بالتوفيق في الاختبارات يا بطلة 🌟'}</h2><p class="x">${ti<0?'هذا أول يوم:':''}</p></section>`+(ti<0?dayH(0):'')}
  else el.innerHTML=P.map((_,i)=>dayH(i)).join('');
  const all=P.reduce((n,p)=>n+p.length+1,0),d=Object.keys(done).filter(k=>done[k]).length;
  document.getElementById('pt').textContent=`خلّصتِ ${ar(d)} من ${ar(all)} جلسة`;document.getElementById('pb').style.width=Math.round(d*100/all)+'%'}
