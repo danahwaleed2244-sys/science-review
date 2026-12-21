@@ -212,7 +212,7 @@ function today(){
 function drawDays(){
   document.getElementById('days').innerHTML=P.map((p,i)=>`<button class="${p.we?'we':''}" data-d="${i}" aria-pressed="${i===cur}">${D[p.dw]}<b>${ar(p.dt.getDate())}</b></button>`).join('');
   const p=P[cur];
-  document.getElementById('dayview').innerHTML=`<div class="dh"><h2>${lbl(p)}</h2><span class="tag">${p.we?'إجازة نهاية الأسبوع':p.light?'يوم مراجعة خفيفة':'يوم دوام'} · اليوم ${ar(cur+1)} من ${ar(P.length)}</span></div>`+slots(p,cur).map(slotH).join('');
+  document.getElementById('dayview').innerHTML=`<div class="dh"><h2>${lbl(p)}</h2><span class="tag">${p.we?'إجازة نهاية الأسبوع':p.light?'يوم مراجعة خفيفة':'يوم مذاكرة'} · اليوم ${ar(cur+1)} من ${ar(P.length)}</span></div>`+slots(p,cur).map(slotH).join('');
 }
 function drawKid(k){
   const el=document.getElementById(k);
