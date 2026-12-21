@@ -378,7 +378,8 @@ WA:{
 var CAN='speechSynthesis' in window,VO=null;
 function pickV(){if(!CAN)return;var vs=speechSynthesis.getVoices();VO=vs.filter(function(v){return v.lang==='en-US'})[0]||vs.filter(function(v){return /^en/.test(v.lang)})[0]||null}
 if(CAN){pickV();speechSynthesis.onvoiceschanged=pickV}
-function say(t,b){if(!CAN)return;speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(String(t).replace(/____/g,'blank').replace(/[→↗↘·]/g,', '));u.lang='en-US';u.rate=.85;if(VO)u.voice=VO;if(b){b.classList.add('on');u.onend=u.onerror=function(){b.classList.remove('on')}}speechSynthesis.speak(u)}
+var CURU=null;function say(t,b){if(!CAN)return;var busy=speechSynthesis.speaking||speechSynthesis.pending;speechSynthesis.cancel();if(busy){setTimeout(function(){say2(t,b)},150)}else{say2(t,b)}}
+function say2(t,b){var u=CURU=new SpeechSynthesisUtterance(String(t).replace(/____/g,'blank').replace(/[→↗↘·]/g,', '));u.lang='en-US';u.rate=.85;if(VO)u.voice=VO;if(b){b.classList.add('on');u.onend=u.onerror=function(){b.classList.remove('on')}}speechSynthesis.speak(u)}
 function sb(t){var b=document.createElement('button');b.className='say';b.type='button';b.textContent='🔊';b.title='اسمع النطق';b.setAttribute('aria-label','اسمع النطق');b.onclick=function(e){e.stopPropagation();say(t,b)};if(!CAN)b.hidden=true;return b}
 var HASAR=/[\u0600-\u06FF]/;
 
