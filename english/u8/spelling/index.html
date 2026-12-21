@@ -1,0 +1,84 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>إملاء كلمات الوحدة ٨ · Super Goal 2</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f7fb;--ink:#17283a;--pr:#1f6f5c;--ok:#1e8a4c;--no:#c0392b}
+body{margin:0;font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:17px;line-height:1.7}
+header{background:linear-gradient(135deg,#1f6f5c,#2c8f74);color:#fff;padding:16px 18px}
+header h1{margin:0;font-size:22px}header p{margin:2px 0 0;opacity:.92;font-size:14px}
+header a{color:#fff}
+.wrap{max-width:760px;margin:0 auto;padding:12px}
+.bar{position:sticky;top:0;background:#fff;border-radius:12px;padding:8px 12px;box-shadow:0 2px 8px #0001;display:flex;gap:10px;align-items:center;flex-wrap:wrap;z-index:3;margin-bottom:10px}
+.bar b{font-size:19px}.prog{flex:1;min-width:120px;height:10px;background:#e3ebf2;border-radius:9px;overflow:hidden}.prog i{display:block;height:100%;background:var(--ok);width:0;transition:.3s}
+button{font:inherit;border:0;border-radius:9px;padding:5px 12px;cursor:pointer;background:#e7eef5;color:var(--ink)}
+button.pr{background:var(--pr);color:#fff}
+h2{font-size:16px;background:#17283a;color:#fff;border-radius:9px;padding:4px 12px;margin:16px 0 6px;display:flex;justify-content:space-between}
+h2 span{direction:ltr}
+.it{background:#fff;border-radius:12px;padding:8px 12px;margin:6px 0;display:flex;align-items:center;gap:10px;flex-wrap:wrap;border:2px solid transparent}
+.it.ok{border-color:var(--ok);background:#f0fbf4}.it.no{border-color:var(--no);background:#fff5f4}
+.w{direction:ltr;font-family:ui-monospace,Consolas,monospace;font-size:21px;font-weight:700;letter-spacing:2px;flex:1;min-width:200px;text-align:left}
+.w input{width:30px;height:34px;font:inherit;text-align:center;border:2px solid #7a8da0;border-radius:7px;margin:0 2px;padding:0;text-transform:lowercase}
+.it.ok input{border-color:var(--ok);color:var(--ok)}.it.no input{border-color:var(--no);color:var(--no)}
+.ar{color:#445;font-size:15px;min-width:120px}
+.sp{background:#eaf4ff;font-size:20px;padding:4px 11px}
+.w .t{cursor:pointer}
+.it.on{border-color:#2b6cb0;background:#eef6ff;box-shadow:0 0 0 3px #2b6cb033}
+.lis{background:#fff;border-radius:12px;padding:10px 12px;margin:8px 0;border:2px solid #2b6cb0}
+.lis .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.lis button{font-size:16px}.lis .big{background:#2b6cb0;color:#fff;font-size:18px;padding:7px 16px}
+.now{direction:ltr;text-align:center;font-size:26px;font-weight:700;margin:8px 0 0;min-height:36px}.nowar{text-align:center;color:#445;min-height:26px}
+.hint{font-size:13px;color:#667;margin:4px 0 0}
+select{font:inherit;border-radius:8px;padding:3px 6px}
+.msg{font-size:14px;width:100%;direction:ltr;text-align:left;color:var(--no)}
+.done{background:#fff;border-radius:12px;padding:12px;text-align:center;margin:14px 0;font-size:18px;display:none}
+footer{text-align:center;font-size:13px;color:#667;padding:16px}
+</style></head><body>
+<header><h1>إملاء كلمات الوحدة ٨: أكمل الحرف الناقص</h1><p dir="ltr" style="text-align:right">Super Goal 2 · Unit 8: What&#x27;s Wrong?</p><p><a href="../">← الرجوع لصفحة الوحدة ٨</a></p></header>
+<div class="wrap">
+<div class="bar"><b id="sc">٠ / ٥٠</b><div class="prog"><i id="pg"></i></div><button class="pr" onclick="again()">أعد من جديد</button><button onclick="wrongOnly()">الأخطاء فقط</button></div>
+<p style="margin:4px 2px 0">اكتب الحرف الناقص، ويتصحح لك على طول، وإذا صح تسمع الكلمة كاملة. اضغط 🔊 أو على الكلمة عشان تسمعها، والمعنى بالعربي يساعدك.</p>
+<div class="lis"><div class="row"><button class="big" id="pl" onclick="playAll()">🎧 استمع وردّد كل الكلمات</button><button id="ps" onclick="stopAll()" style="display:none">⏹ إيقاف</button>
+<label>السرعة <select id="rt"><option value=".65">بطيئة</option><option value=".85" selected>عادية</option></select></label>
+<label><input type="checkbox" id="rp" checked> كل كلمة مرتين</label></div>
+<div class="now" id="nw"></div><div class="nowar" id="na"></div>
+<p class="hint">اسمع الكلمة وردّدها بصوتك قبل ما تطلع اللي بعدها. تقدر تضغط على أي كلمة أو على 🔊 جنبها عشان تسمعها لحالها. إذا ما طلع صوت في الآيباد أو الجوال، تأكد إن زر الصامت مطفي والصوت مرفوع.</p></div>
+<div id="L"></div>
+<div class="done" id="dn"></div>
+</div>
+<footer>إعداد: أ. لطفيه الطلحي · من كتاب Super Goal 2</footer>
+<script>
+const D=[["Illnesses — الأمراض", [["illness", "مرض", 3], ["symptoms", "أعراض", 4], ["headache", "صداع", 4], ["cold", "زكام", 2], ["sneezing", "عطاس", 4], ["watery eyes", "عيون دامعة", 3], ["cough", "كحة", 2], ["stomachache", "ألم في البطن", 5], ["vomiting", "استفراغ", 4], ["earache", "ألم في الأذن", 3], ["toothache", "ألم في الأسنان", 4], ["flu", "إنفلونزا", 1], ["fever", "حمى", 2], ["runny nose", "سيلان الأنف", 2], ["sore throat", "التهاب الحلق", 8], ["temperature", "درجة الحرارة", 5], ["medicine", "دواء", 4], ["aspirin", "أسبرين", 3]]], ["The body — أعضاء الجسم", [["eye", "عين", 1], ["head", "رأس", 2], ["nose", "أنف", 2], ["ear", "أذن", 1], ["mouth", "فم", 2], ["throat", "حلق", 3], ["teeth", "أسنان", 2], ["neck", "رقبة", 2], ["shoulder", "كتف", 4], ["stomach", "بطن، معدة", 3], ["back", "ظهر", 2], ["arm", "ذراع", 1], ["hand", "يد", 2], ["knee", "ركبة", 2], ["leg", "رجل", 1], ["foot", "قدم", 2]]], ["At the doctor — عند الطبيب", [["What's the matter?", "وش فيك؟", 14], ["I feel sick.", "أحس إني تعبان", 4], ["You should rest.", "لازم ترتاح", 7], ["stay in bed", "يبقى في السرير", 2], ["prescription", "وصفة طبية", 6], ["I just did.", "توّني سويتها", 4], ["Nothing much.", "ولا شيء كثير", 3], ["That's a shame!", "خسارة!", 11]]], ["Cold or flu — القراءة", [["virus", "فيروس", 2], ["infection", "عدوى", 4], ["transmit", "ينقل", 4], ["vaccine", "لقاح", 3], ["temporary relief", "راحة مؤقتة", 4], ["pneumonia", "التهاب رئوي", 4], ["epidemic", "وباء", 4], ["muscle aches", "آلام العضلات", 3]]]];
+const ad=n=>String(n).replace(/[0-9]/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+let st={};const KEY='sg2u8spell';
+try{st=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+var IOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+function pickEn(){try{if(IOS)return null;var vs=speechSynthesis.getVoices().filter(function(v){return v.localService});return vs.filter(function(v){return v.lang==='en-US'||v.lang==='en_US'})[0]||vs.filter(function(v){return /^en/.test(v.lang)})[0]||null}catch(e){return null}}
+function noSound(){var d=document.getElementById('nosnd');if(!d){d=document.createElement('div');d.id='nosnd';d.setAttribute('dir','rtl');d.style.cssText='position:fixed;left:8px;right:8px;bottom:8px;z-index:99;background:#fff8e6;border:2px solid #d69e2e;border-radius:12px;padding:10px 14px;font-size:15px;line-height:1.7;color:#4a3b10;box-shadow:0 4px 16px #0003;font-family:inherit';d.innerHTML='<b>ما طلع صوت؟</b><br>١) تأكد إن زر الصامت مطفي، وارفع الصوت.<br>٢) افتح الرابط في متصفح Safari نفسه، مو من داخل تطبيق ثاني مثل واتساب أو Claude.<br>٣) في الآيباد أو الجوال: الإعدادات ← تسهيلات الاستخدام ← المحتوى المنطوق ← الأصوات ← English، وتأكد إن فيه صوت محمّل.<br><button type="button" style="margin-top:6px;font:inherit;border:0;border-radius:8px;padding:3px 14px;background:#d69e2e;color:#fff">تمام</button>';d.querySelector('button').onclick=function(){d.style.display='none'};document.body.appendChild(d)}d.style.display='block'}
+function watchU(u){var ok=false;try{u.addEventListener('start',function(){ok=true;var d=document.getElementById('nosnd');if(d)d.style.display='none'})}catch(e){}setTimeout(function(){if(!ok)noSound()},2500)}
+let VO=null;function pickVoice(){VO=pickEn()}
+if('speechSynthesis' in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
+let CUR=null;function utter(t,cb){try{const u=CUR=new SpeechSynthesisUtterance(t);u.lang='en-US';if(VO)u.voice=VO;u.rate=+document.getElementById('rt').value;u.onend=()=>cb&&cb();u.onerror=()=>cb&&cb();watchU(u);try{speechSynthesis.resume()}catch(e){}speechSynthesis.speak(u);return true}catch(e){cb&&setTimeout(cb,800);return false}}
+function say(t){if(!('speechSynthesis' in window)){noSound();return}const busy=speechSynthesis.speaking||speechSynthesis.pending||PL;stopAll();if(busy){setTimeout(()=>utter(t),150)}else{utter(t)}}
+let PL=false,PI=0,ALL=[];
+function playAll(){if(!('speechSynthesis' in window)){noSound();return}speechSynthesis.cancel();ALL=[];D.forEach(([t,L])=>L.forEach(x=>ALL.push(x)));PL=true;PI=0;document.getElementById('ps').style.display='';document.getElementById('pl').style.display='none';step()}
+function step(){document.querySelectorAll('.it.on').forEach(e=>e.classList.remove('on'));if(!PL)return;if(PI>=ALL.length){stopAll();document.getElementById('nw').textContent='👏 Well done!';return}
+ const [w,a]=ALL[PI],n=PI+1,it=document.getElementById('it'+n);if(it){it.classList.add('on');it.scrollIntoView({block:'center',behavior:'smooth'})}
+ document.getElementById('nw').textContent=w;document.getElementById('na').textContent=a+'  ('+ad(n)+' / '+ad(ALL.length)+')';
+ const two=document.getElementById('rp').checked;
+ utter(w,()=>{if(!PL)return;setTimeout(()=>{if(!PL)return;if(two){utter(w,()=>{if(!PL)return;PI++;setTimeout(step,1600)})}else{PI++;setTimeout(step,1600)}},1400)})}
+function stopAll(){PL=false;try{speechSynthesis.cancel()}catch(e){}document.getElementById('ps').style.display='none';document.getElementById('pl').style.display='';document.querySelectorAll('.it.on').forEach(e=>e.classList.remove('on'))}
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+function build(){let h='',n=0;D.forEach(([t,L])=>{const [en,ar]=t.split(' — ');h+=`<h2><b>${ar}</b><span>${en}</span></h2>`;
+ L.forEach(([w,a,i])=>{n++;h+=`<div class="it" id="it${n}" data-n="${n}"><button class="sp" data-w="${esc(w).replace(/"/g,'&quot;')}" onclick="say(this.dataset.w)" aria-label="listen">🔊</button><div class="w"><span class="t" data-w="${esc(w).replace(/"/g,'&quot;')}" onclick="say(this.dataset.w)">${esc(w.slice(0,i))}</span><input maxlength="1" data-n="${n}" data-a="${esc(w[i].toLowerCase())}" autocomplete="off" autocapitalize="off" spellcheck="false"><span class="t" data-w="${esc(w).replace(/"/g,'&quot;')}" onclick="say(this.dataset.w)">${esc(w.slice(i+1))}</span></div><div class="ar">${a}</div><div class="msg"></div></div>`})});
+ document.getElementById('L').innerHTML=h;
+ document.querySelectorAll('.w input').forEach(x=>{const v=st[x.dataset.n];if(v){x.value=v;mark(x,false)}x.addEventListener('input',()=>{x.value=x.value.slice(-1);mark(x,true)})});score()}
+function mark(x,save){const it=x.closest('.it'),m=it.querySelector('.msg'),v=x.value.trim().toLowerCase();it.classList.remove('ok','no');m.textContent='';
+ if(!v){delete st[x.dataset.n]}else{st[x.dataset.n]=v;if(v===x.dataset.a){it.classList.add('ok');if(save){const w=ALLW[x.dataset.n];if(w)say(w)}}else{it.classList.add('no');m.textContent='Try again ✗'}}
+ if(save){localStorage.setItem(KEY,JSON.stringify(st));score();if(it.classList.contains('ok')){const nx=document.querySelector('.it:not(.ok) input');if(nx&&nx!==x)setTimeout(()=>nx.focus({preventScroll:false}),250)}}}
+function score(){const T=document.querySelectorAll('.it').length,ok=document.querySelectorAll('.it.ok').length;document.getElementById('sc').textContent=ad(ok)+' / '+ad(T);document.getElementById('pg').style.width=(ok*100/T)+'%';
+ const dn=document.getElementById('dn');if(ok===T){dn.style.display='block';dn.textContent='ممتاز! كملت كل الكلمات صح 🎉'}else dn.style.display='none'}
+function again(){st={};localStorage.removeItem(KEY);document.querySelectorAll('.it').forEach(e=>e.style.display='');build();scrollTo(0,0)}
+function wrongOnly(){document.querySelectorAll('.it').forEach(e=>e.style.display=e.classList.contains('ok')?'none':'')}
+const ALLW={};{let n=0;D.forEach(([t,L])=>L.forEach(x=>{n++;ALLW[n]=x[0]}))}
+build();
+</script></body></html>
