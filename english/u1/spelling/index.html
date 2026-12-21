@@ -20,7 +20,15 @@ h2 span{direction:ltr}
 .w input{width:30px;height:34px;font:inherit;text-align:center;border:2px solid #7a8da0;border-radius:7px;margin:0 2px;padding:0;text-transform:lowercase}
 .it.ok input{border-color:var(--ok);color:var(--ok)}.it.no input{border-color:var(--no);color:var(--no)}
 .ar{color:#445;font-size:15px;min-width:120px}
-.sp{background:#eaf4ff;font-size:16px;padding:3px 9px}
+.sp{background:#eaf4ff;font-size:20px;padding:4px 11px}
+.w .t{cursor:pointer}
+.it.on{border-color:#2b6cb0;background:#eef6ff;box-shadow:0 0 0 3px #2b6cb033}
+.lis{background:#fff;border-radius:12px;padding:10px 12px;margin:8px 0;border:2px solid #2b6cb0}
+.lis .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.lis button{font-size:16px}.lis .big{background:#2b6cb0;color:#fff;font-size:18px;padding:7px 16px}
+.now{direction:ltr;text-align:center;font-size:26px;font-weight:700;margin:8px 0 0;min-height:36px}.nowar{text-align:center;color:#445;min-height:26px}
+.hint{font-size:13px;color:#667;margin:4px 0 0}
+select{font:inherit;border-radius:8px;padding:3px 6px}
 .msg{font-size:14px;width:100%;direction:ltr;text-align:left;color:var(--no)}
 .done{background:#fff;border-radius:12px;padding:12px;text-align:center;margin:14px 0;font-size:18px;display:none}
 footer{text-align:center;font-size:13px;color:#667;padding:16px}
@@ -28,7 +36,12 @@ footer{text-align:center;font-size:13px;color:#667;padding:16px}
 <header><h1>إملاء كلمات الوحدة ١: أكمل الحرف الناقص</h1><p dir="ltr" style="text-align:right">Super Goal 2 · Unit 1: Are You Here on Vacation?</p><p><a href="../">← الرجوع لصفحة الوحدة ١</a></p></header>
 <div class="wrap">
 <div class="bar"><b id="sc">٠ / ٥٧</b><div class="prog"><i id="pg"></i></div><button class="pr" onclick="again()">أعد من جديد</button><button onclick="wrongOnly()">الأخطاء فقط</button></div>
-<p style="margin:4px 2px 0">اكتب الحرف الناقص، ويتصحح لك على طول. اضغط 🔊 عشان تسمع الكلمة، والمعنى بالعربي يساعدك.</p>
+<p style="margin:4px 2px 0">اكتب الحرف الناقص، ويتصحح لك على طول، وإذا صح تسمع الكلمة كاملة. اضغط 🔊 أو على الكلمة عشان تسمعها، والمعنى بالعربي يساعدك.</p>
+<div class="lis"><div class="row"><button class="big" id="pl" onclick="playAll()">🎧 استمع وردّد كل الكلمات</button><button id="ps" onclick="stopAll()" style="display:none">⏹ إيقاف</button>
+<label>السرعة <select id="rt"><option value=".65">بطيئة</option><option value=".85" selected>عادية</option></select></label>
+<label><input type="checkbox" id="rp" checked> كل كلمة مرتين</label></div>
+<div class="now" id="nw"></div><div class="nowar" id="na"></div>
+<p class="hint">اسمع الكلمة وردّدها بصوتك قبل ما تطلع اللي بعدها. تقدر تضغط على أي كلمة أو على 🔊 جنبها عشان تسمعها لحالها. إذا ما طلع صوت في الآيباد أو الجوال، تأكد إن زر الصامت مطفي والصوت مرفوع.</p></div>
 <div id="L"></div>
 <div class="done" id="dn"></div>
 </div>
@@ -38,18 +51,30 @@ const D=[["Greetings and farewells — التحية والوداع", [["How are 
 const ad=n=>String(n).replace(/[0-9]/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 let st={};const KEY='sg2u1spell';
 try{st=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
-function say(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.85;speechSynthesis.speak(u)}catch(e){}}
+let VO=null;function pickVoice(){try{const v=speechSynthesis.getVoices();VO=v.find(x=>/en[-_]US/i.test(x.lang)&&/Samantha|Google US|Aria|Jenny|Alex/i.test(x.name))||v.find(x=>/en[-_]US/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang))||null}catch(e){}}
+if('speechSynthesis' in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
+function utter(t,cb){try{const u=new SpeechSynthesisUtterance(t);u.lang='en-US';if(VO)u.voice=VO;u.rate=+document.getElementById('rt').value;u.onend=()=>cb&&cb();u.onerror=()=>cb&&cb();speechSynthesis.speak(u);return true}catch(e){cb&&setTimeout(cb,800);return false}}
+function say(t){if(!('speechSynthesis' in window)){alert('المتصفح هذا ما يدعم النطق، جرّب Safari أو Chrome');return}stopAll();speechSynthesis.cancel();utter(t)}
+let PL=false,PI=0,ALL=[];
+function playAll(){if(!('speechSynthesis' in window)){alert('المتصفح هذا ما يدعم النطق، جرّب Safari أو Chrome');return}speechSynthesis.cancel();ALL=[];D.forEach(([t,L])=>L.forEach(x=>ALL.push(x)));PL=true;PI=0;document.getElementById('ps').style.display='';document.getElementById('pl').style.display='none';step()}
+function step(){document.querySelectorAll('.it.on').forEach(e=>e.classList.remove('on'));if(!PL)return;if(PI>=ALL.length){stopAll();document.getElementById('nw').textContent='👏 Well done!';return}
+ const [w,a]=ALL[PI],n=PI+1,it=document.getElementById('it'+n);if(it){it.classList.add('on');it.scrollIntoView({block:'center',behavior:'smooth'})}
+ document.getElementById('nw').textContent=w;document.getElementById('na').textContent=a+'  ('+ad(n)+' / '+ad(ALL.length)+')';
+ const two=document.getElementById('rp').checked;
+ utter(w,()=>{if(!PL)return;setTimeout(()=>{if(!PL)return;if(two){utter(w,()=>{if(!PL)return;PI++;setTimeout(step,1600)})}else{PI++;setTimeout(step,1600)}},1400)})}
+function stopAll(){PL=false;try{speechSynthesis.cancel()}catch(e){}document.getElementById('ps').style.display='none';document.getElementById('pl').style.display='';document.querySelectorAll('.it.on').forEach(e=>e.classList.remove('on'))}
 function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
 function build(){let h='',n=0;D.forEach(([t,L])=>{const [en,ar]=t.split(' — ');h+=`<h2><b>${ar}</b><span>${en}</span></h2>`;
- L.forEach(([w,a,i])=>{n++;h+=`<div class="it" id="it${n}" data-n="${n}"><button class="sp" onclick="say(${esc(JSON.stringify(w))})" aria-label="listen">🔊</button><div class="w">${esc(w.slice(0,i))}<input maxlength="1" data-n="${n}" data-a="${esc(w[i].toLowerCase())}" autocomplete="off" autocapitalize="off" spellcheck="false">${esc(w.slice(i+1))}</div><div class="ar">${a}</div><div class="msg"></div></div>`})});
+ L.forEach(([w,a,i])=>{n++;h+=`<div class="it" id="it${n}" data-n="${n}"><button class="sp" onclick="say(${esc(JSON.stringify(w))})" aria-label="listen">🔊</button><div class="w"><span class="t" onclick="say(${esc(JSON.stringify(w))})">${esc(w.slice(0,i))}</span><input maxlength="1" data-n="${n}" data-a="${esc(w[i].toLowerCase())}" autocomplete="off" autocapitalize="off" spellcheck="false"><span class="t" onclick="say(${esc(JSON.stringify(w))})">${esc(w.slice(i+1))}</span></div><div class="ar">${a}</div><div class="msg"></div></div>`})});
  document.getElementById('L').innerHTML=h;
  document.querySelectorAll('.w input').forEach(x=>{const v=st[x.dataset.n];if(v){x.value=v;mark(x,false)}x.addEventListener('input',()=>{x.value=x.value.slice(-1);mark(x,true)})});score()}
 function mark(x,save){const it=x.closest('.it'),m=it.querySelector('.msg'),v=x.value.trim().toLowerCase();it.classList.remove('ok','no');m.textContent='';
- if(!v){delete st[x.dataset.n]}else{st[x.dataset.n]=v;if(v===x.dataset.a){it.classList.add('ok');if(save){const w=it.querySelector('.w').textContent.replace(/\s+/g,' ');}}else{it.classList.add('no');m.textContent='Try again ✗'}}
+ if(!v){delete st[x.dataset.n]}else{st[x.dataset.n]=v;if(v===x.dataset.a){it.classList.add('ok');if(save){const w=ALLW[x.dataset.n];if(w)say(w)}}else{it.classList.add('no');m.textContent='Try again ✗'}}
  if(save){localStorage.setItem(KEY,JSON.stringify(st));score();if(it.classList.contains('ok')){const nx=document.querySelector('.it:not(.ok) input');if(nx&&nx!==x)setTimeout(()=>nx.focus({preventScroll:false}),250)}}}
 function score(){const T=document.querySelectorAll('.it').length,ok=document.querySelectorAll('.it.ok').length;document.getElementById('sc').textContent=ad(ok)+' / '+ad(T);document.getElementById('pg').style.width=(ok*100/T)+'%';
  const dn=document.getElementById('dn');if(ok===T){dn.style.display='block';dn.textContent='ممتاز! كملت كل الكلمات صح 🎉'}else dn.style.display='none'}
 function again(){st={};localStorage.removeItem(KEY);document.querySelectorAll('.it').forEach(e=>e.style.display='');build();scrollTo(0,0)}
 function wrongOnly(){document.querySelectorAll('.it').forEach(e=>e.style.display=e.classList.contains('ok')?'none':'')}
+const ALLW={};{let n=0;D.forEach(([t,L])=>L.forEach(x=>{n++;ALLW[n]=x[0]}))}
 build();
 </script></body></html>
