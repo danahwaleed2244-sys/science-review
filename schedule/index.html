@@ -57,6 +57,7 @@ footer{text-align:center;color:var(--mut);font-size:.82rem;padding:0 0 24px}
 {
 const ar=s=>String(s).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
 const D=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+const ST=(L,isM)=>{const S=['١:٠٠–٢:٠٠','٤:٣٠–٥:٣٠','٥:٣٠–٦:٣٠'],mi=L.findIndex(isM),o=[];let r=(mi>=0||L.length>2)?(mi>=0?1:0):1;L.forEach((s,k)=>{o[k]=k===mi?S[0]:S[r++]});return o};
 const WD=['٤:٠٠–٥:٠٠','٥:١٥–٦:٠٠','٦:١٥–٧:٠٠'],WE=['١٠:٠٠–١١:٠٠','١١:١٥–١٢:٠٠','٤:٠٠–٥:٠٠'],QT='٨:٣٠–٩:٠٠';
 const L={s1:['علوم ف١','../chapters/ch1/'],s2:['علوم ف٢','../chapters/ch2/'],s3:['علوم ف٣','../chapters/ch3/'],s4:['علوم ف٤','../chapters/ch4/'],s5:['علوم ف٥','../chapters/ch5/'],s6:['علوم ف٦','../chapters/ch6/'],
 a1:['لغتي و١','../lughati/u1/'],a2:['لغتي و٢','../lughati/u2/'],a3:['لغتي و٣','../lughati/u3/'],
@@ -85,7 +86,7 @@ const now=new Date();now.setHours(0,0,0,0);
 let ti=Math.round((now-start)/864e5);const inR=ti>=0&&ti<P.length;
 let view='today';
 function dayH(i){const d=new Date(start);d.setDate(start.getDate()+i);const w=d.getDay(),we=w===5||w===6,T=we?WE:WD;
- const ss=P[i].map((s,k)=>({id:i+'-'+k,c:s[0],n:s[1],x:s[2],l:s[3],t:T[k]}));ss.push({id:i+'-q',c:'q',n:'اختبار قصير مع أمك',x:Q[i],l:[],t:QT});
+ const TT=ST(P[i],s=>s[0]==='m'||/رياضيات/.test(s[1]));const ss=P[i].map((s,k)=>({id:i+'-'+k,c:s[0],n:s[1],x:s[2],l:s[3],t:TT[k]}));ss.sort((x,y)=>TT.indexOf(x.t)-TT.indexOf(y.t));const O=['١:٠٠–٢:٠٠','٤:٣٠–٥:٣٠','٥:٣٠–٦:٣٠'];ss.sort((x,y)=>O.indexOf(x.t)-O.indexOf(y.t));ss.push({id:i+'-q',c:'q',n:'اختبار قصير مع أمك',x:Q[i],l:[],t:QT});
  return`<section class="day${i===ti?' today':''}"><h2>${D[w]} ${ar(d.getDate())} ${MON[d.getMonth()]}${i===ti?'<span class="tag">اليوم</span>':''}${i>=12?'<span class="tag lt">يوم خفيف</span>':we?'<span class="tag we">إجازة</span>':''}</h2>`+
  ss.map(s=>`<div class="slot ${s.c}${done[s.id]?' done':''}" data-id="${s.id}"><button class="ck" aria-label="تم">${done[s.id]?'✓':''}</button><div class="bd"><span class="sub">${s.n}</span><span class="tm">${s.t}</span><p class="x">${s.x}</p>${s.l.length?'<div class="lk">'+s.l.map(k=>`<a href="${L[k][1]}">${L[k][0]}</a>`).join('')+'</div>':''}</div></div>`).join('')+'</section>'}
 function draw(){const el=document.getElementById('days');
