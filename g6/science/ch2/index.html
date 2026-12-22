@@ -141,8 +141,10 @@ table.t th{background:var(--soft2)}
 <svg viewBox="0 0 420 250" id="mitS" aria-label="رسم متحرك للانقسام المتساوي">
 <defs><radialGradient id="mitCy" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#fff7e6"/><stop offset="1" stop-color="#ffd9a8"/></radialGradient></defs>
 <rect id="mitWall" x="40" y="22" width="340" height="206" rx="18" fill="none" stroke="#3f8f4a" stroke-width="6" opacity="0"/>
-<ellipse id="mitC1" cx="210" cy="125" rx="120" ry="92" fill="url(#mitCy)" stroke="#e07a1f" stroke-width="4"/>
-<ellipse id="mitC2" cx="210" cy="125" rx="120" ry="92" fill="url(#mitCy)" stroke="#e07a1f" stroke-width="4"/>
+<ellipse id="mitO1" class="mitO" cx="210" cy="125" rx="120" ry="92" fill="#e07a1f"/>
+<ellipse id="mitO2" class="mitO" cx="210" cy="125" rx="120" ry="92" fill="#e07a1f"/>
+<ellipse id="mitC1" cx="210" cy="125" rx="116" ry="88" fill="url(#mitCy)"/>
+<ellipse id="mitC2" cx="210" cy="125" rx="116" ry="88" fill="url(#mitCy)"/>
 <line id="mitPlate" x1="210" y1="125" x2="210" y2="125" stroke="#3f8f4a" stroke-width="6" stroke-linecap="round" opacity="0"/>
 <circle id="mitN0" cx="210" cy="125" r="52" fill="#d9c3f5" stroke="#7a4bb0" stroke-width="3"/>
 <circle id="mitN1" cx="120" cy="125" r="34" fill="#d9c3f5" stroke="#7a4bb0" stroke-width="3" opacity="0"/>
@@ -310,7 +312,7 @@ var NS='http://www.w3.org/2000/svg',G=document.getElementById('mitCh'),COL=['#d7
 var R=[];for(var i=0;i<4;i++){var a=document.createElementNS(NS,'line'),b=document.createElementNS(NS,'line'),c=document.createElementNS(NS,'circle');
  [a,b].forEach(function(l){l.setAttribute('stroke',COL[i]);l.setAttribute('stroke-width','7');l.setAttribute('stroke-linecap','round');G.appendChild(l)});
  c.setAttribute('r','4');c.setAttribute('fill','#333');G.appendChild(c);R.push([a,b,c])}
-var SC=[[185,105],[232,110],[195,150],[230,148]],LEN=[16,12,14,10];
+var SC=[[185,105],[232,110],[195,150],[230,148]],LEN=[11,9,10,8];
 function P(s){var o={};
  o.c1x=210;o.c2x=210;o.crx=120;o.cry=92;o.n0=1;o.n12=0;o.arr=0;o.plate=0;o.bold=.35;o.dup=0;o.sep=0;o.line=0;o.grp=0;o.rot=1;
  if(s>=1){o.dup=1;o.bold=.55}
@@ -324,7 +326,9 @@ function draw(o){
  var c1=document.getElementById('mitC1'),c2=document.getElementById('mitC2');
  var pl=kind==='p';
  var gx1=pl&&o.plate>0?Math.max(o.c1x,124):o.c1x,gx2=pl&&o.plate>0?Math.min(o.c2x,296):o.c2x;
- c1.setAttribute('cx',gx1);c2.setAttribute('cx',gx2);[c1,c2].forEach(function(c){c.setAttribute('rx',pl&&o.plate>0?Math.max(o.crx,86):o.crx);c.setAttribute('ry',o.cry)});
+ var rx=pl&&o.plate>0?Math.max(o.crx,86):o.crx;var o1=document.getElementById('mitO1'),o2=document.getElementById('mitO2');
+ c1.setAttribute('cx',gx1);c2.setAttribute('cx',gx2);o1.setAttribute('cx',gx1);o2.setAttribute('cx',gx2);
+ [c1,c2].forEach(function(c){c.setAttribute('rx',rx-4);c.setAttribute('ry',o.cry-4)});[o1,o2].forEach(function(c){c.setAttribute('rx',rx);c.setAttribute('ry',o.cry)});
  document.getElementById('mitN0').setAttribute('opacity',o.n0);
  document.getElementById('mitN0').setAttribute('stroke-dasharray',o.n0<.9?'6 6':'0');
  ['mitN1','mitN2'].forEach(function(id){document.getElementById(id).setAttribute('opacity',o.n12)});
@@ -332,10 +336,10 @@ function draw(o){
  var p=document.getElementById('mitPlate');p.setAttribute('opacity',pl?o.plate:0);p.setAttribute('y1',125-88*o.plate);p.setAttribute('y2',125+88*o.plate);
  document.getElementById('mitWall').setAttribute('opacity',pl?1:0);
  for(var i=0;i<4;i++){
-  var sx=SC[i][0],sy=SC[i][1],lx=210,ly=62+i*42,cx=sx+(lx-sx)*o.line,cy=sy+(ly-sy)*o.line;
+  var sx=SC[i][0],sy=SC[i][1],lx=210,ly=58+i*44,cx=sx+(lx-sx)*o.line,cy=sy+(ly-sy)*o.line;
   var L=LEN[i]*(0.7+0.3*o.bold);
   var ax=cx-4*o.dup,ay=cy,bx=cx+4*o.dup,by=cy;
-  var a4x=135,b4x=285,y4=80+i*30,a5x=118,b5x=302,y5=98+i*18;
+  var a4x=135,b4x=285,y4=70+i*36,a5x=118,b5x=302,y5=92+i*22;
   ax=ax+(a4x-ax)*o.sep;bx=bx+(b4x-bx)*o.sep;ay=ay+(y4-ay)*o.sep;by=ay;
   ax=ax+(a5x-ax)*o.grp;bx=bx+(b5x-bx)*o.grp;ay=ay+(y5-ay)*o.grp;by=ay;
   var ang=o.rot*(i*0.9);var dx=Math.sin(ang)*L,dy=Math.cos(ang)*L;
