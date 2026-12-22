@@ -1,0 +1,159 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>إنجليزي سادس · الوحدة ٤ · Top Goal 3</title>
+<style>
+:root{--a:#1d4ed8;--b:#60a5fa;--g:#16a34a;--r:#dc2626;--bg:#f8fafc;--ink:#1e293b}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,'Segoe UI',Tahoma,sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;font-size:17px}
+header{background:linear-gradient(135deg,var(--a),var(--b));color:#fff;padding:18px 16px 14px;text-align:center}
+header h1{margin:0;font-size:1.45rem}header .en{direction:ltr;font-size:1.05rem;margin:2px 0 0}header a{color:#fff;font-size:.92rem}
+nav{position:sticky;top:0;z-index:5;display:flex;gap:6px;justify-content:center;flex-wrap:wrap;padding:8px;background:#fff;box-shadow:0 2px 6px #0001}
+nav a{text-decoration:none;font-weight:700;padding:6px 13px;border-radius:999px;background:color-mix(in srgb,var(--a) 12%,#fff);color:var(--a)}
+main{max-width:900px;margin:auto;padding:10px 14px 70px}
+section{scroll-margin-top:56px;margin:18px 0 28px}
+h2{margin:0 0 8px;padding:8px 14px;border-radius:12px;background:var(--a);color:#fff;font-size:1.2rem}
+h3{color:var(--a);margin:16px 0 6px;font-size:1.08rem}
+.hint{color:#64748b;font-size:.93rem;margin:2px 0 10px}
+.e{direction:ltr;unicode-bidi:isolate;display:inline-block}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.card{position:relative;height:136px;perspective:700px;cursor:pointer}
+.in{position:absolute;inset:0;transition:transform .45s;transform-style:preserve-3d}.card.f .in{transform:rotateY(180deg)}
+.fa,.ba{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8px;box-shadow:0 2px 8px #0002}
+.fa{background:#fff;border:2px solid color-mix(in srgb,var(--a) 30%,#fff)}.fa .em{font-size:2.6rem;line-height:1.1}.fa .w{direction:ltr;font-weight:800;font-size:1.08rem;margin-top:4px}
+.ba{background:#ecfdf5;border:2px solid #86efac;transform:rotateY(180deg)}.ba .em{font-size:1.6rem}.ba .m{font-weight:700;color:#14532d}
+.sp{border:0;background:color-mix(in srgb,var(--a) 14%,#fff);border-radius:50%;width:32px;height:32px;font-size:15px;cursor:pointer;flex:none}
+.card .sp{position:absolute;top:5px;left:6px;z-index:2}
+.box{background:#fff;border-radius:14px;padding:12px 14px;margin:10px 0;box-shadow:0 1px 5px #0001}
+.ex{display:flex;align-items:center;gap:8px;margin:6px 0;direction:ltr;justify-content:flex-end}
+.ex span{direction:ltr;text-align:left;flex:1;font-weight:600}
+.q{background:#fff;border-radius:14px;padding:10px 14px;margin:8px 0;border:2px solid transparent;box-shadow:0 1px 5px #0001}
+.q.ok{border-color:var(--g);background:#f0fdf4}.q.no{border-color:var(--r);background:#fef2f2}
+.qt{direction:ltr;text-align:left;font-weight:700;margin-bottom:6px}.qt .n{color:#64748b;font-weight:400}
+.ops{display:grid;grid-template-columns:1fr 1fr;gap:7px;direction:ltr}
+.ops button{border:2px solid #cbd5e1;background:#f8fafc;border-radius:10px;padding:8px;font:inherit;cursor:pointer;text-align:left}
+.ops button.ok{background:#dcfce7;border-color:var(--g)}.ops button.no{background:#fee2e2;border-color:var(--r)}
+.ops button:disabled{cursor:default;color:inherit}
+.why{font-size:.95rem;margin-top:6px}.why.ok{color:#166534}.why.no{color:#991b1b}
+.quiz{background:#fff;border:2px solid color-mix(in srgb,var(--a) 30%,#fff);border-radius:16px;padding:16px;max-width:560px;margin:auto;text-align:center}
+.qe{font-size:3rem;line-height:1.2}.qw{direction:ltr;font-size:1.5rem;font-weight:800;margin:2px 0}
+.quiz .ops{direction:rtl}.quiz .ops button{text-align:center}
+.sc{font-weight:800;color:var(--a);margin-top:8px}
+.btn{border:0;border-radius:12px;padding:9px 18px;background:var(--a);color:#fff;font:inherit;font-weight:700;cursor:pointer;margin:6px 4px}
+.btn.l{background:#e2e8f0;color:var(--ink)}
+.spl{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#fff;border-radius:12px;padding:8px 12px;margin:6px 0;border:2px solid transparent}
+.spl.ok{border-color:var(--g);background:#f0fdf4}.spl.no{border-color:var(--r);background:#fef2f2}
+.spl .w{direction:ltr;font-family:ui-monospace,Consolas,monospace;font-size:1.3rem;font-weight:700;letter-spacing:2px;flex:1;min-width:190px;text-align:left}
+.spl input{width:30px;height:34px;font:inherit;text-align:center;border:2px solid #64748b;border-radius:7px;padding:0;text-transform:lowercase}
+.spl .m{color:#475569;font-size:.95rem;min-width:110px}
+.lis{background:#fff;border:2px solid var(--a);border-radius:12px;padding:10px 12px;margin:8px 0;text-align:center}
+.now{direction:ltr;font-size:1.6rem;font-weight:800;min-height:36px}.nowar{color:#475569;min-height:24px}
+select{font:inherit;border-radius:8px;padding:6px;border:2px solid #cbd5e1;direction:ltr}
+.bank{display:flex;flex-wrap:wrap;gap:8px;direction:ltr;justify-content:center;margin:6px 0}.bank span{background:#fef9c3;border:1px solid #facc15;border-radius:8px;padding:2px 10px;font-weight:700}
+.tiles{display:flex;flex-wrap:wrap;gap:6px;direction:ltr;margin:6px 0}.tiles button{border:2px solid #cbd5e1;background:#f8fafc;border-radius:9px;padding:5px 10px;font:inherit;cursor:pointer}
+.tiles button.u{visibility:hidden}
+.built{direction:ltr;min-height:40px;border:2px dashed #94a3b8;border-radius:10px;padding:6px 10px;text-align:left;font-weight:700}
+.res{background:#fff;border-radius:14px;padding:14px;text-align:center;font-size:1.15rem;margin:12px 0;border:2px solid var(--a)}
+.vid a{display:block;text-decoration:none;background:#fff;border-radius:12px;padding:10px 14px;margin:6px 0;color:inherit;border:1px solid #e2e8f0;font-weight:600}
+.prog{color:#64748b;font-size:.95rem;text-align:center;margin:4px 0}
+#reset{position:fixed;bottom:14px;left:14px;z-index:30;border:0;border-radius:999px;padding:10px 16px;background:#ea580c;color:#fff;font:inherit;font-weight:700;box-shadow:0 4px 14px #0004;cursor:pointer}
+#sndhint{position:fixed;left:50%;bottom:66px;transform:translateX(-50%);max-width:92%;background:#1f2937;color:#fff;padding:10px 14px;border-radius:12px;font-size:15px;text-align:center;z-index:50}#sndhint[hidden]{display:none}
+footer{text-align:center;color:#64748b;font-size:.88rem;padding:18px}
+</style></head><body>
+<header><h1>إنجليزي سادس · الوحدة ٤: المهن</h1><div class="en">Top Goal 3 · Unit 4: Professions</div><a href="../../">← صفحتي الرئيسية</a> · <a href="../">كل الوحدات</a></header>
+<nav><a href="#words">الكلمات</a><a href="#grammar">القواعد</a><a href="#spell">الإملاء</a><a href="#test">اختبار الوحدة</a></nav>
+<main>
+<section id="words"><h2>الكلمات <span class="e" style="font-weight:400;font-size:.95rem">Words</span></h2>
+<div class="hint">اضغطي على البطاقة لتظهر الترجمة، واضغطي 🔊 لتسمعي نطق الكلمة وردّديها.</div>
+<div class="grid" id="grid"></div>
+<h3>اختبري نفسك: اختاري معنى الكلمة</h3><div class="quiz" id="quiz"></div></section>
+<section id="grammar"><h2>القواعد <span class="e" style="font-weight:400;font-size:.95rem">Grammar</span></h2><div id="gram"></div>
+<div id="vids"></div>
+<h3>أسئلة سريعة على القواعد</h3><div class="prog" id="gqp"></div><div id="gqs"></div></section>
+<section id="spell"><h2>الإملاء <span class="e" style="font-weight:400;font-size:.95rem">Spelling</span></h2>
+<div class="lis"><button class="btn" id="pl">🎧 استمعي وردّدي كل الكلمات</button><button class="btn l" id="ps" hidden>⏹ إيقاف</button><div class="now" id="nw"></div><div class="nowar" id="na"></div></div>
+<div class="hint">اكتبي الحرف الناقص، ويتصحح على طول. إذا صح تسمعين الكلمة كاملة.</div>
+<div class="prog" id="spp"></div><div id="spl"></div></section>
+<section id="test"><h2>اختبار الوحدة <span class="e" style="font-weight:400;font-size:.95rem">Unit Test</span></h2>
+<div class="hint">حلّي بدون ما تشوفين البطاقات. بعد كل إجابة يظهر لك التصحيح.</div>
+<div class="prog" id="tp"></div>
+<h3>أولًا: اختاري الإجابة الصحيحة</h3><div id="tmc"></div>
+<h3>ثانيًا: اختاري الكلمة المناسبة لكل جملة</h3><div class="bank" id="tbk"></div><div id="tbox"></div>
+<h3>ثالثًا: رتّبي الكلمات لتكوّني جملة صحيحة</h3><div class="hint">اضغطي الكلمات بالترتيب، و«امسحي» إذا تبين تعيدين.</div><div id="tord"></div>
+<div class="res" id="tres"></div></section>
+</main>
+<button id="reset">↺ ابدأ من جديد</button>
+<div id="sndhint" hidden role="status"></div>
+<footer>من كتاب <span class="e">Top Goal 3</span> · الصف السادس · صفحات الكتاب ٤٦–٥٧<br>© جميع الحقوق محفوظة — إعداد أ. لطفيه الطلحي · متوسطة السيل الصغير</footer>
+<script>
+const P={"k": "4", "name": "الوحدة ٤", "t": "Unit 4: Professions", "ar": "المهن", "pg": "٤٦–٥٧", "w": [["AI specialist", "متخصص ذكاء اصطناعي", "👩‍💻", 7], ["artificial intelligence", "الذكاء الاصطناعي", "🤖", 12], ["astronaut", "رائد فضاء", "👩‍🚀", 4], ["cybersecurity analyst", "محلل أمن سيبراني", "🔐", 10], ["design", "يصمم، تصميم", "✏️", 3], ["Earth", "الأرض", "🌍", 2], ["planet", "كوكب", "🪐", 3], ["robotics engineer", "مهندس روبوتات", "🦾", 9], ["rocket", "صاروخ", "🚀", 3], ["satellite", "قمر صناعي", "🛰️", 4], ["space", "الفضاء", "🌌", 2], ["video message", "رسالة فيديو", "📹", 7], ["ambulance", "سيارة إسعاف", "🚑", 4], ["business", "عمل تجاري، شركة", "🏢", 4], ["fire", "حريق، نار", "🔥", 2], ["firefighter", "رجل إطفاء", "🧑‍🚒", 5], ["fire station", "مركز الإطفاء", "🚒", 6], ["fire truck", "سيارة إطفاء", "🚒", 5], ["missing", "مفقود", "❓", 3], ["police officer", "شرطي", "👮", 7], ["police station", "مركز الشرطة", "🚓", 7], ["worried", "قلق", "😟", 3]], "g": [["الماضي البسيط والماضي المستمر (Simple Past and Past Progressive)", "الماضي البسيط لحدث قصير انتهى (watched / didn’t watch). الماضي المستمر لحدث طويل كان مستمرًا: was / were + ing. نستخدم when قبل الحدث القصير، و while قبل الحدث الطويل.", ["They were traveling when we recorded a video message.", "We sent our message while they were designing the new city."]], ["جمل who و which و that (Restrictive Relative Clauses)", "نوضح أي شخص أو أي شيء نقصد. who أو that للأشخاص، و which أو that للأشياء، وبدون فواصل.", ["The firefighter who was in the tree didn’t find the rabbit.", "The fire truck which was parked outside didn’t move."]]], "gq": [["She ___ dinner when I arrived.", ["cooks", "was cooking", "is cooking", "cooked"], 1, "حدث طويل كان مستمرًا: was + ing، وقطعه حدث قصير بعد when."], ["While they ___ football, it started to rain.", ["were playing", "played", "play", "are playing"], 0, "بعد while نضع الحدث الطويل: were + ing."], ["I ___ my phone while I was running.", ["was dropping", "dropped", "drop", "am dropping"], 1, "الحدث القصير المنتهي بالماضي البسيط."], ["The astronaut ___ went to space was from Saudi Arabia.", ["which", "where", "who", "when"], 2, "للشخص نستخدم who أو that."], ["The rocket ___ we saw was very big.", ["who", "which", "where", "when"], 1, "للشيء نستخدم which أو that."], ["That is the police officer ___ found the missing rabbit.", ["that", "which", "where", "when"], 0, "that تصلح للأشخاص والأشياء."]], "mc": [["An ___ travels to space in a rocket.", ["firefighter", "astronaut", "police officer", "journalist"], 1], ["A ___ puts out fires.", ["robotics engineer", "AI specialist", "firefighter", "astronaut"], 2], ["An ___ takes sick people to the hospital.", ["ambulance", "fire truck", "rocket", "satellite"], 0], ["Mars is a ___.", ["station", "business", "design", "planet"], 3], ["They were traveling ___ we recorded a video message.", ["when", "who", "which", "where"], 0], ["We sent our message ___ they were designing the new city.", ["who", "while", "which", "where"], 1], ["I ___ watching TV when the phone rang.", ["were", "am", "was", "did"], 2], ["The firefighter ___ was in the tree didn’t find the rabbit.", ["which", "where", "when", "who"], 3], ["The fire truck ___ was parked outside didn’t move.", ["which", "who", "where", "when"], 0]], "box": [["missing", "satellite", "fire station", "video message"], [["The rabbit was ___. Nobody could find it.", "missing"], ["Firefighters work at the ___.", "fire station"], ["We recorded a ___ for the astronauts.", "video message"], ["A ___ sends messages from space to Earth.", "satellite"]]], "order": [["that / The rabbit / was missing / was under a car", "The rabbit that was missing was under a car."], ["watching TV / I / when / was / you called", "I was watching TV when you called."]], "vid": [["https://www.youtube.com/watch?v=mlCqXozZHRI", "الدرس الثاني: الماضي البسيط والماضي المستمر (٤٧ دقيقة)"], ["https://www.youtube.com/watch?v=VAsWrzCSz-w", "الدرس السادس: who و which و that (٢٠ دقيقة)"]]};const KEY='g6en-u4';
+const AD=s=>String(s).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+let ST={};try{ST=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){ST={}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(ST))}catch(e){}};
+/* sound */
+var IOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const HAS_TTS=('speechSynthesis' in window)&&('SpeechSynthesisUtterance' in window);let VO=null;
+function pickEn(){try{var vs=speechSynthesis.getVoices()||[];var en=vs.filter(v=>/^en[-_]?US/i.test(v.lang));if(IOS)return en.filter(v=>/Samantha/i.test(v.name))[0]||null;return en.filter(v=>/Google US English|Samantha|Microsoft (Aria|Jenny|Zira)/i.test(v.name))[0]||en[0]||null}catch(e){return null}}
+if(HAS_TTS){VO=pickEn();try{speechSynthesis.onvoiceschanged=()=>{VO=pickEn()}}catch(e){}}
+let UN=false;function unlock(){if(UN)return;UN=true;try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}}
+document.addEventListener('pointerdown',unlock,{capture:true,passive:true});
+let hT;function hint(m){const h=$('sndhint');h.textContent=m;h.hidden=false;clearTimeout(hT);hT=setTimeout(()=>{h.hidden=true},6000)}
+const AUD=new Set(["a-nest-is-where-eagles-lay-their-eggs", "add-a-few-strawberries", "add-a-little-salt-and-pepper", "agree", "ai-specialist", "ambulance", "are-dinosaur-bones-found-on-the-moon", "are-those-the-trees-where-the-monkeys-play", "artificial-intelligence", "astronaut", "at-the-moment", "bandage", "beetle", "beetles-eat-insects-insects-are-eaten-by-beetles", "bored", "bread", "break", "broken", "burn", "business", "butterfly", "camel", "cereal", "chess", "classical", "collect", "concert", "cookie", "creature", "cut", "cybersecurity-analyst", "delicious", "desert", "design", "dinosaur", "drum", "eagle", "earth", "egg", "elbow", "experiment", "extinct", "fall-over", "festival", "finger", "fire", "fire-station", "fire-truck", "firefighter", "fork", "fur", "furry", "gate", "glass", "go-away", "hand", "heavy", "helmet", "how-long-have-you-played-the-drums", "i-have-visited-the-pyramids-every-summer", "i-just-returned-from-a-trip-this-morning", "i-ve-taken-lessons-for-six-years", "i-will-help-you", "if-you-don-t-rest-you-won-t-get-well", "if-you-go-to-the-hospital-they-will-give-you-an-x-ray", "if-you-want", "in-a-minute", "insect", "instrument", "invitation", "it-is-going-to-rain", "jam", "jazz", "join-a-club", "journalist", "journey", "knee", "knife", "last-name", "look-after", "look-like", "magazine", "medicine", "member", "midday", "midnight", "milk", "missing", "my-brother-is-taller-than-me", "nest", "no-problem", "octopus", "olive", "online", "oud", "pepper", "pharmacy", "pizza", "planet", "poetry", "police-officer", "police-station", "pond", "prize", "program", "puzzle", "pyramid", "quiet", "restaurant", "robotics-engineer", "rocket", "salt", "satellite", "scratch", "she-has-never-visited-the-pyramids", "she-s-been-interested-since-she-was-a-baby", "soap", "sofia-usually-rides-her-bike-to-school", "sore", "space", "spoon", "stamp", "storyboard", "strawberry", "swan", "taxi", "the-burj-khalifa-is-the-tallest-building", "the-desert-is-where-camels-live", "the-fire-truck-which-was-parked-outside-didn-t-move", "the-firefighter-who-was-in-the-tree-didn-t-find-the-rabbit", "they-were-traveling-when-we-recorded-a-video-message", "this-week-she-is-taking-the-bus", "tie", "toe", "tortoise", "touch", "traditional", "tune", "video-message", "violin", "we-feel-better-if-we-rest-well", "we-might-go-to-the-park", "we-sent-our-message-while-they-were-designing-the-new-city", "what-time-did-you-wake-up-today", "what-were-you-doing-at-6-p-m-yesterday", "wild", "wild-animals-aren-t-seen-in-houses", "wing", "worried", "x-ray"]);const AU=new Audio();AU.preload='auto';try{AU.playsInline=true;AU.setAttribute('playsinline','')}catch(e){}
+function slugW(t){return String(t).toLowerCase().replace(/[’']/g,'-').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'')}
+function say(t,cb){unlock();const s=slugW(t);if(!AUD.has(s)){tts(t,cb);return}
+ let done=false;const fin=()=>{if(done)return;done=true;cb&&cb()};
+ AU.onended=fin;AU.onerror=()=>{if(done)return;done=true;tts(t,cb)};AU.src='../audio/'+s+'.mp3';
+ const p=AU.play();if(p&&p.catch)p.catch(()=>{if(done)return;done=true;tts(t,cb)})}
+function tts(t,cb){if(!HAS_TTS){hint('المتصفح هذا ما يدعم النطق. جرّبي Safari أو Chrome.');cb&&cb();return}
+ try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';if(VO)u.voice=VO;u.rate=.85;u.onend=()=>cb&&cb();speechSynthesis.speak(u)}catch(e){cb&&cb()}}
+const spk=t=>'<button class="sp" data-say="'+esc(t)+'" aria-label="استمعي">🔊</button>';
+document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b){e.stopPropagation();say(b.dataset.say)}},true);
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+/* words */
+$('grid').innerHTML=P.w.map((w,i)=>'<div class="card" data-i="'+i+'"><div class="in"><div class="fa">'+spk(w[0])+'<div class="em">'+w[2]+'</div><div class="w">'+esc(w[0])+'</div></div><div class="ba"><div class="em">'+w[2]+'</div><div class="m">'+esc(w[1])+'</div></div></div></div>').join('');
+$('grid').addEventListener('click',e=>{const c=e.target.closest('.card');if(c)c.classList.toggle('f')});
+let QZ=[],qi=0,qs=0;
+function qStart(){QZ=shuf(P.w).slice(0,Math.min(10,P.w.length));qi=0;qs=0;qShow()}
+function qShow(){const z=$('quiz');if(qi>=QZ.length){z.innerHTML='<div class="sc" style="font-size:1.6rem">'+AD(qs)+' من '+AD(QZ.length)+'</div><div>'+(qs==QZ.length?'ممتازة! كل إجاباتك صح 🌟':'راجعي البطاقات وجرّبي مرة ثانية')+'</div><button class="btn" onclick="qStart()">مرة ثانية</button>';return}
+ const w=QZ[qi];const ops=shuf([w].concat(shuf(P.w.filter(x=>x!==w)).slice(0,3)));
+ z.innerHTML='<div class="prog">السؤال '+AD(qi+1)+' من '+AD(QZ.length)+'</div><div class="qe">'+w[2]+'</div><div class="qw">'+esc(w[0])+' '+spk(w[0])+'</div><div class="ops">'+ops.map(o=>'<button data-m="'+esc(o[0])+'">'+esc(o[1])+'</button>').join('')+'</div><div class="sc">'+AD(qs)+' صح</div>';
+ z.querySelectorAll('.ops button').forEach(b=>b.onclick=()=>{z.querySelectorAll('.ops button').forEach(x=>{x.disabled=true;if(x.dataset.m===w[0])x.classList.add('ok')});if(b.dataset.m===w[0]){qs++}else b.classList.add('no');setTimeout(()=>{qi++;qShow()},900)})}
+qStart();
+/* grammar */
+$('gram').innerHTML=P.g.map(g=>'<div class="box"><h3 style="margin-top:0">'+esc(g[0])+'</h3><div>'+esc(g[1])+'</div>'+g[2].map(x=>'<div class="ex">'+spk(x)+'<span>'+esc(x)+'</span></div>').join('')+'</div>').join('');
+if(P.vid.length)$('vids').innerHTML='<h3>🎬 فيديو شرح القواعد</h3><div class="vid">'+P.vid.map(v=>'<a href="'+esc(v[0])+'" target="_blank" rel="noopener">▶ '+esc(v[1])+'</a>').join('')+'</div>';
+/* generic MC renderer with saved answers */
+function mcList(el,arr,pref,whyf,onc){el.innerHTML=arr.map((q,i)=>'<div class="q" id="'+pref+i+'"><div class="qt"><span class="n">'+(i+1)+'.</span> '+esc(q[0])+'</div><div class="ops">'+q[1].map((o,j)=>'<button data-j="'+j+'">'+String.fromCharCode(97+j)+') '+esc(o)+'</button>').join('')+'</div><div class="why"></div></div>').join('');
+ arr.forEach((q,i)=>{const d=$(pref+i);const mark=(j,quiet)=>{ST[pref+i]=j;d.querySelectorAll('button').forEach((b,k)=>{b.disabled=true;if(k==q[2])b.classList.add('ok');else if(k==j)b.classList.add('no')});
+  const ok=j==q[2];d.classList.add(ok?'ok':'no');const w=d.querySelector('.why');w.className='why '+(ok?'ok':'no');w.innerHTML=(ok?'✔ صح! ':'✘ الإجابة الصحيحة: <span class="e">'+esc(q[1][q[2]])+'</span>. ')+esc(whyf(q)||'');if(!quiet){save();onc()}};
+  d.querySelectorAll('button').forEach(b=>b.onclick=()=>mark(+b.dataset.j));if(ST[pref+i]!==undefined)mark(ST[pref+i],true)})}
+function cnt(pref,n,chk){let a=0,c=0;for(let i=0;i<n;i++){if(ST[pref+i]!==undefined){a++;if(chk(i,ST[pref+i]))c++}}return[a,c]}
+function gqP(){const[a,c]=cnt('g',P.gq.length,(i,v)=>v==P.gq[i][2]);$('gqp').textContent='حللتِ '+AD(a)+' من '+AD(P.gq.length)+' · صح '+AD(c)}
+mcList($('gqs'),P.gq,'g',q=>q[3],gqP);gqP();
+/* spelling */
+$('spl').innerHTML=P.w.map((w,i)=>{const t=w[0],g=w[3];return '<div class="spl" id="s'+i+'">'+spk(t)+'<div class="w">'+esc(t.slice(0,g))+'<input maxlength="1" data-i="'+i+'" autocapitalize="off" autocomplete="off" spellcheck="false">'+esc(t.slice(g+1))+'</div><div class="m">'+w[2]+' '+esc(w[1])+'</div></div>'}).join('');
+function spP(){let a=0,c=0;P.w.forEach((w,i)=>{if(ST['s'+i]){a++;if(ST['s'+i].toLowerCase()===w[0][w[3]].toLowerCase())c++}});$('spp').textContent='كتبتِ '+AD(a)+' من '+AD(P.w.length)+' · صح '+AD(c)}
+function spMark(i,v,quiet){const w=P.w[i],d=$('s'+i),inp=d.querySelector('input');inp.value=v;const ok=v.toLowerCase()===w[0][w[3]].toLowerCase();d.classList.remove('ok','no');if(v)d.classList.add(ok?'ok':'no');if(!quiet){ST['s'+i]=v;save();spP();if(ok)say(w[0])}}
+document.querySelectorAll('#spl input').forEach(inp=>{inp.addEventListener('input',()=>spMark(+inp.dataset.i,inp.value.trim()));const i=+inp.dataset.i;if(ST['s'+i])spMark(i,ST['s'+i],true)});spP();
+let play=false;function stopAll(){play=false;$('ps').hidden=true;$('pl').hidden=false;$('nw').textContent='';$('na').textContent='';try{AU.pause();speechSynthesis.cancel()}catch(e){}}
+$('ps').onclick=stopAll;$('pl').onclick=()=>{play=true;$('pl').hidden=true;$('ps').hidden=false;let i=0,r=0;const next=()=>{if(!play)return;if(i>=P.w.length){stopAll();return}const w=P.w[i];$('nw').textContent=w[0];$('na').textContent=w[2]+' '+w[1];say(w[0],()=>{setTimeout(()=>{if(++r>=2){r=0;i++}next()},1300)})};next()};
+/* unit test */
+const T=P.mc.length+P.box[1].length+P.order.length;
+function tP(){const[a1,c1]=cnt('m',P.mc.length,(i,v)=>v==P.mc[i][2]);let a2=0,c2=0;P.box[1].forEach((x,i)=>{if(ST['b'+i]){a2++;if(ST['b'+i]===x[1])c2++}});let a3=0,c3=0;P.order.forEach((x,i)=>{if(ST['o'+i]){a3++;if(ST['o'+i]===x[1])c3++}});
+ const a=a1+a2+a3,c=c1+c2+c3;$('tp').textContent='حللتِ '+AD(a)+' من '+AD(T);$('tres').innerHTML=a<T?'كمّلي الأسئلة وتطلع لك النتيجة هنا':'نتيجتك: <b>'+AD(c)+' من '+AD(T)+'</b><br>'+(c==T?'ممتازة! 🌟':c>=T*.7?'زينة! راجعي الأسئلة الحمراء':'راجعي الكلمات والقواعد ثم أعيدي الاختبار')}
+mcList($('tmc'),P.mc,'m',()=>'',tP);
+$('tbk').innerHTML=P.box[0].map(x=>'<span>'+esc(x)+'</span>').join('');
+$('tbox').innerHTML=P.box[1].map((x,i)=>'<div class="q" id="b'+i+'"><div class="qt"><span class="n">'+(i+1)+'.</span> '+esc(x[0])+'</div><select data-i="'+i+'"><option value="">اختاري…</option>'+P.box[0].map(o=>'<option>'+esc(o)+'</option>').join('')+'</select><div class="why"></div></div>').join('');
+function bMark(i,v,quiet){const x=P.box[1][i],d=$('b'+i),s=d.querySelector('select');s.value=v;d.classList.remove('ok','no');const w=d.querySelector('.why');if(!v){w.textContent='';return}const ok=v===x[1];d.classList.add(ok?'ok':'no');w.className='why '+(ok?'ok':'no');w.innerHTML=ok?'✔ صح!':'✘ الإجابة الصحيحة: <span class="e">'+esc(x[1])+'</span>';if(!quiet){ST['b'+i]=v;save();tP()}}
+document.querySelectorAll('#tbox select').forEach(s=>{const i=+s.dataset.i;s.onchange=()=>bMark(i,s.value);if(ST['b'+i])bMark(i,ST['b'+i],true)});
+$('tord').innerHTML=P.order.map((x,i)=>'<div class="q" id="o'+i+'"><div class="tiles"></div><div class="built"></div><button class="btn l" data-c="'+i+'">امسحي</button><div class="why"></div></div>').join('');
+P.order.forEach((x,i)=>{const d=$('o'+i),parts=x[0].split(' / '),tl=d.querySelector('.tiles'),bu=d.querySelector('.built');let cur=[];
+ const fin=()=>{let s=cur.join(' ');s=s.charAt(0).toUpperCase()+s.slice(1);if(!/[.?!]$/.test(s))s+='.';return s};
+ const norm=s=>s.toLowerCase().replace(/[.?!]/g,'').trim();
+ const done=(quiet)=>{const s=fin();const ok=norm(s)===norm(x[1]);d.classList.add(ok?'ok':'no');const w=d.querySelector('.why');w.className='why '+(ok?'ok':'no');w.innerHTML=ok?'✔ صح!':'✘ الجملة الصحيحة: <span class="e">'+esc(x[1])+'</span>';if(!quiet){ST['o'+i]=ok?x[1]:s;save();tP()}};
+ const draw=()=>{tl.innerHTML=parts.map((p,j)=>'<button data-j="'+j+'" class="'+(cur.indexOf(j)>=0?'u':'')+'">'+esc(p)+'</button>').join('');bu.textContent=cur.map(j=>parts[j]).join(' ');
+  tl.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(d.classList.contains('ok')||d.classList.contains('no'))return;cur.push(+b.dataset.j);draw();if(cur.length===parts.length){cur=cur.map(j=>parts[j]);bu.textContent=cur.join(' ');done()}})};
+ d.querySelector('[data-c]').onclick=()=>{cur=[];d.classList.remove('ok','no');d.querySelector('.why').textContent='';delete ST['o'+i];save();tP();draw()};
+ draw();if(ST['o'+i]){bu.textContent=ST['o'+i];cur=ST['o'+i].replace(/[.?!]$/,'').split(' ');tl.querySelectorAll('button').forEach(b=>b.classList.add('u'));const ok=ST['o'+i]===x[1];d.classList.add(ok?'ok':'no');const w=d.querySelector('.why');w.className='why '+(ok?'ok':'no');w.innerHTML=ok?'✔ صح!':'✘ الجملة الصحيحة: <span class="e">'+esc(x[1])+'</span>'}});
+tP();
+$('reset').onclick=()=>{if(!confirm('تبين تمسحين كل إجاباتك في هذي الصفحة وتبدين من جديد؟'))return;try{localStorage.removeItem(KEY)}catch(e){}location.replace(location.pathname+'?new='+Date.now())};
+</script></body></html>
