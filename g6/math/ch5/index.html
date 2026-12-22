@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>رياضيات سادس · الفصل ٥: القياس: الطول والكتلة والسعة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+ --bg:light-dark(#f4f7f2,#141a16);--card:light-dark(#ffffff,#1c241e);--ink:light-dark(#1f2a22,#e3ebe4);--mut:light-dark(#5b6b5f,#a5b4a8);
+ --line:light-dark(#d8e3d9,#324036);--acc:light-dark(#6d28d9,#c4b5fd);--acc2:light-dark(#047857,#f0b070);--soft:light-dark(#e7f1e9,#1e2c22);--soft2:light-dark(#f8efe4,#33281c);
+ --ok:light-dark(#2f7a4a,#6fd197);--okbg:light-dark(#e6f4eb,#1d3326);--no:light-dark(#b23b33,#ff8b80);--nobg:light-dark(#fbeceb,#3a1f1d)}
+*{box-sizing:border-box}
+body{margin:0;font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:17px;line-height:1.75}
+header{background:linear-gradient(135deg,#2d6a45,#a8611c);color:#fff;padding:22px 16px 18px}
+header .in,main{max-width:860px;margin:0 auto}
+header h1{margin:0;font-size:24px}
+header p{margin:4px 0 0;opacity:.92;font-size:15px}
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:6px;padding:8px 12px;overflow-x:auto;justify-content:center}
+.tabs a{white-space:nowrap;text-decoration:none;color:var(--ink);border:1.5px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:500;font-size:15px}
+.tabs a.on{background:var(--acc);border-color:var(--acc);color:#fff}
+main{padding:14px 12px 60px}
+.view{display:none}.view.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:12px 0}
+h2{margin:0 0 6px;font-size:21px;color:var(--acc)}
+h3{margin:10px 0 6px;font-size:18px;color:var(--acc2)}
+.big{font-size:15px;color:var(--mut)}
+.pts{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin:8px 0}
+.pt{border:1px solid var(--line);border-inline-start:5px solid var(--acc2);border-radius:12px;padding:10px 12px;background:var(--card)}
+.pt b.k{color:var(--acc)}
+.trap{background:var(--soft);border:1px dashed var(--acc);border-radius:12px;padding:10px 14px}
+.trap li{margin:3px 0}
+.steps{counter-reset:s;list-style:none;padding:0;margin:6px 0;display:flex;flex-wrap:wrap;gap:6px}
+.steps li{counter-increment:s;background:var(--soft2);border-radius:999px;padding:4px 12px 4px 10px;font-size:15px}
+.steps li::before{content:counter(s,arabic-indic) ") ";font-weight:700;color:var(--acc2)}
+table.t{border-collapse:collapse;width:100%;font-size:15px;margin:6px 0}
+table.t th,table.t td{border:1px solid var(--line);padding:6px 8px;text-align:right;vertical-align:top}
+table.t th{background:var(--soft2)}
+.flips{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px}
+.flip{border:1.5px solid var(--line);border-radius:12px;padding:10px;min-height:86px;cursor:pointer;background:var(--card);display:flex;align-items:center;justify-content:center;text-align:center;font-weight:700;color:var(--acc);user-select:none}
+.flip.open{font-weight:400;color:var(--ink);background:var(--soft2);font-size:15px}
+.q{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0;background:var(--card)}
+.q .qt{font-weight:500}
+.q .n{display:inline-block;min-width:26px;height:26px;border-radius:50%;background:var(--acc);color:#fff;text-align:center;font-size:14px;line-height:26px;margin-inline-end:6px}
+.opts{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.opts button{font:inherit;font-size:15px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:6px 12px;cursor:pointer}
+.opts button:hover{border-color:var(--acc2)}
+.opts button.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok);font-weight:700}
+.opts button.no{background:var(--nobg);border-color:var(--no);color:var(--no);text-decoration:line-through}
+.why{display:none;margin-top:6px;font-size:15px;color:var(--mut);border-top:1px dashed var(--line);padding-top:6px}
+.q.done .why{display:block}
+.blank{display:inline-block;min-width:90px;border-bottom:2px solid var(--acc);text-align:center;color:var(--acc2);font-weight:700}
+.ord{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.ord .it{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:10px;padding:6px 10px;background:var(--bg)}
+.ord .it span{flex:1}
+.ord .it button{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;width:34px;height:30px;cursor:pointer}
+.ord.ok .it{border-color:var(--ok);background:var(--okbg)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.btn{font:inherit;font-size:15px;border:none;border-radius:10px;padding:7px 14px;cursor:pointer;background:var(--acc2);color:#fff}
+.btn.ghost{background:transparent;color:var(--acc2);border:1.5px solid var(--acc2)}
+.score{position:sticky;bottom:10px;margin:16px auto 0;max-width:420px;background:var(--card);border:1.5px solid var(--acc2);border-radius:999px;padding:6px 14px;text-align:center;font-weight:700;box-shadow:0 4px 14px #0002}
+.bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:4px}
+.bar i{display:block;height:100%;background:var(--acc2);width:0;transition:width .3s}
+.home .lesson{display:block;text-decoration:none;color:inherit}
+.home .lesson:hover{border-color:var(--acc)}
+.foot{text-align:center;color:var(--mut);font-size:13px;margin-top:24px}
+.tag{display:inline-block;font-size:13px;background:var(--soft2);color:var(--acc2);border-radius:999px;padding:1px 9px;margin-inline-start:4px}
+</style>
+<style>
+.tk-g{margin:18px 0 6px;font-size:1.05em;color:var(--acc)}
+.tk{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0}
+.tk-b{display:inline-block;font-size:.78em;padding:2px 10px;border-radius:99px;background:var(--soft);color:var(--acc);font-weight:700;margin-left:6px;vertical-align:middle}
+.tk-b.ct{background:var(--acc);color:#fff}
+.tk-q{margin:8px 0;line-height:1.9}
+.tk-a{display:none;background:var(--soft2);border-radius:10px;padding:10px 12px;margin-top:8px;line-height:1.9}
+.tk-a.on{display:block;animation:tkin .35s ease}
+@keyframes tkin{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.tk-k{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.tk-k .btn{padding:6px 14px;font-size:.9em}
+.tk.ok{border-color:#2e9d5b}.tk.no{border-color:#d2554a}
+.dg{margin:14px 0}
+.dg svg{width:100%;max-width:560px;display:block;margin:6px auto;touch-action:manipulation}
+.dg svg text{font-family:inherit;pointer-events:none}
+.dg [data-p]{cursor:pointer;transition:filter .25s,opacity .25s,transform .25s}
+.dg [data-p]:hover{filter:brightness(1.12)}
+.dg [data-p].sel{filter:drop-shadow(0 0 6px #ffc400) drop-shadow(0 0 2px #ffc400);stroke:#ffc400;stroke-width:3}
+.dg [data-p].sel text{stroke:none}
+.dg.dim [data-p]:not(.sel){opacity:.45}
+.pic .hs::after{content:"";position:absolute;inset:-9px;border-radius:50%}
+.pic{position:relative;max-width:560px;margin:6px auto}
+.pic img{width:100%;height:auto;display:block;border-radius:12px;box-shadow:0 2px 10px rgba(0,0,0,.15)}
+.pic .hs{position:absolute;width:18px;height:18px;min-width:0;min-height:0;margin:-9px 0 0 -9px;border-radius:50%;border:2px solid #fff;background:var(--acc);padding:0;cursor:pointer;box-shadow:0 0 0 1px rgba(0,0,0,.45);animation:hsp 1.8s ease-out infinite;transition:transform .2s,background .2s,opacity .25s}
+.pic .hs.sel{background:#ffc400;transform:scale(1.5);animation:none;box-shadow:0 0 0 3px rgba(0,0,0,.5),0 0 14px 4px #ffc400;z-index:2}
+@keyframes hsp{0%{box-shadow:0 0 0 1px rgba(0,0,0,.45),0 0 0 0 rgba(255,255,255,.9)}70%{box-shadow:0 0 0 1px rgba(0,0,0,.45),0 0 0 12px rgba(255,255,255,0)}100%{box-shadow:0 0 0 1px rgba(0,0,0,.45),0 0 0 0 rgba(255,255,255,0)}}
+.pic-cap{text-align:center;font-size:.8em;color:var(--mut,#777);margin:2px 0 4px}
+.dg-info{background:var(--soft2);border-radius:12px;padding:10px 14px;min-height:64px;line-height:1.9}
+.dg-info b{color:var(--acc)}
+.dg-row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:8px 0}
+.dg-chips{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:6px 0}
+.dg-chips button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:4px 12px;font:inherit;font-size:.85em;cursor:pointer}
+.dg-chips button.sel{background:var(--acc);color:#fff;border-color:var(--acc)}
+@keyframes flow{to{stroke-dashoffset:-40}}
+.flow{stroke-dasharray:8 12;animation:flow 1.2s linear infinite}
+@media (prefers-reduced-motion:reduce){.flow{animation:none}}
+</style>
+<style>.lt-rights{text-align:center;color:var(--mut);font-size:13px;padding:18px 10px 70px}.rt{display:inline-block;direction:rtl;white-space:nowrap}.rs{display:inline-block;transform:scaleX(-1)}.rb{display:inline-block;border-top:1.3px solid currentColor;padding:2px 2px 0;line-height:1.15}.rb sup{line-height:0;font-size:72%;vertical-align:.45em}.rsv{display:inline-block;width:.5em;height:1.42em;vertical-align:-.3em;margin-left:-1px}
+.neg{direction:rtl;unicode-bidi:isolate}
+.ltr{display:inline-block;direction:ltr}
+.fr{display:inline-block;vertical-align:middle;text-align:center;line-height:1.05;margin:0 2px;font-size:92%}.fr .nu{display:block;border-bottom:1.2px solid currentColor;padding:0 2px}.fr .de{display:block;padding:0 2px}
+ .opts button .lb{color:var(--acc);margin-left:4px} sup{font-size:70%;vertical-align:.55em;line-height:0} .qt,.opts button,.why{line-height:1.9} #tres{font-size:18px;text-align:center;padding:12px;border-radius:12px;background:var(--card2,rgba(127,127,127,.08));margin-top:12px} details.es{margin-top:10px;padding:10px;border:1px dashed var(--line,#ccc);border-radius:10px} details.es summary{cursor:pointer;font-weight:700;color:var(--acc)}</style></head>
+<body><header><div class="in"><h1>رياضيات سادس · الفصل ٥: القياس: الطول والكتلة والسعة</h1><p>كتاب الرياضيات للصف السادس · الفصل الدراسي الأول</p></div></header><nav class="tabs" id="tabs"><a href="#home" data-v="home">البداية</a><a href="#l1" data-v="l1">٥-١ الطول في</a><a href="#l2" data-v="l2">٥-٢ الكتلة والسعة</a><a href="#l3" data-v="l3">٥-٣ مهارة حل</a><a href="#l4" data-v="l4">٥-٤ التحويل بين</a><a href="#test" data-v="test">اختبار الفصل</a><a href="../../">صفحتي الرئيسية</a></nav><main><section class="view" id="v-home"><div class="home"><div class="card"><h2>كيف تذاكرين هذا الفصل؟</h2><ol><li>افتحي كل درس وجاوبي أسئلة «صح أو خطأ» و«اختاري الإجابة».</li><li>بعد كل إجابة يطلع لك السبب. اللي تغلطين فيه ارجعي له في الكتاب.</li><li>آخر شيء حلّي «اختبار الفصل» وتطلع درجتك في الأخير.</li></ol></div><a class="card lesson" href="#l1"><h2>٥-١ الطول في النظام المتري</h2><div class="big">١١ سؤال</div><div class="bar"><i id="pb-l1"></i></div></a><a class="card lesson" href="#l2"><h2>٥-٢ الكتلة والسعة في النظام المتري</h2><div class="big">١٥ سؤال</div><div class="bar"><i id="pb-l2"></i></div></a><a class="card lesson" href="#l3"><h2>٥-٣ مهارة حل المسألة: استعمال مقياس مرجعي</h2><div class="big">٢ سؤال</div><div class="bar"><i id="pb-l3"></i></div></a><a class="card lesson" href="#l4"><h2>٥-٤ التحويل بين الوحدات في النظام المتري</h2><div class="big">٩ سؤال</div><div class="bar"><i id="pb-l4"></i></div></a><a class="card lesson" href="#test"><h2>اختبار الفصل</h2><div class="big">٢٣ سؤال، ودرجتك تطلع في الأخير</div><div class="bar"><i id="pb-test"></i></div></a><div class="row" style="justify-content:center"><button class="btn ghost" id="reset">ابدأ من جديد (مسح الإجابات)</button></div></div></section><section class="view" id="v-l1"><div class="card"><h2>٥-١ الطول في النظام المتري</h2><div class="big">جاوبي، ويطلع لك التصحيح والسبب مباشرة.</div><div data-quiz="l1"></div></div></section><section class="view" id="v-l2"><div class="card"><h2>٥-٢ الكتلة والسعة في النظام المتري</h2><div class="big">جاوبي، ويطلع لك التصحيح والسبب مباشرة.</div><div data-quiz="l2"></div></div></section><section class="view" id="v-l3"><div class="card"><h2>٥-٣ مهارة حل المسألة: استعمال مقياس مرجعي</h2><div class="big">جاوبي، ويطلع لك التصحيح والسبب مباشرة.</div><div data-quiz="l3"></div></div></section><section class="view" id="v-l4"><div class="card"><h2>٥-٤ التحويل بين الوحدات في النظام المتري</h2><div class="big">جاوبي، ويطلع لك التصحيح والسبب مباشرة.</div><div data-quiz="l4"></div><details class="es"><summary>مسألة: حجاج: المسافة بين سكن حجاج مصر والمسجد الحرام ١٢٨٠ مترًا. كم كيلومترًا تبلغ المسافة ذهابًا وإيابًا؟ وضّحي خطوات الحل.</summary><div class="why" style="display:block">الحل: ذهابًا وإيابًا: ١٢٨٠ × ٢ = ٢٥٦٠ م ؛ نقسم على ١٠٠٠ لأن ١ كلم = ١٠٠٠ م: ٢٥٦٠ ÷ ١٠٠٠ = ٢,٥٦ كلم</div></details></div></section><section class="view" id="v-test"><div class="card"><h2>اختبار الفصل ٥</h2><div class="big">حلّي بدون ما ترجعين للدروس. بعد كل إجابة يظهر التصحيح، ودرجتك تطلع في الأخير.</div><div data-quiz="test"></div><div id="tres"></div><details class="es"><summary>مسألة: تريد رقية أن تستعمل كوبًا سعته ربع لتر لملء حوض أسماك سعته ١٠ لترات. اشرحي كيف يمكنها أن تملأ الحوض باستعمال هذا الكوب.</summary><div class="why" style="display:block">الحل: كل ٤ أكواب تساوي لترًا واحدًا، فتحتاج ٤ × ١٠ = ٤٠ كوبًا لملء الحوض.</div></details></div></section><div class="score" id="score"></div></main><div class="lt-rights">© جميع الحقوق محفوظة — إعداد أ. لطفيه الطلحي · متوسطة السيل الصغير</div><script>
+(function(){
+var AR=function(s){return String(s).replace(/[0-9]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]})};
+var VOC={};
+var Q={"l1": [{"t": "tf", "q": "١ كلم = ١٠٠ م", "a": false, "why": "١ كلم = ١٠٠٠ م"}, {"t": "tf", "q": "الملمتر وحدة مناسبة لقياس سُمك قطعة نقد معدنية.", "a": true, "why": "سُمك القطعة صغير جدًا، فنقيسه بالملمتر."}, {"t": "mcq", "q": "وحدة الطول المترية المناسبة لقياس ارتفاع مدرستك:", "o": ["المتر", "الملمتر", "السنتمتر", "الكيلومتر"], "a": 0, "why": "ارتفاع المبنى بالأمتار."}, {"t": "mcq", "q": "وحدة الطول المترية المناسبة لقياس المسافة بين الرياض وجازان:", "o": ["المتر", "السنتمتر", "الملمتر", "الكيلومتر"], "a": 3, "why": "المسافات بين المدن طويلة، فنقيسها بالكيلومتر."}, {"t": "mcq", "q": "طول نحلة ١٨ ملمترًا، أي:", "o": ["١٨٠ سم", "٠,١٨ سم", "١,٨ سم", "١٨٠٠ سم"], "a": 2, "why": "نقسم على ١٠: ١٨ ملم = ١,٨ سم"}, {"t": "mcq", "q": "أكبر الأطوال الآتية:", "o": ["٤,٨٠ م", "٠,٠٤٨ كلم", "٤,٨ سم", "٤,٨ ملم"], "a": 1, "why": "٠,٠٤٨ كلم = ٤٨ م ، وهو أكبر من ٤,٨٠ م"}, {"t": "tf", "q": "الوحدة المناسبة لقياس سُمك قلم الرصاص هي الملمتر.", "a": true, "why": "سُمك القلم صغير، فنقيسه بالملمتر."}, {"t": "tf", "q": "الوحدة المناسبة لقياس المسافة بين مدينتين هي السنتمتر.", "a": false, "why": "المسافة بين المدن تقاس بالكيلومتر."}, {"t": "tf", "q": "الوحدة المناسبة لقياس طول غرفة الفصل هي المتر.", "a": true, "why": "طول الغرفة بضعة أمتار."}, {"t": "mcq", "q": "الوحدة المناسبة لقياس ارتفاع مئذنة المسجد:", "o": ["المتر", "السنتمتر", "الكيلومتر", "الملمتر"], "a": 0, "why": "ارتفاع المئذنة بالأمتار."}, {"t": "mcq", "q": "الوحدة المناسبة لقياس طول ممحاة السبورة:", "o": ["الكيلومتر", "المتر", "السنتمتر", "اللتر"], "a": 2, "why": "الممحاة صغيرة، فنقيس طولها بالسنتمتر."}], "l2": [{"t": "tf", "q": "الكيلوجرام وحدة مناسبة لقياس كتلة ورقة من دفتر الملاحظات.", "a": false, "why": "الورقة خفيفة جدًا، فنقيس كتلتها بالجرام أو الملجرام."}, {"t": "tf", "q": "١ ل = ١٠٠٠ مل", "a": true, "why": "كل لتر فيه ١٠٠٠ ملتر."}, {"t": "tf", "q": "السعة هي مقدار ما في الشيء من مادة.", "a": false, "why": "هذا تعريف الكتلة. السعة مقدار ما يمكن أن يحويه الوعاء."}, {"t": "mcq", "q": "الوحدة المناسبة لقياس كتلة حصان:", "o": ["الكيلوجرام", "الجرام", "الملجرام", "اللتر"], "a": 0, "why": "الحصان ثقيل، فنقيس كتلته بالكيلوجرام."}, {"t": "mcq", "q": "الوحدة المناسبة لقياس سعة كوب عصير:", "o": ["اللتر", "الجرام", "الكيلوجرام", "الملتر"], "a": 3, "why": "الكوب صغير، فنقيس سعته بالملتر."}, {"t": "mcq", "q": "إذا كانت قارورة سعتها لتر واحد تملأ ٤ أكواب عصير، فإن سعة الكوب الواحد تقريبًا:", "o": ["٤ ل", "٢٥ مل", "٢٥٠ مل", "٤٠٠٠ مل"], "a": 2, "why": "١٠٠٠ مل ÷ ٤ = ٢٥٠ مل"}, {"t": "mcq", "q": "في عصير فواكه ٥١٠ مل من عصير الرمان و٣٧٥ مل من عصير الفراولة. مجموعهما:", "o": ["٨٨٥ مل ، أكثر من لتر", "٨٨٥ مل ، أقل من لتر", "١٠٨٥ مل ، أكثر من لتر", "٧٨٥ مل ، أقل من لتر"], "a": 1, "why": "٥١٠ + ٣٧٥ = ٨٨٥ مل ، وهو أقل من ١٠٠٠ مل (لتر)."}, {"t": "mcq", "q": "متوسط كتلة الرئة اليمنى ٥٨٠ جم، والرئة اليسرى ٥١٠ جم. كتلة الرئتين معًا:", "o": ["١٠٩٠ جم ، أكبر من ١ كجم", "٩٩٠ جم ، أقل من ١ كجم", "١٠٩٠ جم ، أقل من ١ كجم", "١١٩٠ جم ، أكبر من ١ كجم"], "a": 0, "why": "٥٨٠ + ٥١٠ = ١٠٩٠ جم ، وهو أكبر من ١٠٠٠ جم (١ كجم)."}, {"t": "tf", "q": "الوحدة المناسبة لقياس كتلة حبة تفاح هي الجرام.", "a": true, "why": "حبة التفاح خفيفة نسبيًا، فنقيسها بالجرام."}, {"t": "tf", "q": "الوحدة المناسبة لقياس سعة حوض الاستحمام هي الملتر.", "a": false, "why": "الحوض كبير، فنقيس سعته باللتر."}, {"t": "mcq", "q": "الوحدة المناسبة لقياس كتلة الهاتف النقال:", "o": ["الملجرام", "الملمتر", "اللتر", "الجرام"], "a": 3, "why": "الهاتف خفيف نسبيًا، فنقيسه بالجرام."}, {"t": "mcq", "q": "علبة عصير سعتها ٢,٢٥ لتر، وعلبة سعتها ٥٠٠ ملتر. العلبة التي فيها كمية عصير أكثر:", "o": ["متساويتان", "علبة ٢,٢٥ لتر", "علبة ٥٠٠ ملتر", "لا يمكن المقارنة"], "a": 1, "why": "٢,٢٥ ل = ٢٢٥٠ مل ، وهي أكثر من ٥٠٠ مل."}, {"t": "mcq", "q": "الوحدة المناسبة لقياس سعة علبة دواء:", "o": ["الملتر", "اللتر", "الجرام", "الكيلوجرام"], "a": 0, "why": "علبة الدواء صغيرة، فنقيس سعتها بالملتر."}, {"t": "mcq", "q": "أنسب تقدير لكتلة كتاب الرياضيات:", "o": ["٥٠ كيلوجرامًا", "٥ ملجرامات", "٥ جرامات", "٥٠٠ جرام"], "a": 3, "why": "الكتاب أخف من كيلوجرام وأثقل بكثير من ٥ جرامات، فنحو ٥٠٠ جرام."}, {"t": "mcq", "q": "أنسب تقدير لسعة حوض الاستحمام:", "o": ["٢٠ ملترًا", "٢٠٠ ملتر", "٢ لتر", "٢٠٠ لتر"], "a": 3, "why": "الحوض يسع كمية كبيرة من الماء، نحو ٢٠٠ لتر."}], "l3": [{"t": "mcq", "q": "يريد ياسر أن يرسم لوحة مربعة محيطها ١٢ مترًا، وكل ٤ خطوات بحذائه تساوي مترًا واحدًا تقريبًا. عدد الخطوات التي يمشيها حول اللوحة:", "o": ["١٢", "٣", "٢٤", "٤٨"], "a": 3, "why": "١٢ × ٤ = ٤٨ خطوة."}, {"t": "mcq", "q": "اشترى أحمد مجموعة من المواد الغذائية بـ ٣١٧,٥٠ ريالًا، وأعطى البائع ٣٥٠ ريالًا. المبلغ الذي سيعيده البائع إليه:", "o": ["٣٣,٥٠ ريالًا", "٤٢,٥٠ ريالًا", "٣٢,٥٠ ريالًا", "٦٧,٥٠ ريالًا"], "a": 2, "why": "٣٥٠ − ٣١٧,٥٠ = ٣٢,٥٠"}], "l4": [{"t": "tf", "q": "٢٦ سم = ٢٦٠ ملم", "a": true, "why": "١ سم = ١٠ ملم ، و٢٦ × ١٠ = ٢٦٠"}, {"t": "tf", "q": "١٣٥ جم = ١,٣٥ كجم", "a": false, "why": "نقسم على ١٠٠٠: ١٣٥ جم = ٠,١٣٥ كجم"}, {"t": "tf", "q": "٥٠٠ ملجم أكبر من ١ جم", "a": false, "why": "١ جم = ١٠٠٠ ملجم ، و٥٠٠ ملجم نصف جرام فقط."}, {"t": "mcq", "q": "١٣٥ جم =", "o": ["١٣,٥ كجم", "٠,١٣٥ كجم", "١٣٥٠٠٠ كجم", "١,٣٥ كجم"], "a": 1, "why": "نقسم على ١٠٠٠: ٠,١٣٥ كجم"}, {"t": "mcq", "q": "يمشي أحمد ٥٠٠ م إلى بيت ناصر، ثم ٤ كلم إلى بيت هاني، ثم ١١ كلم إلى مكان العمل. المسافة الكلية:", "o": ["١٥,٥ كلم", "٥١٥ كلم", "١٥,٠٥ كلم", "٥٢٥ كلم"], "a": 0, "why": "٥٠٠ م = ٠,٥ كلم ، و٠,٥ + ٤ + ١١ = ١٥,٥ كلم"}, {"t": "mcq", "q": "يحتاج الإنسان أن يشرب يوميًّا ١,٩ لتر من الماء تقريبًا. إذا شرب هشام ١٦٥٠ مل صباحًا، فكم يتعيّن عليه أن يشرب بقية يومه؟", "o": ["١٦٤٨,١ مل", "٣٥٠ مل", "٢,٥ مل", "٢٥٠ مل"], "a": 3, "why": "١,٩ ل = ١٩٠٠ مل ، و١٩٠٠ − ١٦٥٠ = ٢٥٠ مل"}, {"t": "mcq", "q": "يبلغ طول مضمار أحد السباقات ٢٠٠ متر. إذا أراد سعود أن يركض كيلومترًا واحدًا فيه، فعدد الدورات:", "o": ["٢٠", "٢", "٥", "٥٠"], "a": 2, "why": "١ كلم = ١٠٠٠ م ، و١٠٠٠ ÷ ٢٠٠ = ٥"}, {"t": "mcq", "q": "يمشي صفوان ٠,٧٥ كيلومتر يوميًّا. عدد الأمتار التي يمشيها في خمسة أيام:", "o": ["٣٧٥ م", "٣٧٥٠ م", "٣,٧٥ م", "٣٧٥٠٠ م"], "a": 1, "why": "٠,٧٥ × ٥ = ٣,٧٥ كلم = ٣٧٥٠ م"}, {"t": "mcq", "q": "تحويل ٤٧٠ ملترًا إلى لترات:", "o": ["٠,٤٧ ل", "٤٧٠٠٠٠ ل", "٤٧ ل", "٤,٧ ل"], "a": 0, "why": "نقسم على ١٠٠٠: ٠,٤٧ ل"}], "test": [{"t": "tf", "q": "١ كلم = ١٠٠٠ م", "a": true, "why": "كل كيلومتر فيه ١٠٠٠ متر."}, {"t": "tf", "q": "١ سم = ١٠٠ ملم", "a": false, "why": "١ سم = ١٠ ملم ، و١ م = ١٠٠ سم"}, {"t": "tf", "q": "١ كجم = ١٠٠٠ جم", "a": true, "why": "كل كيلوجرام فيه ١٠٠٠ جرام."}, {"t": "tf", "q": "٢ ل = ٢٠٠ مل", "a": false, "why": "٢ × ١٠٠٠ = ٢٠٠٠ مل"}, {"t": "tf", "q": "الوحدة المناسبة لقياس طول الزرافة هي المتر.", "a": true, "why": "طول الزرافة بضعة أمتار."}, {"t": "mcq", "q": "٤٨ ملم = ...... سم", "o": ["٤٨٠", "٤,٨", "٠,٤٨", "٤٨٠٠"], "a": 1, "why": "نقسم على ١٠: ٤,٨ سم"}, {"t": "mcq", "q": "٢ م = ...... سم", "o": ["٢٠", "٢٠٠٠", "٢٠٠", "٠,٢"], "a": 2, "why": "نضرب في ١٠٠: ٢٠٠ سم"}, {"t": "mcq", "q": "٣ كجم = ...... جم", "o": ["٣٠٠٠", "٣٠٠", "٣٠", "٠,٠٠٣"], "a": 0, "why": "نضرب في ١٠٠٠: ٣٠٠٠ جم"}, {"t": "mcq", "q": "٣٢٨ مل = ...... ل", "o": ["٣٢٨٠", "٣٢,٨", "٣,٢٨", "٠,٣٢٨"], "a": 3, "why": "نقسم على ١٠٠٠: ٠,٣٢٨ ل"}, {"t": "mcq", "q": "١٥٠ جم = ...... كجم", "o": ["١٥", "٠,١٥", "١,٥", "١٥٠٠٠٠"], "a": 1, "why": "نقسم على ١٠٠٠: ٠,١٥ كجم"}, {"t": "mcq", "q": "ما العدد الذي إذا ضربتِه في ٤، ثم طرحتِ ٨ من ناتج الضرب، يكون الناتج الأخير ٤٠؟", "o": ["٤٨", "٣٢", "١٢", "٨"], "a": 2, "why": "نحل عكسيًا: ٤٠ + ٨ = ٤٨ ، ثم ٤٨ ÷ ٤ = ١٢"}, {"t": "mcq", "q": "الوحدة المناسبة لقياس طول خط الاستواء:", "o": ["الملمتر", "السنتمتر", "المتر", "الكيلومتر"], "a": 3, "why": "خط الاستواء طويل جدًا، فنقيسه بالكيلومتر."}, {"t": "mcq", "q": "الوحدة الأساسية لقياس الطول في النظام المتري هي ؟", "o": ["السعة", "١٨٠٠٠", "المتر", "٤٠٠٠", "المقياس المرجعي"], "a": 2, "why": "المتر هو الوحدة الأساسية للطول."}, {"t": "mcq", "q": "مقدار ما يمكن أن يحويه وعاء يسمى ؟", "o": ["السعة", "١٨٠٠٠", "المتر", "٤٠٠٠", "المقياس المرجعي"], "a": 0, "why": "هذا تعريف السعة."}, {"t": "mcq", "q": "وحدة القياس التي يمكن استعمالها لقياس غيرها من الأطوال تسمى ؟", "o": ["السعة", "١٨٠٠٠", "المتر", "٤٠٠٠", "المقياس المرجعي"], "a": 4, "why": "هذا تعريف المقياس المرجعي، مثل طول خطوتك."}, {"t": "mcq", "q": "٤ م = ؟ ملم", "o": ["السعة", "١٨٠٠٠", "المتر", "٤٠٠٠", "المقياس المرجعي"], "a": 3, "why": "١ م = ١٠٠٠ ملم ، و٤ × ١٠٠٠ = ٤٠٠٠"}, {"t": "mcq", "q": "١٨ ل = ؟ مل", "o": ["السعة", "١٨٠٠٠", "المتر", "٤٠٠٠", "المقياس المرجعي"], "a": 1, "why": "١٨ × ١٠٠٠ = ١٨٠٠٠"}, {"t": "mcq", "q": "الوحدة المناسبة لقياس سعة أسطوانة غاز: ؟", "o": ["الكيلوجرام", "اللتر", "الملمتر", "المتر"], "a": 1, "why": "الأسطوانة كبيرة، فنقيس سعتها باللتر."}, {"t": "mcq", "q": "الوحدة المناسبة لقياس كتلة إنسان: ؟", "o": ["الكيلوجرام", "اللتر", "الملمتر", "المتر"], "a": 0, "why": "كتلة الإنسان بالكيلوجرام."}, {"t": "mcq", "q": "الوحدة المناسبة لقياس طول علم المملكة العربية السعودية: ؟", "o": ["الكيلوجرام", "اللتر", "الملمتر", "المتر"], "a": 3, "why": "طول العلم بالأمتار."}, {"t": "mcq", "q": "٤٨ سم = ؟ ملم", "o": ["٤٨٠", "٨٠٠٠", "٥", "٤,٨"], "a": 0, "why": "نضرب في ١٠: ٤٨٠ ملم"}, {"t": "mcq", "q": "؟ م = ٨ كلم", "o": ["٤٨٠", "٨٠٠٠", "٥", "٤,٨"], "a": 1, "why": "٨ × ١٠٠٠ = ٨٠٠٠ م"}, {"t": "mcq", "q": "٥٠٠٠ مل = ؟ ل", "o": ["٤٨٠", "٨٠٠٠", "٥", "٤,٨"], "a": 2, "why": "نقسم على ١٠٠٠: ٥ ل"}]};
+var KEY="g6math-ch5-v1",S={};try{S=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}upd()}
+function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e}
+function shuffle(a,seed){var b=a.slice(),s=seed||7;for(var i=b.length-1;i>0;i--){s=(s*9301+49297)%233280;var j=Math.floor(s/233280*(i+1));var t=b[i];b[i]=b[j];b[j]=t}return b}
+document.querySelectorAll('[data-flips]').forEach(function(box){
+ VOC[box.dataset.flips].forEach(function(v){var f=el('div','flip',v[0]);f.onclick=function(){var o=f.classList.toggle('open');f.innerHTML=o?'<div><b>'+v[0]+'</b><br>'+v[1]+'</div>':v[0]};box.appendChild(f)});
+});
+function mark(q,box,id,good){box.classList.add('done');S[id]=good?1:0;save()}
+document.querySelectorAll('[data-quiz]').forEach(function(box){
+ var set=box.dataset.quiz;
+ Q[set].forEach(function(q,i){
+  var id=set+'-'+i,d=el('div','q');
+  d.appendChild(el('div','qt','<span class="n">'+AR(i+1)+'</span>'+q.q.replace('____','<span class="blank">؟</span>')));
+  var why=el('div','why','');
+  if(q.t==='tf'||q.t==='mcq'||q.t==='fill'){
+   var opts=q.t==='tf'?['صح','خطأ']:(q.t==='mcq'?q.o:q.bank);
+   var ans=q.t==='tf'?(q.a?0:1):q.a;
+   var order=q.t==='tf'?[0,1]:shuffle(opts.map(function(_,k){return k}),i*13+set.length);
+   var w=el('div','opts');
+   order.forEach(function(k,pi){
+    var b=el('button','',(q.t==='tf'?'':'<b class="lb">'+['أ','ب','جـ','د','هـ'][pi]+'</b> ')+opts[k]);
+    b.onclick=function(){
+     if(d.classList.contains('done'))return;
+     var good=k===ans;
+     b.classList.add(good?'ok':'no');
+     w.children[order.indexOf(ans)].classList.add('ok');
+     if(q.t==='fill')d.querySelector('.blank').textContent=opts[ans];
+     why.innerHTML=(good?'<b style="color:var(--ok)">صح!</b> ':'<b style="color:var(--no)">الإجابة الصحيحة: '+opts[ans]+'.</b> ')+q.why;
+     mark(q,d,id,good);
+    };
+    w.appendChild(b);
+   });
+   d.appendChild(w);
+   if(S[id]!=null){d.classList.add('done');w.children[order.indexOf(ans)].classList.add('ok');if(q.t==='fill')d.querySelector('.blank').textContent=opts[ans];why.innerHTML=q.why}
+  }else if(q.t==='order'){
+   var cur=shuffle(q.items.map(function(_,k){return k}),i*31+5);
+   if(cur.join()===q.items.map(function(_,k){return k}).join())cur.reverse();
+   var o=el('div','ord');
+   function draw(){o.innerHTML='';cur.forEach(function(k,p){var it=el('div','it','<span>'+q.items[k]+'</span>');var up=el('button','','▲'),dn=el('button','','▼');up.onclick=function(){if(p>0){var t=cur[p-1];cur[p-1]=cur[p];cur[p]=t;draw()}};dn.onclick=function(){if(p<cur.length-1){var t=cur[p+1];cur[p+1]=cur[p];cur[p]=t;draw()}};it.appendChild(up);it.appendChild(dn);o.appendChild(it)})}
+   draw();d.appendChild(o);
+   var r=el('div','row'),cb=el('button','btn','تحقّق'),sb=el('button','btn ghost','اعرض الترتيب'),res=el('span','','');
+   cb.onclick=function(){var good=cur.every(function(k,p){return k===p});if(good){o.classList.add('ok');why.innerHTML='<b style="color:var(--ok)">صح!</b> '+q.why;mark(q,d,id,true)}else{var n=cur.filter(function(k,p){return k===p}).length;res.textContent='في مكانه الصحيح: '+AR(n)+' من '+AR(cur.length)+'. حاولي مرة ثانية.'}};
+   sb.onclick=function(){cur=q.items.map(function(_,k){return k});draw();o.classList.add('ok');why.innerHTML=q.why;if(S[id]==null)mark(q,d,id,false)};
+   r.appendChild(cb);r.appendChild(sb);r.appendChild(res);d.appendChild(r);
+   if(S[id]!=null){cur=q.items.map(function(_,k){return k});draw();o.classList.add('ok');d.classList.add('done');why.innerHTML=q.why}
+  }
+  d.appendChild(why);box.appendChild(d);
+ });
+});
+var curV='home';
+function upd(){var tr=document.getElementById('tres');if(tr){var n0=Q.test.length,a0=0,r0=0;for(var i0=0;i0<n0;i0++)if(S['test-'+i0]!=null){a0++;r0+=S['test-'+i0]}tr.innerHTML=a0<n0?'جاوبتِ '+AR(a0)+' من '+AR(n0)+'. كمّلي الأسئلة وتطلع درجتك هنا.':'<b>درجتك في اختبار الفصل: '+AR(r0)+' من '+AR(n0)+'</b><br>'+(r0===n0?'ممتاز! كل إجاباتك صحيحة 🌟':(r0>=n0*0.8?'أحسنتِ! راجعي الأسئلة اللي باللون الأحمر.':'ارجعي للدروس اللي فيها أخطاء، ثم اضغطي «ابدأ من جديد» وجرّبي مرة ثانية.'))}
+ ["l1", "l2", "l3", "l4", "test"].forEach(function(s){var n=Q[s].length,a=0;for(var i=0;i<n;i++)if(S[s+'-'+i]!=null)a++;var b=document.getElementById('pb-'+s);if(b)b.style.width=(a/n*100)+'%'});
+ var sc=document.getElementById('score');
+ if(curV==='home'){var t=0,a=0,r=0;["l1", "l2", "l3", "l4", "test"].forEach(function(s){Q[s].forEach(function(_,i){t++;if(S[s+'-'+i]!=null){a++;r+=S[s+'-'+i]}})});sc.textContent='الفصل كله: أنجزتِ '+AR(a)+' من '+AR(t)+' · صح '+AR(r);return}
+ if(!Q[curV]){sc.textContent='';return}var n=Q[curV].length,a2=0,r2=0;for(var i=0;i<n;i++)if(S[curV+'-'+i]!=null){a2++;r2+=S[curV+'-'+i]}
+ sc.textContent='أنجزتِ '+AR(a2)+' من '+AR(n)+' · صح '+AR(r2);
+}
+function route(){var v=(location.hash||'#home').slice(1);if(!document.getElementById('v-'+v))v='home';curV=v;
+ document.querySelectorAll('.view').forEach(function(x){x.classList.toggle('on',x.id==='v-'+v)});
+ document.querySelectorAll('#tabs a').forEach(function(a){a.classList.toggle('on',a.dataset.v===v)});
+ window.scrollTo(0,0);upd()}
+window.addEventListener('hashchange',route);
+var rb=document.getElementById('reset'),armed=false;rb.onclick=function(){if(!armed){armed=true;rb.textContent='اضغطي مرة ثانية للتأكيد';setTimeout(function(){armed=false;rb.textContent='ابدأ من جديد (مسح الإجابات)'},4000);return}S={};save();location.reload()};
+route();
+})();
+</script><!-- lt-rights:start --><!-- lt-rights:end --></body></html>
