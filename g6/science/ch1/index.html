@@ -322,8 +322,8 @@ pb.onclick=function(){if(pl){stop();return}pl=true;pb.textContent='⏸ إيقا�
 (function(){
 var S=document.getElementById('trS');if(!S)return;
 var NS='http://www.w3.org/2000/svg',G=document.getElementById('trP'),tx=document.getElementById('trTx'),E=document.getElementById('trE');
-var TXT={d:'<b>الانتشار:</b> تنتقل المواد من التركيز المرتفع إلى التركيز المنخفض بدون طاقة، حتى يتساوى التركيز على الجانبين (الاتزان). <small>نقل سلبي</small>',
-o:'<b>الخاصية الأسموزية:</b> انتشار <b>الماء</b> عبر الغشاء من حيث يكثر الماء إلى حيث يقل. الحبيبات الكبيرة ما تعبر. <small>نقل سلبي</small>',
+var TXT={d:'<b>الانتشار:</b> تنتقل المواد من التركيز المرتفع إلى التركيز المنخفض بدون طاقة، حتى يتساوى التركيز على الجانبين (الاتزان). <small>نقل سلبي</small><br><small>🔴 المادة المنتشرة</small>',
+o:'<b>الخاصية الأسموزية:</b> انتشار <b>الماء</b> عبر الغشاء من حيث يكثر الماء إلى حيث يقل. الحبيبات الكبيرة ما تعبر. <small>نقل سلبي</small><br><small>🔵 ماء · 🟠 حبيبات كبيرة</small>',
 a:'<b>النقل النشط:</b> تنقل الخلية المواد من التركيز المنخفض إلى التركيز المرتفع، و<b>تحتاج طاقة</b> ⚡.'};
 var P=[],mode='d',raf=null,t0=0,last=0;
 function mk(n,side,col,r,pass){for(var i=0;i<n;i++){var c=document.createElementNS(NS,'circle');c.setAttribute('r',r);c.setAttribute('fill',col);G.appendChild(c);
