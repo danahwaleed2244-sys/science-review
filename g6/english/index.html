@@ -1,0 +1,99 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>كلمات الإنجليزي · الصف السادس · Top Goal 3</title>
+<style>
+:root{--a:#db2777;--g:#16a34a;--r:#dc2626;--bg:#fff7fb}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,'Segoe UI',Tahoma,sans-serif;background:var(--bg);color:#1e293b;line-height:1.6}
+header{background:linear-gradient(135deg,#be185d,#f472b6);color:#fff;padding:20px 16px 16px;text-align:center}
+header h1{margin:0;font-size:1.5rem}header .en{direction:ltr;font-size:1.02rem;opacity:.95;margin:2px 0 0}
+main{max-width:900px;margin:auto;padding:14px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:6px 0 12px}
+.tabs button{border:0;border-radius:10px;padding:8px 14px;background:#fce7f3;color:#9d174d;font:inherit;font-weight:700;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--a);color:#fff}
+.ut{text-align:center;font-weight:800;font-size:1.15rem;color:#9d174d;margin:4px 0 2px}.ut span{direction:ltr;display:inline-block}
+.hint{text-align:center;color:#64748b;font-size:.92rem;margin-bottom:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.card{position:relative;height:136px;perspective:700px;cursor:pointer}
+.in{position:absolute;inset:0;transition:transform .45s;transform-style:preserve-3d}
+.card.f .in{transform:rotateY(180deg)}
+.fa,.ba{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8px;box-shadow:0 2px 8px #9d174d1f}
+.fa{background:#fff;border:2px solid #fbcfe8}.fa .em{font-size:2.6rem;line-height:1.1}.fa .w{direction:ltr;font-weight:800;font-size:1.08rem;color:#831843;margin-top:4px}
+.ba{background:#ecfdf5;border:2px solid #86efac;transform:rotateY(180deg)}.ba .em{font-size:1.6rem}.ba .m{font-size:1.05rem;font-weight:700;color:#14532d}
+.sp{position:absolute;top:5px;left:6px;border:0;background:#fce7f3;border-radius:50%;width:32px;height:32px;font-size:15px;cursor:pointer;z-index:2}
+h2{margin:22px 0 8px;font-size:1.25rem;color:#9d174d;text-align:center}
+.quiz{background:#fff;border:2px solid #fbcfe8;border-radius:16px;padding:16px;max-width:560px;margin:auto;text-align:center}
+.qn{color:#64748b;font-size:.92rem}.qe{font-size:3rem;line-height:1.2}.qw{direction:ltr;font-size:1.6rem;font-weight:800;color:#831843;margin:2px 0}
+.qw button{border:0;background:#fce7f3;border-radius:50%;width:34px;height:34px;font-size:16px;cursor:pointer;vertical-align:middle;margin-left:6px}
+.ops{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.ops button{border:2px solid #cbd5e1;background:#f8fafc;border-radius:12px;padding:10px;font:inherit;font-size:1.02rem;cursor:pointer}
+.ops button.ok{background:#dcfce7;border-color:var(--g)}.ops button.no{background:#fee2e2;border-color:var(--r)}
+.sc{font-weight:800;color:var(--a);margin-top:8px}.big{font-size:2.2rem;font-weight:900;color:var(--g)}
+.btn{border:0;border-radius:12px;padding:9px 18px;background:var(--a);color:#fff;font:inherit;font-weight:700;cursor:pointer;margin:6px 4px}
+footer{text-align:center;color:#64748b;font-size:.88rem;padding:18px}
+#sndhint{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);max-width:92%;background:#1f2937;color:#fff;padding:10px 14px;border-radius:12px;font-size:15px;line-height:1.6;text-align:center;z-index:50;box-shadow:0 6px 20px rgba(0,0,0,.25)}#sndhint[hidden]{display:none}
+</style></head><body>
+<header><h1>كلمات الإنجليزي</h1><div class="en">Top Goal 3 · الصف السادس الابتدائي</div></header>
+<main>
+<div class="tabs" id="tabs"></div>
+<div class="ut" id="ut"></div>
+<div class="hint">اضغطي على البطاقة لتظهر الترجمة، واضغطي 🔊 لتسمعي نطق الكلمة.</div>
+<div class="grid" id="grid"></div>
+<h2>اختبري نفسك</h2>
+<div class="quiz" id="quiz"></div>
+</main>
+<div id="sndhint" hidden role="status"></div>
+<footer>كلمات الكتاب: الترحيب والوحدة ١ · Top Goal 3</footer>
+<script>
+const D={"W": {"t": "Welcome!", "ar": "الترحيب (مراجعة)", "w": [["agree", "يوافق", "👍"], ["at the moment", "في هذه اللحظة، الحين", "⏱️"], ["cookie", "بسكويت، كعكة صغيرة", "🍪"], ["gate", "بوابة", "🚪"], ["glass", "كأس، كوب", "🥛"], ["Go away!", "ابتعد!", "🙅‍♀️"], ["helmet", "خوذة", "⛑️"], ["if you want", "إذا تبغى", "🤷‍♀️"], ["in a minute", "بعد دقيقة", "⏳"], ["journalist", "صحفي", "📰"], ["last name", "اسم العائلة", "🪪"], ["No problem!", "ولا يهمك، لا مشكلة", "👌"], ["storyboard", "لوحة القصة المصورة", "🎞️"], ["taxi", "سيارة أجرة", "🚕"], ["tie", "ربطة عنق", "👔"]]}, "1": {"t": "Unit 1: Living Things", "ar": "الكائنات الحية", "w": [["beetle", "خنفساء", "🪲"], ["butterfly", "فراشة", "🦋"], ["creature", "مخلوق، كائن", "👾"], ["dinosaur", "ديناصور", "🦖"], ["extinct", "منقرض", "🦤"], ["furry", "كثيف الفرو", "🐻"], ["heavy", "ثقيل", "🏋️"], ["insect", "حشرة", "🐜"], ["look like", "يشبه", "👯‍♀️"], ["quiet", "هادئ", "🤫"], ["tortoise", "سلحفاة برية", "🐢"], ["touch", "يلمس", "👆"], ["wild", "بري، متوحش", "🐅"], ["wing", "جناح", "🪽"], ["camel", "جمل", "🐫"], ["desert", "صحراء", "🏜️"], ["eagle", "نسر", "🦅"], ["fur", "فرو", "🐾"], ["journey", "رحلة", "🧭"], ["look after", "يعتني بـ", "🤲"], ["nest", "عش", "🪺"], ["octopus", "أخطبوط", "🐙"], ["pond", "بركة ماء", "🌊"], ["swan", "بجعة", "🦢"], ["scratch", "يخدش", "🐈"]]}};
+const ar=s=>String(s).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+var IOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+let VO=null;const HAS_TTS=('speechSynthesis' in window)&&('SpeechSynthesisUtterance' in window);
+function pickEn(){try{var vs=speechSynthesis.getVoices()||[];var en=vs.filter(v=>/^en[-_]?US/i.test(v.lang));
+ if(IOS){return en.filter(v=>/Samantha/i.test(v.name))[0]||null}
+ return en.filter(v=>/Google US English|Samantha|Microsoft (Aria|Jenny|Zira)/i.test(v.name))[0]||en.filter(v=>v.localService)[0]||en[0]||vs.filter(v=>/^en/i.test(v.lang))[0]||null}catch(e){return null}}
+if(HAS_TTS){VO=pickEn();try{speechSynthesis.addEventListener('voiceschanged',()=>{VO=pickEn()})}catch(e){speechSynthesis.onvoiceschanged=()=>{VO=pickEn()}}}
+let UNLOCKED=false;const SIL='data:audio/wav;base64,UklGRkQDAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YSADAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgA==';
+function unlock(){if(UNLOCKED)return;UNLOCKED=true;
+ try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
+ try{const a=new Audio(SIL);a.playsInline=true;a.volume=0.01;const p=a.play();if(p&&p.catch)p.catch(()=>{})}catch(e){}
+ if(HAS_TTS){try{const u=new SpeechSynthesisUtterance(' ');u.volume=0;u.lang='en-US';speechSynthesis.speak(u)}catch(e){}}}
+document.addEventListener('touchstart',unlock,{capture:true,passive:true});document.addEventListener('pointerdown',unlock,{capture:true,passive:true});
+let hintT=null;function hint(m){const h=document.getElementById('sndhint');if(!h)return;h.textContent=m;h.hidden=false;clearTimeout(hintT);hintT=setTimeout(()=>{h.hidden=true},6000)}
+function say(t){if(!HAS_TTS){hint('المتصفح هذا ما يدعم نطق الكلمات. جرّبي تفتحين الصفحة في Safari أو Chrome.');return}
+ unlock();
+ try{if(speechSynthesis.speaking||speechSynthesis.pending)speechSynthesis.cancel()}catch(e){}
+ try{speechSynthesis.resume()}catch(e){}
+ let started=false;
+ try{const u=new SpeechSynthesisUtterance(t);u.lang='en-US';if(VO)u.voice=VO;u.rate=.85;u.volume=1;
+  u.onstart=()=>{started=true};u.onerror=(e)=>{if(e&&e.error!=='interrupted'&&e.error!=='canceled')hint('ما طلع صوت؟ تأكدي إن الجوال مو على الوضع الصامت وارفعي الصوت، وجرّبي مرة ثانية.')};
+  speechSynthesis.speak(u);
+  setTimeout(()=>{if(!started&&!speechSynthesis.speaking)hint('ما طلع صوت؟ تأكدي إن الجوال مو على الوضع الصامت وارفعي الصوت، وجرّبي مرة ثانية.')},1800)}catch(e){hint('ما طلع صوت، جرّبي مرة ثانية.')}}
+
+let U='1';
+const NM={W:'الترحيب','1':'الوحدة ١',all:'الاثنين مع بعض'};
+function tabs(){document.getElementById('tabs').innerHTML=['W','1','all'].map(k=>`<button data-u="${k}" aria-pressed="${k===U}">${NM[k]}</button>`).join('')}
+function words(){return U==='all'?Object.values(D).flatMap(x=>x.w):D[U].w}
+function cards(){
+  const ut=document.getElementById('ut');
+  ut.innerHTML=U==='all'?'الترحيب والوحدة ١':`${esc(D[U].ar)} · <span>${esc(D[U].t)}</span>`;
+  document.getElementById('grid').innerHTML=words().map(([e,a,m])=>`<div class="card"><div class="in"><div class="fa"><div class="em">${m}</div><div class="w">${esc(e)}</div></div><div class="ba"><div class="em">${m}</div><div class="m">${esc(a)}</div></div></div><button class="sp" data-w="${esc(e)}" aria-label="نطق">🔊</button></div>`).join('');
+}
+let Q=[],qi=0,sc=0,lock=false;
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function startQuiz(){const W=words();Q=shuffle(W).slice(0,10).map(([e,a,m])=>{const o=shuffle(W.filter(x=>x[1]!==a)).slice(0,3).map(x=>x[1]);return{e,a,m,o:shuffle([a,...o])}});qi=0;sc=0;showQ()}
+function showQ(){const el=document.getElementById('quiz');lock=false;
+  if(qi>=Q.length){const msg=sc===Q.length?'ممتازة! كل إجاباتك صحيحة 🌟':sc>=7?'أحسنتِ! مستوى رائع 👏':'حاولي مرة ثانية وراجعي البطاقات 💪';
+    el.innerHTML=`<div class="qn">انتهى الاختبار</div><div class="big">${ar(sc)} / ${ar(Q.length)}</div><div>${msg}</div><button class="btn" id="again">اختبار جديد</button>`;document.getElementById('again').onclick=startQuiz;return}
+  const q=Q[qi];
+  el.innerHTML=`<div class="qn">السؤال ${ar(qi+1)} من ${ar(Q.length)} · اختاري معنى الكلمة</div><div class="qe">${q.m}</div><div class="qw">${esc(q.e)}<button class="sp" data-w="${esc(q.e)}" aria-label="نطق">🔊</button></div><div class="ops">${q.o.map(x=>`<button class="op">${esc(x)}</button>`).join('')}</div><div class="sc">الدرجة: ${ar(sc)}</div>`;
+}
+document.addEventListener('click',ev=>{
+  const sp=ev.target.closest('.sp');if(sp){ev.stopPropagation();say(sp.dataset.w);return}
+  const t=ev.target.closest('.tabs button');if(t){U=t.dataset.u;tabs();cards();startQuiz();return}
+  const c=ev.target.closest('.card');if(c){c.classList.toggle('f');return}
+  const op=ev.target.closest('.op');if(op&&!lock){lock=true;const q=Q[qi];const ok=op.textContent===q.a;if(ok)sc++;
+    document.querySelectorAll('.op').forEach(b=>{if(b.textContent===q.a)b.classList.add('ok')});if(!ok)op.classList.add('no');
+    setTimeout(()=>{qi++;showQ()},ok?700:1500)}
+});
+tabs();cards();startQuiz();
+</script></body></html>
