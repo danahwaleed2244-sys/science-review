@@ -1,0 +1,81 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مشروع مفردات اللغة الإنجليزية · طلال وليد الغريبي</title>
+<style>
+:root{--a:#2563eb;--b:#0ea5e9;--g:#16a34a;--r:#dc2626;--bg:#f5f8ff}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,'Segoe UI',Tahoma,sans-serif;background:var(--bg);color:#1e293b;line-height:1.6}
+header{background:linear-gradient(135deg,#1e40af,#0ea5e9);color:#fff;padding:22px 16px 18px;text-align:center}
+header h1{margin:0;font-size:1.55rem}header .en{direction:ltr;font-size:1.05rem;opacity:.95;margin:2px 0 10px}
+.who{display:inline-block;background:#ffffff26;border:1px solid #ffffff55;border-radius:14px;padding:8px 16px;font-size:1rem}
+.who b{font-size:1.1rem}
+main{max-width:900px;margin:auto;padding:14px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:6px 0 12px}
+.tabs button{border:0;border-radius:10px;padding:7px 12px;background:#e0e7ff;color:#1e3a8a;font:inherit;font-weight:700;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--a);color:#fff}
+.ut{text-align:center;direction:ltr;font-weight:800;font-size:1.2rem;color:#1e3a8a;margin:4px 0 2px}
+.hint{text-align:center;color:#64748b;font-size:.92rem;margin-bottom:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.card{position:relative;height:104px;perspective:700px;cursor:pointer}
+.in{position:absolute;inset:0;transition:transform .45s;transform-style:preserve-3d}
+.card.f .in{transform:rotateY(180deg)}
+.fa,.ba{position:absolute;inset:0;backface-visibility:hidden;border-radius:14px;display:flex;align-items:center;justify-content:center;text-align:center;padding:8px;box-shadow:0 2px 8px #1e3a8a1f}
+.fa{background:#fff;border:2px solid #bfdbfe;direction:ltr;font-weight:800;font-size:1.12rem;color:#1e3a8a}
+.ba{background:#ecfdf5;border:2px solid #86efac;transform:rotateY(180deg);font-size:1.05rem;font-weight:700;color:#14532d}
+.sp{position:absolute;top:5px;left:6px;border:0;background:#dbeafe;border-radius:50%;width:30px;height:30px;font-size:15px;cursor:pointer;z-index:2}
+h2{margin:22px 0 8px;font-size:1.25rem;color:#1e3a8a;text-align:center}
+.quiz{background:#fff;border:2px solid #c7d2fe;border-radius:16px;padding:16px;max-width:560px;margin:auto;text-align:center}
+.qn{color:#64748b;font-size:.92rem}.qw{direction:ltr;font-size:1.7rem;font-weight:800;color:#1e3a8a;margin:6px 0}
+.ops{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.ops button{border:2px solid #cbd5e1;background:#f8fafc;border-radius:12px;padding:10px;font:inherit;font-size:1.02rem;cursor:pointer}
+.ops button.ok{background:#dcfce7;border-color:var(--g)}.ops button.no{background:#fee2e2;border-color:var(--r)}
+.sc{font-weight:800;color:var(--a);margin-top:8px}.big{font-size:2.2rem;font-weight:900;color:var(--g)}
+.btn{border:0;border-radius:12px;padding:9px 18px;background:var(--a);color:#fff;font:inherit;font-weight:700;cursor:pointer;margin:6px 4px}
+.btn.alt{background:#e0e7ff;color:#1e3a8a}
+footer{text-align:center;color:#64748b;font-size:.88rem;padding:18px}
+</style></head><body>
+<header><h1>مشروع مفردات اللغة الإنجليزية</h1><div class="en">My English Vocabulary · Super Goal 2</div>
+<div class="who">إعداد الطالب: <b>طلال وليد الغريبي</b><br>الصف الثاني المتوسط · الفصل الدراسي الأول</div></header>
+<main>
+<div class="tabs" id="tabs"></div>
+<div class="ut" id="ut"></div>
+<div class="hint">اضغط على البطاقة لتظهر الترجمة، واضغط 🔊 لتسمع نطق الكلمة.</div>
+<div class="grid" id="grid"></div>
+<h2>اختبر نفسك</h2>
+<div class="quiz" id="quiz"></div>
+</main>
+<footer>إعداد الطالب: طلال وليد الغريبي · الصف الثاني المتوسط</footer>
+<script>
+const D={"1": {"t": "Are You Here on Vacation?", "w": [["vacation", "إجازة"], ["festival", "مهرجان"], ["hotel", "فندق"], ["reservation", "حجز"], ["conference", "مؤتمر"], ["restaurant", "مطعم"], ["elevator", "مصعد"], ["desk clerk", "موظف الاستقبال"], ["concierge", "موظف خدمات النزلاء (الجولات والمعلومات)"], ["key card", "بطاقة مفتاح الغرفة"], ["credit card", "بطاقة ائتمان"], ["form", "استمارة، نموذج"], ["guest", "نزيل، ضيف"], ["passport", "جواز السفر"], ["name", "الاسم"], ["last name", "اسم العائلة"]]}, "2": {"t": "What Are They Making?", "w": [["director", "المخرج"], ["actor", "ممثل"], ["script", "النص، السيناريو"], ["scene", "مشهد"], ["series", "مسلسل"], ["detective story", "قصة بوليسية"], ["crew", "طاقم العمل"], ["cameraman", "المصوّر"], ["studio", "استوديو"], ["location", "موقع التصوير"], ["documentary", "فيلم وثائقي"], ["episode", "حلقة"], ["stuntman", "بديل المشاهد الخطرة"], ["stunts", "حركات خطرة"], ["martial arts", "فنون القتال"], ["ladder", "سلّم"]]}, "3": {"t": "Who's Who", "w": [["salesperson", "بائع"], ["nurse", "ممرض، ممرضة"], ["psychologist", "أخصائي نفسي"], ["travel agent", "وكيل سفر"], ["call center representative", "موظف مركز اتصال"], ["computer programmer", "مبرمج حاسوب"], ["graphic designer", "مصمم جرافيك"], ["engineer", "مهندس"], ["pilot", "طيار"], ["writer", "كاتب"], ["journalist", "صحفي"], ["translator", "مترجم"], ["lawyer", "محامي"], ["chef", "طباخ (شيف)"], ["waiter", "نادل"], ["marketing manager", "مدير تسويق"]]}, "4": {"t": "Favorite Pastimes", "w": [["pastime", "هواية، تسلية"], ["free time", "وقت الفراغ"], ["hang out", "يقضي وقته مع"], ["exercise", "يتمرن"], ["work out", "يتمرن في النادي"], ["food court", "ساحة المطاعم"], ["video games", "ألعاب الفيديو"], ["board games", "ألعاب لوحية"], ["hobby", "هواية"], ["paint", "يرسم بالألوان"], ["ice-skate", "يتزلج على الجليد"], ["rink", "حلبة تزلج"], ["hockey", "الهوكي"], ["teenagers", "المراهقون"], ["social networks", "شبكات التواصل"], ["download", "يحمّل"]]}, "5": {"t": "Is There Any Ice Cream?", "w": [["menu", "قائمة الطعام"], ["appetizers", "مقبلات"], ["salad", "سلطة"], ["main course", "الطبق الرئيسي"], ["dessert", "حلى"], ["beverages", "مشروبات"], ["shrimp", "روبيان"], ["soup", "شوربة"], ["lettuce", "خس"], ["cucumber", "خيار"], ["onion", "بصل"], ["carrot", "جزر"], ["steak", "شريحة لحم"], ["chicken", "دجاج"], ["pasta", "معكرونة"], ["sauce", "صلصة"]]}, "6": {"t": "What Was It Like?", "w": [["museum", "متحف"], ["exhibit", "معرض، معروضات"], ["gallery", "قاعة عرض"], ["admission", "رسوم الدخول"], ["tickets", "تذاكر"], ["discount", "خصم"], ["natural history", "التاريخ الطبيعي"], ["dinosaurs", "ديناصورات"], ["calligraphy", "الخط العربي"], ["technology", "التقنية"], ["planetarium", "قبة فلكية"], ["space shuttle", "مكوك فضاء"], ["astronauts", "رواد الفضاء"], ["robotics", "الروبوتات"], ["aeronautics", "علم الطيران"], ["navigation", "الملاحة"]]}, "7": {"t": "What Happened?", "w": [["accident", "حادث"], ["witness", "شاهد"], ["driver", "سائق"], ["passenger", "راكب"], ["police officer", "شرطي"], ["police report", "تقرير الشرطة"], ["insurance", "تأمين"], ["intersection", "تقاطع"], ["traffic light", "إشارة مرور"], ["stop sign", "لوحة قف"], ["injury", "إصابة"], ["crash", "يصطدم"], ["fault", "خطأ، ذنب"], ["cell phone", "جوال"], ["driver's license", "رخصة قيادة"], ["seat belt", "حزام الأمان"]]}, "8": {"t": "What's Wrong?", "w": [["illness", "مرض"], ["symptoms", "أعراض"], ["headache", "صداع"], ["cold", "زكام"], ["sneezing", "عطاس"], ["watery eyes", "عيون دامعة"], ["cough", "كحة"], ["stomachache", "ألم في البطن"], ["vomiting", "استفراغ"], ["earache", "ألم في الأذن"], ["toothache", "ألم في الأسنان"], ["flu", "إنفلونزا"], ["fever", "حمى"], ["runny nose", "سيلان الأنف"], ["sore throat", "التهاب الحلق"], ["temperature", "درجة الحرارة"]]}};
+const ar=s=>String(s).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+var IOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+let VO=null;function pickEn(){try{if(IOS)return null;var vs=speechSynthesis.getVoices().filter(v=>v.localService);return vs.filter(v=>v.lang==='en-US'||v.lang==='en_US')[0]||vs.filter(v=>/^en/.test(v.lang))[0]||null}catch(e){return null}}
+if('speechSynthesis' in window){VO=pickEn();speechSynthesis.onvoiceschanged=()=>{VO=pickEn()}}
+function say(t){if(!('speechSynthesis' in window))return;const busy=speechSynthesis.speaking||speechSynthesis.pending;try{speechSynthesis.cancel()}catch(e){}const go=()=>{try{const u=new SpeechSynthesisUtterance(t);u.lang='en-US';if(VO)u.voice=VO;u.rate=.85;try{speechSynthesis.resume()}catch(e){}speechSynthesis.speak(u)}catch(e){}};busy?setTimeout(go,150):go()}
+let U='1';
+function tabs(){document.getElementById('tabs').innerHTML=Object.keys(D).map(k=>`<button data-u="${k}" aria-pressed="${k===U}">الوحدة ${ar(k)}</button>`).join('')+`<button data-u="all" aria-pressed="${U==='all'}">كل الوحدات</button>`}
+function words(){return U==='all'?Object.values(D).flatMap(x=>x.w):D[U].w}
+function cards(){
+  document.getElementById('ut').textContent=U==='all'?'All Units 1–8':'Unit '+U+': '+D[U].t;
+  const L=U==='all'?D['1'].w.slice(0,0):D[U].w;
+  const show=U==='all'?Object.values(D).flatMap(x=>x.w.slice(0,4)):L;
+  document.getElementById('grid').innerHTML=show.map(([e,a])=>`<div class="card"><div class="in"><div class="fa">${esc(e)}</div><div class="ba">${esc(a)}</div></div><button class="sp" data-w="${esc(e)}" aria-label="نطق">🔊</button></div>`).join('');
+}
+let Q=[],qi=0,sc=0,lock=false;
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function startQuiz(){const W=words();Q=shuffle(W).slice(0,10).map(([e,a])=>{const o=shuffle(W.filter(x=>x[1]!==a)).slice(0,3).map(x=>x[1]);return{e,a,o:shuffle([a,...o])}});qi=0;sc=0;showQ()}
+function showQ(){const el=document.getElementById('quiz');lock=false;
+  if(qi>=Q.length){const msg=sc===Q.length?'ممتاز! كل إجاباتك صحيحة 🌟':sc>=7?'أحسنت! مستوى رائع 👏':'حاول مرة ثانية وراجع البطاقات 💪';
+    el.innerHTML=`<div class="qn">انتهى الاختبار</div><div class="big">${ar(sc)} / ${ar(Q.length)}</div><div>${msg}</div><button class="btn" id="again">اختبار جديد</button>`;document.getElementById('again').onclick=startQuiz;return}
+  const q=Q[qi];
+  el.innerHTML=`<div class="qn">السؤال ${ar(qi+1)} من ${ar(Q.length)} · اختر معنى الكلمة</div><div class="qw">${esc(q.e)} <button class="sp" style="position:static" data-w="${esc(q.e)}">🔊</button></div><div class="ops">${q.o.map(x=>`<button data-o="${esc(x)}">${esc(x)}</button>`).join('')}</div><div class="sc">الدرجة: ${ar(sc)}</div>`;
+}
+document.addEventListener('click',ev=>{
+  const sp=ev.target.closest('.sp');if(sp){ev.stopPropagation();say(sp.dataset.w);return}
+  const c=ev.target.closest('.card');if(c){c.classList.toggle('f');return}
+  const t=ev.target.closest('#tabs button');if(t){U=t.dataset.u;tabs();cards();startQuiz();return}
+  const o=ev.target.closest('.ops button');if(o&&!lock){lock=true;const q=Q[qi];const ok=o.dataset.o===q.a;if(ok)sc++;
+    document.querySelectorAll('.ops button').forEach(b=>{if(b.dataset.o===q.a)b.classList.add('ok');else if(b===o)b.classList.add('no')});
+    setTimeout(()=>{qi++;showQ()},ok?700:1400)}
+});
+tabs();cards();startQuiz();
+</script></body></html>
