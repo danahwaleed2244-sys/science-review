@@ -1,5 +1,5 @@
 (function(){
-const D = window.WP, KEY = 'g3wp-ch' + D.chapter + '-v1';
+const D = window.WP, KEY = 'g3wp-ch' + D.chapter + '-v2';
 const AR = '٠١٢٣٤٥٦٧٨٩';
 const ar = s => String(s).replace(/[0-9]/g, d => AR[d]);
 const norm = s => String(s).trim()
