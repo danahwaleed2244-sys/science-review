@@ -63,9 +63,9 @@ function onNum(el, q, fromLoad) {
   const s = st[id] || {tries: 0};
   if (!fromLoad) s.tries++;
   s.v = inp.value; s.ok = good; st[id] = s; save();
-  if (good) { mark(el, true, 'أحسنتِ! إجابة صحيحة 🌟'); inp.classList.add('ok'); inp.classList.remove('no'); reveal(el); }
+  if (good) { mark(el, true, 'أحسنتِ! إجابة صحيحة 🌟'); inp.classList.add('in-ok'); inp.classList.remove('in-no'); reveal(el); }
   else {
-    inp.classList.add('no');
+    inp.classList.add('in-no');
     if (s.tries >= 2) { mark(el, false, 'الإجابة الصحيحة: ' + ar(accepted(q)[0]) + (q.unit ? ' ' + q.unit : '')); reveal(el); }
     else mark(el, false, 'حاولي مرة ثانية' + (q.steps && q.steps[0] ? '، تلميح: ' + q.steps[0] : ''));
   }
