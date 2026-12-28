@@ -77,6 +77,17 @@ ol{list-style-type:arabic-indic}button{font-family:inherit;color:inherit;touch-a
 .dots.mini b{width:8px;height:8px}
 .zero{font-size:1rem;color:var(--mu)}
 @keyframes shake{0%,100%{transform:none}20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-6px)}80%{transform:translateX(6px)}}
+.steps{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0 4px}
+.step{border-radius:22px;padding:12px 16px;background:#f3efff;border:3px solid #d9cffc;font-size:1.05rem;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.step b{font-size:1.25rem;color:var(--purple)}
+.step.s2{background:#ecfdf5;border-color:#86efac}.step.s2 b{color:#15803d}
+.step.fin{border-color:var(--green);background:#dcfce7}
+.stbar{width:100%;height:14px;border-radius:99px;background:#fff;overflow:hidden}.stbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--purple),var(--pink));transition:width .4s}
+.step .cnt{font-weight:800;color:var(--ink)}
+.mini{border:0;border-radius:99px;padding:6px 16px;font-weight:700;background:#fff;box-shadow:0 3px 0 #d9cffc}
+.step .big-btn{margin:4px 0 0}
+.pulse{animation:pulse 1s ease-in-out infinite}@keyframes pulse{50%{transform:scale(1.08)}}
+@media (max-width:640px){.steps{grid-template-columns:1fr}}
 /* keypad */
 #pad{position:fixed;inset:auto 0 0 0;z-index:40;background:#fff;border-radius:28px 28px 0 0;box-shadow:0 -6px 30px rgba(43,35,80,.25);padding:12px 14px calc(14px + env(safe-area-inset-bottom));transform:translateY(110%);transition:transform .25s}
 #pad.on{transform:none}
@@ -194,7 +205,7 @@ footer{text-align:center;color:var(--mu);font-size:.9rem;padding:20px 0 0}
  </div>
 
  <div class="games">
-  <button class="game" data-go="study" style="--g:linear-gradient(135deg,#8b5cf6,#ff4f8b);--sh:#e4d8ff"><span class="ic"><svg width="56" height="56"><use href="#i-book"/></svg></span><span><b>١. أتعلّم جدولي</b><small>أختار جدولًا، أعدّ بالقفز، وأقلب البطاقات، ثم أختبر نفسي وأكتب الناتج</small></span></button>
+  <button class="game" data-go="study" style="--g:linear-gradient(135deg,#8b5cf6,#ff4f8b);--sh:#e4d8ff"><span class="ic"><svg width="56" height="56"><use href="#i-book"/></svg></span><span><b>١. أتعلّم جدولي</b><small>أعدّ بالقفز، أقول الناتج ثم أكشف البطاقة، وبعدها أختبر نفسي وأكتب الناتج</small></span></button>
   <button class="game" data-go="scramble" style="--g:linear-gradient(135deg,#3a86ff,#14b8a6);--sh:#cfe6ff"><span class="ic"><svg width="56" height="56"><use href="#i-mix"/></svg></span><span><b>٢. الجدول المتلخبط</b><small>الجدول ملخبط والنواتج بطاقات؛ أختار البطاقة بإصبعي وأضعها في مكانها</small></span></button>
   <button class="game" data-go="bubbles" style="--g:linear-gradient(135deg,#22c55e,#3a86ff);--sh:#cdf3dc"><span class="ic"><svg width="56" height="56"><use href="#i-bub"/></svg></span><span><b>٣. فقاعات الضرب</b><small>الفقاعات تطير لفوق! ألمس الفقاعة التي فيها الإجابة الصحيحة قبل أن تهرب</small></span></button>
   <button class="game" data-go="race" style="--g:linear-gradient(135deg,#ff9f1c,#ff4f8b);--sh:#ffe1c2"><span class="ic"><svg width="56" height="56"><use href="#i-rocket"/></svg></span><span><b>٤. سباق الدقيقة</b><small>كم سؤالًا أحل في دقيقة واحدة؟ أكتب الناتج وأطلق الصاروخ وأكسر رقمي</small></span></button>
@@ -208,7 +219,7 @@ footer{text-align:center;color:var(--mu);font-size:.9rem;padding:20px 0 0}
  <div class="tip">
   <b>كيف نذاكر كل يوم؟</b>
   <ol>
-   <li>جدول جديد في «أتعلّم جدولي»: نعدّ بالقفز ونقلب البطاقات، ثم «اختبري نفسك».</li>
+   <li>جدول جديد في «أتعلّم جدولي»: نعدّ بالقفز، ثم الخطوة ١ (نقول الناتج ونكشف البطاقة)، ثم الخطوة ٢ «اختبري نفسك».</li>
    <li>نرتّب الجدول نفسه في «الجدول المتلخبط».</li>
    <li>نلعب «الفقاعات» أو «السباق» على الجداول اللي حفظناها مخلوطة.</li>
    <li>آخر الأسبوع: «رحلة الكنز» مع مسائل الكتاب.</li>
@@ -334,15 +345,19 @@ function tableChips(el,cur,onPick,extra){var h='';for(var t=0;t<=10;t++)h+='<but
 function study(t){if(typeof t==='number')curT=t;tableChips($('#study-chips'),curT,function(x){study(x)});var c=tcol(curT),b=$('#study-body');
  var sk='<div class="skip" id="skip">';for(var k=0;k<=10;k++)sk+='<span style="--c:'+c+'">'+ar(curT*k)+'</span>';sk+='</div>';
  var f='<div class="facts" id="facts">';for(var k2=0;k2<=10;k2++)f+='<button class="fact" data-k="'+k2+'" style="--c:'+c+'"><span class="front">'+eq(curT,k2,Q)+'</span></button>';f+='</div>';
- b.innerHTML='<div class="center"><h3 style="margin:0;font-size:1.6rem;color:'+c+'">جدول '+ar(curT)+'</h3><p style="margin:2px 0;color:var(--mu)">العدّ بالقفز: كل مرة نزيد '+ar(curT)+'</p></div>'+sk+'<div class="center"><button class="big-btn alt" id="hop">🐸 قفزي معي</button><button class="big-btn warm" id="flipall">اقلبي كل البطاقات</button><button class="big-btn" id="selftest">✏️ اختبري نفسك</button></div><p class="center" style="color:var(--mu);margin:6px 0 0;font-size:1rem" id="study-hint">المسي البطاقة لتري الناتج والنقاط</p>'+f;
+ b.innerHTML='<div class="center"><h3 style="margin:0;font-size:1.6rem;color:'+c+'">جدول '+ar(curT)+'</h3><p style="margin:2px 0;color:var(--mu)">العدّ بالقفز: كل مرة نزيد '+ar(curT)+'</p></div>'+sk+'<div class="center"><button class="big-btn alt" id="hop">🐸 قفزي معي</button></div>'
+  +'<div class="steps"><div class="step" id="st1"><b>الخطوة ١: أحفظ الجدول</b><span id="st1t">قولي الناتج بصوتك أولًا، ثم المسي البطاقة وشوفي هل كلامك صح.</span><div class="stbar"><i id="revbar"></i></div><span class="cnt" id="revcnt"></span><button class="mini" id="hideall" style="display:none">🙈 أخفي الإجابات وأعيد</button></div>'
+  +'<div class="step s2" id="st2"><b>الخطوة ٢: أختبر نفسي</b><span id="st2t">الإجابات تختفي، وأكتب كل ناتج بنفسي. كل الإجابات صح = ٣ نجوم.</span><button class="big-btn" id="selftest">✏️ اختبري نفسك</button></div></div>'+f;
  var testing=false,left=0;
- function reveal(btn,k){btn.classList.add('done');btn.innerHTML=eq(curT,k,curT*k)+dots(curT,k,c)}
+ var seen=0;function cnt(){$('#revcnt').textContent='كشفتِ '+ar(seen)+' من ١١ بطاقة';$('#revbar').style.width=(seen/11*100)+'%'}cnt();
+ function reveal(btn,k){if(btn.classList.contains('done'))return;btn.classList.add('done');btn.innerHTML=eq(curT,k,curT*k)+dots(curT,k,c);seen++;cnt();
+  if(seen===11){confetti(80);$('#st1t').textContent='ممتاز! كشفتِ كل بطاقات جدول '+ar(curT)+'. الحين روحي للخطوة ٢ واختبري نفسك.';$('#st1').classList.add('fin');$('#hideall').style.display='';$('#selftest').classList.add('pulse')}}
+ $('#hideall').onclick=function(){seen=0;cnt();$('#st1').classList.remove('fin');$('#st1t').textContent='قولي الناتج بصوتك أولًا، ثم المسي البطاقة وشوفي هل كلامك صح.';this.style.display='none';$$('#facts .fact').forEach(function(btn){btn.className='fact';btn.innerHTML=eq(curT,+btn.dataset.k,Q)})};
  $$('#facts .fact').forEach(function(btn){btn.onclick=function(){var k=+btn.dataset.k;if(!testing){reveal(btn,k);return}if(btn.classList.contains('ok'))return;
    $$('#facts .fact').forEach(function(x){x.style.outline=''});btn.style.outline='4px solid var(--blue)';
    openPad(function(v){$('#pad-q').innerHTML=eq(curT,k,v===''?Q:'<span class="q">'+v+'</span>')},function(v){var ok=v===curT*k;mark(curT,k,ok);if(ok){btn.classList.remove('bad');btn.classList.add('ok');btn.style.outline='';btn.innerHTML=eq(curT,k,curT*k);closePad();left--;if(left===0){var w=$$('#facts .fact').filter(function(x){return x.dataset.w}).length;result('حفظتِ جدول '+ar(curT)+'!',w===0?3:w<=2?2:1,w===0?'كل الإجابات صح من أول مرة':'أخطاء: '+ar(w)+'. نعيده مرة ثانية ونصير أسرع',function(){study(curT);$('#selftest').click()});home()}}else{btn.dataset.w=1;btn.classList.remove('bad');void btn.offsetWidth;btn.classList.add('bad');padVal='';padShow()}})}});
- $('#flipall').onclick=function(){$$('#facts .fact').forEach(function(btn){if(!testing)reveal(btn,+btn.dataset.k)})};
  $('#hop').onclick=function(){var sp=$$('#skip span');sp.forEach(function(s){s.classList.remove('lit')});var i=0,iv=setInterval(function(){if(i>0)sp[i-1].classList.remove('lit');if(i>=sp.length){clearInterval(iv);sp.forEach(function(s){s.classList.add('lit')});return}sp[i].classList.add('lit');i++},650);stopper=function(){clearInterval(iv)}};
- $('#selftest').onclick=function(){testing=true;left=11;$('#study-hint').textContent='المسي البطاقة واكتبي الناتج بالأزرار تحت';var order=shuffle([0,1,2,3,4,5,6,7,8,9,10]);var fc=$('#facts');order.forEach(function(k){var btn=$('.fact[data-k="'+k+'"]',fc);btn.className='fact';delete btn.dataset.w;btn.innerHTML=eq(curT,k,BOX);fc.appendChild(btn)});$('#flipall').style.display='none';this.style.display='none'};
+ $('#selftest').onclick=function(){testing=true;left=11;$('#st1').style.display='none';$('#st2').classList.add('fin');$('#st2t').textContent='المسي أي بطاقة واكتبي ناتجها بالأزرار اللي تطلع تحت، ثم اضغطي «تحقّقي». البطاقة تصير خضراء إذا إجابتك صح.';var order=shuffle([0,1,2,3,4,5,6,7,8,9,10]);var fc=$('#facts');order.forEach(function(k){var btn=$('.fact[data-k="'+k+'"]',fc);btn.className='fact';delete btn.dataset.w;btn.innerHTML=eq(curT,k,BOX);fc.appendChild(btn)});this.classList.remove('pulse');this.style.display='none'};
 }
 
 /* ---------- 2. scramble ---------- */
