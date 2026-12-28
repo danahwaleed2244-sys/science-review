@@ -77,8 +77,8 @@ h+=`<section class="stage"><h2>💡 ${STAGES[1][1]}</h2>`+L.learn.map(c=>`<div c
 // ---------- stage 3 / 4 question renderer
 function qh(q,k,i,quiz){
   let s=`<div class="q" id="${k}${i}"><span class="n">${A(i+1)}</span><span class="t">${q.q}</span>${q.say?' '+sp(q.say):''}`;
-  if(q.type==='order'){s+=`<div class="ans" id="${k}${i}a"></div><div class="bank" id="${k}${i}b">`+shuf(q.words.map((w,j)=>j)).map(j=>`<button class="tok" data-w="${j}" onclick="tok('${k}',${i},this)">${q.words[j]}</button>`).join('')+`</div><div class="next" style="margin:8px 0 0"><button class="btn ghost" onclick="ordChk('${k}',${i})">تحققي</button><button class="btn ghost" onclick="ordReset('${k}',${i})">من جديد</button></div>`}
-  else{s+=`<div class="ops">`+q.ops.map((o,j)=>`<button class="op" onclick="pick('${k}',${i},${j},${quiz?1:0})">${o}</button>`).join('')+`</div>`}
+  if(q.type==='order'){s+=`<div class="ans" id="${k}${i}a"></div><div class="bank" id="${k}${i}b">`+shuf(q.words.map((w,j)=>j)).map(j=>`<button class="tok" dir="ltr" data-w="${j}" onclick="tok('${k}',${i},this)">${q.words[j]}</button>`).join('')+`</div><div class="next" style="margin:8px 0 0"><button class="btn ghost" onclick="ordChk('${k}',${i})">تحققي</button><button class="btn ghost" onclick="ordReset('${k}',${i})">من جديد</button></div>`}
+  else{s+=`<div class="ops">`+q.ops.map((o,j)=>`<button class="op" dir="auto" onclick="pick('${k}',${i},${j},${quiz?1:0})">${o}</button>`).join('')+`</div>`}
   return s+`<div class="fb" id="${k}${i}f"></div></div>`}
 function shuf(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
 const SETS={p:L.practice,x:L.quiz},RES={p:[],x:[]};
