@@ -113,11 +113,12 @@ function prog(){const q=S.quiz;document.getElementById('prog').innerHTML=`<div>�
 quiz();chk1();prog();go(Math.min(S.stage,3));
 </script><!-- lt-tr:start -->
 <style>
-.tr{display:block;direction:rtl;text-align:right;unicode-bidi:isolate;font-size:.8em;font-weight:500;color:#475569;line-height:1.45;margin-top:2px;font-family:system-ui,'Segoe UI',Tahoma,sans-serif;letter-spacing:0;white-space:normal}
-.ops button .tr,.op .tr{color:#334155;text-align:inherit}
-.qt>.tr,.t+.tr{font-size:.86em;margin:2px 0 6px}
+.tr,span.tr{display:block;direction:rtl!important;unicode-bidi:isolate;text-align:left;font-size:.8em!important;font-weight:500!important;color:#475569;line-height:1.45;margin-top:2px;font-family:system-ui,'Segoe UI',Tahoma,sans-serif!important;letter-spacing:0!important;white-space:normal;flex:none!important}
+.ops button .tr,.op .tr{color:#334155}
+.qt>.tr{font-size:.86em!important;margin:2px 0 6px}
+.t+.tr{text-align:right;font-size:.86em!important;margin:4px 0 6px}
 .trm{display:block;direction:rtl;text-align:right;color:#475569;font-size:.88em;margin:0 0 6px}
-.bank>span .tr{text-align:center;font-size:.78em}
+#tbk>span .tr{text-align:center}
 </style>
 <script>
 /* ترجمة عربية صغيرة تحت كل سؤال وكل اختيار. الترجمة مربوطة بنص الجملة نفسها، فتبقى صحيحة مهما تغيّر الترتيب. */
