@@ -130,7 +130,7 @@ function cnt(pref,n,chk){let a=0,c=0;for(let i=0;i<n;i++){if(ST[pref+i]!==undefi
 function gqP(){const[a,c]=cnt('g',P.gq.length,(i,v)=>v==P.gq[i][2]);$('gqp').textContent='حللتِ '+AD(a)+' من '+AD(P.gq.length)+' · صح '+AD(c)}
 mcList($('gqs'),P.gq,'g',q=>q[3],gqP);gqP();
 /* spelling */
-$('spl').innerHTML=P.w.map((w,i)=>{const t=w[0],g=w[3];return '<div class="spl" id="s'+i+'">'+spk(t)+'<div class="w">'+esc(t.slice(0,g))+'<input maxlength="1" data-i="'+i+'" autocapitalize="off" autocomplete="off" spellcheck="false">'+esc(t.slice(g+1))+'</div><div class="m">'+w[2]+' '+esc(w[1])+'</div></div>'}).join('');
+$('spl').innerHTML=P.w.map((w,i)=>{const t=w[0],g=w[3];return '<div class="spl" id="s'+i+'">'+spk(t)+'<div class="w">'+esc(t.slice(0,g))+'<input maxlength="1" data-i="'+i+'" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" lang="en" dir="ltr">'+esc(t.slice(g+1))+'</div><div class="m">'+w[2]+' '+esc(w[1])+'</div></div>'}).join('');
 function spP(){let a=0,c=0;P.w.forEach((w,i)=>{if(ST['s'+i]){a++;if(ST['s'+i].toLowerCase()===w[0][w[3]].toLowerCase())c++}});$('spp').textContent='كتبتِ '+AD(a)+' من '+AD(P.w.length)+' · صح '+AD(c)}
 function spMark(i,v,quiet){const w=P.w[i],d=$('s'+i),inp=d.querySelector('input');inp.value=v;const ok=v.toLowerCase()===w[0][w[3]].toLowerCase();d.classList.remove('ok','no');if(v)d.classList.add(ok?'ok':'no');if(!quiet){ST['s'+i]=v;save();spP();if(ok)say(w[0])}}
 document.querySelectorAll('#spl input').forEach(inp=>{inp.addEventListener('input',()=>spMark(+inp.dataset.i,inp.value.trim()));const i=+inp.dataset.i;if(ST['s'+i])spMark(i,ST['s'+i],true)});spP();
@@ -156,7 +156,87 @@ P.order.forEach((x,i)=>{const d=$('o'+i),parts=x[0].split(' / '),tl=d.querySelec
  draw();if(ST['o'+i]){bu.textContent=ST['o'+i];cur=ST['o'+i].replace(/[.?!]$/,'').split(' ');tl.querySelectorAll('button').forEach(b=>b.classList.add('u'));const ok=ST['o'+i]===x[1];d.classList.add(ok?'ok':'no');const w=d.querySelector('.why');w.className='why '+(ok?'ok':'no');w.innerHTML=ok?'✔ صح!':'✘ الجملة الصحيحة: <span class="e">'+esc(x[1])+'</span>'}});
 tP();
 $('reset').onclick=()=>{if(!confirm('تبين تمسحين كل إجاباتك في هذي الصفحة وتبدين من جديد؟'))return;try{localStorage.removeItem(KEY)}catch(e){}location.replace(location.pathname+'?new='+Date.now())};
-</script><!-- lt-pen:start -->
+</script>
+
+<!-- lt-tr:start -->
+<style>
+.tr{display:block;direction:rtl;text-align:right;unicode-bidi:isolate;font-size:.8em;font-weight:500;color:#475569;line-height:1.45;margin-top:2px;font-family:system-ui,'Segoe UI',Tahoma,sans-serif;letter-spacing:0;white-space:normal}
+.ops button .tr,.op .tr{color:#334155;text-align:inherit}
+.qt>.tr,.t+.tr{font-size:.86em;margin:2px 0 6px}
+.trm{display:block;direction:rtl;text-align:right;color:#475569;font-size:.88em;margin:0 0 6px}
+.bank>span .tr{text-align:center;font-size:.78em}
+</style>
+<script>
+/* ترجمة عربية صغيرة تحت كل سؤال وكل اختيار. الترجمة مربوطة بنص الجملة نفسها، فتبقى صحيحة مهما تغيّر الترتيب. */
+(function(){
+ const TR={"Beetles eat insects. → Insects are eaten by beetles.": "الخنافس تأكل الحشرات. ← الحشرات تُؤكَل من قِبَل الخنافس.", "Wild animals aren’t seen in houses.": "الحيوانات البرية لا تُرى في البيوت.", "Are dinosaur bones found on the Moon?": "هل توجد عظام ديناصورات على القمر؟", "The desert is where camels live.": "الصحراء هي المكان الذي تعيش فيه الجمال.", "A nest is where eagles lay their eggs.": "العُش هو المكان الذي تضع فيه النسور بيضها.", "Are those the trees where the monkeys play?": "هل تلك هي الأشجار التي تلعب فيها القرود؟", "Fish ___ by eagles.": "الأسماك ____ من قِبَل النسور.", "eat": "تأكل", "are eaten": "تُؤكَل (مبني للمجهول، جمع)", "is eaten": "يُؤكَل (مفرد)", "eats": "يأكل (مع he / she / it)", "The nest ___ in the tree.": "العُش ____ في الشجرة.", "is found": "يوجد (مبني للمجهول، مفرد)", "are found": "توجد (جمع)", "find": "يجد", "finds": "يجد (مع he / she)", "Dinosaurs ___ in our cities.": "الديناصورات ____ في مدننا.", "isn’t seen": "لا يُرى (مفرد)", "don’t see": "لا ترى", "aren’t seen": "لا تُرى (مبني للمجهول، جمع)", "not seen": "غير مرئية (ناقصة فعل مساعد)", "___ camels found in the desert?": "هل ____ الجمال في الصحراء؟", "Is": "هل (مفرد)", "Do": "هل (مع الأفعال العادية، جمع)", "Does": "هل (مع الأفعال العادية، مفرد)", "Are": "هل (جمع)", "A pond is ___ swans swim.": "البركة هي المكان ____ يسبح فيه البجع.", "where": "حيث / المكان الذي", "who": "الذي (للأشخاص)", "which": "الذي (للأشياء)", "when": "عندما / الوقت الذي", "The jungles ___ where tigers hunt.": "الغابات ____ الأماكن التي تصطاد فيها النمور.", "is": "يكون / هو (مفرد)", "are": "تكون / هي (جمع)", "am": "أكون (مع I)", "be": "يكون (المصدر)", "A ___ is an insect with beautiful wings.": "____ حشرة لها أجنحة جميلة.", "camel": "جمل", "butterfly": "فراشة", "tortoise": "سلحفاة", "octopus": "أخطبوط", "Dinosaurs are ___. We can’t see them today.": "الديناصورات ____. لا نستطيع رؤيتها اليوم.", "furry": "كثيف الفرو", "quiet": "هادئ", "extinct": "منقرض", "heavy": "ثقيل", "An ___ has eight legs and lives in the ocean.": "____ له ثمانية أرجل ويعيش في المحيط.", "eagle": "نسر", "swan": "بجعة", "beetle": "خنفساء", "Birds lay their eggs in a ___.": "الطيور تضع بيضها في ____.", "pond": "بركة", "desert": "صحراء", "wing": "جناح", "nest": "عُش", "Insects ___ by other animals.": "الحشرات ____ من قِبَل حيوانات أخرى.", "are eat": "تأكل (صيغة غير صحيحة)", "Butterflies ___ in cold seasons.": "الفراشات ____ في الفصول الباردة.", "___ dinosaur bones found on the Moon?": "هل ____ عظام ديناصورات على القمر؟", "The desert is ___ camels live.": "الصحراء هي المكان ____ تعيش فيه الجمال.", "Those trees ___ where the monkeys play.": "تلك الأشجار ____ المكان الذي تلعب فيه القرود.", "look after": "يعتني بـ", "touch": "يلمس", "wild": "بري / متوحش", "Please don’t ___ the animals at the zoo.": "من فضلك لا ____ الحيوانات في حديقة الحيوان.", "Lions and tigers are ___ animals.": "الأسود والنمور حيوانات ____.", "People at the conservation center ___ the animals.": "الناس في مركز حماية الحيوانات ____ الحيوانات.", "A camel is big and ___.": "الجمل كبير و____.", "The jungle is where tigers hunt.": "الغابة هي المكان الذي تصطاد فيه النمور.", "Insects are eaten by beetles.": "الحشرات تُؤكَل من قِبَل الخنافس."};
+ const N=t=>String(t).replace(/[\s\u00a0]+/g,' ').trim();
+ const M={};for(const k in TR)M[N(k)]=TR[k];
+ const look=t=>{t=N(t);return M[t]||M[t.replace(/^[a-d]\)\s*/,'')]||''};
+ const txt=el=>{let s='';el.childNodes.forEach(c=>{if(c.nodeType===3)s+=c.nodeValue;else if(c.nodeType===1&&!c.matches('.n,.tr,.trm,.sp,button'))s+=c.textContent});return s};
+ const mk=(t,cls)=>{const d=document.createElement(cls==='tr'?'span':'div');d.className=cls;d.lang='ar';d.dir='rtl';d.textContent=t;return d};
+ const add=(el,t)=>{if(t&&!el.querySelector(':scope>.tr'))el.appendChild(mk(t,'tr'))};
+ const after=(el,t)=>{if(t&&!(el.nextElementSibling&&el.nextElementSibling.classList.contains('tr')))el.insertAdjacentElement('afterend',mk(t,'tr'))};
+ const first=(el,t)=>{if(t&&!el.querySelector(':scope>.trm'))el.insertBefore(mk('المعنى: '+t,'trm'),el.firstChild)};
+ function run(){
+  document.querySelectorAll('.ops button,button.op').forEach(b=>{if(!b.closest('#quiz'))add(b,look(txt(b)))});
+  document.querySelectorAll('.qt').forEach(q=>add(q,look(txt(q))));
+  document.querySelectorAll('.ex').forEach(x=>{const sp=x.querySelector(':scope>span:not(.tr)');add(sp||x,look(txt(sp||x)))});
+  document.querySelectorAll('#tbk>span').forEach(b=>add(b,look(txt(b))));
+  document.querySelectorAll('.q>.t').forEach(t=>{let v=look(txt(t));if(!v)t.querySelectorAll('.e').forEach(e=>{if(N(e.textContent).split(' ').length>=3)v=v||look(e.textContent)});after(t,v)});
+  try{if(typeof P!=='undefined'&&P.order)P.order.forEach((x,i)=>{const el=document.getElementById('o'+i);if(el)first(el,look(x[1]))})}catch(e){}
+  try{if(typeof SETS!=='undefined')for(const k in SETS)SETS[k].forEach((q,i)=>{if(q.type!=='order')return;const el=document.getElementById(k+i),t=el&&el.querySelector(':scope>.t');if(t){const v=look(q.words.join(' '));after(t,v?'المعنى: '+v:'')}})}catch(e){}
+ }
+ let pend=false;const go=()=>{if(pend)return;pend=true;requestAnimationFrame(()=>{pend=false;run()})};
+ run();new MutationObserver(go).observe(document.body,{childList:true,subtree:true});
+})();
+</script>
+<!-- lt-tr:end -->
+
+<!-- lt-kbd:start -->
+<style>
+#ltKbd{position:fixed;left:0;right:0;bottom:0;z-index:45;background:#e2e8f0;border-top:2px solid #94a3b8;padding:6px 4px calc(6px + env(safe-area-inset-bottom));direction:ltr;box-shadow:0 -4px 14px #0003;font-family:system-ui,'Segoe UI',Tahoma,sans-serif}
+#ltKbd[hidden]{display:none}
+#ltKbd .r{display:flex;justify-content:center;gap:5px;margin:4px 0}
+#ltKbd button{flex:0 1 46px;min-width:0;height:46px;border:0;border-radius:9px;background:#fff;color:#0f172a;font:700 21px ui-monospace,Consolas,monospace;box-shadow:0 1px 2px #0004;cursor:pointer;touch-action:manipulation;padding:0}
+#ltKbd button:active{background:#bfdbfe}
+#ltKbd .x{flex:0 1 auto;padding:0 12px;font:700 15px system-ui,'Segoe UI',Tahoma,sans-serif;direction:rtl}
+#ltKbd .tip{direction:rtl;text-align:center;font-size:14px;color:#334155;margin:0 0 2px}
+.spl input.ltcur{outline:3px solid #f59e0b;outline-offset:1px}
+</style>
+<script>
+/* لوحة حروف صغيرة للإملاء على الآيباد والجوال: الحروف صغيرة دائمًا، بدون تصحيح تلقائي. */
+(function(){
+ const touch=(window.matchMedia&&matchMedia('(pointer:coarse)').matches)||/iPad|iPhone|iPod|Android/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+ const ins=()=>[...document.querySelectorAll('.spl input')];
+ ins().forEach(i=>{i.setAttribute('autocorrect','off');i.setAttribute('autocapitalize','off');i.setAttribute('autocomplete','off');i.setAttribute('spellcheck','false');i.lang='en';i.dir='ltr'});
+ if(!touch||!ins().length)return;
+ let native=false;try{native=localStorage.getItem('g6en-kbd-native')==='1'}catch(e){}
+ const k=document.createElement('div');k.id='ltKbd';k.hidden=true;k.setAttribute('role','group');k.setAttribute('aria-label','لوحة الحروف');
+ const rows=['qwertyuiop','asdfghjkl','zxcvbnm'];
+ k.innerHTML='<div class="tip">اضغطي الحرف الناقص</div>'+rows.map((r,n)=>'<div class="r">'+[...r].map(c=>'<button type="button" data-k="'+c+'">'+c+'</button>').join('')+(n===2?'<button type="button" class="x" data-k="del" aria-label="مسح">⌫</button>':'')+'</div>').join('')+'<div class="r"><button type="button" class="x" data-k="nat">⌨️ لوحة الآيباد</button><button type="button" class="x" data-k="hide">إخفاء ✕</button></div>';
+ document.body.appendChild(k);
+ let cur=null;
+ const setMode=()=>ins().forEach(i=>{if(native)i.removeAttribute('inputmode');else i.setAttribute('inputmode','none')});
+ const pick=i=>{if(cur)cur.classList.remove('ltcur');cur=i;if(!i){k.hidden=true;return}i.classList.add('ltcur');if(!native){k.hidden=false;const r=i.getBoundingClientRect(),kh=k.offsetHeight||200;if(r.bottom>innerHeight-kh-10||r.top<60)scrollBy({top:r.top-(innerHeight-kh)/2,behavior:'smooth'})}};
+ setMode();
+ document.addEventListener('focusin',e=>{if(e.target.matches&&e.target.matches('.spl input'))pick(e.target)});
+ document.addEventListener('pointerdown',e=>{if(k.hidden)return;if(e.target.closest('#ltKbd')){e.preventDefault();return}if(!(e.target.matches&&e.target.matches('.spl input')))pick(null)},true);
+ k.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!cur)return;const v=b.dataset.k;
+  if(v==='hide'){const c=cur;pick(null);c.blur();return}
+  if(v==='nat'){native=true;try{localStorage.setItem('g6en-kbd-native','1')}catch(e){}setMode();const c=cur;k.hidden=true;c.blur();setTimeout(()=>c.focus(),60);return}
+  cur.value=v==='del'?'':v;cur.dispatchEvent(new Event('input',{bubbles:true}));
+  if(v!=='del'&&cur.closest('.spl').classList.contains('ok')){const a=ins(),n=a.slice(a.indexOf(cur)+1).find(x=>!x.value);if(n){n.focus({preventScroll:true});pick(n)}else pick(null)}});
+ /* إذا رجعت للوحة الآيباد: زر صغير يرجّع لوحة الحروف */
+ const back=document.createElement('button');back.type='button';back.textContent='🔤 لوحة الحروف الصغيرة';back.className='btn l';back.style.cssText='display:block;margin:6px auto';
+ const sp=document.getElementById('spl');if(sp)sp.parentNode.insertBefore(back,sp);
+ const showBack=()=>{back.hidden=!native};showBack();
+ back.onclick=()=>{native=false;try{localStorage.setItem('g6en-kbd-native','0')}catch(e){}setMode();showBack();const a=ins(),n=a.find(x=>!x.value)||a[0];if(n){n.focus({preventScroll:true});pick(n)}};
+ k.addEventListener('click',e=>{if(e.target.closest('[data-k=nat]'))showBack()});
+})();
+</script>
+<!-- lt-kbd:end -->
+<!-- lt-pen:start -->
 <style>
 #inkBox{position:absolute;top:0;left:0;z-index:15;pointer-events:none;overflow:hidden}
 #ink{display:block}

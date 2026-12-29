@@ -111,7 +111,41 @@ function finish(){const sc=RES.x.filter(Boolean).length,t=L.quiz.length;
   document.getElementById('xs').parentNode.outerHTML=`<div class="box score"><div class="big">${A(sc)} / ${A(t)}</div><div class="stars">${st}</div><p>${sc===t?'ممتاز! خلصتِ الدرس 🎉':sc>=t*.75?'شغل حلو! راجعي الأسئلة الحمراء فوق.':'ارجعي لـ «افهمي» وبعدين جربي مرة ثانية.'}</p><button class="btn" onclick="quiz();scrollTo({top:0})">أعيد الاختبار</button></div>`}
 function prog(){const q=S.quiz;document.getElementById('prog').innerHTML=`<div>القراءة<b>${S.stage>=1?'✓':'—'}</b></div><div>التدريب<b>${S.stage>=3?'✓':'—'}</b></div><div>أفضل درجة<b>${q?A(q.best)+' / '+A(q.total):'—'}</b></div><div>عدد المحاولات<b>${q?A(q.tries):'٠'}</b></div><div>آخر مرة<b style="font-size:1rem">${q?new Date(q.date).toLocaleDateString('ar-SA',{weekday:'long',day:'numeric',month:'long'}):'—'}</b></div>`}
 quiz();chk1();prog();go(Math.min(S.stage,3));
-</script><!-- lt-pen:start -->
+</script><!-- lt-tr:start -->
+<style>
+.tr{display:block;direction:rtl;text-align:right;unicode-bidi:isolate;font-size:.8em;font-weight:500;color:#475569;line-height:1.45;margin-top:2px;font-family:system-ui,'Segoe UI',Tahoma,sans-serif;letter-spacing:0;white-space:normal}
+.ops button .tr,.op .tr{color:#334155;text-align:inherit}
+.qt>.tr,.t+.tr{font-size:.86em;margin:2px 0 6px}
+.trm{display:block;direction:rtl;text-align:right;color:#475569;font-size:.88em;margin:0 0 6px}
+.bank>span .tr{text-align:center;font-size:.78em}
+</style>
+<script>
+/* ترجمة عربية صغيرة تحت كل سؤال وكل اختيار. الترجمة مربوطة بنص الجملة نفسها، فتبقى صحيحة مهما تغيّر الترتيب. */
+(function(){
+ const TR={"The tickets to the football match are more expensive than the volleyball tickets.": "تذاكر مباراة كرة القدم أغلى من تذاكر الكرة الطائرة.", "My brother is shorter than me.": "أخي أقصر مني.", "Volleyball is the cheapest of all.": "الكرة الطائرة هي الأرخص بين الكل.", "The most expensive tickets are for football games.": "التذاكر الأغلى هي لمباريات كرة القدم.", "The game is less popular than football.": "هذه اللعبة أقل شعبية من كرة القدم.", "less": "أقل", "+est": "(نضيف est للتفضيل)", "short": "قصيرة", "long": "طويلة", "+er": "(نضيف er للمقارنة)", "more": "أكثر", "A race makes me ____ than a quiz.": "السباق يجعلني ____ من المسابقة.", "more nervous": "أكثر توترًا (مقارنة)", "nervouser": "أكثر توترًا (صيغة غير صحيحة)", "the most nervous": "الأكثر توترًا (تفضيل)", "most nervous": "الأكثر توترًا (ناقصة the)", "Angela does exercise ____ of us all.": "أنجيلا تمارس الرياضة ____ بيننا كلنا.", "more often": "أكثر تكرارًا (مقارنة)", "the most often": "الأكثر تكرارًا (تفضيل)", "oftener": "أكثر تكرارًا (صيغة غير صحيحة)", "often than": "غالبًا من (ناقصة more)", "The quiz ticket is the cheapest.": "تذكرة المسابقة هي الأرخص.", "The blue team is better than the green team.": "الفريق الأزرق أفضل من الفريق الأخضر.", "The quiz is easier than the race.": "المسابقة أسهل من السباق.", "The weather is ____ than last year.": "الجو ____ من السنة الماضية.", "hoter": "أحرّ (إملاء خطأ)", "hotter": "أحرّ (مقارنة)", "more hot": "أكثر حرارة (صيغة غير صحيحة)", "hottest": "الأحرّ (تفضيل)", "The match started ____ than usual.": "المباراة بدأت ____ من المعتاد.", "earlyer": "أبكر (إملاء خطأ)", "more early": "أكثر تبكيرًا (صيغة غير صحيحة)", "earlier": "أبكر (مقارنة)", "earliest": "الأبكر (تفضيل)", "I'm the ____ when I'm in a competition.": "أنا ____ عندما أكون في مسابقة.", "happiest": "الأسعد (تفضيل)", "happyest": "الأسعد (إملاء خطأ)", "most happy": "الأكثر سعادة (صيغة غير صحيحة)", "happier": "أسعد (مقارنة)", "This is the ____ team in the school.": "هذا هو الفريق ____ في المدرسة.", "goodest": "الأجود (صيغة غير صحيحة)", "better": "أفضل (مقارنة)", "best": "الأفضل (تفضيل)", "most good": "الأكثر جودة (صيغة غير صحيحة)", "The football tickets are the ____ expensive of all.": "تذاكر كرة القدم هي ____ غلاءً بين الكل.", "most": "الأكثر", "much": "كثير", "er": "(مقطع للمقارنة)", "Volleyball is ____ popular than football.": "الكرة الطائرة ____ شعبية من كرة القدم.", "least": "الأقل", "lesser": "أقل (صيغة غير صحيحة هنا)", "the less": "الأقل (صيغة غير صحيحة)", "He enters races ____ than before.": "هو يشارك في السباقات ____ من قبل.", "most often": "الأكثر تكرارًا (ناقصة the)", "Which one is the ____ race? (far)": "أي سباق هو ____؟ (بعيد)", "farer": "أبعد (صيغة غير صحيحة)", "farthest": "الأبعد (تفضيل)", "most far": "الأكثر بُعدًا (صيغة غير صحيحة)", "farest": "الأبعد (إملاء خطأ)"};
+ const N=t=>String(t).replace(/[\s\u00a0]+/g,' ').trim();
+ const M={};for(const k in TR)M[N(k)]=TR[k];
+ const look=t=>{t=N(t);return M[t]||M[t.replace(/^[a-d]\)\s*/,'')]||''};
+ const txt=el=>{let s='';el.childNodes.forEach(c=>{if(c.nodeType===3)s+=c.nodeValue;else if(c.nodeType===1&&!c.matches('.n,.tr,.trm,.sp,button'))s+=c.textContent});return s};
+ const mk=(t,cls)=>{const d=document.createElement(cls==='tr'?'span':'div');d.className=cls;d.lang='ar';d.dir='rtl';d.textContent=t;return d};
+ const add=(el,t)=>{if(t&&!el.querySelector(':scope>.tr'))el.appendChild(mk(t,'tr'))};
+ const after=(el,t)=>{if(t&&!(el.nextElementSibling&&el.nextElementSibling.classList.contains('tr')))el.insertAdjacentElement('afterend',mk(t,'tr'))};
+ const first=(el,t)=>{if(t&&!el.querySelector(':scope>.trm'))el.insertBefore(mk('المعنى: '+t,'trm'),el.firstChild)};
+ function run(){
+  document.querySelectorAll('.ops button,button.op').forEach(b=>{if(!b.closest('#quiz'))add(b,look(txt(b)))});
+  document.querySelectorAll('.qt').forEach(q=>add(q,look(txt(q))));
+  document.querySelectorAll('.ex').forEach(x=>{const sp=x.querySelector(':scope>span:not(.tr)');add(sp||x,look(txt(sp||x)))});
+  document.querySelectorAll('#tbk>span').forEach(b=>add(b,look(txt(b))));
+  document.querySelectorAll('.q>.t').forEach(t=>{let v=look(txt(t));if(!v)t.querySelectorAll('.e').forEach(e=>{if(N(e.textContent).split(' ').length>=3)v=v||look(e.textContent)});after(t,v)});
+  try{if(typeof P!=='undefined'&&P.order)P.order.forEach((x,i)=>{const el=document.getElementById('o'+i);if(el)first(el,look(x[1]))})}catch(e){}
+  try{if(typeof SETS!=='undefined')for(const k in SETS)SETS[k].forEach((q,i)=>{if(q.type!=='order')return;const el=document.getElementById(k+i),t=el&&el.querySelector(':scope>.t');if(t){const v=look(q.words.join(' '));after(t,v?'المعنى: '+v:'')}})}catch(e){}
+ }
+ let pend=false;const go=()=>{if(pend)return;pend=true;requestAnimationFrame(()=>{pend=false;run()})};
+ run();new MutationObserver(go).observe(document.body,{childList:true,subtree:true});
+})();
+</script>
+<!-- lt-tr:end -->
+<!-- lt-pen:start -->
 <style>
 #inkBox{position:absolute;top:0;left:0;z-index:15;pointer-events:none;overflow:hidden}
 #ink{display:block}
