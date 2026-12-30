@@ -1,3 +1,4 @@
+var __cE=false;function __cg(c,k,eq,ev){c=String(c==null?'':c);if(k==='C'){__cE=false;return{c:c,k:k,j:eq}}if(__cE){__cE=false;if(k!=='B'){c='';eq=false}}if(k==='B')return{c:c,k:k,j:eq};var isOp=/^[+*\/]$/.test(k);if(isOp||k==='-'){if(eq&&c==='')return null;if(isOp){c=c.replace(/[+\-*\/]+$/,'');if(c===''||/[(]$/.test(c))return null}else if(/(^|[+\-*\/(r])-$/.test(c))return null;return{c:c,k:k,j:eq}}if(k==='.'){var sg=eq?'':((c.match(/[0-9.]*$/)||[''])[0]);if(sg.indexOf('.')>=0)return null;if(sg==='')k='0.'}if(!eq&&/^[0-9.]/.test(k)&&/\)$/.test(c))c+='*';if(k==='('&&!eq&&/[0-9.)]$/.test(c)&&(c.match(/\(/g)||[]).length<=(c.match(/\)/g)||[]).length)c+='*';if(k==='='){c=c.replace(/[+\-*\/(r]+$/,'').replace(/([0-9.)])(?=\()/g,'$1*').replace(/\)(?=[0-9.])/g,')*');if(c==='')c='0';try{var v=ev(c);if(!isFinite(v))__cE=true}catch(e){__cE=true}}return{c:c,k:k,j:eq}}(function(){try{if(document.getElementById('calc-fix-css'))return;var s=document.createElement('style');s.id='calc-fix-css';s.textContent='#calc button,#ckeys button,#keys button,button[data-k]{touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}';(document.head||document.documentElement).appendChild(s)}catch(e){}})();
 /* الحاسبة العائمة: منسوخة من حاسبة الحصص التفاعلية (math-grade8/angles-lab) */
 (function(){
 if(document.getElementById('calc'))return;
@@ -68,7 +69,7 @@ function evalExpr(str){let i=0;const peek=()=>str[i];
  const v=add();if(i<str.length)throw 0;return v}
 function fmt(v){if(!isFinite(v))return '؟';return __dc(AR(Math.round(v*1e8)/1e8))}
 function calcUpd(res){$('cEx').innerHTML=__sqH(cx,function(s){return __dc(AR(show(s)))});if(res!==undefined)$('cRs').innerHTML=res;else{try{$('cRs').innerHTML=cx?fmt(evalExpr(cx)):'٠'}catch(e){}}}
-function press(k){if(k==='r'){var s=__sqK(cx,justEq);cx=s.c;justEq=false;if(s.e){press('=');return}k=''}else if(/^[+*\/]$/.test(k)&&/r$/.test(cx))cx=cx.slice(0,-1);
+function press(k){var __g=__cg(cx,k,justEq,evalExpr);if(!__g)return;cx=__g.c;k=__g.k;justEq=__g.j;if(k==='r'){var s=__sqK(cx,justEq);cx=s.c;justEq=false;if(s.e){press('=');return}k=''}else if(/^[+*\/]$/.test(k)&&/r$/.test(cx))cx=cx.slice(0,-1);
  if(k==='C'){cx='';justEq=false;$('cEx').textContent='';$('cRs').innerHTML='٠';return}
  if(k==='B'){cx=cx.slice(0,-1);justEq=false;calcUpd();return}
  if(k==='='){try{const v=evalExpr(cx);$('cEx').innerHTML=__sqH(cx,function(s){return __dc(AR(show(s)))})+' =';$('cRs').innerHTML=fmt(v);cx=isFinite(v)?String(Math.round(v*1e8)/1e8):'';justEq=true}catch(e){$('cRs').innerHTML='؟'}return}
