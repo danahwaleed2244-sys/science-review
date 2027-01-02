@@ -171,7 +171,7 @@ function rMC(){
  $('mc').innerHTML=ST.o.mc.map((i,p)=>{const q=MC[i],id='mc'+i,a=ST.a[id];const cls=a===undefined?'':(a===q[2]?' ok':' no');
   return '<div class="q'+cls+'" id="'+id+'"><div class="qt"><span class="n">'+AD(p+1)+'.</span>'+esc(q[0])+'</div><div class="ops">'+
   ST.o.mco[i].map((k,pp)=>{let c='';if(a!==undefined){if(k===q[2])c='ok';else if(k===a)c='no'}
-   return '<button data-mc="'+i+'" data-k="'+k+'" class="'+c+'"'+(a!==undefined?' disabled':'')+'><b>'+L[pp]+'</b>'+esc(q[1][k])+'</button>'}).join('')+'</div>'+
+   return '<button data-mc="'+i+'" data-k="'+k+'" class="'+c+'"'+(a!==undefined?' disabled':'')+'><b>'+L[pp]+')</b> '+esc(q[1][k])+'</button>'}).join('')+'</div>'+
   (a===undefined?'':'<div class="why '+(a===q[2]?'ok">✔ إجابة صحيحة':'no">✘ الإجابة الصحيحة: '+esc(q[1][q[2]]))+'</div>')+'</div>'}).join('')}
 function rTF(){
  $('tf').innerHTML=ST.o.tf.map((i,p)=>{const t=TF[i],id='tf'+i,a=ST.a[id];const cls=a===undefined?'':(a===t[1]?' ok':' no');
