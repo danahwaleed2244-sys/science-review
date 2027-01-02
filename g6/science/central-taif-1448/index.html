@@ -49,14 +49,14 @@ input.fb:disabled{border-bottom-style:solid}
 .self button[aria-pressed=true]{background:var(--a);color:#fff;border-color:var(--a)}
 .mk{float:left;font-size:.82rem;color:#b91c1c;font-weight:700}
 .mapw{overflow-x:auto}
-.map{position:relative;width:100%;max-width:640px;height:262px;margin:6px auto}
+.map{position:relative;width:100%;max-width:640px;height:256px;margin:6px auto}
 .map svg{position:absolute;inset:0;width:100%;height:100%}
 .ov{position:absolute;border:2.5px solid #1e3a5f;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:700;font-size:.9rem;padding:6px 14px;line-height:1.45}
 .ov.top{left:50%;transform:translateX(-50%);top:4px;width:min(320px,80%);height:64px}
 .ov.top input{width:88%;text-align:center;font:inherit;font-weight:800;border:0;border-bottom:2px dashed var(--a);background:#f0fdfa;color:#1d4ed8}
 .ov.c{top:150px;width:31%;height:104px;padding:4px 8px;font-size:.84rem}
 @media(max-width:520px){.ov.c{font-size:.74rem;padding:3px 5px}.lab{font-size:.74rem!important}}
-.lab{position:absolute;top:96px;transform:translateX(-50%);background:#fff;padding:0 4px;font-size:.85rem;font-weight:700;color:#334155;white-space:nowrap}
+.lab{position:absolute;top:119px;transform:translateX(-50%);background:#fff;padding:0 4px;font-size:.85rem;font-weight:700;color:#334155;white-space:nowrap}
 .q.ok .lab{background:#f0fdf4}.q.no .lab{background:#fef2f2}
 .cap{text-align:center;font-weight:700;margin-top:2px}
 .prog{color:#475569;font-size:.92rem;text-align:center;margin:6px 0}
@@ -205,7 +205,7 @@ function rMatch(){const done=!!ST.a.mdone;const pos={};ST.o.m1.forEach((i,p)=>po
  (done?'':'<div style="text-align:center"><button class="btn" id="mchk">✔ صحّحي التوصيل</button></div>')}
 function rMap(){const a=ST.a.cmap||{};const done=!!a.done;
  $('cmap').innerHTML='<div class="q'+(done?(a.ok?' ok':' no'):'')+'" id="cmapq"><div class="qt">من خلال دراستك للمناطق الحيوية أكمل خريطة المفاهيم في الشكل (١) موضحًا اسم المنطقة الحيوية.</div>'+
- '<div class="mapw"><div class="map"><svg viewBox="0 0 560 250" preserveAspectRatio="none" aria-hidden="true"><path d="M280 68 V108 M89.6 108 H470.4 M89.6 108 V150 M280 108 V150 M470.4 108 V150" fill="none" stroke="#1e3a5f" stroke-width="2.5"/></svg>'+
+ '<div class="mapw"><div class="map"><svg viewBox="0 0 560 256" preserveAspectRatio="none" aria-hidden="true"><path d="M280 68 V108 M89.6 108 H470.4 M89.6 108 V150 M280 108 V150 M470.4 108 V150" fill="none" stroke="#1e3a5f" stroke-width="2.5"/></svg>'+
  '<div class="ov top"><input id="cmapin" value="'+esc(a.v||'')+'" placeholder="اكتبي اسم المنطقة الحيوية"'+(done?' disabled':'')+' autocomplete="off"></div>'+
  '<span class="lab" style="left:84%">المخلوقات الحية</span><span class="lab" style="left:50%">المناخ</span><span class="lab" style="left:16%">الموقع</span>'+
  '<div class="ov c" style="left:68.5%">موطن لأنواع كثيرة جدًا، منها القردة والببغاوات والطوقان</div><div class="ov c" style="left:34.5%">حار رطب، وأمطار غزيرة تزيد على مترين في العام</div><div class="ov c" style="left:.5%">قرب خط الاستواء</div></div></div>'+
