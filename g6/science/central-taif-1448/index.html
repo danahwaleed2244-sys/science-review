@@ -1,0 +1,383 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>اختبار العلوم المركزي · الطائف ١٤٤٨هـ · سادس</title>
+<style>
+:root{--a:#0f766e;--b:#14b8a6;--g:#16a34a;--r:#dc2626;--bg:#f0fdfa;--ink:#13302d}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;font-family:system-ui,'Segoe UI',Tahoma,sans-serif;background:var(--bg);color:var(--ink);line-height:1.7;font-size:17px}
+header{background:linear-gradient(135deg,var(--a),var(--b));color:#fff;padding:18px 16px 14px;text-align:center}
+header h1{margin:0;font-size:1.4rem}header p{margin:4px 0 6px;opacity:.95;font-size:.95rem}header a{color:#fff;font-size:.92rem}
+nav{position:sticky;top:0;z-index:5;display:flex;gap:6px;justify-content:center;flex-wrap:wrap;padding:8px;background:#fff;box-shadow:0 2px 6px #0001}
+nav a{text-decoration:none;font-weight:700;padding:5px 11px;border-radius:999px;background:#ccfbf1;color:var(--a);font-size:.92rem}
+main{max-width:900px;margin:auto;padding:10px 14px 110px}
+section{scroll-margin-top:60px;margin:18px 0 28px}
+h2{margin:0 0 4px;padding:8px 14px;border-radius:12px;background:var(--a);color:#fff;font-size:1.13rem;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+h2 small{font-weight:500;opacity:.9;font-size:.9rem}
+h3{margin:16px 2px 4px;color:var(--a);font-size:1.05rem}
+h3 small{color:#b91c1c;font-weight:600;font-size:.85rem}
+.ins{font-weight:700;margin:8px 2px 0}
+.q{background:#fff;border-radius:14px;padding:10px 14px;margin:9px 0;border:2px solid transparent;box-shadow:0 1px 5px #0001}
+.q.ok{border-color:var(--g);background:#f0fdf4}.q.no{border-color:var(--r);background:#fef2f2}.q.half{border-color:#f59e0b;background:#fffbeb}
+.qt{font-weight:700;margin-bottom:7px}.qt .n{color:#64748b;font-weight:600;margin-left:4px}
+.ops{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+@media(max-width:680px){.ops{grid-template-columns:1fr 1fr}}
+.ops button,.yn button,.ch button{border:2px solid #cbd5e1;background:#f8fafc;border-radius:10px;padding:7px 9px;font:inherit;cursor:pointer;text-align:right;color:inherit}
+.ops button b{color:var(--a);margin-left:4px}
+button.ok{background:#dcfce7!important;border-color:var(--g)!important}button.no{background:#fee2e2!important;border-color:var(--r)!important}
+button:disabled{cursor:default}
+.why{font-size:.93rem;margin-top:6px}.why.ok{color:#166534}.why.no{color:#991b1b}
+.yn,.ch{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}.yn button{min-width:90px;text-align:center;font-weight:700}
+.ch button{font-weight:700}
+.tfrow{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.tfrow .s{flex:1 1 300px;font-weight:600}
+.box{background:#fff;border-radius:14px;padding:10px 14px;margin:9px 0;box-shadow:0 1px 5px #0001}
+table{border-collapse:collapse;width:100%;background:#fff}
+td,th{border:1.5px solid #99d5cc;padding:7px 9px;vertical-align:middle;text-align:right}
+th{background:#ccfbf1;color:var(--a)}
+td.l{width:38px;text-align:center;font-weight:800;color:var(--a)}
+tr.ok td{background:#f0fdf4}tr.no td{background:#fef2f2}
+select{font:inherit;font-weight:800;border-radius:9px;padding:4px;border:2px solid var(--a);min-width:64px;background:#fff;color:inherit}
+.mt{display:grid;grid-template-columns:1.4fr 1fr;gap:12px;align-items:start}
+@media(max-width:680px){.mt{grid-template-columns:1fr}}
+textarea{width:100%;min-height:68px;font:inherit;border:2px solid #94a3b8;border-radius:10px;padding:7px 9px;resize:vertical;background:#fff;color:inherit}
+input.fb{font:inherit;font-weight:700;border:0;border-bottom:2px dashed var(--a);background:#f0fdfa;min-width:150px;max-width:100%;padding:2px 8px;border-radius:6px 6px 0 0;color:inherit}
+input.fb:disabled{border-bottom-style:solid}
+.btn{border:0;border-radius:12px;padding:8px 14px;background:var(--a);color:#fff;font:inherit;font-weight:700;cursor:pointer;margin:6px 0 0 6px}
+.btn.l{background:#ccfbf1;color:var(--ink)}
+.btn.sm{padding:5px 11px;font-size:.92rem}
+.model{background:#ecfeff;border:2px dashed #06b6d4;border-radius:12px;padding:8px 12px;margin-top:8px}
+.model b{color:#0e7490}
+.self{margin-top:6px;font-size:.95rem}.self button{border:2px solid #cbd5e1;background:#fff;border-radius:9px;padding:4px 10px;font:inherit;font-weight:700;cursor:pointer;margin:3px 0 0 6px;color:inherit}
+.self button[aria-pressed=true]{background:var(--a);color:#fff;border-color:var(--a)}
+.mk{float:left;font-size:.82rem;color:#b91c1c;font-weight:700}
+.mapw{overflow-x:auto}
+.map{position:relative;min-width:560px;height:250px;margin:6px auto}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.ov{position:absolute;border:2.5px solid #1e3a5f;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:700;font-size:.9rem;padding:6px 14px;line-height:1.45}
+.ov.top{left:50%;transform:translateX(-50%);top:4px;width:300px;height:64px}
+.ov.top input{width:230px;text-align:center;font:inherit;font-weight:800;border:0;border-bottom:2px dashed var(--a);background:#f0fdfa;color:#1d4ed8}
+.ov.c{top:150px;width:32%;height:92px}
+.lab{position:absolute;font-size:.85rem;font-weight:700;color:#334155}
+.cap{text-align:center;font-weight:700;margin-top:2px}
+.prog{color:#475569;font-size:.92rem;text-align:center;margin:6px 0}
+.res{background:#fff;border-radius:14px;padding:14px;text-align:center;font-size:1.1rem;margin:14px 0;border:2px solid var(--a)}
+.res b{font-size:1.5rem;color:var(--a)}
+#key{background:#fff7ed;border:2px dashed #fb923c;border-radius:14px;padding:12px 14px;margin-top:8px}
+#key h4{margin:10px 0 2px;color:#c2410c}#key ol{margin:2px 0;padding-right:24px}#key p{margin:3px 0}
+#reset{position:fixed;bottom:14px;left:14px;z-index:30;border:0;border-radius:999px;padding:10px 16px;background:#ea580c;color:#fff;font:inherit;font-weight:700;box-shadow:0 4px 14px #0004;cursor:pointer}
+footer{text-align:center;color:#64748b;font-size:.88rem;padding:18px}
+</style></head><body>
+<header><h1>اختبار العلوم المركزي · الصف السادس</h1>
+<p>اختبار نهاية الفترة الدراسية الأولى (الدور الأول) ١٤٤٨هـ · الإدارة العامة للتعليم بمحافظة الطائف<br>الزمن: ساعتان · الدرجة الكلية: ٤٠</p>
+<a href="../../">← صفحتي الرئيسية</a> · <a href="../../#science">صفحة العلوم</a></header>
+<nav><a href="#q1">السؤال الأول</a><a href="#q2">السؤال الثاني</a><a href="#q3">السؤال الثالث</a><a href="#q4">السؤال الرابع</a><a href="#score">النتيجة</a></nav>
+<main>
+<div class="prog" id="prog"></div>
+
+<section id="q1"><h2>السؤال الأول <small>عشر درجات</small></h2>
+<div class="ins">اختر الإجابة الصحيحة لكل مما يلي: <small style="color:#b91c1c">(درجة واحدة لكل فقرة)</small></div>
+<div id="mc"></div></section>
+
+<section id="q2"><h2>السؤال الثاني <small>عشر درجات</small></h2>
+<h3>(أ) ضع كلمة (صح) أو (خطأ) أمام كل عبارة من العبارات الآتية: <small>(درجة واحدة لكل فقرة / ست درجات)</small></h3>
+<div id="tf"></div>
+<h3>(ب) <small>(درجتان)</small></h3>
+<div class="box" style="font-weight:600">في نبات البازلاء صفة القرون الخضراء سائدة، وصفة القرون الصفراء متنحية. لقّح مزارع نبات بازلاء نقيًّا قرونه خضراء بنبات قرونه صفراء:</div>
+<div id="pea"></div>
+<h3>(ج) صنّف كل ممارسة مما يأتي حسب قاعدة المحافظة على موارد البيئة التي تُمثّلها: (الترشيد / التدوير / إعادة الاستخدام) <small>(درجة واحدة لكل قاعدة / درجتان)</small></h3>
+<div id="cls"></div></section>
+
+<section id="q3"><h2>السؤال الثالث <small>عشر درجات</small></h2>
+<h3>(أ) اختر الحرف المناسب من العمود الأول، وضعه في الفراغ المقابل لكل عبارة في العمود الثاني فيما يلي: <small>(درجة واحدة لكل فقرة / خمس درجات)</small></h3>
+<div id="match"></div>
+<h3>(ب) <small>(درجة واحدة لكل أهمية / درجتان)</small></h3>
+<div id="o-stem"></div>
+<h3>(ج) فسّر تفسيرًا علميًا مناسبًا ما يلي: <small>(درجة واحدة لكل فقرة / درجتان)</small></h3>
+<div id="o-exp"></div>
+<h3>(د) <small>(درجة واحدة)</small></h3>
+<div id="cmap"></div></section>
+
+<section id="q4"><h2>السؤال الرابع <small>عشر درجات</small></h2>
+<div class="ins">أجب عن الأسئلة التالية:</div>
+<h3>(أ) أكمل الفراغ بالكلمة المناسبة فيما يلي: <small>(درجة واحدة لكل فراغ / ست درجات)</small></h3>
+<div class="prog">اكتبي الكلمة ثم اضغطي «تحقّقي». عندك محاولتان لكل فراغ.</div>
+<div id="fb"></div>
+<h3>(ب) <small>(درجة واحدة لكل فقرة / درجتان)</small></h3>
+<div class="box" style="font-weight:600">في تجربة علمية لدراسة نمو عفن الخبز، رطّب طالب قطعة خبز بالماء، ووضعها في كيس بلاستيكي مُحكم الغلق، ثم وضع الكيس في مكان مظلم دافئ عدة أيام، ولاحظ نمو زغب أسود عليها.</div>
+<div id="o-mold"></div>
+<h3>(ج) قارن بين البناء الضوئي والتنفس الخلوي من حيث الآتي: <small>(درجة واحدة لكل فرق / درجتان)</small></h3>
+<div id="o-cmp"></div></section>
+
+<section id="score"><div class="res" id="res"></div>
+<div style="text-align:center"><button class="btn l" id="kb">🔑 مفتاح الإجابة (للأم)</button></div>
+<div id="key" hidden></div></section>
+</main>
+<button id="reset">↺ ابدئي من جديد</button>
+<footer>اختبار الطائف المركزي لعلوم سادس ١٤٤٨هـ · للتدريب في البيت</footer>
+<script>
+const L=['أ','ب','جـ','د','هـ','و','ز'];
+const MC=[
+["العالِم الذي كان أول من شاهد الخلية وأطلق عليها اسم (الخلية) هو:",["روبرت هوك","ليفنهوك","روبرت براون","ثيودور شفان"],0],
+["يتكوّن سكر الجلوكوز من اتحاد الكربون والهيدروجين والأكسجين اتحادًا كيميائيًا؛ لذلك يُصنَّف الجلوكوز على أنه:",["ذرة","عنصر","مركّب","نسيج"],2],
+["العملية التي تنتج عنها الخلايا الجنسية (الأمشاج) هي:",["الإخصاب","دورة الخلية","الانقسام المتساوي","الانقسام المنصّف"],3],
+["الأنابيب التي تنقل الغذاء من الأوراق إلى سائر أجزاء النبات تُسمّى:",["الخشب","الكامبيوم","اللحاء","الشعيرات الجذرية"],2],
+["أيّ المخلوقات الآتية يمتلك جهازًا دورانيًا مفتوحًا يدفع فيه القلب الدم مباشرة إلى الأنسجة؟",["الإنسان","الحمامة","الأرنب","الجرادة"],3],
+["نبات ليس له أزهار، وينتج بذوره في مخاريط، يُصنَّف ضمن النباتات:",["معرّاة البذور","مغطّاة البذور","الحزازية","السرخسية"],0],
+["خلية جسمية في أحد الحيوانات تحتوي على ٢٠ كروموسومًا، انقسمت انقسامًا متساويًا. عدد الكروموسومات في كل خلية من الخليتين الناتجتين يساوي:",["١٠","٢٠","٤٠","٨٠"],1],
+["مزرعة في منطقة يهبّ فيها هواء شديد يجرف التربة السطحية، أنسب طريقة لحفظ تربتها هي:",["التسميد","مصدّات الرياح","رشّ المبيدات الحشرية","المصاطب (المدرّجات)"],1],
+["في السلسلة الغذائية: (عشب ← جرادة ← ضفدع ← ثعبان) يُعدّ الضفدع:",["منتج","مستهلك أول","مستهلك ثاني","محلِّل"],2],
+["عملية انتقال المواد عبر أغشية الخلايا من منطقة التركيز المنخفض إلى منطقة التركيز المرتفع، وتحتاج إلى طاقة لحدوثها:",["النقل النشط","الخاصية الأسموزية","النقل السلبي","الانتشار"],0]];
+const TF=[
+["إذا اكتسب لاعب مهارة عالية في كرة القدم بالتدريب فإن هذه المهارة تنتقل إلى أبنائه بالوراثة.",0],
+["يكفي أن يتناول الإنسان نوعًا واحدًا من الأطعمة الغنية بالطاقة ليحافظ على صحة جسمه.",0],
+["الأربطة نسيج يربط العظام بعضها ببعض.",1],
+["يُقصد بالمناخ حالة الطقس في منطقة ما خلال يوم واحد.",0],
+["تمثّل الرياح مصدرًا بديلًا رئيسًا للطاقة.",1],
+["المحلِّلات مخلوقات حية تحلّل بقايا المخلوقات الميتة إلى مواد أبسط، ومنها البكتيريا والفطريات.",1]];
+const CLS_OPT=["الترشيد","التدوير","إعادة الاستخدام"];
+const CLS=[["استخدام الأطباق التي يمكن غسلها بدل الأطباق الورقية أو البلاستيكية",2],["شراء سيارة قليلة الاستهلاك للوقود",0]];
+const M1=["تبتلع الأميبا غذاءها بإحاطته بجيب من الغشاء البلازمي.","نقلت نحلة حبوب اللقاح من زهرة شجرة تفاح إلى زهرة على شجرة تفاح أخرى.","سبب تسارع نبضات قلب الأرنب عند رؤيته ثعلب مفترس.","غراب يتغذى على بقايا حيوان ميت من دون أن يصطاده.","مزارع يزرع البقوليات في أرضه بين موسم وآخر لتعويض النيتروجين."];
+const M2=[["حيوان كانس",3],["البلعمة",0],["الدورة الزراعية",4],["التلقيح الذاتي",-1],["إفراز هرمون الأدرينالين",2],["التلقيح الخلطي",1],["الحراثة الكنتورية",-1]];
+const OPEN={
+ stem:[["وضّح أهمية السيقان للنبات (يُكتفى باثنتين فقط).",2,"تُبقي النبات محافظًا على قوامه / وتحمل الأوراق والأزهار / بعض النباتات تخزن الغذاء في سيقانها / وبعضها تخزن الماء / نقل الماء والغذاء بين أجزاء النبات.<br><small>تكفي أهميتان، ولكل أهمية درجة.</small>"]],
+ exp:[["١. تستطيع الخلية النباتية صنع غذائها، ولا تستطيع الخلية الحيوانية ذلك.",1,"لاحتواء الخلية النباتية على بلاستيدات خضراء فيها صبغة الكلوروفيل التي تمتص طاقة الضوء لصنع الغذاء."],
+      ["٢. في جهاز الدوران يتدفق الدم في الأوردة في اتجاه واحد.",1,"لوجود صمامات خاصة في الأوردة تمنع تدفق الدم في الاتجاه الخاطئ."]],
+ mold:[["لماذا رُطِّبت قطعة الخبز ووُضعت في مكان دافئ؟",1,"لأن البيئة الدافئة الرطبة هي الوسط المثالي لنمو العفن وإنبات أبواغه."],
+       ["ما دور الإنزيمات التي تفرزها الخيوط الفطرية للعفن؟",1,"الإنزيمات بروتينات تسرّع حدوث التفاعلات الكيميائية، فتسهّل امتصاص المواد الغذائية."]],
+ cmp:[["المواد الناتجة من <b>البناء الضوئي</b>:",1,"سكر الجلوكوز + الأكسجين"],["المواد الناتجة من <b>التنفس الخلوي</b>:",1,"ثاني أكسيد الكربون + ماء + طاقة"]],
+ peaR:[["السبب:",1,"لأن صفة القرون الخضراء سائدة تمنع ظهور صفة القرون الصفراء المتنحية."]]
+};
+const FB=[
+["اكتشف العالِم","المبادئ الأساسية لعلم الوراثة من خلال تجاربه على نبات البازلاء.","جريجور مندل",["مندل"]],
+["تُسمّى الطبقة القاسية التي تحمي قمة الجذر وتسمح له باختراق التربة","","القلنسوة",["قلنسو"]],
+["تتكاثر بكتيريا (إي. كولاي) التي تعيش في أمعاء الإنسان بـ","","الانشطار الثنائي",["انشطار"]],
+["يُسمّى السلوك والمهارات التي تولد مع الإنسان أو الحيوان، ولا يتم اكتسابها بـ","","الغريزة",["غريز"]],
+["المنطقة الحيوية التي يقل فيها معدل سقوط الأمطار عن ٢٥ سنتمترًا في العام، ويعيش فيها الصبّار والجربوع هي","","الصحراء",["صحرا"]],
+["يُسمّى الجزء من التربة المتكوّن من المواد العضوية المتحلّلة","","الدبال",["دبال"]]];
+
+const KEY='g6sci-central-taif1448-v1';
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const AD=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]).replace('.','٫');
+const rng=n=>[...Array(n).keys()];
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const norm=s=>String(s).replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/ئ/g,'ي').replace(/ؤ/g,'و').replace(/\s+/g,'');
+let ST;
+function fresh(sh){const o=n=>sh?shuf(rng(n)):rng(n);
+ return{a:{},o:{mc:o(MC.length),mco:MC.map(q=>o(q[1].length)),tf:o(TF.length),m1:o(M1.length),m2:o(M2.length),fb:o(FB.length),cls:o(CLS.length)}}}
+try{ST=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!ST||!ST.o||!ST.a||!ST.o.m1)ST=fresh(false);
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(ST))}catch(e){}};
+const $=id=>document.getElementById(id);
+
+function rMC(){
+ $('mc').innerHTML=ST.o.mc.map((i,p)=>{const q=MC[i],id='mc'+i,a=ST.a[id];const cls=a===undefined?'':(a===q[2]?' ok':' no');
+  return '<div class="q'+cls+'" id="'+id+'"><div class="qt"><span class="n">'+AD(p+1)+'.</span>'+esc(q[0])+'</div><div class="ops">'+
+  ST.o.mco[i].map((k,pp)=>{let c='';if(a!==undefined){if(k===q[2])c='ok';else if(k===a)c='no'}
+   return '<button data-mc="'+i+'" data-k="'+k+'" class="'+c+'"'+(a!==undefined?' disabled':'')+'><b>'+L[pp]+'</b>'+esc(q[1][k])+'</button>'}).join('')+'</div>'+
+  (a===undefined?'':'<div class="why '+(a===q[2]?'ok">✔ إجابة صحيحة':'no">✘ الإجابة الصحيحة: '+esc(q[1][q[2]]))+'</div>')+'</div>'}).join('')}
+function rTF(){
+ $('tf').innerHTML=ST.o.tf.map((i,p)=>{const t=TF[i],id='tf'+i,a=ST.a[id];const cls=a===undefined?'':(a===t[1]?' ok':' no');
+  const b=(v,s)=>{let k='';if(a!==undefined){if(v===t[1])k='ok';else if(v===a)k='no'}return '<button data-tf="'+i+'" data-v="'+v+'" class="'+k+'"'+(a!==undefined?' disabled':'')+'>'+s+'</button>'};
+  return '<div class="q'+cls+'" id="'+id+'"><div class="tfrow"><div class="s"><span class="n" style="color:#64748b">'+AD(p+1)+'.</span> '+esc(t[0])+'</div><div class="yn">'+b(1,'صح')+b(0,'خطأ')+'</div></div>'+
+  (a===undefined?'':'<div class="why '+(a===t[1]?'ok">✔ إجابة صحيحة':'no">✘ الصحيح: '+(t[1]?'صح':'خطأ'))+'</div>')+'</div>'}).join('')}
+function chBtns(id,opts,right){const a=ST.a[id];
+ return '<div class="ch">'+opts.map((s,v)=>{let k='';if(a!==undefined){if(v===right)k='ok';else if(v===a)k='no'}return '<button data-ch="'+id+'" data-v="'+v+'" class="'+k+'"'+(a!==undefined?' disabled':'')+'>'+esc(s)+'</button>'}).join('')+'</div>'+
+ (a===undefined?'':'<div class="why '+(a===right?'ok">✔ إجابة صحيحة':'no">✘ الصحيح: '+esc(opts[right]))+'</div>')}
+function openQ(id,q){const a=ST.a[id]||{};const marks=q[1];
+ return '<div class="q'+(a.m===undefined?'':(a.m===marks?' ok':(a.m>0?' half':' no')))+'" id="'+id+'"><span class="mk">('+(marks===1?'درجة':'درجتان')+')</span><div class="qt">'+q[0]+'</div>'+
+ '<textarea data-o="'+id+'" placeholder="اكتبي إجابتك هنا (أو بالقلم)">'+esc(a.t||'')+'</textarea>'+
+ (a.r?'<div class="model"><b>الإجابة النموذجية:</b> '+q[2]+'</div><div class="self">قارني إجابتك وقيّمي نفسك: '+rng(marks+1).map(m=>'<button data-self="'+id+'" data-m="'+m+'" aria-pressed="'+(a.m===m)+'">'+AD(m)+(m===marks?' ✔':'')+'</button>').join('')+(a.m===undefined?' <span style="color:#b45309">← اختاري درجتك</span>':'')+'</div>'
+  :'<button class="btn sm" data-show="'+id+'">👀 أظهري الإجابة النموذجية</button>')+'</div>'}
+function rOpen(){for(const g of ['stem','exp','mold','cmp'])$('o-'+g).innerHTML=OPEN[g].map((q,i)=>openQ(g+i,q)).join('')}
+function rPea(){
+ $('pea').innerHTML='<div class="q'+(ST.a.pea1===undefined?'':(ST.a.pea1===0?' ok':' no'))+'" id="pea1"><span class="mk">(نصف درجة للون، ودرجة واحدة للسبب)</span><div class="qt">١) توقّع لون قرون نباتات الجيل الأول، مع ذكر السبب.</div><div>اللون:</div>'+chBtns('pea1',['جميعها قرون خضراء','جميعها قرون صفراء','نصفها خضراء ونصفها صفراء'],0)+'</div>'+
+ openQ('peaR0',OPEN.peaR[0])+
+ '<div class="q'+(ST.a.pea2===undefined?'':(ST.a.pea2===0?' ok':' no'))+'" id="pea2"><span class="mk">(نصف درجة)</span><div class="qt">٢) هل يمكن أن تظهر القرون الصفراء في الجيل الثاني عند تلقيح نباتين من الجيل الأول معًا؟</div>'+chBtns('pea2',['نعم','لا'],0)+'</div>'}
+function rCls(){
+ $('cls').innerHTML='<table><tr><th style="width:38px">م</th><th>الممارسة</th><th>قاعدة المحافظة على موارد البيئة</th></tr>'+ST.o.cls.map((i,p)=>{const c=CLS[i],id='cls'+i,a=ST.a[id];
+  return '<tr class="'+(a===undefined?'':(a===c[1]?'ok':'no'))+'" id="'+id+'"><td class="l">'+AD(p+1)+'</td><td>'+esc(c[0])+'</td><td>'+chBtns(id,CLS_OPT,c[1])+'</td></tr>'}).join('')+'</table>'}
+function rMatch(){const done=!!ST.a.mdone;const pos={};ST.o.m1.forEach((i,p)=>pos[i]=p);
+ $('match').innerHTML='<div class="mt"><table><tr><th colspan="2">العمود الأول</th></tr>'+ST.o.m1.map((i,p)=>'<tr><td class="l">'+L[p]+'</td><td>'+esc(M1[i])+'</td></tr>').join('')+'</table>'+
+ '<table><tr><th style="width:80px">الحرف</th><th>العمود الثاني</th></tr>'+ST.o.m2.map(j=>{const a=ST.a['m'+j];const right=M2[j][1];
+  let cls='',note='';if(done){const ok=(a===undefined||a===-1)?right===-1:a===right;cls=ok?'ok':'no';if(!ok)note='<div class="why no">✘ الصحيح: '+(right===-1?'يبقى فارغًا':L[pos[right]])+'</div>'}
+  return '<tr class="'+cls+'"><td style="text-align:center"><select data-m="'+j+'"'+(done?' disabled':'')+'><option value="-1">....</option>'+ST.o.m1.map((i,p)=>'<option value="'+i+'"'+(a===i?' selected':'')+'>'+L[p]+'</option>').join('')+'</select></td><td>'+esc(M2[j][0])+note+'</td></tr>'}).join('')+'</table></div>'+
+ '<div class="prog">في العمود الثاني عبارتان زائدتان تبقيان فارغتين.</div>'+
+ (done?'':'<div style="text-align:center"><button class="btn" id="mchk">✔ صحّحي التوصيل</button></div>')}
+function rMap(){const a=ST.a.cmap||{};const done=!!a.done;
+ $('cmap').innerHTML='<div class="q'+(done?(a.ok?' ok':' no'):'')+'" id="cmapq"><div class="qt">من خلال دراستك للمناطق الحيوية أكمل خريطة المفاهيم في الشكل (١) موضحًا اسم المنطقة الحيوية.</div>'+
+ '<div class="mapw"><div class="map"><svg viewBox="0 0 560 250" preserveAspectRatio="none" aria-hidden="true"><path d="M280 68 V108 M90 108 H470 M90 108 V150 M280 108 V150 M470 108 V150" fill="none" stroke="#1e3a5f" stroke-width="2.5"/></svg>'+
+ '<div class="ov top"><input id="cmapin" value="'+esc(a.v||'')+'" placeholder="اكتبي اسم المنطقة الحيوية"'+(done?' disabled':'')+' autocomplete="off"></div>'+
+ '<span class="lab" style="right:60px;top:114px">المخلوقات الحية</span><span class="lab" style="right:262px;top:114px">المناخ</span><span class="lab" style="left:74px;top:114px">الموقع</span>'+
+ '<div class="ov c" style="right:1%">موطن لأنواع كثيرة جدًا، منها القردة والببغاوات والطوقان</div><div class="ov c" style="right:34%">حار رطب، وأمطار غزيرة تزيد على مترين في العام</div><div class="ov c" style="left:1%">قرب خط الاستواء</div></div></div>'+
+ '<div class="cap">الشكل (١)</div>'+
+ (done?'<div class="why '+(a.ok?'ok">✔ إجابة صحيحة':'no">✘ الصحيح: الغابات الاستوائية المطيرة')+'</div>':'<div style="text-align:center"><button class="btn" id="cmapchk">تحقّقي</button>'+(a.t===1?' <span class="why no">✘ حاولي مرة ثانية</span>':'')+'</div>')+'</div>'}
+function rFB(){
+ $('fb').innerHTML=ST.o.fb.map((i,p)=>{const f=FB[i],id='fb'+i,a=ST.a[id]||{};const cls=a.done?(a.ok?' ok':' no'):(a.t===1?' no':'');
+  return '<div class="q'+cls+'" id="'+id+'"><div class="qt" style="font-weight:600"><span class="n">'+AD(p+1)+'-</span>'+esc(f[0])+' <input class="fb" data-f="'+i+'" value="'+esc(a.v||'')+'" autocomplete="off"'+(a.done?' disabled':'')+'> '+esc(f[1])+'</div>'+
+  (a.done?'<div class="why '+(a.ok?'ok">✔ ممتاز':'no">✘ الصحيح: <b>'+esc(f[2])+'</b>')+'</div>':'<button class="btn sm" data-fck="'+i+'">تحقّقي</button>'+(a.t===1?' <span class="why no">✘ حاولي مرة ثانية</span>':''))+'</div>'}).join('')}
+
+function render(){rMC();rTF();rPea();rCls();rMatch();rOpen();rMap();rFB();score();key()}
+function parts(){
+ const P={q1:0,q2:0,q3:0,q4:0},D={n:0,t:0};const cnt=(done)=>{D.t++;if(done)D.n++};
+ MC.forEach((q,i)=>{const a=ST.a['mc'+i];cnt(a!==undefined);if(a===q[2])P.q1++});
+ TF.forEach((t,i)=>{const a=ST.a['tf'+i];cnt(a!==undefined);if(a===t[1])P.q2++});
+ cnt(ST.a.pea1!==undefined);if(ST.a.pea1===0)P.q2+=.5;cnt(ST.a.pea2!==undefined);if(ST.a.pea2===0)P.q2+=.5;
+ const om=id=>{const a=ST.a[id];cnt(a&&a.m!==undefined);return a&&a.m!==undefined?a.m:0};
+ P.q2+=om('peaR0');
+ CLS.forEach((c,i)=>{const a=ST.a['cls'+i];cnt(a!==undefined);if(a===c[1])P.q2++});
+ M2.forEach((m,j)=>{if(m[1]<0)return;cnt(!!ST.a.mdone);if(ST.a.mdone&&ST.a['m'+j]===m[1])P.q3++});
+ OPEN.stem.forEach((q,i)=>P.q3+=om('stem'+i));OPEN.exp.forEach((q,i)=>P.q3+=om('exp'+i));
+ const cm=ST.a.cmap||{};cnt(!!cm.done);if(cm.done&&cm.ok)P.q3++;
+ FB.forEach((f,i)=>{const a=ST.a['fb'+i]||{};cnt(!!a.done);if(a.done&&a.ok)P.q4++});
+ OPEN.mold.forEach((q,i)=>P.q4+=om('mold'+i));OPEN.cmp.forEach((q,i)=>P.q4+=om('cmp'+i));
+ return{P,D}}
+function score(){const{P,D}=parts();const tot=P.q1+P.q2+P.q3+P.q4;
+ $('prog').textContent='حلّيتِ '+AD(D.n)+' من '+AD(D.t)+' فقرة · درجتك حتى الآن '+AD(tot)+' من ٤٠';
+ $('res').innerHTML=(D.n<D.t?'باقي '+AD(D.t-D.n)+' فقرة<br>':'🎉 خلّصتِ الاختبار كله!<br>')+'درجتك: <b>'+AD(tot)+' / ٤٠</b>'+
+ '<div style="font-size:.93rem;color:#475569;margin-top:6px">السؤال الأول: '+AD(P.q1)+' / ١٠ · السؤال الثاني: '+AD(P.q2)+' / ١٠ · السؤال الثالث: '+AD(P.q3)+' / ١٠ · السؤال الرابع: '+AD(P.q4)+' / ١٠</div>'+
+ (D.n===D.t?(tot>=36?'<div>ممتازة يا بطلة 🌟</div>':'<div>راجعي الفقرات الحمراء ثم اضغطي «ابدئي من جديد» 💪</div>'):'')}
+function key(){
+ $('key').innerHTML='<b>مفتاح الإجابة للأم (بترتيب ورقة الاختبار)</b>'+
+ '<h4>السؤال الأول</h4><ol>'+MC.map(q=>'<li>'+L[q[2]]+') '+esc(q[1][q[2]])+'</li>').join('')+'</ol>'+
+ '<h4>السؤال الثاني (أ) صح أو خطأ</h4><ol>'+TF.map(t=>'<li>'+(t[1]?'صح':'خطأ')+'</li>').join('')+'</ol>'+
+ '<h4>السؤال الثاني (ب)</h4><p>١) جميعها قرون خضراء (نصف درجة)، لأن صفة القرون الخضراء سائدة تمنع ظهور صفة القرون الصفراء المتنحية (درجة).</p><p>٢) نعم (نصف درجة).</p>'+
+ '<h4>السؤال الثاني (ج)</h4><ol>'+CLS.map(c=>'<li>'+esc(c[0])+': '+CLS_OPT[c[1]]+'</li>').join('')+'</ol>'+
+ '<h4>السؤال الثالث (أ) التوصيل</h4><ol style="list-style:none;padding-right:4px">'+M1.map((m,i)=>'<li>'+L[i]+') '+esc(m)+' ← <b>'+esc(M2.find(x=>x[1]===i)[0])+'</b></li>').join('')+'</ol><p>تبقى فارغتين: التلقيح الذاتي، الحراثة الكنتورية.</p>'+
+ '<h4>السؤال الثالث (ب)</h4><p>'+OPEN.stem[0][2]+'</p>'+
+ '<h4>السؤال الثالث (ج)</h4><ol>'+OPEN.exp.map(q=>'<li>'+q[2]+'</li>').join('')+'</ol>'+
+ '<h4>السؤال الثالث (د)</h4><p>الغابات الاستوائية المطيرة</p>'+
+ '<h4>السؤال الرابع (أ)</h4><ol>'+FB.map(f=>'<li>'+esc(f[2])+'</li>').join('')+'</ol>'+
+ '<h4>السؤال الرابع (ب)</h4><ol>'+OPEN.mold.map(q=>'<li>'+q[2]+'</li>').join('')+'</ol>'+
+ '<h4>السؤال الرابع (ج) المواد الناتجة</h4><p>البناء الضوئي: سكر الجلوكوز + الأكسجين</p><p>التنفس الخلوي: ثاني أكسيد الكربون + ماء + طاقة</p>'+
+ '<p style="color:#64748b;font-size:.9rem;margin-top:8px">الدرجات: السؤال الأول ١٠، الثاني ١٠، الثالث ١٠، الرابع ١٠ · المجموع ٤٠</p>'}
+
+function keepY(fn){const y=scrollY;fn();scrollTo(0,y)}
+function checkFB(i){const id='fb'+i,a=ST.a[id]||{};if(a.done)return;const inp=document.querySelector('input.fb[data-f="'+i+'"]');const v=inp.value.trim();if(!v)return;
+ const n=norm(v),ok=FB[i][3].some(c=>n.includes(norm(c)));a.v=v;a.t=(a.t||0)+1;if(ok||a.t>=2){a.done=true;a.ok=ok}ST.a[id]=a;save();keepY(render);
+ if(!a.done){const x=document.querySelector('input.fb[data-f="'+i+'"]');x&&x.focus({preventScroll:true})}}
+function checkMap(){const a=ST.a.cmap||{};if(a.done)return;const v=$('cmapin').value.trim();if(!v)return;const ok=norm(v).includes('استواي');a.v=v;a.t=(a.t||0)+1;if(ok||a.t>=2){a.done=true;a.ok=ok}ST.a.cmap=a;save();keepY(render)}
+document.addEventListener('click',e=>{
+ const t=e.target.closest('button');if(!t||t.disabled)return;const d=t.dataset;
+ if(d.mc!==undefined){const id='mc'+d.mc;if(ST.a[id]!==undefined)return;ST.a[id]=+d.k;save();keepY(render);return}
+ if(d.tf!==undefined){const id='tf'+d.tf;if(ST.a[id]!==undefined)return;ST.a[id]=+d.v;save();keepY(render);return}
+ if(d.ch){if(ST.a[d.ch]!==undefined)return;ST.a[d.ch]=+d.v;save();keepY(render);return}
+ if(d.show){const a=ST.a[d.show]||{};const ta=document.querySelector('textarea[data-o="'+d.show+'"]');if(ta)a.t=ta.value;a.r=1;ST.a[d.show]=a;save();keepY(render);return}
+ if(d.self){const a=ST.a[d.self]||{};a.m=+d.m;ST.a[d.self]=a;save();keepY(render);return}
+ if(d.fck!==undefined){checkFB(+d.fck);return}
+ if(t.id==='mchk'){document.querySelectorAll('select[data-m]').forEach(s=>{ST.a['m'+s.dataset.m]=+s.value});ST.a.mdone=1;save();keepY(render);return}
+ if(t.id==='cmapchk'){checkMap();return}
+});
+document.addEventListener('change',e=>{const s=e.target.closest('select[data-m]');if(!s||ST.a.mdone)return;ST.a['m'+s.dataset.m]=+s.value;save()});
+document.addEventListener('input',e=>{
+ const ta=e.target.closest('textarea[data-o]');if(ta){const a=ST.a[ta.dataset.o]||{};a.t=ta.value;ST.a[ta.dataset.o]=a;save();return}
+ const f=e.target.closest('input.fb');if(f){const id='fb'+f.dataset.f,a=ST.a[id]||{};a.v=f.value;ST.a[id]=a;save();return}
+ if(e.target.id==='cmapin'){const a=ST.a.cmap||{};a.v=e.target.value;ST.a.cmap=a;save()}});
+document.addEventListener('keydown',e=>{if(e.key!=='Enter')return;const f=e.target.closest&&e.target.closest('input.fb');if(f){e.preventDefault();checkFB(+f.dataset.f);return}if(e.target.id==='cmapin'){e.preventDefault();checkMap()}});
+let rs=0;$('reset').onclick=()=>{if(!rs){rs=1;$('reset').textContent='اضغطي مرة ثانية للتأكيد';setTimeout(()=>{rs=0;$('reset').textContent='↺ ابدئي من جديد'},3000);return}
+ rs=0;$('reset').textContent='↺ ابدئي من جديد';ST=fresh(true);save();render();$('key').hidden=true;scrollTo({top:0,behavior:'smooth'})};
+$('kb').onclick=()=>{const k=$('key');k.hidden=!k.hidden};
+render();
+</script>
+<!-- lt-pen:start -->
+<style>
+#inkBox{position:absolute;top:0;left:0;z-index:15;pointer-events:none;overflow:hidden}
+#ink{display:block}
+#openPen{position:fixed;bottom:14px;right:14px;z-index:31;border:0;border-radius:999px;padding:10px 16px;background:#1e293b;color:#fff;font:inherit;font-weight:700;font-size:16px;box-shadow:0 4px 14px #0004;cursor:pointer;min-height:44px}
+#openPen[aria-pressed=true]{background:#dc2626}
+#penBar{position:fixed;top:8px;left:50%;transform:translateX(-50%);z-index:32;background:#fff;border:2px solid #dbe3ee;border-radius:16px;padding:5px;display:flex;flex-direction:row;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;max-width:96vw;width:max-content;box-shadow:0 10px 24px -12px rgba(20,30,60,.45);font-family:system-ui,'Segoe UI',Tahoma,sans-serif}
+#penBar[hidden]{display:none}
+#penBar button{min-height:40px;min-width:40px;padding:4px 7px;font:700 14px system-ui,'Segoe UI',Tahoma,sans-serif;border-radius:10px;border:2px solid #dbe3ee;background:#fff;color:#1e293b;cursor:pointer}
+#penBar .sw{width:24px;height:24px;border-radius:50%;display:inline-block;vertical-align:middle;border:2px solid #fff;box-shadow:0 0 0 1px #c9d6e6}
+#penBar [aria-pressed=true]{outline:3px solid #f59e0b;outline-offset:1px}
+#penGrip{cursor:move;touch-action:none;user-select:none;-webkit-user-select:none;text-align:center;font:700 13px system-ui,sans-serif;color:#64748b;background:#eef4fb;border-radius:10px;padding:9px 8px;min-height:40px}
+#penBar.moved{inset:auto;transform:none}
+#penBar .grp{display:flex;gap:4px}
+@media(max-width:600px){#penBar{top:auto;bottom:66px}}
+body.inking{-webkit-user-select:none;user-select:none}
+</style>
+<div id="inkBox" aria-hidden="true"><canvas id="ink"></canvas></div>
+<div id="penBar" hidden role="toolbar" aria-label="أدوات القلم">
+<div id="penGrip" title="اسحبي لتحريك الأدوات">⠿</div>
+<button type="button" id="penMode" aria-pressed="false" title="قلم الآيباد والماوس يكتبان دائمًا. «الإصبع يكتب»: إصبع واحد يكتب وإصبعان يحرّكان الصفحة">✋ الإصبع يحرّك</button>
+<div class="grp"><button type="button" data-pc="#E2574C" aria-pressed="true" aria-label="أحمر"><span class="sw" style="background:#E2574C"></span></button><button type="button" data-pc="#1F6FB8" aria-pressed="false" aria-label="أزرق"><span class="sw" style="background:#1F6FB8"></span></button><button type="button" data-pc="#1E8A5A" aria-pressed="false" aria-label="أخضر"><span class="sw" style="background:#1E8A5A"></span></button><button type="button" data-pc="#1E2B45" aria-pressed="false" aria-label="أسود"><span class="sw" style="background:#1E2B45"></span></button></div>
+<div class="grp"><button type="button" data-pw="3" aria-pressed="true">رفيع</button><button type="button" data-pw="7" aria-pressed="false">عريض</button></div>
+<div class="grp"><button type="button" data-pt="pen" aria-pressed="true">✏️ قلم</button><button type="button" data-pt="hl" aria-pressed="false">🖍️ تظليل</button><button type="button" data-pt="er" aria-pressed="false">ممحاة</button></div>
+<div class="grp"><button type="button" id="penUndo">تراجع</button><button type="button" id="penClear">مسح الكل</button></div>
+<div class="grp"><button type="button" data-sc="-1" aria-label="للأعلى">▲</button><button type="button" data-sc="1" aria-label="للأسفل">▼</button><button type="button" id="penClose" aria-label="إغلاق القلم">✕</button></div>
+</div>
+<button type="button" id="openPen" aria-pressed="false">✏️ القلم</button>
+<script>
+/* القلم: نفس قلم مختبرات الرياضيات (angles-lab).
+   - طبقة ملصقة على الصفحة تتحرك معها.
+   - قلم الآيباد والماوس يكتبان دائمًا. «الإصبع يحرّك»: الإصبع يحرّك الصفحة.
+   - «الإصبع يكتب»: إصبع واحد يكتب، وإصبعان يحرّكان الصفحة (هو الوضع الأول على الجوال).
+   - الأزرار والخانات تعمل كما هي والقلم شغّال. */
+(function(){const $=id=>document.getElementById(id);
+ const box=$('inkBox'),cv=$('ink'),bar=$('penBar'),ctx=cv.getContext('2d');const store={};
+ let on=false,color='#E2574C',wid=3,tool='pen',cur=null,key='',W=0,H=0,CH=0,dpr=1,aid=null,pan=null,lastDraw=0;
+ let fingerDraws;try{const v=localStorage.getItem('g6sci-pen-finger');fingerDraws=v===null?innerWidth<700:v==='1'}catch(e){fingerDraws=innerWidth<700}
+ const keyNow=()=>{const st=[...document.querySelectorAll('.stage')];const i=st.findIndex(s=>s.classList.contains('show'));return i<0?'p':'s'+i},strokes=()=>store[key]||(store[key]=[]);
+ const MAXPX=16e6;
+ function size(){const w=document.documentElement.clientWidth,ch=Math.max(document.body.offsetHeight,innerHeight);
+  if(w!==W||ch>H){W=w;H=Math.ceil((ch+600)/1200)*1200;dpr=Math.min(devicePixelRatio||1,Math.sqrt(MAXPX/(W*H)));cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);cv.style.width=W+'px';cv.style.height=H+'px';full()}
+  if(ch!==CH){CH=ch;box.style.width=W+'px';box.style.height=CH+'px'}}
+ const bb=(p,w)=>{let a=1e9,b=1e9,c=-1e9,d=-1e9;for(const q of p){if(q[0]<a)a=q[0];if(q[1]<b)b=q[1];if(q[0]>c)c=q[0];if(q[1]>d)d=q[1]}const m=w/2+3;return[a-m,b-m,c+m,d+m]};
+ const hit=(r,s)=>s.b&&!(s.b[2]<r[0]||s.b[0]>r[2]||s.b[3]<r[1]||s.b[1]>r[3]);
+ function line(st){const p=st.p;if(!p||!p.length)return;ctx.save();ctx.strokeStyle=st.c;ctx.lineWidth=st.w;ctx.lineCap='round';ctx.lineJoin='round';ctx.globalAlpha=st.a;ctx.beginPath();ctx.moveTo(p[0][0],p[0][1]);
+  if(p.length===1)ctx.lineTo(p[0][0]+.1,p[0][1]);for(let k=1;k<p.length-1;k++){const mx=(p[k][0]+p[k+1][0])/2,my=(p[k][1]+p[k+1][1])/2;ctx.quadraticCurveTo(p[k][0],p[k][1],mx,my)}if(p.length>1)ctx.lineTo(p[p.length-1][0],p[p.length-1][1]);ctx.stroke();ctx.restore()}
+ function full(){ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);strokes().forEach(line);if(cur&&cur.p)line(cur)}
+ function part(r){ctx.setTransform(dpr,0,0,dpr,0,0);ctx.save();ctx.beginPath();ctx.rect(r[0],r[1],r[2]-r[0],r[3]-r[1]);ctx.clip();ctx.clearRect(r[0],r[1],r[2]-r[0],r[3]-r[1]);
+  strokes().forEach(s=>{if(hit(r,s))line(s)});if(cur&&cur.p)line(cur);ctx.restore()}
+ function check(){const k=keyNow();if(k!==key){key=k;cur=null;aid=null;full()}}
+ setInterval(()=>{check();size()},400);addEventListener('resize',size);
+ const pos=e=>[e.pageX,e.pageY];
+ function erase(x,y){const a=strokes();for(let j=a.length-1;j>=0;j--)if(a[j].p.some(q=>Math.hypot(q[0]-x,q[1]-y)<18+a[j].w/2)){const s=a.splice(j,1)[0];part(s.b)}}
+ function start(e){check();const[x,y]=pos(e);if(tool==='er'){cur={er:1};erase(x,y);return}const w=tool==='hl'?22:wid;cur={c:color,w,a:tool==='hl'?.35:1,p:[[x,y]]};part(bb(cur.p,w))}
+ function move(e){if(!cur)return;let evs=e.getCoalescedEvents?e.getCoalescedEvents():[];if(!evs.length)evs=[e];
+  if(cur.er){evs.forEach(ev=>{const[x,y]=pos(ev);erase(x,y)});return}
+  const n0=cur.p.length;evs.forEach(ev=>cur.p.push(pos(ev)));part(bb(cur.p.slice(Math.max(0,n0-3)),cur.w))}
+ function end(){if(cur&&!cur.er&&cur.p.length){cur.b=bb(cur.p,cur.w);strokes().push(cur);lastDraw=Date.now()}cur=null;aid=null}
+ function cancel(){if(cur&&!cur.er&&cur.p){const r=bb(cur.p,cur.w);cur=null;part(r)}cur=null;aid=null}
+ const free=t=>!!(t&&t.closest&&t.closest('button,a,input,select,textarea,label,summary,audio,video,iframe,dialog,#penBar,#openPen'));
+ const writes=e=>e.pointerType==='pen'||e.pointerType==='mouse'||(e.pointerType==='touch'&&fingerDraws);
+ document.addEventListener('pointerdown',e=>{if(!on||free(e.target)||!writes(e)||pan)return;if(e.pointerType==='mouse'&&e.button!==0)return;
+  if(aid!==null){if(e.pointerType==='touch')return;cancel()}e.preventDefault();aid=e.pointerId;start(e)},true);
+ document.addEventListener('pointermove',e=>{if(aid===null||e.pointerId!==aid)return;e.preventDefault();move(e)},true);
+ ['pointerup','pointercancel'].forEach(t=>document.addEventListener(t,e=>{if(aid===null||e.pointerId!==aid)return;end()},true));
+ document.addEventListener('click',e=>{if(on&&Date.now()-lastDraw<350&&!free(e.target)){e.preventDefault();e.stopPropagation()}},true);
+ const stylus=e=>[...(e.changedTouches||[])].some(t=>t.touchType==='stylus');
+ const mid=T=>[(T[0].clientX+T[1].clientX)/2,(T[0].clientY+T[1].clientY)/2];
+ document.addEventListener('touchstart',e=>{if(!on||free(e.target))return;
+  if(fingerDraws&&e.touches.length>=2&&!stylus(e)){cancel();pan=mid(e.touches);e.preventDefault();return}
+  if(stylus(e)||fingerDraws)e.preventDefault()},{passive:false,capture:true});
+ document.addEventListener('touchmove',e=>{if(!on)return;
+  if(pan&&e.touches.length>=2){const m=mid(e.touches);scrollBy(pan[0]-m[0],pan[1]-m[1]);pan=m;e.preventDefault();return}
+  if(aid!==null||stylus(e))e.preventDefault()},{passive:false,capture:true});
+ ['touchend','touchcancel'].forEach(t=>document.addEventListener(t,e=>{if(e.touches.length<2)pan=null},{capture:true}));
+ document.addEventListener('selectstart',e=>{if(on&&aid!==null)e.preventDefault()});
+ function modeLabel(){const b=$('penMode');b.setAttribute('aria-pressed',fingerDraws);b.textContent=fingerDraws?'☝️ الإصبع يكتب':'✋ الإصبع يحرّك'}
+ function setOn(v){on=v;cancel();pan=null;document.body.classList.toggle('inking',on);bar.hidden=!on;$('openPen').setAttribute('aria-pressed',on);$('openPen').textContent=on?'إيقاف القلم':'✏️ القلم';size()}
+ $('openPen').addEventListener('click',()=>setOn(!on));$('penClose').addEventListener('click',()=>setOn(false));
+ $('penMode').addEventListener('click',()=>{fingerDraws=!fingerDraws;try{localStorage.setItem('g6sci-pen-finger',fingerDraws?'1':'0')}catch(e){}modeLabel()});modeLabel();
+ const pick=t=>{tool=t;bar.querySelectorAll('[data-pt]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.pt===t))};
+ bar.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.pt)pick(b.dataset.pt);
+  if(b.dataset.pc){color=b.dataset.pc;bar.querySelectorAll('[data-pc]').forEach(x=>x.setAttribute('aria-pressed',x===b));if(tool==='er')pick('pen')}
+  if(b.dataset.pw){wid=+b.dataset.pw;bar.querySelectorAll('[data-pw]').forEach(x=>x.setAttribute('aria-pressed',x===b));if(tool!=='pen')pick('pen')}
+  if(b.dataset.sc)scrollBy({top:+b.dataset.sc*innerHeight*.6,behavior:'smooth'})});
+ const undo=()=>{const s=strokes().pop();if(s)part(s.b)};
+ $('penUndo').addEventListener('click',undo);
+ $('penClear').addEventListener('click',()=>{store[key]=[];full()});
+ addEventListener('keydown',e=>{if(!on||(e.target.closest&&e.target.closest('input,textarea')))return;if(e.key==='Escape')setOn(false);if((e.ctrlKey||e.metaKey)&&e.key==='z'){e.preventDefault();undo()}});
+ window.__ink={strokes:()=>strokes().length,on:()=>on,finger:()=>fingerDraws};
+ check();size();
+ /* سحب شريط الأدوات */
+ const g=$('penGrip');let sx,sy,ox,oy,dr=false;
+ const place=(x,y)=>{const w=bar.offsetWidth,h=bar.offsetHeight;x=Math.min(Math.max(4,x),innerWidth-w-4);y=Math.min(Math.max(4,y),innerHeight-h-4);bar.classList.add('moved');bar.style.left=x+'px';bar.style.top=y+'px'};
+ g.addEventListener('pointerdown',e=>{dr=true;g.setPointerCapture(e.pointerId);const r=bar.getBoundingClientRect();sx=e.clientX;sy=e.clientY;ox=r.left;oy=r.top;e.preventDefault()});
+ g.addEventListener('pointermove',e=>{if(dr)place(ox+e.clientX-sx,oy+e.clientY-sy)});
+ const gend=()=>{if(!dr)return;dr=false;try{localStorage.setItem('g6sci-pen-pos',JSON.stringify([bar.offsetLeft,bar.offsetTop]))}catch(e){}};
+ g.addEventListener('pointerup',gend);g.addEventListener('pointercancel',gend);
+ $('openPen').addEventListener('click',()=>setTimeout(()=>{if(bar.hidden)return;let p=null;try{p=JSON.parse(localStorage.getItem('g6sci-pen-pos')||'null')}catch(e){}if(p)place(p[0],p[1])}));
+ addEventListener('resize',()=>{if(bar.classList.contains('moved'))place(bar.offsetLeft,bar.offsetTop)})})();
+</script>
+<!-- lt-pen:end -->
+</body></html>
